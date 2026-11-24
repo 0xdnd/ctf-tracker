@@ -61,6 +61,7 @@ import { BacklinksPanel, buildBacklinkDocs, getBacklinks } from './BacklinksPane
 import { inlineIndexedDbImages } from '../../utils/imageExportInliner';
 import { ObsidianMarkdownBody } from '../cheatsheet/ObsidianMarkdownBody';
 import { isPlaceholderIp } from '../../utils/ipInput';
+import { resolveMachineTargetIp } from '../../hooks/useActiveTargetIp';
 
 const IMAGE_ID_REGEX = /zerobox-img:\/\/([A-Za-z0-9_-]+)/g;
 
@@ -413,7 +414,7 @@ export const WriteupStudio: React.FC = () => {
 
   const handleInsertNote = (note: CptsNoteEntry) => {
     if (!selectedMachine) return;
-    const targetVars = { ...globalVars, targetIp: selectedMachine.ip || '' };
+    const targetVars = { ...globalVars, targetIp: resolveMachineTargetIp(selectedMachine, globalVars.targetIp) };
     const cmdsFormatted = note.commands && note.commands.length > 0
       ? `\n\`\`\`bash\n# ${note.title}\n${note.commands.map(c => interpolateCommand(c, targetVars)).join('\n')}\n\`\`\`\n`
       : '';
@@ -1182,7 +1183,7 @@ cat /root/root.txt
 
                   {note.commands && note.commands.length > 0 && (
                     <div className="p-1.5 rounded bg-surface-inverse border border-inverse font-mono text-[11px] text-on-inverse truncate">
-                      {interpolateCommand(note.commands[0], { ...globalVars, targetIp: selectedMachine?.ip || '' })}
+                      {interpolateCommand(note.commands[0], { ...globalVars, targetIp: resolveMachineTargetIp(selectedMachine, globalVars.targetIp) })}
                     </div>
                   )}
 
@@ -1396,7 +1397,7 @@ cat /root/root.txt
                               onClick={() => {
                                 const resolved = interpolateCommand(cmd.commandTemplate, {
                                   ...globalVars,
-                                  targetIp: selectedMachine?.ip || '',
+                                  targetIp: resolveMachineTargetIp(selectedMachine, globalVars.targetIp),
                                 });
                                 insertAtCursor(`\n\`\`\`bash\n# ${cmd.title}\n${resolved}\n\`\`\`\n`);
                                 setSnippetPopoverOpen(false);
@@ -1434,7 +1435,7 @@ cat /root/root.txt
             {studioLayout !== 'editor' && (
               <DeferredMarkdownPreviewPane
                 content={editorContent}
-                targetIp={selectedMachine?.ip || undefined}
+                targetIp={selectedMachine ? resolveMachineTargetIp(selectedMachine, globalVars.targetIp) : undefined}
               />
             )}
 

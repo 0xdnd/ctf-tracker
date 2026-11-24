@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Pencil, Check, X, Copy, CheckCheck } from 'lucide-react';
 import { useCtfStore } from '../../store/useCtfStore';
 import { playCyberSound, safeCopyToClipboard } from '../../utils/helpers';
-import { sanitizeIpInput } from '../../utils/ipInput';
+import { isPlaceholderIp, sanitizeIpInput } from '../../utils/ipInput';
 
 export interface EditableIpBadgeProps {
   machineId: string;
@@ -42,7 +42,7 @@ export const EditableIpBadge: React.FC<EditableIpBadgeProps> = React.memo(({
   // Set once Save / Cancel ended this edit, so the blur fired as the input goes away cannot save again.
   const editDoneRef = useRef(false);
 
-  const isPlaceholder = !initialIp || initialIp.includes('x');
+  const isPlaceholder = isPlaceholderIp(initialIp);
 
   useEffect(() => {
     setIpValue(initialIp);

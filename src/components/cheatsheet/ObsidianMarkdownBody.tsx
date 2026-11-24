@@ -22,6 +22,7 @@ import {
 import { resolveWikilink, ObsidianCallout } from '../../utils/obsidianManualUtils';
 import { interpolateCommand, playCyberSound, safeCopyToClipboard } from '../../utils/helpers';
 import { useEffectiveGlobalVars } from '../../hooks/useActiveTargetIp';
+import { isPlaceholderIp } from '../../utils/ipInput';
 import { sanitizeSvg } from '../../utils/securityUtils';
 import { GlobalVariables } from '../../types';
 import { OpenNoteOptions } from '../../types/workspace';
@@ -159,12 +160,15 @@ export const ObsidianMarkdownBody: React.FC<ObsidianMarkdownBodyProps> = ({
     return () => document.removeEventListener('selectionchange', onSelectionChange);
   }, [blockPrefix]);
 
-  // Engaged target's IP wins over the global RHOST (shared precedence helper).
+  // Engaged target's IP wins over the global RHOST unless a per-machine caller explicitly scopes `targetIp`.
   const engagedVars = useEffectiveGlobalVars(globalVars);
-  const effectiveVars = useMemo(
-    () => (targetIp ? { ...globalVars, targetIp } : engagedVars),
-    [targetIp, globalVars, engagedVars]
-  );
+  const effectiveVars = useMemo(() => {
+    if (targetIp !== undefined) {
+      const clean = isPlaceholderIp(targetIp) ? '' : targetIp.trim();
+      return clean === globalVars.targetIp ? globalVars : { ...globalVars, targetIp: clean };
+    }
+    return engagedVars;
+  }, [targetIp, globalVars, engagedVars]);
   const sizeClasses = getObsidianSizeClasses(fontSize);
 
   const handleCopyText = useCallback((id: string, text: string) => {

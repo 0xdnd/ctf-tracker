@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Copy, Check, Terminal, Server, Laptop, Wrench } from 'lucide-react';
 import { useCtfStore } from '../../store/useCtfStore';
+import { useEffectiveGlobalVars } from '../../hooks/useActiveTargetIp';
 import { safeCopyToClipboard, playCyberSound } from '../../utils/helpers';
 import { toast } from '../../store/useToastStore';
 import {
@@ -10,6 +11,7 @@ import {
 
 export const FileTransferCheatsheet: React.FC = () => {
   const { globalVars, soundEnabled } = useCtfStore();
+  const effectiveVars = useEffectiveGlobalVars(globalVars);
   const [filterOs, setFilterOs] = useState<'all' | 'windows' | 'linux' | 'server'>('all');
   const [selectedTool, setSelectedTool] = useState<string>('linpeas.sh');
   const [customFile, setCustomFile] = useState<string>('');
@@ -17,7 +19,7 @@ export const FileTransferCheatsheet: React.FC = () => {
 
   const lhost = globalVars.lhost || '10.10.14.X';
   const lport = globalVars.lport || '8000';
-  const targetIp = globalVars.targetIp || '10.10.10.X';
+  const targetIp = effectiveVars.targetIp || '10.10.10.X';
   const user = globalVars.user || 'kali';
   const cred = globalVars.cred || 'kali';
 

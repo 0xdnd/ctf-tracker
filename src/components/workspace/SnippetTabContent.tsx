@@ -3,7 +3,7 @@ import { AlertTriangle, Check, Copy, Terminal } from 'lucide-react';
 import type { CheatsheetCommand } from '../../types';
 import { useCtfStore } from '../../store/useCtfStore';
 import { useShallow } from 'zustand/react/shallow';
-import { useActiveTargetIp } from '../../hooks/useActiveTargetIp';
+import { useEffectiveGlobalVars } from '../../hooks/useActiveTargetIp';
 import { contextFromGlobalVars, resolveTemplate } from '../../utils/variableSubstitution';
 import { playCyberSound, safeCopyToClipboard } from '../../utils/helpers';
 import { CHEATSHEET_CATEGORIES } from '../../data/cheatsheetsData';
@@ -21,8 +21,8 @@ export const SnippetTabContent: React.FC<SnippetTabContentProps> = ({ entry }) =
   const { globalVars, soundEnabled } = useCtfStore(
     useShallow((s) => ({ globalVars: s.globalVars, soundEnabled: s.soundEnabled }))
   );
-  const activeTargetIp = useActiveTargetIp();
-  const context = useMemo(() => contextFromGlobalVars(globalVars, { activeTargetIp }), [globalVars, activeTargetIp]);
+  const effectiveVars = useEffectiveGlobalVars(globalVars);
+  const context = useMemo(() => contextFromGlobalVars(effectiveVars), [effectiveVars]);
   const resolved = useMemo(
     () => resolveTemplate(entry.commandTemplate, context, { legacyAliases: true }),
     [entry.commandTemplate, context]

@@ -32,7 +32,7 @@ import { computeChecklistProgress } from '../../utils/checklistProgress';
 import { exportChecklistToMarkdown } from '../../utils/checklistMarkdownExporter';
 import { evaluateRabbitHoleStatus } from '../../utils/rabbitHoleDetector';
 import { interpolateCommand, playCyberSound, triggerRootCelebration, safeCopyToClipboard } from '../../utils/helpers';
-import { isPlaceholderIp } from '../../utils/ipInput';
+import { resolveMachineTargetIp } from '../../hooks/useActiveTargetIp';
 import { phaseSectionId } from '../methodology/PhaseNav';
 import { NextUpCard } from '../methodology/NextUpCard';
 import { splitBranchTitle } from '../../utils/methodologyDisplay';
@@ -71,15 +71,12 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
     }))
   );
 
-  // Scope {TARGET_IP} to this machine's own IP when configured (even before clicking Engage),
-  // and never borrow a different engaged machine's IP (falls back to globalVars.targetIp).
+  // Scope {TARGET_IP} strictly to this machine's own IP (never borrow stale globalVars.targetIp
+  // for non-active boxes without an IP; live `isActive` boxes still use globalVars.targetIp).
   const effectiveVars = useMemo(() => {
-    const ownIp = machine.ip?.trim();
-    if (ownIp && !isPlaceholderIp(ownIp)) {
-      return ownIp === globalVars.targetIp ? globalVars : { ...globalVars, targetIp: ownIp };
-    }
-    return globalVars;
-  }, [globalVars, machine.ip]);
+    const resolvedIp = resolveMachineTargetIp({ ip: machine.ip, isActive: machine.isActive }, globalVars.targetIp);
+    return resolvedIp === globalVars.targetIp ? globalVars : { ...globalVars, targetIp: resolvedIp };
+  }, [globalVars, machine.ip, machine.isActive]);
 
   const [internalExpandedPhaseId, setInternalExpandedPhaseId] = useState<string>('phase-01-surface-mapping');
   const expandedPhaseId = externalExpandedPhaseId !== undefined ? externalExpandedPhaseId : internalExpandedPhaseId;

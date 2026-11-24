@@ -39,6 +39,7 @@ import { parseSearchQuery, matchesSearchQuery } from '../../utils/searchQuery';
 import { isDueForReview } from '../../utils/spacedRepetition';
 import { getSearchIndex, searchDocs, type Range, type SearchHit, type SearchSection } from '../../utils/searchIndex';
 import { isPlaceholderIp } from '../../utils/ipInput';
+import { useEffectiveGlobalVars } from '../../hooks/useActiveTargetIp';
 
 const PALETTE_STATUS_LABELS: Record<string, string> = {
   backlog: 'Backlog',
@@ -149,6 +150,7 @@ export const CommandPalette: React.FC = () => {
     }))
   );
 
+  const effectiveVars = useEffectiveGlobalVars(globalVars);
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const trapRef = useFocusTrap<HTMLDivElement>({
@@ -246,12 +248,12 @@ export const CommandPalette: React.FC = () => {
       },
       {
         id: 'action-copy-target',
-        label: `Copy Active Target IP (${globalVars.targetIp || '10.10.10.X'})`,
+        label: `Copy Active Target IP (${effectiveVars.targetIp || '10.10.10.X'})`,
         icon: Crosshair,
         colorClass: 'text-muted',
         bgHoverClass: 'hover:bg-surface-hover',
         execute: () => {
-          safeCopyToClipboard(globalVars.targetIp || '10.10.10.X');
+          safeCopyToClipboard(effectiveVars.targetIp || '10.10.10.X');
           if (soundEnabled) playCyberSound('click');
           setCommandPaletteOpen(false);
         },
@@ -511,7 +513,7 @@ export const CommandPalette: React.FC = () => {
         },
       },
     ],
-    [navigate, setCommandPaletteOpen, setOperatorModalOpen, setReconAutomationModalOpen, setNewMachineModalOpen, setActiveTab, setBackupModalOpen, setThemePreset, setFlexCardModalOpen, setShortcutsModalOpen, setSettingsModalOpen, globalVars, soundEnabled, setSnippetsDrawerOpen, setRevShellModalOpen]
+    [navigate, setCommandPaletteOpen, setOperatorModalOpen, setReconAutomationModalOpen, setNewMachineModalOpen, setActiveTab, setBackupModalOpen, setThemePreset, setFlexCardModalOpen, setShortcutsModalOpen, setSettingsModalOpen, globalVars, effectiveVars, soundEnabled, setSnippetsDrawerOpen, setRevShellModalOpen]
   );
 
   // Filter actions based on search

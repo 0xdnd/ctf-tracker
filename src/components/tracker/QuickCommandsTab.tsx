@@ -5,6 +5,7 @@ import {
   Search} from 'lucide-react';
 import { Machine } from '../../types';
 import { useCtfStore } from '../../store/useCtfStore';
+import { resolveMachineTargetIp } from '../../hooks/useActiveTargetIp';
 import { playCyberSound, safeCopyToClipboard } from '../../utils/helpers';
 
 interface QuickCommandsTabProps {
@@ -27,24 +28,13 @@ export const QuickCommandsTab: React.FC<QuickCommandsTabProps> = ({ machine }) =
   const [searchQuery, setSearchQuery] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // Determine if machine IP has been actively configured
-  const isIpConfigured = useMemo(() => {
-    return Boolean(
-      machine.ip && 
-      machine.ip !== '10.10.x.x' && 
-      machine.ip !== '10.10.10.x' && 
-      !machine.ip.includes('x.x') &&
-      !machine.ip.toLowerCase().includes('set ip')
-    );
-  }, [machine.ip]);
-
-  // Determine active IP (enforce real machine IP or placeholder if unconfigured)
-  const targetIp = useMemo(() => {
-    if (isIpConfigured) {
-      return machine.ip;
-    }
-    return '<TARGET_IP>';
-  }, [machine.ip, isIpConfigured]);
+  // Resolve active IP strictly from this machine (or global RHOST for live `isActive` HTB boxes)
+  const resolvedIp = useMemo(
+    () => resolveMachineTargetIp({ ip: machine.ip, isActive: machine.isActive }, globalVars.targetIp),
+    [machine.ip, machine.isActive, globalVars.targetIp]
+  );
+  const isIpConfigured = Boolean(resolvedIp);
+  const targetIp = resolvedIp || '<TARGET_IP>';
 
   const lhost = globalVars.lhost || '10.10.14.x';
   const lport = globalVars.lport || '4444';

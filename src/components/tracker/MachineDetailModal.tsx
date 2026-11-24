@@ -4,6 +4,8 @@ import { CompactIconButton } from '../common/CompactIconButton';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { useEngageTarget } from '../../hooks/useEngageTarget';
+import { resolveMachineTargetIp } from '../../hooks/useActiveTargetIp';
+import { isPlaceholderIp } from '../../utils/ipInput';
 import { m, AnimatePresence } from 'framer-motion';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { 
@@ -437,7 +439,7 @@ ${findingsBlock}
   const phoneLinkItems: OverflowItem[] = machine.isActive
     ? []
     : [
-        ...(machine.ip && machine.ip.includes('x')
+        ...(isPlaceholderIp(machine.ip)
           ? [{ id: 'assign-ip', label: 'Assign IP', icon: <Crosshair className="w-3.5 h-3.5" />, onSelect: () => setAssignIpMachineId(machine.id) }]
           : []),
         ...(roomHref
@@ -524,7 +526,7 @@ ${findingsBlock}
             {!machine.isActive && (
               <div className="text-xs text-tertiary mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 max-sm:contents">
                 <EditableIpBadge machineId={machine.id} initialIp={machine.ip} size="sm" showLabel className="font-mono tabular-nums" />
-                {Boolean(machine.ip && machine.ip.includes('x')) && (
+                {isPlaceholderIp(machine.ip) && (
                   <button
                     type="button"
                     onClick={() => setAssignIpMachineId(machine.id)}
@@ -851,7 +853,7 @@ ${findingsBlock}
                         globalVars={globalVars}
                         soundEnabled={soundEnabled}
                         fontSize="sm"
-                        targetIp={machine.ip || undefined}
+                        targetIp={resolveMachineTargetIp(machine, globalVars.targetIp)}
                       />
                     </div>
                   </div>
@@ -1353,7 +1355,7 @@ ${findingsBlock}
               onChange={(quickNotes) => updateMachine(machine.id, { quickNotes })}
               globalVars={globalVars}
               soundEnabled={soundEnabled}
-              targetIp={machine.ip || undefined}
+              targetIp={resolveMachineTargetIp(machine, globalVars.targetIp)}
               placeholder="Record tactical field notes, credentials, and pivot paths (supports Markdown and [[wikilinks]]). Stored strictly offline in your browser."
               rows={4}
               className="w-full p-3 rounded-md border border-subtle bg-surface-sunken text-primary placeholder:text-tertiary text-xs font-sans leading-relaxed focus:outline-none focus:border-accent selection:bg-accent/20 resize-y shadow-xs"
@@ -1585,7 +1587,7 @@ ${findingsBlock}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                 {recommendedNotes.map((note) => {
                   const isExpanded = Boolean(expandedNotes[note.id]);
-                  const targetVars = { ...globalVars, targetIp: machine.ip || '' };
+                  const targetVars = { ...globalVars, targetIp: resolveMachineTargetIp(machine, globalVars.targetIp) };
                   const extraCommandsCount = note.commands ? note.commands.length - 1 : 0;
 
                   return (

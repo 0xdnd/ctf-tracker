@@ -8,6 +8,7 @@ import {
   AttackGraphPersistedState,
 } from '../../types';
 import { normalizeMachineTombstones } from '../../utils/machineTombstones';
+import { isPlaceholderIp } from '../../utils/ipInput';
 // Sync merge code is loaded on demand (./syncActions) to keep it out of the entry chunk: types only here.
 import type { ConflictChoice } from '../../utils/syncMerge';
 import {
@@ -189,12 +190,13 @@ export const createProfileSlice = (boot: CtfBootData): StateCreator<CtfStoreStat
         },
       };
 
-      // Synchronize targetIp to active target machine in real-time!
+      // Synchronize targetIp to active target machine in real-time (including clearing to '')!
       let updatedMachines = state.machines;
-      if (vars.targetIp && state.activeTargetId) {
+      if (vars.targetIp !== undefined && state.activeTargetId) {
+        const nextIp = isPlaceholderIp(vars.targetIp) ? '' : vars.targetIp.trim();
         updatedMachines = state.machines.map((m) =>
-          m.id === state.activeTargetId && !m.isActive
-            ? { ...m, ip: vars.targetIp!, updatedAt: new Date().toISOString() }
+          m.id === state.activeTargetId && !m.isActive && (m.ip || '') !== nextIp
+            ? { ...m, ip: nextIp, updatedAt: new Date().toISOString() }
             : m
         );
       }

@@ -3,6 +3,7 @@ import { Crosshair, X, Clipboard, Globe, ArrowRight } from 'lucide-react';
 import { useCtfStore } from '../../store/useCtfStore';
 import { useShallow } from 'zustand/react/shallow';
 import { playCyberSound } from '../../utils/helpers';
+import { isPlaceholderIp } from '../../utils/ipInput';
 import { PlatformBadge } from './PlatformBadge';
 import { OsBadge } from './OsBadge';
 import { Modal } from './Modal';
@@ -37,7 +38,7 @@ export const QuickAssignIpModal: React.FC = () => {
 
   useEffect(() => {
     if (machine) {
-      setIpInput(machine.ip && !machine.ip.includes('x') ? machine.ip : '');
+      setIpInput(machine.ip && !isPlaceholderIp(machine.ip) ? machine.ip : '');
       setErrorMsg('');
       setTimeout(() => {
         if (inputRef.current) {
@@ -49,7 +50,7 @@ export const QuickAssignIpModal: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally keyed on machine id only so edits to machine do not reset the input
   }, [machine?.id]);
 
-  if (!assignIpMachineId || !machine) return null;
+  if (!assignIpMachineId || !machine || machine.isActive) return null;
 
   const handleClose = () => {
     setAssignIpMachineId(null);

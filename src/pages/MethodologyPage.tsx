@@ -28,14 +28,13 @@ import {
   Filter
 } from 'lucide-react';
 import { useCtfStore } from '../store/useCtfStore';
-import { useActiveTargetIp, withActiveTargetIp } from '../hooks/useActiveTargetIp';
+import { resolveMachineTargetIp, useEffectiveGlobalVars } from '../hooks/useActiveTargetIp';
 import { 
   MASTER_METHODOLOGY_FRAMEWORK, 
   SERVICE_BRANCHES, 
   generateApplicablePhases 
 } from '../data/methodologyFramework';
 import { PHASE_COUNT, PHASE_COUNT_WORD } from '../data/catalogStats';
-import { isPlaceholderIp } from '../utils/ipInput';
 import { hiddenItemsMessage } from '../utils/hiddenItems';
 import { ServiceBranchType } from '../types/checklist';
 import { playCyberSound, safeCopyToClipboard } from '../utils/helpers';
@@ -116,16 +115,17 @@ export const MethodologyPage: React.FC = () => {
     return machines.find(m => m.id === targetContextId) || null;
   }, [targetContextId, machines]);
 
-  // Selected context machine's IP (if configured) takes priority over the engaged target IP and global RHOST.
-  const activeTargetIp = useActiveTargetIp();
-  const contextIp = contextMachine?.ip?.trim();
-  const resolvedTargetIp = contextIp && !isPlaceholderIp(contextIp) ? contextIp : activeTargetIp;
+  // Selected context machine strictly owns its IP; otherwise follow the engaged target / global RHOST.
+  const engagedVars = useEffectiveGlobalVars(globalVars);
+  const effectiveGlobalVars = useMemo(() => {
+    if (!contextMachine) return engagedVars;
+    const contextIp = resolveMachineTargetIp(contextMachine, globalVars.targetIp);
+    return contextIp === globalVars.targetIp ? globalVars : { ...globalVars, targetIp: contextIp };
+  }, [contextMachine, engagedVars, globalVars]);
   const substitutionContext = useMemo(
-    () => contextFromGlobalVars(globalVars, { activeTargetIp: resolvedTargetIp }),
-    [globalVars, resolvedTargetIp]
+    () => contextFromGlobalVars(effectiveGlobalVars),
+    [effectiveGlobalVars]
   );
-
-  const effectiveGlobalVars = useMemo(() => withActiveTargetIp(globalVars, resolvedTargetIp), [globalVars, resolvedTargetIp]);
 
   const isNtHashCred = Boolean(globalVars.cred && isNtHash(globalVars.cred));
 

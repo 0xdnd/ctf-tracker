@@ -22,6 +22,7 @@ import {
   AlertTriangle
 } from 'lucide-react';
 import { useCtfStore } from '../../store/useCtfStore';
+import { resolveMachineTargetIp } from '../../hooks/useActiveTargetIp';
 import { useShallow } from 'zustand/react/shallow';
 import { playCyberSound, safeCopyToClipboard } from '../../utils/helpers';
 import { PlatformBadge, PlatformIcon } from '../common/PlatformBadge';
@@ -284,7 +285,7 @@ export const ReconAutomationModal: React.FC = () => {
   };
 
   // Dynamic Tactical Payloads Catalog
-  const payloadTargetIp = targetMachine?.ip || '10.10.10.X';
+  const payloadTargetIp = resolveMachineTargetIp(targetMachine, globalVars.targetIp) || '10.10.10.X';
   const lhost = globalVars.lhost || '10.10.14.X';
   const lport = globalVars.lport || '4444';
 

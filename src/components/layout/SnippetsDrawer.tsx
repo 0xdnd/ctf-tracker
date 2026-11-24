@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { useCtfStore } from '../../store/useCtfStore';
 import { useNotesWorkspaceStore } from '../../store/useNotesWorkspaceStore';
-import { useActiveTargetIp } from '../../hooks/useActiveTargetIp';
+import { useEffectiveGlobalVars } from '../../hooks/useActiveTargetIp';
 import { useShallow } from 'zustand/react/shallow';
 import { playCyberSound, safeCopyToClipboard } from '../../utils/helpers';
 import { resolveTemplate, contextFromGlobalVars } from '../../utils/variableSubstitution';
@@ -43,12 +43,12 @@ export const SnippetsDrawer: React.FC = () => {
     }))
   );
 
-  // Active engaged target's IP takes priority over the global RHOST.
-  const activeTargetIp = useActiveTargetIp();
+  // Active engaged target's IP takes priority over the global RHOST (and never leaks stale RHOST for unset boxes).
+  const effectiveVars = useEffectiveGlobalVars(globalVars);
 
   const substitutionContext = useMemo(
-    () => contextFromGlobalVars(globalVars, { activeTargetIp }),
-    [globalVars, activeTargetIp]
+    () => contextFromGlobalVars(effectiveVars),
+    [effectiveVars]
   );
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -179,7 +179,7 @@ export const SnippetsDrawer: React.FC = () => {
                 LPORT <strong className="font-mono tabular-nums font-medium text-on-inverse">{globalVars.lport || '4444'}</strong>
               </span>
               <span className="px-1.5 py-0.5 rounded bg-surface-inverse-elevated border border-inverse text-on-inverse-muted">
-                RHOST <strong className="font-mono tabular-nums font-medium text-on-inverse">{activeTargetIp || globalVars.targetIp || '10.10.10.X'}</strong>
+                RHOST <strong className="font-mono tabular-nums font-medium text-on-inverse">{effectiveVars.targetIp || '10.10.10.X'}</strong>
               </span>
             </div>
           </div>

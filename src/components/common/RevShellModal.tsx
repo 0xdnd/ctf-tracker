@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { X, Radio, ArrowRight } from 'lucide-react';
 import { useCtfStore } from '../../store/useCtfStore';
+import { useTargetIpField } from '../../hooks/useTargetIpField';
 import { useShallow } from 'zustand/react/shallow';
 import { useNavigate } from 'react-router-dom';
 import { Modal } from './Modal';
@@ -21,6 +22,13 @@ export const RevShellModal: React.FC = () => {
       setGlobalVars: s.setGlobalVars,
     }))
   );
+  const { displayIp, commit: commitTargetIp } = useTargetIpField();
+  const [targetDraft, setTargetDraft] = useState<string | null>(null);
+  const flushTarget = () => {
+    if (targetDraft === null) return;
+    commitTargetIp(targetDraft);
+    setTargetDraft(null);
+  };
 
   const labelCls = 'block text-[11px] text-muted font-medium mb-1';
   const inputCls =
@@ -29,7 +37,10 @@ export const RevShellModal: React.FC = () => {
   return (
     <Modal
       open={revShellModalOpen}
-      onClose={() => setRevShellModalOpen(false)}
+      onClose={() => {
+        flushTarget();
+        setRevShellModalOpen(false);
+      }}
       labelledBy="revshell-modal-title"
       size="2xl"
       zIndex="modalNested"
@@ -106,8 +117,12 @@ export const RevShellModal: React.FC = () => {
               id="revshell-rhost"
               name="rhost"
               type="text"
-              value={globalVars.targetIp || ''}
-              onChange={(e) => setGlobalVars({ targetIp: e.target.value })}
+              value={targetDraft ?? displayIp}
+              onChange={(e) => setTargetDraft(e.target.value)}
+              onBlur={flushTarget}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') e.currentTarget.blur();
+              }}
               placeholder="10.10.10.X"
               className={inputCls}
             />

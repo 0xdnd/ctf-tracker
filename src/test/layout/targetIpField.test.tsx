@@ -70,8 +70,14 @@ describe('header R field follows the engaged target', () => {
     expect(rInput().value).toBe('10.10.10.5');
   });
 
-  it('never shows a placeholder machine IP; falls back to the global value', async () => {
+  it('never shows a placeholder machine IP or stale global RHOST for an unset non-active box', async () => {
     setup([box('a', '10.10.10.X')], 'a', '10.10.10.77');
+    await header();
+    expect(rInput().value).toBe('');
+  });
+
+  it('shows the global RHOST for a live HTB box (isActive)', async () => {
+    setup([box('live', '', { isActive: true })], 'live', '10.10.10.77');
     await header();
     expect(rInput().value).toBe('10.10.10.77');
   });

@@ -10,6 +10,7 @@ import {
   SolveIndependence,
 } from '../../types';
 import { isDueForReview } from '../../utils/spacedRepetition';
+import { isPlaceholderIp } from '../../utils/ipInput';
 import { addMachineTombstone, normalizeMachineTombstones } from '../../utils/machineTombstones';
 import { STARTER_MACHINES } from '../../data/starterMachines';
 import { loadMachinesCatalog } from '../../data/loadMachinesCatalog';
@@ -209,14 +210,14 @@ export const createMachinesSlice = (boot: CtfBootData): StateCreator<CtfStoreSta
       if (status === 'recon' || status === 'foothold') {
         activeId = id;
         const targetM = state.machines.find((x) => x.id === id);
-        if (targetM) {
-          const isPlaceholder = !targetM.ip || targetM.ip.toLowerCase().includes('x') || targetM.ip === '10.10.10.X';
-          if (isPlaceholder) {
+        if (targetM && !targetM.isActive) {
+          if (isPlaceholderIp(targetM.ip)) {
             assignIpId = id;
+            newGlobalVars = state.globalVars.targetIp ? { ...state.globalVars, targetIp: '' } : state.globalVars;
           } else {
             newGlobalVars = {
               ...state.globalVars,
-              targetIp: targetM.ip,
+              targetIp: targetM.ip.trim(),
             };
           }
         }
@@ -269,7 +270,12 @@ export const createMachinesSlice = (boot: CtfBootData): StateCreator<CtfStoreSta
     set((state) => {
       const isNowCompleted = updates.status === 'root' || updates.status === 'completed';
       const shouldStopTimer = isNowCompleted && (state.activeTargetId === id || state.isTimerRunning);
-      const syncTargetIp = Boolean(state.activeTargetId === id && updates.ip);
+      const targetBefore = state.machines.find((m) => m.id === id);
+      const isTargetActive = Boolean(
+        targetBefore && (targetBefore.isActive || updates.isActive || isKnownActiveByName({ ...targetBefore, ...updates }))
+      );
+      const syncTargetIp = Boolean(state.activeTargetId === id && updates.ip !== undefined && !isTargetActive);
+      const nextGlobalTargetIp = isPlaceholderIp(updates.ip) ? '' : updates.ip!.trim();
       const editsActiveTime = state.activeTargetId === id && typeof updates.timeSpentSeconds === 'number';
       // Stopping the timer folds its seconds into the active machine first; explicit updates still win.
       const base = shouldStopTimer ? foldActiveTimer(state) : state.machines;
@@ -287,9 +293,10 @@ export const createMachinesSlice = (boot: CtfBootData): StateCreator<CtfStoreSta
           }
           return merged;
         }),
-        globalVars: syncTargetIp
-          ? { ...state.globalVars, targetIp: updates.ip! }
-          : state.globalVars,
+        globalVars:
+          syncTargetIp && nextGlobalTargetIp !== state.globalVars.targetIp
+            ? { ...state.globalVars, targetIp: nextGlobalTargetIp }
+            : state.globalVars,
         isTimerRunning: shouldStopTimer ? false : state.isTimerRunning,
         unexportedChangesCount: (state.unexportedChangesCount || 0) + 1,
       };

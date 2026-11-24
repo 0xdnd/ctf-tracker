@@ -358,7 +358,9 @@ nmap -sC -sV -p- --min-rate 5000 -oN nmap_${activeMachine.name.toLowerCase().rep
             <span className="hidden sm:inline-flex items-center rounded border border-subtle bg-surface-sunken px-1.5 py-0.5 text-[10px] font-medium text-secondary">
               {activeMachine.os || 'Linux'} • {activeMachine.difficulty || 'Medium'}
             </span>
-            <EditableIpBadge machineId={activeMachine.id} initialIp={activeMachine.ip || ''} size="xs" />
+            {!activeMachine.isActive && (
+              <EditableIpBadge machineId={activeMachine.id} initialIp={activeMachine.ip || ''} size="xs" />
+            )}
 
             {/* Tier 1 Upgrade #1: 1-Click Bound Target Note */}
             {!compact && <button

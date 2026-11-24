@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.6.1] - 2026-11-24
+
+### Fixed
+- Unified target IP resolution across the header RHOST chip, Session popover, Target header badge, Checklist commands, Floating Payload Bar, Snippets, Reverse Shell Crafter, Methodology, Notes, and Command Palette so switching to an unassigned target never leaks a previous box's IP or raw catalog placeholder (`10.10.x.x`).
+- Clicking an unset target chip in the Floating Payload Bar now opens Quick Assign IP for non-active machines while preserving Hack The Box ToS protections on active live boxes.
+
 ## [2.6.0] - 2026-11-24
 
 ### Added

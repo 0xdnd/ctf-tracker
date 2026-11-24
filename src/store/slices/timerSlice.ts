@@ -7,6 +7,7 @@ import {
 } from '../ctfMachineHelpers';
 import { flushPendingProfileSave } from '../ctfStore';
 import { CtfStoreState, CtfBootData } from '../ctfStoreTypes';
+import { isPlaceholderIp } from '../../utils/ipInput';
 
 /** Workspace store slice: active target and the running timer. */
 
@@ -52,16 +53,20 @@ export const createTimerSlice = (boot: CtfBootData): StateCreator<CtfStoreState,
       }
 
       const m = updatedMachines.find((x) => x.id === id);
-      const isPlaceholderIp = Boolean(m && !m.isActive && (!m.ip || m.ip.toLowerCase().includes('x') || m.ip === '10.10.10.X'));
+      const isNonActive = Boolean(m && !m.isActive);
+      const needsIp = isNonActive && isPlaceholderIp(m?.ip);
+      const nextTargetIp = isNonActive
+        ? (needsIp ? '' : m!.ip.trim())
+        : state.globalVars.targetIp;
       return {
         machines: updatedMachines,
         activeTargetId: id,
         activeTimerSeconds: m?.timeSpentSeconds || 0,
-        assignIpMachineId: isPlaceholderIp ? id : null,
-        globalVars: {
-          ...state.globalVars,
-          targetIp: m?.ip && !m.isActive && !m.ip.toLowerCase().includes('x') && m.ip !== '10.10.10.X' ? m.ip : state.globalVars.targetIp,
-        },
+        assignIpMachineId: needsIp ? id : null,
+        globalVars:
+          nextTargetIp === state.globalVars.targetIp
+            ? state.globalVars
+            : { ...state.globalVars, targetIp: nextTargetIp },
         // Counts only a real data change (the timer fold), not a bare target switch.
         unexportedChangesCount: (state.unexportedChangesCount || 0) + (updatedMachines !== state.machines ? 1 : 0),
       };

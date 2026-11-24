@@ -7,7 +7,8 @@ export function sanitizeIpInput(raw: string): string {
     .trim();
 }
 
-/** A machine IP that is empty or a template stand-in (contains "x", or the literal 10.10.10.X). */
+/** A machine IP that is empty, whitespace, or a template stand-in (contains "x" / "X"). */
 export function isPlaceholderIp(ip: string | undefined | null): boolean {
-  return !ip || ip.toLowerCase().includes('x') || ip === '10.10.10.X';
+  const trimmed = ip?.trim();
+  return !trimmed || trimmed.toLowerCase().includes('x');
 }

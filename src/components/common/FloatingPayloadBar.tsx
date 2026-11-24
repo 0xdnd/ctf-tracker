@@ -12,7 +12,7 @@ import {
   X
 } from 'lucide-react';
 import { useCtfStore, selectTacticalVarsUnset } from '../../store/useCtfStore';
-import { useActiveTargetIp } from '../../hooks/useActiveTargetIp';
+import { useEffectiveGlobalVars } from '../../hooks/useActiveTargetIp';
 import { useShallow } from 'zustand/react/shallow';
 import { playCyberSound, safeCopyToClipboard } from '../../utils/helpers';
 import { SyntaxHighlightedCommand } from './SyntaxHighlightedCommand';
@@ -77,12 +77,13 @@ const QUICK_PAYLOADS: QuickShell[] = [
 ];
 
 export const FloatingPayloadBar: React.FC = () => {
-  const { globalVars, setGlobalVars, soundEnabled } = useCtfStore(
+  const { globalVars, setGlobalVars, soundEnabled, setAssignIpMachineId } = useCtfStore(
     useShallow((s) => ({
       globalVars: s.globalVars,
       setGlobalVars: s.setGlobalVars,
       activeTargetId: s.activeTargetId,
       soundEnabled: s.soundEnabled,
+      setAssignIpMachineId: s.setAssignIpMachineId,
     }))
   );
 
@@ -91,11 +92,11 @@ export const FloatingPayloadBar: React.FC = () => {
       if (!s.activeTargetId) return null;
       const m = s.machines.find((box) => box.id === s.activeTargetId);
       if (!m) return null;
-      return { id: m.id, name: m.name, ip: m.ip };
+      return { id: m.id, name: m.name, isActive: Boolean(m.isActive) };
     })
   );
 
-  const activeTargetIp = useActiveTargetIp();
+  const effectiveVars = useEffectiveGlobalVars(globalVars);
   // Nothing set yet: the header bar (lg+) is the one place that asks for addresses, so the chip stays out of the cards' way there.
   const tacticalUnset = useCtfStore(selectTacticalVarsUnset);
 
@@ -119,14 +120,14 @@ export const FloatingPayloadBar: React.FC = () => {
 
   const lhost = globalVars.lhost || '10.10.14.X';
   const lport = globalVars.lport || '4444';
-  // Active engaged target's IP takes priority over the global RHOST
-  // (globalVars.targetIp) — see SubstitutionContext precedence doc.
-  const targetIp = activeTargetIp || globalVars.targetIp || '10.10.10.X';
+  const resolvedTargetIp = effectiveVars.targetIp;
+  const targetIp = resolvedTargetIp || '10.10.10.X';
+  const targetLabel = resolvedTargetIp || 'IP not set';
   const currentInterface = globalVars.interface || 'tun0';
 
   const substitutionContext = useMemo(
-    () => contextFromGlobalVars(globalVars, { activeTargetIp }),
-    [globalVars, activeTargetIp]
+    () => contextFromGlobalVars(effectiveVars),
+    [effectiveVars]
   );
 
   const allTacticalInfo = useMemo(() => {
@@ -342,13 +343,25 @@ export const FloatingPayloadBar: React.FC = () => {
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
-                  copyWithFeedback('chip-target-ip', targetIp);
+                  if (resolvedTargetIp) {
+                    copyWithFeedback('chip-target-ip', resolvedTargetIp);
+                  } else if (!activeMachine.isActive) {
+                    setAssignIpMachineId(activeMachine.id);
+                  } else {
+                    setIsExpanded(true);
+                  }
                 }}
-                title={`Click to copy target IP (${targetIp})`}
+                title={
+                  resolvedTargetIp
+                    ? `Click to copy target IP (${resolvedTargetIp})`
+                    : activeMachine.isActive
+                      ? 'Target IP not set'
+                      : `Set target IP for ${activeMachine.name}`
+                }
                 className="hidden xl:flex items-center gap-1 text-[11px] text-muted pl-1.5 border-l border-subtle cursor-pointer hover:text-primary transition-colors"
               >
                 <span className="text-primary font-medium">{activeMachine.name}</span>
-                <span className="font-mono tabular-nums">({targetIp})</span>
+                <span className="font-mono tabular-nums">({targetLabel})</span>
                 {copiedKey === 'chip-target-ip' && (
                   <Check className="w-3 h-3 text-callout-success-fg ml-0.5" />
                 )}
@@ -484,7 +497,7 @@ export const FloatingPayloadBar: React.FC = () => {
                     {activeMachine ? activeMachine.name : 'No Target Engaged'}
                   </span>
                   <span className="font-mono tabular-nums text-secondary text-[11px] truncate">
-                    ({targetIp})
+                    ({targetLabel})
                   </span>
                 </div>
 

@@ -9,7 +9,7 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import { useCtfStore } from '../../store/useCtfStore';
-import { useActiveTargetIp } from '../../hooks/useActiveTargetIp';
+import { useEffectiveGlobalVars } from '../../hooks/useActiveTargetIp';
 import { playCyberSound, safeCopyToClipboard } from '../../utils/helpers';
 import { ALL_SHELL_ITEMS, availableShellItems, ShellCategory, ShellItem } from '../../data/revshellsData';
 import { SyntaxHighlightedCommand } from '../common/SyntaxHighlightedCommand';
@@ -180,7 +180,7 @@ export const ReverseShellGenerator: React.FC<ReverseShellGeneratorProps> = () =>
   const globalVars = useCtfStore((s) => s.globalVars);
   const setGlobalVars = useCtfStore((s) => s.setGlobalVars);
   const soundEnabled = useCtfStore((s) => s.soundEnabled);
-  const activeMachineIp = useActiveTargetIp();
+  const effectiveVars = useEffectiveGlobalVars(globalVars);
   const lport = globalVars.lport || '4444';
   const setLport = (val: string) => setGlobalVars({ lport: val });
 
@@ -330,12 +330,12 @@ export const ReverseShellGenerator: React.FC<ReverseShellGeneratorProps> = () =>
 
   // Interpolated payload via the shared variable-substitution engine
   const resolvedCommand = useMemo(() => {
-    const ctx = contextFromGlobalVars(globalVars, { activeTargetIp: activeMachineIp, shell: shellBinary });
+    const ctx = contextFromGlobalVars(effectiveVars, { shell: shellBinary });
     // Substitution rule: revshell templates use the NON-legacy mode
     // ({ip} = LHOST); all user, cheatsheet and methodology content uses
     // { legacyAliases: true } ({ip} = TARGET).
     return resolveTemplate(activeShell.command, ctx);
-  }, [activeShell, globalVars, activeMachineIp, shellBinary]);
+  }, [activeShell, effectiveVars, shellBinary]);
 
   // Reverse-shell templates only ever use the `{token}` alias, never the shared engine's Obsidian-
   // style `<TOKEN>` alias — the handful of full-script payloads that embed literal markup

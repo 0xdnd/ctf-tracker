@@ -19,6 +19,7 @@ import {
   Lock,
 } from 'lucide-react';
 import { useCtfStore } from '../store/useCtfStore';
+import { resolveMachineTargetIp } from '../hooks/useActiveTargetIp';
 import { useShallow } from 'zustand/react/shallow';
 import { PipelineStatus } from '../types';
 import { communityLink, ownWriteupHref, resolveHubRootWriteupHref } from '../utils/machineLinks';
@@ -744,7 +745,7 @@ export const TargetDetailPage: React.FC = () => {
               onChange={(quickNotes) => updateMachine(machine.id, { quickNotes })}
               globalVars={globalVars}
               soundEnabled={soundEnabled}
-              targetIp={machine.ip || undefined}
+              targetIp={resolveMachineTargetIp(machine, globalVars.targetIp)}
               previewClassName="rounded-xl"
               placeholder="Record tactical field notes, credentials, and pivot paths (supports Markdown and [[wikilinks]]). Stored strictly offline in your browser."
               className="w-full resize-none rounded-xl border border-subtle bg-surface-sunken p-3 text-sm text-primary transition-colors placeholder:text-muted focus:border-accent focus:outline-none"

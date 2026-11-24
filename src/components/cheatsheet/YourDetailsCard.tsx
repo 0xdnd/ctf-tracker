@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useCtfStore } from '../../store/useCtfStore';
+import { useTargetIpField } from '../../hooks/useTargetIpField';
 
 const inputBase =
   'h-11 w-full min-w-0 rounded-lg border border-subtle bg-surface-sunken px-2.5 font-mono text-xs tabular-nums text-primary transition-colors placeholder:text-muted focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 sm:h-8';
@@ -12,13 +13,23 @@ interface YourDetailsCardProps {
 }
 
 /**
- * LHOST / LPORT / TARGET fields backed by the global variables, shared by the Snippets page and the
- * Reverse shells page so a value typed on one shows on the other.
+ * LHOST / LPORT / TARGET fields backed by the active engagement context, shared by the Snippets
+ * page and the Reverse shells page so a value typed on one shows on the other.
  */
 export const YourDetailsCard: React.FC<YourDetailsCardProps> = ({ tourAnchor, headingLevel: Heading = 'h3' }) => {
   const globalVars = useCtfStore((s) => s.globalVars);
+  const activeTargetId = useCtfStore((s) => s.activeTargetId);
   const setGlobalVars = useCtfStore((s) => s.setGlobalVars);
-  const allFilled = [globalVars.lhost, globalVars.lport, globalVars.targetIp].every((v) => (v ?? '').trim() !== '');
+  const { displayIp, commit: commitTargetIp } = useTargetIpField();
+  const [targetDraft, setTargetDraft] = useState<string | null>(null);
+  const targetValue = targetDraft ?? displayIp;
+  const flushTarget = () => {
+    if (targetDraft === null) return;
+    commitTargetIp(targetDraft);
+    setTargetDraft(null);
+  };
+  const summaryTarget = targetValue || (activeTargetId ? '' : globalVars.targetIp);
+  const allFilled = [globalVars.lhost, globalVars.lport, summaryTarget].every((v) => (v ?? '').trim() !== '');
   // Starts collapsed only when everything is already filled; once open it stays open until "Done",
   // so clearing a field while editing never collapses the card under the cursor.
   const [expanded, setExpanded] = useState(() => !allFilled);
@@ -41,7 +52,7 @@ export const YourDetailsCard: React.FC<YourDetailsCardProps> = ({ tourAnchor, he
           </div>
           <div className="flex items-center gap-1.5">
             <dt className="font-sans text-muted">TARGET</dt>
-            <dd className="m-0 truncate">{globalVars.targetIp}</dd>
+            <dd className="m-0 truncate">{summaryTarget || 'IP not set'}</dd>
           </div>
         </dl>
         <button
@@ -96,8 +107,13 @@ export const YourDetailsCard: React.FC<YourDetailsCardProps> = ({ tourAnchor, he
             id="cheatsheet-target-input"
             name="cheatsheet-target"
             aria-label="Target IP Address"
-            value={globalVars.targetIp}
-            onChange={(e) => setGlobalVars({ targetIp: e.target.value })}
+            value={targetValue}
+            onChange={(e) => setTargetDraft(e.target.value)}
+            onBlur={flushTarget}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') e.currentTarget.blur();
+            }}
+            placeholder="10.10.10.X"
             className={`${inputBase} sm:w-32`}
           />
         </label>
@@ -105,7 +121,10 @@ export const YourDetailsCard: React.FC<YourDetailsCardProps> = ({ tourAnchor, he
         {allFilled && (
           <button
             type="button"
-            onClick={() => setExpanded(false)}
+            onClick={() => {
+              flushTarget();
+              setExpanded(false);
+            }}
             className="inline-flex h-11 items-center justify-center rounded-lg border border-subtle bg-surface-sunken px-3 text-xs font-medium text-secondary transition-colors hover:text-primary cursor-pointer sm:h-8"
           >
             Done

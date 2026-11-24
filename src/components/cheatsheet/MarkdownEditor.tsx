@@ -623,13 +623,13 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
                 <button
                   type="button"
                   onClick={() => {
-                    insertTextAtCursor(globalVars?.targetIp || '{{RHOST}}', '', '');
+                    insertTextAtCursor(effectiveVars.targetIp || '{{RHOST}}', '', '');
                     setVarDropdownOpen(false);
                   }}
                   className="w-full px-2 py-1 rounded flex items-center justify-between hover:bg-surface-sunken text-left text-callout-success-fg"
                 >
                   <span>RHOST</span>
-                  <span className="font-mono text-[9px] text-muted">{globalVars?.targetIp || 'unset'}</span>
+                  <span className="font-mono text-[9px] text-muted">{effectiveVars.targetIp || 'unset'}</span>
                 </button>
                 <button
                   type="button"
