@@ -3,7 +3,13 @@ import { Crosshair, X, Clipboard, Globe, ArrowRight } from 'lucide-react';
 import { useCtfStore } from '../../store/useCtfStore';
 import { useShallow } from 'zustand/react/shallow';
 import { playCyberSound } from '../../utils/helpers';
-import { isPlaceholderIp } from '../../utils/ipInput';
+import {
+  isPlaceholderIp,
+  sanitizeIpInput,
+  dismissAssignIpForMachine,
+  getClearedTargetIp,
+  clearRememberedTargetIp,
+} from '../../utils/ipInput';
 import { PlatformBadge } from './PlatformBadge';
 import { OsBadge } from './OsBadge';
 import { Modal } from './Modal';
@@ -12,9 +18,9 @@ export const QuickAssignIpModal: React.FC = () => {
   const {
     assignIpMachineId,
     setAssignIpMachineId,
+    activeTargetId,
     machines,
     updateMachine,
-    setGlobalVars,
     soundEnabled,
     setActiveTarget,
     startTimer,
@@ -22,9 +28,9 @@ export const QuickAssignIpModal: React.FC = () => {
     useShallow((s) => ({
       assignIpMachineId: s.assignIpMachineId,
       setAssignIpMachineId: s.setAssignIpMachineId,
+      activeTargetId: s.activeTargetId,
       machines: s.machines,
       updateMachine: s.updateMachine,
-      setGlobalVars: s.setGlobalVars,
       soundEnabled: s.soundEnabled,
       setActiveTarget: s.setActiveTarget,
       startTimer: s.startTimer,
@@ -40,52 +46,64 @@ export const QuickAssignIpModal: React.FC = () => {
     if (machine) {
       setIpInput(machine.ip && !isPlaceholderIp(machine.ip) ? machine.ip : '');
       setErrorMsg('');
-      setTimeout(() => {
+      const timer = setTimeout(() => {
         if (inputRef.current) {
           inputRef.current.focus();
           inputRef.current.select();
         }
       }, 50);
+      return () => clearTimeout(timer);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally keyed on machine id only so edits to machine do not reset the input
   }, [machine?.id]);
 
   if (!assignIpMachineId || !machine || machine.isActive) return null;
 
-  const handleClose = () => {
-    setAssignIpMachineId(null);
-  };
+  const trimmedMachineIp = machine.ip?.trim() || '';
+  const dismissLabel = trimmedMachineIp ? `Keep ${trimmedMachineIp}` : 'Skip for now';
+  const previousRhost = getClearedTargetIp(machine.id);
+  const isAlreadyActive = activeTargetId === machine.id;
 
-  const handleConfirm = () => {
-    const cleanIp = ipInput
-      .trim()
-      .replace(/^https?:\/\//i, '')
-      .replace(/\/.*$/, '')
-      .trim();
+  const commitIp = (rawIp: string) => {
+    const cleanIp = sanitizeIpInput(rawIp);
 
-    if (!cleanIp) {
-      setErrorMsg('Please enter a target IP or click Skip.');
+    if (!cleanIp || isPlaceholderIp(cleanIp)) {
+      setErrorMsg(
+        cleanIp
+          ? `Enter a real target IP (without "x") or click "${dismissLabel}".`
+          : `Enter a target IP or click "${dismissLabel}".`
+      );
       return;
     }
 
-    // Update machine IP
+    // Update this target's IP first; when already active, updateMachine syncs globalVars.targetIp
+    // without disturbing a paused timer. When engaging a new target, activate it and start the timer.
     updateMachine(machine.id, { ip: cleanIp });
-    
-    // Synchronize to global payload variable TARGET
-    setGlobalVars({ targetIp: cleanIp });
+    if (!isAlreadyActive) {
+      setActiveTarget(machine.id);
+      startTimer();
+    }
 
-    // Ensure it is active target and timer is ready
-    setActiveTarget(machine.id);
-    startTimer();
-
+    clearRememberedTargetIp(machine.id);
     if (soundEnabled) playCyberSound('engage');
     setAssignIpMachineId(null);
+  };
+
+  const handleClose = () => {
+    dismissAssignIpForMachine(machine.id);
+    clearRememberedTargetIp(machine.id);
+    setAssignIpMachineId(null);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    commitIp(ipInput);
   };
 
   const handlePaste = async () => {
     try {
       const text = await navigator.clipboard.readText();
-      const clean = text.trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '').trim();
+      const clean = sanitizeIpInput(text);
       if (clean) {
         setIpInput(clean);
         setErrorMsg('');
@@ -104,23 +122,17 @@ export const QuickAssignIpModal: React.FC = () => {
     }
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      handleConfirm();
-    }
-  };
-
   return (
     <Modal
       open
       onClose={handleClose}
       labelledBy="quick-assign-ip-title"
+      initialFocusRef={inputRef}
       size="lg"
       zIndex="modalNested"
       className="!bg-surface-inverse/70"
     >
-      <div data-testid="quick-assign-ip-modal" role="presentation" onKeyDown={handleKeyDown}>
+      <form data-testid="quick-assign-ip-modal" onSubmit={handleSubmit} noValidate>
         {/* Header Strip */}
         <div className="flex items-center justify-between border-b border-subtle p-4 bg-surface-card">
           <div className="flex items-center gap-2.5">
@@ -141,6 +153,7 @@ export const QuickAssignIpModal: React.FC = () => {
           </div>
 
           <button
+            type="button"
             onClick={handleClose}
             className="p-1.5 rounded-md text-muted hover:text-primary hover:bg-surface-hover transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 flex items-center justify-center"
             title="Close (Esc)"
@@ -161,7 +174,14 @@ export const QuickAssignIpModal: React.FC = () => {
                   <OsBadge os={machine.os} size="xs" />
                 </div>
                 <div className="text-[11px] text-muted mt-0.5">
-                  Current placeholder: <code className="text-secondary font-mono tabular-nums">{machine.ip}</code>
+                  {trimmedMachineIp ? (
+                    <>
+                      {isPlaceholderIp(trimmedMachineIp) ? 'Current placeholder:' : 'Current IP:'}{' '}
+                      <code className="text-secondary font-mono tabular-nums">{trimmedMachineIp}</code>
+                    </>
+                  ) : (
+                    'No IP assigned yet'
+                  )}
                 </div>
               </div>
             </div>
@@ -196,7 +216,7 @@ export const QuickAssignIpModal: React.FC = () => {
                   setIpInput(e.target.value);
                   if (errorMsg) setErrorMsg('');
                 }}
-                placeholder={machine.platform === 'HTB' ? 'e.g. 10.10.11.234 or 10.129.x.x' : 'e.g. 10.10.185.92'}
+                placeholder={machine.platform === 'HTB' ? 'e.g. 10.10.11.234 or 10.129.42.18' : 'e.g. 10.10.185.92'}
                 className="w-full bg-surface-sunken px-3.5 py-2.5 rounded-xl border border-subtle focus:border-accent text-primary text-base font-mono tabular-nums font-semibold focus:outline-none pr-10"
               />
               <div className="absolute right-3 top-1/2 -translate-y-1/2 text-muted text-xs">
@@ -211,12 +231,22 @@ export const QuickAssignIpModal: React.FC = () => {
             )}
           </div>
 
-          {/* Quick Subnet Prefills */}
+          {/* Quick Subnet Prefills + Previous RHOST option */}
           <div className="space-y-1.5">
             <div className="text-[11px] text-muted font-medium">
               Quick subnet prefix
             </div>
             <div className="flex flex-wrap gap-1.5">
+              {previousRhost && (
+                <button
+                  type="button"
+                  onClick={() => commitIp(previousRhost)}
+                  className="px-2.5 py-1 rounded bg-accent/10 border border-accent/40 hover:border-accent text-accent text-xs font-medium transition-colors cursor-pointer"
+                  title={`Assign previous RHOST ${previousRhost} to ${machine.name}`}
+                >
+                  Use previous <span className="font-mono tabular-nums">{previousRhost}</span>
+                </button>
+              )}
               {machine.platform === 'HTB' ? (
                 <>
                   <button
@@ -242,42 +272,45 @@ export const QuickAssignIpModal: React.FC = () => {
                   </button>
                 </>
               ) : (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => handlePreFill('10.10.')}
-                    className="px-2 py-1 rounded bg-surface-sunken border border-subtle hover:border-strong text-secondary hover:text-primary text-xs font-mono tabular-nums transition-colors cursor-pointer"
-                  >
-                    10.10.
-                  </button>
-                </>
+                <button
+                  type="button"
+                  onClick={() => handlePreFill('10.10.')}
+                  className="px-2 py-1 rounded bg-surface-sunken border border-subtle hover:border-strong text-secondary hover:text-primary text-xs font-mono tabular-nums transition-colors cursor-pointer"
+                >
+                  10.10.
+                </button>
               )}
             </div>
           </div>
         </div>
 
         {/* Footer Actions */}
-        <div className="border-t border-subtle p-3 sm:p-3.5 bg-surface-card flex items-center justify-between">
+        <div className="border-t border-subtle p-3 sm:p-3.5 bg-surface-card flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
             onClick={handleClose}
-            className="px-3.5 py-1.5 rounded-lg border border-subtle text-secondary hover:text-primary hover:bg-surface-hover text-xs transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer"
+            className="px-3.5 py-1.5 rounded-lg border border-subtle text-secondary hover:text-primary hover:bg-surface-hover text-xs transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer [@media(pointer:coarse)]:min-h-11"
           >
-            Keep <span className="font-mono tabular-nums">{machine.ip}</span>
+            {trimmedMachineIp ? (
+              <>
+                Keep <span className="font-mono tabular-nums">{trimmedMachineIp}</span>
+              </>
+            ) : (
+              'Skip for now'
+            )}
           </button>
 
           <div className="flex items-center gap-2">
             <button
-              type="button"
-              onClick={handleConfirm}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-accent text-on-accent font-medium text-xs hover:bg-accent-hover transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer"
+              type="submit"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-accent text-on-accent font-medium text-xs hover:bg-accent-hover transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer [@media(pointer:coarse)]:min-h-11"
             >
-              <span>Save and engage target</span>
+              <span>{isAlreadyActive ? 'Save target IP' : 'Save and engage target'}</span>
               <ArrowRight className="w-3.5 h-3.5 stroke-[3]" />
             </button>
           </div>
         </div>
-      </div>
+      </form>
     </Modal>
   );
 };

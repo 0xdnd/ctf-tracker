@@ -10,7 +10,14 @@ import {
   SolveIndependence,
 } from '../../types';
 import { isDueForReview } from '../../utils/spacedRepetition';
-import { isPlaceholderIp } from '../../utils/ipInput';
+import {
+  isPlaceholderIp,
+  clearAssignIpDismissed,
+  isAssignIpDismissedForMachine,
+  rememberClearedTargetIp,
+  clearRememberedTargetIp,
+  resetAssignIpSession,
+} from '../../utils/ipInput';
 import { addMachineTombstone, normalizeMachineTombstones } from '../../utils/machineTombstones';
 import { STARTER_MACHINES } from '../../data/starterMachines';
 import { loadMachinesCatalog } from '../../data/loadMachinesCatalog';
@@ -208,18 +215,30 @@ export const createMachinesSlice = (boot: CtfBootData): StateCreator<CtfStoreSta
       const shouldStartTimer = state.isTimerRunning;
 
       if (status === 'recon' || status === 'foothold') {
+        if (state.activeTargetId !== id) {
+          clearAssignIpDismissed();
+          clearRememberedTargetIp();
+        }
         activeId = id;
         const targetM = state.machines.find((x) => x.id === id);
         if (targetM && !targetM.isActive) {
           if (isPlaceholderIp(targetM.ip)) {
-            assignIpId = id;
+            if (!isPlaceholderIp(state.globalVars.targetIp)) {
+              rememberClearedTargetIp(id, state.globalVars.targetIp);
+            }
+            if (!isAssignIpDismissedForMachine(id)) {
+              assignIpId = id;
+            }
             newGlobalVars = state.globalVars.targetIp ? { ...state.globalVars, targetIp: '' } : state.globalVars;
           } else {
+            assignIpId = null;
             newGlobalVars = {
               ...state.globalVars,
               targetIp: targetM.ip.trim(),
             };
           }
+        } else {
+          assignIpId = null;
         }
       }
 
@@ -276,6 +295,10 @@ export const createMachinesSlice = (boot: CtfBootData): StateCreator<CtfStoreSta
       );
       const syncTargetIp = Boolean(state.activeTargetId === id && updates.ip !== undefined && !isTargetActive);
       const nextGlobalTargetIp = isPlaceholderIp(updates.ip) ? '' : updates.ip!.trim();
+      if (updates.ip !== undefined && !isPlaceholderIp(updates.ip)) {
+        clearAssignIpDismissed(id);
+        clearRememberedTargetIp(id);
+      }
       const editsActiveTime = state.activeTargetId === id && typeof updates.timeSpentSeconds === 'number';
       // Stopping the timer folds its seconds into the active machine first; explicit updates still win.
       const base = shouldStopTimer ? foldActiveTimer(state) : state.machines;
@@ -345,6 +368,8 @@ export const createMachinesSlice = (boot: CtfBootData): StateCreator<CtfStoreSta
   deleteMachine: (id) => {
     const profileId = get().currentProfileId || 'guest';
     const deletedAt = new Date().toISOString();
+    clearAssignIpDismissed(id);
+    clearRememberedTargetIp(id);
     deleteMachineDeepData(profileId, id).catch(() => {});
     broadcastCrossTabMessage('MACHINE_DELETED', { id, profileId, deletedAt });
     set((state) => ({
@@ -754,6 +779,7 @@ export const createMachinesSlice = (boot: CtfBootData): StateCreator<CtfStoreSta
 
   resetSolvesToZero: () => {
     const targetId = get().currentProfileId || 'guest';
+    resetAssignIpSession();
     set((state) => {
       const now = new Date().toISOString();
       const fresh: Machine[] = state.machines.map((m) => ({

@@ -8,7 +8,7 @@ import {
   AttackGraphPersistedState,
 } from '../../types';
 import { normalizeMachineTombstones } from '../../utils/machineTombstones';
-import { isPlaceholderIp } from '../../utils/ipInput';
+import { isPlaceholderIp, resetAssignIpSession } from '../../utils/ipInput';
 // Sync merge code is loaded on demand (./syncActions) to keep it out of the entry chunk: types only here.
 import type { ConflictChoice } from '../../utils/syncMerge';
 import {
@@ -451,6 +451,7 @@ export const createProfileSlice = (boot: CtfBootData): StateCreator<CtfStoreStat
     profileId: string,
     options?: { startFresh?: boolean; cloneFromCurrent?: boolean; skipSaveOutgoing?: boolean }
   ) => {
+    resetAssignIpSession();
     const gen = nextProfileLoadGeneration();
     const currentId = get().currentProfileId || 'guest';
     // skipSaveOutgoing: the outgoing profile was just deleted, so saving it would write it straight back. Drop
@@ -614,6 +615,7 @@ export const createProfileSlice = (boot: CtfBootData): StateCreator<CtfStoreStat
   },
 
   resetAllProgress: async () => {
+    resetAssignIpSession();
     let catalog: Machine[];
     try {
       catalog = await loadMachinesCatalog();

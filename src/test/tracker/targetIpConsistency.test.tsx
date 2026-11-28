@@ -14,7 +14,7 @@ import { YourDetailsCard } from '../../components/cheatsheet/YourDetailsCard';
 import { RevShellModal } from '../../components/common/RevShellModal';
 import { QuickAssignIpModal } from '../../components/common/QuickAssignIpModal';
 import { FileTransferCheatsheet } from '../../components/methodology/FileTransferCheatsheet';
-import { isPlaceholderIp } from '../../utils/ipInput';
+import { isPlaceholderIp, resetAssignIpSession, getClearedTargetIp } from '../../utils/ipInput';
 import { openSessionPanel } from '../layout/openSessionPanel';
 import type { Machine } from '../../types';
 
@@ -85,6 +85,7 @@ beforeAll(() => {
 });
 
 beforeEach(() => {
+  resetAssignIpSession();
   Object.defineProperty(window, 'isSecureContext', { value: true, configurable: true });
   Object.assign(navigator, {
     clipboard: { writeText: vi.fn().mockResolvedValue(undefined) },
@@ -318,6 +319,138 @@ describe('single-source-of-truth target IP consistency across all surfaces', () 
     useCtfStore.setState({ assignIpMachineId: LIVE_HTB_BOX.id } as never);
     const { container } = render(<QuickAssignIpModal />);
     expect(container).toBeEmptyDOMElement();
+  });
+
+  it('QuickAssignIpModal Keep button dismisses cleanly, suppresses repeat recon/foothold prompts, and does not hijack Enter', () => {
+    useCtfStore.setState({ activeTargetId: null, assignIpMachineId: null } as never);
+    useCtfStore.getState().setActiveTarget(BOUNTY_HACKER.id);
+    expect(useCtfStore.getState().assignIpMachineId).toBe(BOUNTY_HACKER.id);
+
+    render(<QuickAssignIpModal />);
+    const keepBtn = screen.getByRole('button', { name: /Keep 10\.10\.x\.x/i });
+    expect(keepBtn).toHaveAttribute('type', 'button');
+
+    // Clicking Keep dismisses the modal without triggering a validation error
+    fireEvent.click(keepBtn);
+    expect(useCtfStore.getState().assignIpMachineId).toBeNull();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+
+    // Moving the same active target into recon/foothold must not nag with QuickAssignIpModal again
+    act(() => {
+      useCtfStore.getState().updateMachineStatus(BOUNTY_HACKER.id, 'recon');
+    });
+    expect(useCtfStore.getState().assignIpMachineId).toBeNull();
+    act(() => {
+      useCtfStore.getState().updateMachineStatus(BOUNTY_HACKER.id, 'foothold');
+    });
+    expect(useCtfStore.getState().assignIpMachineId).toBeNull();
+  });
+
+  it('QuickAssignIpModal handles empty machine.ip cleanly and shows matching error on empty submit', () => {
+    const emptyBox = makeBox('custom-empty', 'EmptyBox', '');
+    useCtfStore.setState({
+      machines: [emptyBox, BOUNTY_HACKER, REAL_BOX],
+      activeTargetId: emptyBox.id,
+      assignIpMachineId: emptyBox.id,
+    } as never);
+    render(<QuickAssignIpModal />);
+    expect(screen.getByText('No IP assigned yet')).toBeInTheDocument();
+    const skipBtn = screen.getByRole('button', { name: 'Skip for now' });
+    expect(skipBtn).toBeInTheDocument();
+
+    fireEvent.submit(screen.getByTestId('quick-assign-ip-modal'));
+    expect(screen.getByRole('alert')).toHaveTextContent('Skip for now');
+  });
+
+  it('QuickAssignIpModal assigning IP to another machine never overwrites the previously active machine IP', () => {
+    useCtfStore.setState({
+      machines: [BOUNTY_HACKER, REAL_BOX],
+      activeTargetId: REAL_BOX.id,
+      globalVars: { ...STALE_GLOBAL_VARS, targetIp: REAL_IP },
+      assignIpMachineId: BOUNTY_HACKER.id,
+    } as never);
+
+    render(<QuickAssignIpModal />);
+    fireEvent.change(screen.getByLabelText('Target IP Address'), { target: { value: '10.10.185.92' } });
+    fireEvent.submit(screen.getByTestId('quick-assign-ip-modal'));
+
+    const state = useCtfStore.getState();
+    expect(state.machines.find((m) => m.id === REAL_BOX.id)?.ip).toBe(REAL_IP);
+    expect(state.machines.find((m) => m.id === BOUNTY_HACKER.id)?.ip).toBe('10.10.185.92');
+    expect(state.activeTargetId).toBe(BOUNTY_HACKER.id);
+    expect(state.globalVars.targetIp).toBe('10.10.185.92');
+  });
+
+  it('QuickAssignIpModal offers 1-click reuse of a cleared previous RHOST without leaking it beforehand', () => {
+    useCtfStore.setState({
+      machines: [BOUNTY_HACKER, REAL_BOX],
+      activeTargetId: null,
+      globalVars: { ...STALE_GLOBAL_VARS, targetIp: '10.10.185.92' },
+      assignIpMachineId: null,
+    } as never);
+
+    useCtfStore.getState().setActiveTarget(BOUNTY_HACKER.id);
+    // Still cleared until operator opts in
+    expect(useCtfStore.getState().globalVars.targetIp).toBe('');
+    expect(useCtfStore.getState().assignIpMachineId).toBe(BOUNTY_HACKER.id);
+
+    render(<QuickAssignIpModal />);
+    const prevBtn = screen.getByRole('button', { name: /Use previous 10\.10\.185\.92/i });
+    fireEvent.click(prevBtn);
+
+    const state = useCtfStore.getState();
+    expect(state.machines.find((m) => m.id === BOUNTY_HACKER.id)?.ip).toBe('10.10.185.92');
+    expect(state.globalVars.targetIp).toBe('10.10.185.92');
+    expect(state.assignIpMachineId).toBeNull();
+  });
+
+  it('QuickAssignIpModal rejects placeholder input, preserves paused timer when already active, and clears stale session state on reset/status', () => {
+    // 1. Already active target with paused timer: saving IP must NOT unpause timer, and placeholder input is rejected
+    useCtfStore.setState({
+      machines: [BOUNTY_HACKER, REAL_BOX, LIVE_HTB_BOX],
+      activeTargetId: BOUNTY_HACKER.id,
+      isTimerRunning: false,
+      assignIpMachineId: BOUNTY_HACKER.id,
+    } as never);
+    render(<QuickAssignIpModal />);
+
+    fireEvent.change(screen.getByLabelText('Target IP Address'), { target: { value: '10.10.x.x' } });
+    fireEvent.submit(screen.getByTestId('quick-assign-ip-modal'));
+    expect(screen.getByRole('alert')).toHaveTextContent('without "x"');
+    expect(useCtfStore.getState().assignIpMachineId).toBe(BOUNTY_HACKER.id);
+
+    fireEvent.change(screen.getByLabelText('Target IP Address'), { target: { value: '10.10.185.99' } });
+    fireEvent.submit(screen.getByTestId('quick-assign-ip-modal'));
+    expect(useCtfStore.getState().machines.find((m) => m.id === BOUNTY_HACKER.id)?.ip).toBe('10.10.185.99');
+    expect(useCtfStore.getState().isTimerRunning).toBe(false);
+
+    // 2. Moving a real-IP or isActive box to recon clears any stale assignIpMachineId
+    act(() => {
+      useCtfStore.setState({ assignIpMachineId: BOUNTY_HACKER.id } as never);
+      useCtfStore.getState().updateMachineStatus(REAL_BOX.id, 'recon');
+    });
+    expect(useCtfStore.getState().assignIpMachineId).toBeNull();
+
+    act(() => {
+      useCtfStore.setState({ assignIpMachineId: BOUNTY_HACKER.id } as never);
+      useCtfStore.getState().updateMachineStatus(LIVE_HTB_BOX.id, 'recon');
+    });
+    expect(useCtfStore.getState().assignIpMachineId).toBeNull();
+
+    // 3. resetSolvesToZero clears any remembered previous RHOST offer
+    act(() => {
+      useCtfStore.setState({
+        machines: [BOUNTY_HACKER, REAL_BOX],
+        activeTargetId: null,
+        globalVars: { ...STALE_GLOBAL_VARS, targetIp: '10.10.185.92' },
+      } as never);
+      useCtfStore.getState().setActiveTarget(BOUNTY_HACKER.id);
+    });
+    expect(getClearedTargetIp(BOUNTY_HACKER.id)).toBe('10.10.185.92');
+    act(() => {
+      useCtfStore.getState().resetSolvesToZero();
+    });
+    expect(getClearedTargetIp(BOUNTY_HACKER.id)).toBeNull();
   });
 
   it('YourDetailsCard, RevShellModal, and FileTransferCheatsheet never leak stale global RHOST for unset engaged boxes', () => {

@@ -7,7 +7,12 @@ import {
 } from '../ctfMachineHelpers';
 import { flushPendingProfileSave } from '../ctfStore';
 import { CtfStoreState, CtfBootData } from '../ctfStoreTypes';
-import { isPlaceholderIp } from '../../utils/ipInput';
+import {
+  isPlaceholderIp,
+  clearAssignIpDismissed,
+  rememberClearedTargetIp,
+  clearRememberedTargetIp,
+} from '../../utils/ipInput';
 
 /** Workspace store slice: active target and the running timer. */
 
@@ -43,6 +48,8 @@ export const createTimerSlice = (boot: CtfBootData): StateCreator<CtfStoreState,
       }
 
       if (!id) {
+        clearAssignIpDismissed();
+        clearRememberedTargetIp();
         return {
           machines: updatedMachines,
           activeTargetId: null,
@@ -52,9 +59,17 @@ export const createTimerSlice = (boot: CtfBootData): StateCreator<CtfStoreState,
         };
       }
 
+      if (state.activeTargetId !== id) {
+        clearAssignIpDismissed();
+        clearRememberedTargetIp();
+      }
+
       const m = updatedMachines.find((x) => x.id === id);
       const isNonActive = Boolean(m && !m.isActive);
       const needsIp = isNonActive && isPlaceholderIp(m?.ip);
+      if (needsIp && !isPlaceholderIp(state.globalVars.targetIp)) {
+        rememberClearedTargetIp(id, state.globalVars.targetIp);
+      }
       const nextTargetIp = isNonActive
         ? (needsIp ? '' : m!.ip.trim())
         : state.globalVars.targetIp;
