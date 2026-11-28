@@ -30,8 +30,8 @@ export interface DesktopUpdaterState {
   quitAndInstall: () => void;
 }
 
-// Same grace the native close handler gives the webview (see lib.rs) so async IndexedDB writes can commit.
-const PRE_INSTALL_FLUSH_GRACE_MS = 350;
+// Same safety cap the native close handler gives the webview (see lib.rs) so async IndexedDB writes can commit.
+const PRE_INSTALL_FLUSH_GRACE_MS = 600;
 
 function detectIsTauri(): boolean {
   if (typeof window === 'undefined') return false;
@@ -229,8 +229,10 @@ export function useDesktopUpdater(): DesktopUpdaterState {
         try {
           // On Windows install() launches the installer and exits the process, skipping the close-requested
           // handler, so persist the profile first (same routine the native close event triggers).
-          checkpointTimerAndFlush();
-          await new Promise((resolve) => setTimeout(resolve, PRE_INSTALL_FLUSH_GRACE_MS));
+          await Promise.race([
+            Promise.resolve(checkpointTimerAndFlush()).catch(() => {}),
+            new Promise((resolve) => setTimeout(resolve, PRE_INSTALL_FLUSH_GRACE_MS)),
+          ]);
           await update.install();
           // Windows never reaches this line (the installer exits the app); macOS/Linux need an explicit restart.
           const { relaunch } = await import('@tauri-apps/plugin-process');

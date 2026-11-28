@@ -84,7 +84,7 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => hit);
+        .catch(() => hit || Response.error());
 
       if (url.pathname.includes('/assets/')) {
         return hit || fetchPromise;

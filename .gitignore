@@ -18,6 +18,7 @@ pids
 
 # Build artifacts
 dist
+dist-tauri
 dist-ssr
 docs/*
 !docs/CATALOG_STATS.md

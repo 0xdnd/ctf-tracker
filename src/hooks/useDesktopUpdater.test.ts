@@ -20,7 +20,7 @@ vi.mock('@tauri-apps/plugin-process', () => ({
 }));
 
 vi.mock('../store/useCtfStore', () => ({
-  checkpointTimerAndFlush: vi.fn(),
+  checkpointTimerAndFlush: vi.fn().mockResolvedValue(undefined),
 }));
 
 /** What @tauri-apps/api's isTauri() reads; the hook checks it directly so the package stays out of the web entry bundle. */
@@ -186,7 +186,7 @@ describe('useDesktopUpdater hook', () => {
 
   it('persists state before install() and relaunches only after install completes', async () => {
     const order: string[] = [];
-    vi.mocked(ctfStore.checkpointTimerAndFlush).mockImplementation(() => {
+    vi.mocked(ctfStore.checkpointTimerAndFlush).mockImplementation(async () => {
       order.push('flush');
     });
     vi.mocked(tauriProcess.relaunch).mockImplementation(async () => {

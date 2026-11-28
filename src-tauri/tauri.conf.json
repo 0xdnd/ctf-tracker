@@ -4,7 +4,7 @@
   "version": "2.6.1",
   "identifier": "com.zerobox.tacticaltracker",
   "build": {
-    "frontendDist": "../dist",
+    "frontendDist": "../dist-tauri",
     "devUrl": "http://localhost:3000",
     "beforeDevCommand": "npm run dev:tauri",
     "beforeBuildCommand": "npm run build:tauri"
@@ -16,7 +16,7 @@
         "title": "ZeroBox — Offline CTF Tracker & Exam Simulator",
         "width": 1440,
         "height": 900,
-        "minWidth": 1024,
+        "minWidth": 768,
         "minHeight": 700,
         "resizable": true,
         "fullscreen": false

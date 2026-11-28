@@ -2,10 +2,15 @@ const fs = require('fs');
 const path = require('path');
 
 const rootDir = path.resolve(__dirname, '..');
-const distDir = path.join(rootDir, 'dist');
+const targetArg = process.argv[2] || 'dist';
+const distDir = path.resolve(rootDir, targetArg);
+if (!distDir.startsWith(rootDir + path.sep)) {
+  console.error(`Error: invalid build output directory "${targetArg}".`);
+  process.exit(1);
+}
 
 if (!fs.existsSync(distDir)) {
-  console.error('Error: dist directory does not exist.');
+  console.error(`Error: ${targetArg} directory does not exist.`);
   process.exit(1);
 }
 
@@ -64,7 +69,7 @@ iconFiles.forEach(file => {
     fs.copyFileSync(srcPub, path.join(distDir, file));
   }
 });
-console.log('✓ Mirrored all icon and favicon variants into dist and dist/assets');
+console.log(`✓ Mirrored all icon and favicon variants into ${targetArg} and ${targetArg}/assets`);
 
 // 4. Safety assertion: Ensure no .env or sensitive files were ever copied to dist
 const sensitiveChecks = ['.env', '.env.local', 'secrets.json', 'cpts-notes-vault-export.json'];

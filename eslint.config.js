@@ -8,6 +8,7 @@ export default tseslint.config(
   {
     ignores: [
       'dist/**',
+      'dist-tauri/**',
       'src-tauri/**',
       'node_modules/**',
       'promo-*/**',
@@ -22,6 +23,7 @@ export default tseslint.config(
       'docs/**',
       'scratch/**',
       'second-brain/**',
+      'tools/**',
     ],
   },
   js.configs.recommended,

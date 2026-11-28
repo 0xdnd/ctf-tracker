@@ -1,6 +1,9 @@
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{
+    atomic::{AtomicBool, Ordering},
+    Arc,
+};
 use std::time::Duration;
-use tauri::{Emitter, Manager, WindowEvent};
+use tauri::{Emitter, Listener, Manager, WindowEvent};
 
 static IS_CLOSING: AtomicBool = AtomicBool::new(false);
 
@@ -40,12 +43,24 @@ pub fn run() {
                 let window_clone = window.clone();
                 let app_handle = window.app_handle().clone();
 
+                // Register flush-complete ack listener BEFORE emitting close request to avoid races
+                let flush_done = Arc::new(AtomicBool::new(false));
+                let flush_done_listener = Arc::clone(&flush_done);
+                let _ = app_handle.once("tauri-app-flush-complete", move |_event| {
+                    flush_done_listener.store(true, Ordering::SeqCst);
+                });
+
                 // Emit event to notify webview to flush pending states and IndexedDB writes
                 let _ = window.emit("tauri-app-close-requested", ());
 
-                // Spawn non-blocking async task to allow webview flush before window destruction
+                // Wait for webview flush ack, capped by a 600ms safety timeout so hangs never block exit
                 tauri::async_runtime::spawn(async move {
-                    tokio::time::sleep(Duration::from_millis(350)).await;
+                    let deadline = tokio::time::Instant::now() + Duration::from_millis(600);
+                    while !flush_done.load(Ordering::SeqCst)
+                        && tokio::time::Instant::now() < deadline
+                    {
+                        tokio::time::sleep(Duration::from_millis(15)).await;
+                    }
                     let _ = window_clone.destroy();
 
                     // Hard timeout fail-safe: Forcefully terminate process after 250ms extra grace period

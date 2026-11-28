@@ -25,7 +25,10 @@ export function afterFirstPaint(): Promise<void> {
           // document). Settle instead of touching window, so callers are never left waiting or throwing.
           if (typeof window === 'undefined') return resolve();
           const now = performance.now();
-          const fcp = performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? 0;
+          const fcp =
+            typeof performance.getEntriesByName === 'function'
+              ? (performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? 0)
+              : 0;
           const wait = Math.max(0, SETTLE_FLOOR_MS - now, fcp + AFTER_FCP_MS - now);
           setTimeout(() => {
             if (typeof window === 'undefined') return resolve();

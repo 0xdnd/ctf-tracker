@@ -65,7 +65,7 @@
     "index-notes": "node scripts/index-cpts-notes.cjs",
     "submit:indexnow": "node scripts/submit-indexnow.cjs",
     "build": "node scripts/gen-own-writeups.cjs && node scripts/gen-release-manifest.cjs && tsc && vite build && node scripts/postbuild.cjs && node scripts/gen-site-tokens.cjs && node scripts/prerender.cjs && node scripts/gen-content-pages.cjs && node scripts/apply-csp.cjs",
-    "build:tauri": "node scripts/gen-own-writeups.cjs && node scripts/gen-release-manifest.cjs && tsc && vite build --mode tauri && node scripts/postbuild.cjs",
+    "build:tauri": "node scripts/gen-own-writeups.cjs && node scripts/gen-release-manifest.cjs && tsc && vite build --mode tauri && node scripts/postbuild.cjs dist-tauri",
     "tauri": "tauri",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build",

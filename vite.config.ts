@@ -136,6 +136,7 @@ export default defineConfig(({ mode }) => {
     watch: {
       ignored: [
         '**/dist/**',
+        '**/dist-tauri/**',
         '**/docs/**',
         '**/assets/**',
         '**/scratch/**',
@@ -170,7 +171,7 @@ export default defineConfig(({ mode }) => {
     entries: ['index.html', 'src/**/*.{ts,tsx}', '!src/test/**', '!src/**/*.test.{ts,tsx}'],
   },
   build: {
-    outDir: 'dist',
+    outDir: isTauri ? 'dist-tauri' : 'dist',
     sourcemap: false,
     // Entry budget is 549 KB (MAX_ENTRY_BYTES in scripts/check-bundle-size.mjs); machinesCatalog is a lazy chunk loaded via loadMachinesCatalog().
     // Keep this in step with the entry budget; lazy chunks (mermaid) may still warn.
