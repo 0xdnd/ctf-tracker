@@ -106,6 +106,23 @@ describe('vars-bar.js and copy-code.js', () => {
     lhost.dispatchEvent(new Event('input', { bubbles: true }));
     expect(JSON.parse(localStorage.getItem('zerobox-tactical-store') || '{}').state.globalVars.lhost).toBe('10.10.14.88');
   });
+
+  it('keeps copy button aria-label aligned with visible Copied label and toggles data-copied', async () => {
+    const writeText = () => Promise.resolve();
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    document.body.innerHTML = '<main id="main"><pre><code>nc -lvnp 4444</code></pre></main>';
+    runScript(copyCodeSrc);
+
+    const btn = document.querySelector('.cc-btn') as HTMLButtonElement;
+    expect(btn.textContent).toBe('Copy');
+    expect(btn.getAttribute('aria-label')).toBe('Copy code');
+
+    btn.click();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(btn.textContent).toBe('Copied');
+    expect(btn.getAttribute('aria-label')).toBe('Copied code');
+    expect(btn.getAttribute('data-copied')).toBe('true');
+  });
 });
 
 describe('local-progress.js', () => {

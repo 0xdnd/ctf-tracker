@@ -157,10 +157,23 @@ const card = (href, title, desc) =>
 const hubItems = (titles) => (titles.length ? `<span class="hc-items">${titles.slice(0, 3).map((t) => `<span class="hc-item">${esc(t)}</span>`).join('')}</span>` : '');
 const hubArrow = `<span class="hc-arrow" aria-hidden="true">${ICON.arrow}</span>`;
 const countLabel = (n, one, many) => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
-const topicCard = (href, title, count, names) =>
-  `<a class="hubcard" href="${href}" data-q="${esc(names.join(' '))}"><div class="hc-main"><h2 class="hc-title">${esc(title)}</h2><span class="hc-count">${esc(count)}</span>${hubItems(names)}</div>${hubArrow}</a>`;
+const topicSvg = (paths) =>
+  `<span class="hc-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">${paths}</svg></span>`;
+const TOPIC_ICONS = {
+  network: '<path d="M21 12h-8a1 1 0 1 0 -1 1v8a9 9 0 0 0 9 -9"/><path d="M16 9a5 5 0 1 0 -7 7"/><path d="M20.486 9a9 9 0 1 0 -11.482 11.495"/>',
+  web: '<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/>',
+  exploitation: '<path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11"/>',
+  'linux-privesc': '<path d="M5 7l5 5l-5 5"/><path d="M12 19l7 0"/>',
+  'active-directory': '<path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1z"/><path d="M3 15a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1z"/><path d="M7 7v.01"/><path d="M7 17v.01"/>',
+  pivoting: '<path d="M6 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M18 6m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M18 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M8.7 10.7l6.6 -3.4"/><path d="M8.7 13.3l6.6 3.4"/>',
+  'file-transfer': '<path d="M7 10h14l-4 -4"/><path d="M17 14h-14l4 4"/>',
+  revshells: '<path d="M8 9l3 3l-3 3"/><path d="M13 15l3 0"/><path d="M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/>',
+};
+const topicIcon = (slug) => topicSvg(TOPIC_ICONS[slug] || TOPIC_ICONS['linux-privesc']);
+const topicCard = (href, title, count, names, iconSlug = '') =>
+  `<a class="hubcard hubcard-topic" href="${href}" data-q="${esc(names.join(' '))}"><div class="hc-top">${topicIcon(iconSlug)}${hubArrow}</div><div class="hc-main"><h2 class="hc-title">${esc(title)}</h2><span class="hc-count">${esc(count)}</span>${hubItems(names)}</div></a>`;
 const phaseCard = (href, num, title, subtitle, count, names) =>
-  `<li><a class="hubcard" href="${href}"><span class="hc-num" aria-hidden="true">${String(num).padStart(2, '0')}</span><div class="hc-main"><h2 class="hc-title">${esc(title)}</h2><span class="hc-sub">${esc(subtitle)}</span><span class="hc-count">${esc(count)}</span>${hubItems(names)}</div>${hubArrow}</a></li>`;
+  `<li><a class="hubcard hubcard-phase" href="${href}"><span class="hc-num" aria-hidden="true">${String(num).padStart(2, '0')}</span><div class="hc-main"><h2 class="hc-title">${esc(title)}</h2><span class="hc-sub">${esc(subtitle)}</span><span class="hc-count">${esc(count)}</span>${hubItems(names)}</div>${hubArrow}</a></li>`;
 
 const code = (s) => `<pre><code>${esc(s)}</code></pre>`;
 
@@ -283,8 +296,12 @@ const certHubs = Object.entries(certCountsAll)
 const techGroups = TECH.GROUPS.map((g) => ({ ...g, machines: model.machines.filter((m) => TECH.matchesMachine(g, m)) })).filter((g) => g.machines.length >= TECH_MIN);
 const PLATFORM_NAME = { HTB: 'Hack The Box', THM: 'TryHackMe', PG: 'Proving Grounds', VulnHub: 'VulnHub' };
 // Platform cell: full name on wide screens; under 480px the short form (HTB, THM, ...) keeps the row to one line and the full name stays in the DOM for screen readers (30-content.css .pl-f / .pl-s).
-const platCell = (p) => { const full = PLATFORM_NAME[p] || p; return `<span class="pl-f">${esc(full)}</span><span class="pl-s" aria-hidden="true" title="${esc(full)}">${esc(p)}</span>`; };
+const platCell = (p) => { const full = PLATFORM_NAME[p] || p; return `<span class="plat-cell" data-plat="${esc(String(p || '').toLowerCase())}"><span class="pl-f">${esc(full)}</span><span class="pl-s" aria-hidden="true" title="${esc(full)}">${esc(p)}</span></span>`; };
 const DIFF_ORDER = ['Very Easy', 'Easy', 'Medium', 'Hard', 'Insane'];
+const DIFF_CLASS = { 'Very Easy': 'veasy', Easy: 'easy', Medium: 'med', Hard: 'hard', Insane: 'ins' };
+// Difficulty cell: semantic color token badge matching the app's DifficultyBadge while keeping exact textContent for table-filter.js.
+const diffCell = (d) => `<span class="diff diff-${DIFF_CLASS[d] || 'easy'}">${esc(d)}</span>`;
+const diffDot = (d) => `<span class="diff-dot diff-dot-${DIFF_CLASS[d] || 'easy'}" aria-hidden="true"></span>`;
 const mUrl = (m) => `/machines/${m.slug}/`;
 const SAFE_ROOM = /^https:\/\/(www\.)?(app\.hackthebox\.com|tryhackme\.com)\//;
 
@@ -509,11 +526,11 @@ for (const m of withPage) {
     ? `<p>${esc(String(m.hint).replace(/\s+/g, ' ').trim())}</p>`
     : '<p class="summary-pending"><span class="pending-label">Summary pending.</span> No verified summary has been written for this machine yet.</p>';
   const facts = [
-    ['Platform', plat],
-    ['Operating system', m.os],
-    ['Difficulty', m.difficulty],
+    ['Platform', esc(plat)],
+    ['Operating system', esc(m.os)],
+    ['Difficulty', diffCell(m.difficulty)],
     m.hasIppsec ? ['Walkthroughs', 'IppSec video walkthrough available'] : null,
-    m.certifications && m.certifications.length ? ['Relevant for', m.certifications.map((c) => CERT_NAME[c] || c).join(', ')] : null,
+    m.certifications && m.certifications.length ? ['Relevant for', esc(m.certifications.map((c) => CERT_NAME[c] || c).join(', '))] : null,
   ].filter(Boolean);
     const body = [
     `<p class="lead">${esc(m.name)} is ${article(m.difficulty)} ${esc(m.difficulty.toLowerCase())} ${esc(m.os)} machine on ${esc(plat)} that I solved myself.${leadTech(m)}</p>`,
@@ -526,7 +543,7 @@ for (const m of withPage) {
       ].filter(Boolean),
     }),
     machineOverview(m, plat, introTags(m)),
-    `<table class="facts"><tbody>${facts.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>`,
+    `<table class="facts"><tbody>${facts.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${v}</td></tr>`).join('')}</tbody></table>`,
     ...(w ? [writeupSection(m, w)] : [`<h2>Attack path summary</h2>${summaryHtml}`, m.myNotes ? `<h2>My notes</h2>${m.myNotes.split(/\r?\n[ \t]*\r?\n/).map((p) => p.trim()).filter(Boolean) .map((p) => `<p>${esc(p)}</p>`).join('')}` : '']),
     tagsBlock(shown),
     techniqueExplained(m),
@@ -652,7 +669,7 @@ for (const m of withPage) {
       if (!rows.length) return;
       out.push(
         `<table class="list"><thead><tr><th>Machine</th><th>OS</th><th>Difficulty</th><th class="hide-sm">Tags</th></tr></thead><tbody>` +
-          rows.map(({ m, sec: s }) => `<tr${rowData(m, lean)}><td>${s.nameCell(m)}${tagChipsSm(shownTags(m))}</td><td>${esc(m.os)}</td><td>${esc(m.difficulty)}</td><td class="hide-sm">${tagsCell(shownTags(m))}</td></tr>`).join('') +
+          rows.map(({ m, sec: s }) => `<tr${rowData(m, lean)}><td>${s.nameCell(m)}${tagChipsSm(shownTags(m))}</td><td>${esc(m.os)}</td><td>${diffCell(m.difficulty)}</td><td class="hide-sm">${tagsCell(shownTags(m))}</td></tr>`).join('') +
           `</tbody></table>`
       );
       rows = [];
@@ -695,21 +712,21 @@ for (const m of withPage) {
     return `<nav class="pager" aria-label="Machine list pages${where === 'end' ? ', end of list' : ''}">${n > 1 ? `<a href="${pageUrl(n - 1)}" rel="prev">Previous</a>` : ''}${nums.join('')}${n < pageCount ? `<a href="${pageUrl(n + 1)}" rel="next">Next</a>` : ''}</nav>`;
   };
   const searchForm = () =>
-    `<form class="tf mx-search" action="/machines/all/" method="get" role="search"><div class="tf-field tf-search"><label for="mx-q">Search all ${nf(total)} machines</label><input id="mx-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Name, tag or technique" /></div><div class="mx-search-actions"><button class="btn" type="submit">Search</button><a href="/machines/all/" title="Opens one large page with every machine">Browse all with filters</a></div></form>`;
+    `<form class="tf mx-search" action="/machines/all/" method="get" role="search"><div class="mx-search-row"><div class="tf-field tf-search"><label for="mx-q">Search all ${nf(total)} machines</label><input id="mx-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Name, tag or technique" /></div><div class="mx-search-actions"><button class="btn" type="submit">Search</button><a class="link-arrow" href="/machines/all/" title="Opens one large page with every machine">Browse all with filters${ICON.arrow}</a></div></div></form>`;
   // Where each platform starts, for the jump chips.
   const platformStart = (p) => {
     const idx = items.findIndex((x) => x.sec.p === p);
     return `${pageUrl(pageOfItem(idx))}#${p.toLowerCase()}`;
   };
   const platformChips = (hrefFor) =>
-    `<div class="chips">${sections.map((s) => `<a href="${hrefFor(s.p)}">${esc(PLATFORM_NAME[s.p] || s.p)} (${s.list.length})</a>`).join('')}</div>`;
+    `<div class="chips chips-plat">${sections.map((s) => `<a href="${hrefFor(s.p)}" data-plat="${esc(s.p.toLowerCase())}"><span>${esc(PLATFORM_NAME[s.p] || s.p)}</span><span class="chip-n">${nf(s.list.length)}</span></a>`).join('')}</div>`;
   const hubChips = `<h2>Machine lists, techniques and guides</h2><div class="chips">${certHubs.map((c) => `<a href="/${c.slug}/">${esc(c.name)} machines (${c.machines.length})</a>`).join('')}<a href="/techniques/">All techniques (${techGroups.length})</a>${guideChips(['/htb-pro-labs-guide/', '/cpts-exam-guide/', '/oscp-exam-scoring-and-time-budget/', '/oscp-vs-cpts/', '/oscp-report-template/', '/htb-progress-tracker/', '/tj-null-list/', '/htb-vs-tryhackme/'])}<a href="/oscp-points-calculator/">OSCP points calculator</a></div>`;
   const pagedTrackChips = `<h2>Practice tracks</h2><div class="chips"><a href="/tj-null-list/">TJ Null OSCP list</a>${certHubs.map((c) => `<a href="/${c.slug}/">${esc(c.name)} machines</a>`).join('')}<a href="/oscp-points-calculator/">OSCP points calculator</a><a href="/oscp-vs-cpts/">OSCP vs CPTS</a></div>`;
   const solved = [...withPage].sort((a, b) => a.name.localeCompare(b.name));
   const solvedTable =
     `<h2 id="solved">Machines I solved (${solved.length})</h2><p>Each of these has its own attack path page.</p>` +
     `<table class="list"><thead><tr><th>Machine</th><th>Platform</th><th>OS</th><th>Difficulty</th></tr></thead><tbody>` +
-    solved.map((m) => `<tr><td><a href="${mUrl(m)}">${esc(m.name)}</a></td><td>${platCell(m.platform)}</td><td>${esc(m.os)}</td><td>${esc(m.difficulty)}</td></tr>`).join('') +
+    solved.map((m) => `<tr><td><a href="${mUrl(m)}">${esc(m.name)}</a></td><td>${platCell(m.platform)}</td><td>${esc(m.os)}</td><td>${diffCell(m.difficulty)}</td></tr>`).join('') +
     `</tbody></table>`;
   const closing = ctaStrip({ title: 'Track every box offline.', text: 'ZeroBox gives you a Kanban board for all of these machines.', href: '/tracker/', label: 'Open the tracker' });
   const listTitle = fitTitle(`HTB, THM, PG & VulnHub Machines List: ${nf(total)} Boxes`, `Machines List: ${nf(total)} Boxes`);
@@ -842,7 +859,7 @@ emit(
     h1: 'OSCP and CTF cheatsheets by topic',
     body: [
       `<p class="lead">Command cheatsheets for penetration testing labs and OSCP preparation, grouped by phase. Every command is a template you can adapt to your target.</p>`,
-      `<div class="hub-grid">${model.topics.map((t) => topicCard(`/cheatsheets/${t.slug}/`, t.name, countLabel(t.items.length, 'command', 'commands'), t.items.map((i) => i.title))).join('')}${topicCard('/revshells/', 'Reverse shells', countLabel(model.shellAvailableCount, 'one-liner', 'one-liners'), model.shellLangs.map((l) => l.language))}</div>`,
+      `<div class="hub-grid">${model.topics.map((t) => topicCard(`/cheatsheets/${t.slug}/`, t.name, countLabel(t.items.length, 'command', 'commands'), t.items.map((i) => i.title), t.slug)).join('')}${topicCard('/revshells/', 'Reverse shells', countLabel(model.shellAvailableCount, 'one-liner', 'one-liners'), model.shellLangs.map((l) => l.language), 'revshells')}</div>`,
       `<h2>Practice tracks</h2><div class="chips"><a href="/tj-null-list/">TJ Null OSCP list</a><a href="/oscp-like-machines/">OSCP-like machines</a><a href="/cpts-like-machines/">CPTS-like machines</a><a href="/active-directory-machines/">Active Directory machines</a><a href="/oscp-points-calculator/">OSCP points calculator</a></div>`,
       ctaStrip({ text: 'Prefer an interactive version?', href: '/cheatsheets/', label: 'Open the interactive cheatsheet', secondary: { href: '/tracker/?track=tjnull-oscp', label: 'Open the tracker' } }),
     ].join('\n'),
@@ -954,7 +971,7 @@ emit(
       };
       return (
         `<section class="rs-lang" data-lang="${esc(l.anchor)}" data-label="${esc(l.language)}"${shared ? ` data-listener="${esc(shared)}"` : ''}><h2 id="${esc(l.anchor)}">${esc(l.language)} reverse shells</h2>` +
-        (shared ? `<p class="note">Listener:</p>${code(shared)}` : '') +
+        (shared ? `<div class="rs-listener"><p class="note rs-listener-lbl">Shared listener</p>${code(shared)}</div>` : '') +
         l.items
           .map((s) =>
             model.shellUnavailable(s)
@@ -1199,12 +1216,12 @@ const chipTags = (m, g) => { const c = shownTags(m); if (!g) return c; const hit
 function machineSections(list, g, filterable = false) {
   const ordered = orderMachines(list);
   const diffs = DIFF_ORDER.filter((d) => ordered.some((m) => m.difficulty === d));
-  const jump = `<div class="chips">${diffs.map((d) => `<a href="#${diffId(d)}">${esc(d)} (${ordered.filter((m) => m.difficulty === d).length})</a>`).join('')}</div>`;
+  const jump = `<div class="chips">${diffs.map((d) => `<a href="#${diffId(d)}">${diffDot(d)}${esc(d)} (${ordered.filter((m) => m.difficulty === d).length})</a>`).join('')}</div>`;
   const tables = diffs
     .map((d) => {
       const rows = ordered.filter((m) => m.difficulty === d);
       return (
-        `<h3 id="${diffId(d)}">${esc(d)} (${rows.length})</h3>` +
+        `<h3 id="${diffId(d)}">${diffDot(d)}${esc(d)} (${rows.length})</h3>` +
         `<table class="list"><thead><tr><th>Machine</th><th>Platform</th><th>OS</th><th class="hide-sm">Tags</th></tr></thead><tbody>` +
         rows
           .map((m) => `<tr${filterable ? rowData(m) : ''}><td>${nameCell(m)}${tagChipsSm(chipTags(m, g))}</td><td>${esc(m.platform)}</td><td>${esc(m.os)}</td><td class="hide-sm">${rowTags(m, g)}</td></tr>`)

@@ -41,16 +41,18 @@
     if (cards.length < 2) return;
 
     var input = el('input', { id: 'ch-q', type: 'search', autocomplete: 'off', spellcheck: 'false', placeholder: 'Topic or command, e.g. nmap or sudo' });
+    var count = el('p', { class: 'tf-count', 'aria-live': 'polite' }, countText(cards.length, cards.length));
+    var head = el('div', { class: 'tf-head' });
+    head.appendChild(el('label', { for: 'ch-q' }, 'Filter the cheatsheets'));
+    head.appendChild(count);
     var field = el('div', { class: 'tf-field tf-search' });
-    field.appendChild(el('label', { for: 'ch-q' }, 'Filter the cheatsheets'));
+    field.appendChild(head);
     field.appendChild(input);
     var controls = el('div', { class: 'tf-controls' });
     controls.appendChild(field);
-    var count = el('p', { class: 'tf-count', 'aria-live': 'polite' }, countText(cards.length, cards.length));
     var empty = el('p', { class: 'tf-empty', hidden: '' }, 'No cheatsheet matches that search. Clear the box to see all topics.');
-    var bar = el('div', { class: 'tf', role: 'search', 'aria-label': 'Filter the cheatsheets' });
+    var bar = el('div', { class: 'tf tf-compact', role: 'search', 'aria-label': 'Filter the cheatsheets' });
     bar.appendChild(controls);
-    bar.appendChild(count);
     grid.parentNode.insertBefore(bar, grid);
     grid.parentNode.insertBefore(empty, grid.nextSibling);
 

@@ -143,10 +143,15 @@
         copyText(code.textContent).then(function (ok) {
           var msg = ok ? 'Copied' : 'Copy failed';
           btn.textContent = msg;
+          btn.setAttribute('aria-label', ok ? 'Copied code' : 'Copy failed');
+          if (ok) btn.setAttribute('data-copied', 'true');
+          else btn.removeAttribute('data-copied');
           live.textContent = msg;
           clearTimeout(timer);
           timer = setTimeout(function () {
             btn.textContent = 'Copy';
+            btn.setAttribute('aria-label', 'Copy code');
+            btn.removeAttribute('data-copied');
             live.textContent = '';
           }, RESET_MS);
         });

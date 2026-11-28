@@ -6,9 +6,22 @@
 color-scheme:dark;
 /* surfaces, borders, text, accent, --ok and --r-md/--r-lg come from 00-tokens.generated.css (the app's obsidian dark theme) */
 --band:#0e0e11;--accent-hover:#38bdf8;
---btn2-bg:#202026;--btn2-border:#3f3f46;--btn2-hover-bg:#2a2a31;--btn2-hover-border:#52525b;
+--accent-soft:rgb(14 165 233/.12);--accent-border:rgb(14 165 233/.34);
+--page-glow:radial-gradient(ellipse 85% 420px at 50% -20px,rgb(14 165 233/.15),transparent 74%);
+--surface-top:rgb(255 255 255/.05);
+--header-glass:rgb(9 9 11/.88);
+--btn2-bg:#1c1c21;--btn2-border:#3f3f46;--btn2-hover-bg:#27272e;--btn2-hover-border:#52525b;
 --focus:#38bdf8;--link:var(--accent);
---r-pill:999px;--shadow-lift:0 8px 20px -8px rgb(0 0 0/.55);
+--r-pill:999px;
+--shadow-card:0 1px 2px rgb(0 0 0/.35),0 14px 28px -18px rgb(0 0 0/.6);
+--shadow-lift:0 8px 24px -10px rgb(0 0 0/.6);
+--diff-veasy-fg:#7dd3fc;--diff-veasy-bg:#0c2337;--diff-veasy-bd:#0369a1;
+--diff-easy-fg:#86efac;--diff-easy-bg:#0e2d1c;--diff-easy-bd:#15803d;
+--diff-med-fg:#fcd34d;--diff-med-bg:#322008;--diff-med-bd:#b45309;
+--diff-hard-fg:#fca5a5;--diff-hard-bg:#3a1014;--diff-hard-bd:#b91c1c;
+--diff-ins-fg:#c4b5fd;--diff-ins-bg:#20143c;--diff-ins-bd:#6d28d9;
+--solved-bg:rgb(16 185 129/.12);--solved-bd:rgb(16 185 129/.28);
+--plat-htb:#34d399;--plat-thm:#fb7185;--plat-pg:#38bdf8;--plat-vh:#fbbf24;
 --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
 --section-y:64px;--gutter:16px;--wrap:1120px;--prose:45rem;--header-h:64px;
 --font-sans:"Inter Variable","Inter Fallback",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -18,9 +31,8 @@ color-scheme:dark;
 --fs-h2:clamp(1.75rem,1.45rem + 1.2vw,2.25rem);
 --fs-h3:1.25rem;--fs-body:1rem;--fs-prose:1.0625rem;--fs-code:.875rem;--fs-small:.875rem;
 --ease:cubic-bezier(.23,1,.32,1);
---spring:var(--ease);--spring-dur:300ms;--press:80ms;
+--spring:var(--ease);--spring-dur:240ms;--press:90ms;
 }
-@supports(transition-timing-function:linear(0,1)){:root{--spring:linear(0,.055,.175,.312,.445,.562,.66,.74,.803,.852,.89,.919,.94,.956,.968,.977,.983,.988,.991,.994,1)}}
 @media(min-width:768px){:root{--section-y:96px;--gutter:24px}}
 @media(min-width:1440px){
 :root{--f:clamp(0px,(100vw - 1440px)/480,1.4px);--wrap:calc(1320px + 180*var(--f));--gutter:calc(32px + 16*var(--f));--header-h:calc(64px + 8*var(--f))}

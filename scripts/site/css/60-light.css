@@ -1,5 +1,5 @@
 /* 60-light: manual light theme (:root[data-theme=light]). Tokens mirror the app's light theme (src/index.css: zinc surfaces, accent #0369a1).
-   Code blocks and screenshot frames stay dark; every text/background and button pairing is AA (see report table). */
+   Code blocks and screenshot frames stay dark; every text/background and button pairing is AA. */
 /* Applied only when theme.js sets data-theme="light" (explicit user choice; dark is the default). */
 :root[data-theme="light"]{
 color-scheme:light;
@@ -7,16 +7,31 @@ color-scheme:light;
 --line:#e4e4e7;--line-strong:#d4d4d8;
 --text:#09090b;--text-2:#27272a;--muted:#52525b;--faint:#63636b;
 --accent:#0369a1;--accent-hover:#075985;--accent-ink:#ffffff;--ok:#047857;
+--accent-soft:rgb(3 105 161/.08);--accent-border:rgb(3 105 161/.28);
+--page-glow:radial-gradient(ellipse 85% 400px at 50% -20px,rgb(3 105 161/.10),transparent 74%);
+--surface-top:rgb(255 255 255/.9);
+--header-glass:rgb(250 250 250/.9);
 --focus:#0369a1;--link:#0369a1;--header-bg:rgb(250 250 250);--ring-offset:var(--bg);
---shadow-lift:0 8px 20px -8px rgb(9 9 11/.22);--row-hover:#ececef;--scroll-fade:rgb(9 9 11/.14);--btn2-bg:#ffffff;--btn2-border:#8b8b94;--btn2-hover-bg:#f4f4f5;--btn2-hover-border:#52525b;
+--shadow-card:0 1px 2px rgb(9 9 11/.05),0 10px 24px -16px rgb(9 9 11/.14);
+--shadow-lift:0 8px 24px -10px rgb(9 9 11/.16);
+--row-hover:#f1f5f9;--scroll-fade:rgb(9 9 11/.14);
+--btn2-bg:#ffffff;--btn2-border:#a1a1aa;--btn2-hover-bg:#f4f4f5;--btn2-hover-border:#52525b;
+--diff-veasy-fg:#0369a1;--diff-veasy-bg:#e0f2fe;--diff-veasy-bd:#7dd3fc;
+--diff-easy-fg:#157338;--diff-easy-bg:#dcfce7;--diff-easy-bd:#86efac;
+--diff-med-fg:#92400e;--diff-med-bg:#fef3c7;--diff-med-bd:#fcd34d;
+--diff-hard-fg:#b91c1c;--diff-hard-bg:#fee2e2;--diff-hard-bd:#fca5a5;
+--diff-ins-fg:#6d28d9;--diff-ins-bg:#ede9fe;--diff-ins-bd:#c4b5fd;
+--solved-bg:#ecfdf5;--solved-bd:#a7f3d0;
+--plat-htb:#047857;--plat-thm:#be123c;--plat-pg:#0369a1;--plat-vh:#b45309;
 }
-:root[data-theme="light"] .cta-box, :root[data-theme="light"] .closing, :root[data-theme="light"] .card, :root[data-theme="light"] .facts-panel{--ring-offset:var(--card)}
-:root[data-theme="light"] ::selection{background:rgb(3 105 161/.25)}
-:root[data-theme="light"] .btn{box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 1px 2px rgb(9 9 11/.18)}
-:root[data-theme="light"] .btn-secondary{box-shadow:0 1px 2px rgb(9 9 11/.08)}
+:root[data-theme="light"] .cta-box,:root[data-theme="light"] .closing,:root[data-theme="light"] .card,:root[data-theme="light"] .facts-panel,:root[data-theme="light"] .hubcard,:root[data-theme="light"] .rs-item{--ring-offset:var(--card)}
+:root[data-theme="light"] ::selection{background:rgb(3 105 161/.2);color:var(--text)}
 /* Code stays dark: restore the dark token set inside code surfaces. */
 :root[data-theme="light"] pre,:root[data-theme="light"] .code,:root[data-theme="light"] .cc-wrap{--text:#f4f4f5;--text-2:#e4e4e7;--faint:#87878f;--accent-hover:#38bdf8;--code:#0c0c0f;--line:#27272a;--elev:#27272a;--line-strong:#52525b;--hover:#3f3f46;--focus:#38bdf8}
-/* Screenshots are dark images: give the frames a visible edge on a light page. */
-:root[data-theme="light"] .frame{background:#18181b;box-shadow:0 0 0 1px rgb(9 9 11/.28),0 24px 48px -24px rgb(9 9 11/.35)}
-:root[data-theme="light"] .hero-media{--e1:0 0 0 1px rgb(9 9 11/.28),0 24px 48px -24px rgb(9 9 11/.38);--e2:0 0 0 1px var(--hair),inset 0 1px 0 rgb(255 255 255/.05),0 4px 8px -2px rgb(9 9 11/.25),0 20px 36px -14px rgb(9 9 11/.5)}
+:root[data-theme="light"] .rs-item pre,:root[data-theme="light"] pre.cc{box-shadow:0 1px 3px rgb(9 9 11/.14)}
+/* Screenshots are dark images: give the frames a crisp neutral edge on a light page. */
+:root[data-theme="light"] .frame{background:#18181b;color:#f4f4f5;box-shadow:0 0 0 1px rgb(9 9 11/.22),0 20px 40px -20px rgb(9 9 11/.3)}
+:root[data-theme="light"] .hero-media{--e1:0 0 0 1px rgb(9 9 11/.22),0 22px 44px -20px rgb(9 9 11/.34);--e2:0 0 0 1px rgb(255 255 255/.12),0 4px 10px -2px rgb(9 9 11/.25),0 18px 36px -14px rgb(9 9 11/.48)}
+@media(hover:hover) and (pointer:fine){:root[data-theme="light"] .frame[role="button"]:hover,:root[data-theme="light"] .win[role="button"]:hover{box-shadow:0 0 0 1px rgb(9 9 11/.36),0 22px 44px -20px rgb(9 9 11/.36)}}
 :root[data-theme="light"] #exam .pills li{background:var(--card)}
+:root[data-theme="light"] .tf-field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2352525b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}

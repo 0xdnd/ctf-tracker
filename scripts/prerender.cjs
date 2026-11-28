@@ -329,11 +329,12 @@ const CARD_DESC = {
 // Tool routes listed in the landing "Browse" list instead of the fixed module card grid.
 const LANDING_CARD_SKIP = new Set(['/oscp-points-calculator/']);
 
+const { siteHeader, siteFooter, fontPreloadTags, ICON, REPO, LINKEDIN } = require('./lib/layout.cjs');
 const cards = routes
   .filter((r) => !LANDING_CARD_SKIP.has(r.path))
   .map(
     (r) =>
-      `          <a class="mod" href="${esc(r.path)}"><h3>${esc(NAV_LABEL[r.path] || r.h1)}</h3><p>${esc(CARD_DESC[r.path] || r.description)}</p></a>`
+      `          <a class="mod" href="${esc(r.path)}"><h3><span>${esc(NAV_LABEL[r.path] || r.h1)}</span>${ICON.arrow}</h3><p>${esc(CARD_DESC[r.path] || r.description)}</p></a>`
   )
   .join('\n');
 
@@ -422,9 +423,9 @@ try {
 }
 const shotByName = Object.fromEntries((Array.isArray(shotList) ? shotList : []).map((s) => [s.name, s]));
 const hasShot = (s) => s && Array.isArray(s.srcset) && s.srcset.length > 0;
-// Rendered width of the hero window: 55% of >=1320px wrap >=1440 (~720px), 480px >=1100, 400px >=900, 320px >=640, then the full width (max 420px) stacked.
+// Rendered width of the hero window: 55% of >=1500px wrap >=1920 (~820px), >=1320px wrap >=1440 (~720px), 490px >=1100, 400px >=900, 320px >=640, then stacked.
 // Under 640px the image is shown zoomed inside a fixed-ratio crop (.crop-hero, 40-landing.css, zoom 1.25), so the phone slot asks for 1.25x the column width.
-const HERO_SIZES = '(min-width:1440px) 720px,(min-width:1100px) 480px,(min-width:900px) 400px,(min-width:640px) 320px,calc((100vw - 32px) * 1.25)';
+const HERO_SIZES = '(min-width:1920px) 820px,(min-width:1440px) 720px,(min-width:1100px) 490px,(min-width:900px) 400px,(min-width:640px) 320px,calc((100vw - 32px) * 1.25)';
 const srcsetOf = (s) => s.srcset.map((x) => `${x.src} ${x.w}w`).join(', ');
 const srcOf = (s) => s.srcset.reduce((a, b) => (b.w > a.w ? b : a)).src;
 
@@ -440,11 +441,12 @@ const SHOT_ALT = {
 function shotImg(name, { sizes, eager = false, cls = '', alt } = {}) {
   const s = shotByName[name];
   const real = hasShot(s);
+  const multi = real && s.srcset.length > 1;
   const attrs = [
     cls ? `class="${cls}"` : '',
     `src="${esc(real ? srcOf(s) : '/images/screenshot.png')}"`,
-    real ? `srcset="${esc(srcsetOf(s))}"` : '',
-    real && sizes ? `sizes="${esc(sizes)}"` : '',
+    multi ? `srcset="${esc(srcsetOf(s))}"` : '',
+    multi && sizes ? `sizes="${esc(sizes)}"` : '',
     alt === '' ? 'aria-hidden="true"' : '',
     `width="${real ? s.width : shotW}"`,
     `height="${real ? s.height : shotH}"`,
@@ -464,18 +466,18 @@ function heroPicture() {
 function heroPreload() {
   const s = shotByName['hero-app'];
   if (!hasShot(s)) return '  <link rel="preload" as="image" href="/images/screenshot.png" fetchpriority="high" />';
+  if (s.srcset.length === 1) return `  <link rel="preload" as="image" href="${esc(srcOf(s))}" fetchpriority="high" />`;
   return `  <link rel="preload" as="image" imagesrcset="${esc(srcsetOf(s))}" imagesizes="${esc(HERO_SIZES)}" fetchpriority="high" />`;
 }
 
 // Pacing card image (decorative, eager but not high priority so it never competes with the LCP image), else the exam shot.
-// Card width: 320px+ >=1440, 280px >=1100, 240px >=900, 200px >=640, then 62% of the (max 420px) media column, capped at 230px.
-const HUD_SIZES = '(min-width:1440px) 360px,(min-width:1100px) 280px,(min-width:900px) 240px,(min-width:640px) 200px,min(calc((100vw - 32px) * .62),230px)';
+// Card width: 430px >=1920, 360px >=1440, 280px >=1100, 240px >=900, 200px >=640, then 62% of the (max 420px) media column, capped at 230px.
+const HUD_SIZES = '(min-width:1920px) 430px,(min-width:1440px) 360px,(min-width:1100px) 280px,(min-width:900px) 240px,(min-width:640px) 200px,min(calc((100vw - 32px) * .62),230px)';
 const heroHud = () =>
   hasShot(shotByName['burn-chart'])
     ? shotImg('burn-chart', { sizes: HUD_SIZES, alt: 'Exam pacing card: burn-down of points left against the time remaining', eager: 'low' })
     : shotImg('exam', { sizes: HUD_SIZES, alt: '', eager: 'low' });
 
-const { siteHeader, siteFooter, fontPreloadTags, ICON, REPO, LINKEDIN } = require('./lib/layout.cjs');
 // The repo publishes releases (checked with gh release list), so the desktop CTA goes straight to the latest one.
 const DESKTOP_HREF = REPO + '/releases/latest';
 
@@ -554,10 +556,10 @@ const subs = {
   '{{SITE_FOOTER}}': siteFooter({ analyticsNote: analyticsNote() }),
   '{{IMG_HERO}}': heroPicture(),
   '{{IMG_HUD}}': heroHud(),
-  '{{IMG_GRAPH}}': shotImg('graph', { sizes: '(min-width:1440px) 1320px,(min-width:1152px) 1120px,calc((100vw - 32px) * 2.8)' }),
-  '{{IMG_TABLE}}': shotImg('table', { sizes: '(min-width:1440px) 760px,(min-width:1152px) 643px,(min-width:900px) 58vw,calc((100vw - 32px) * 1.5)' }),
-  '{{IMG_VAULT}}': shotImg('vault', { sizes: '(min-width:1440px) 536px,(min-width:1152px) 453px,(min-width:900px) 41vw,calc((100vw - 32px) * 1.4)' }),
-  '{{IMG_EXAM}}': shotImg('exam', { sizes: '(min-width:1440px) 742px,(min-width:1152px) 625px,(min-width:900px) 58vw,calc((100vw - 32px) * 1.5)' }),
+  '{{IMG_GRAPH}}': shotImg('graph', { sizes: '(min-width:1920px) 1500px,(min-width:1440px) 1320px,(min-width:1152px) 1120px,(min-width:640px) calc(100vw - 32px),calc((100vw - 32px) * 2.2)' }),
+  '{{IMG_TABLE}}': shotImg('table', { sizes: '(min-width:1920px) 862px,(min-width:1440px) 760px,(min-width:1152px) 643px,(min-width:900px) 58vw,(min-width:640px) calc(100vw - 32px),calc((100vw - 32px) * 1.5)' }),
+  '{{IMG_VAULT}}': shotImg('vault', { sizes: '(min-width:1920px) 606px,(min-width:1440px) 536px,(min-width:1152px) 453px,(min-width:900px) 41vw,(min-width:640px) calc(100vw - 32px),calc((100vw - 32px) * 1.4)' }),
+  '{{IMG_EXAM}}': shotImg('exam', { sizes: '(min-width:1920px) 835px,(min-width:1440px) 742px,(min-width:1152px) 625px,(min-width:900px) 58vw,(min-width:640px) calc(100vw - 32px),calc((100vw - 32px) * 1.5)' }),
   '{{EXAM_TRACKS_LIST}}': esc(model.examTracksList),
   '{{ICON_ARROW}}': ICON.arrow,
   '{{ICON_GITHUB}}': ICON.github,

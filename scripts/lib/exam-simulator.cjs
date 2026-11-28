@@ -6,7 +6,7 @@
 // Public interface: buildExamSimulatorPage({ renderPage, model, hasGuide, hasRoute }) -> { path, title, description, html, rows }
 const fs = require('fs');
 const path = require('path');
-const { ORIGIN, esc, ctaBox, ICON, PERSON_ID } = require('./layout.cjs');
+const { ORIGIN, esc, ctaBox, statRow, ICON, PERSON_ID } = require('./layout.cjs');
 
 const PATH = '/oscp-exam-simulator/';
 const SRC_FILE = 'scripts/lib/exam-simulator.cjs';
@@ -54,11 +54,12 @@ function examShot() {
   }
   if (!shot || !Array.isArray(shot.srcset) || !shot.srcset.length) throw new Error('exam-simulator: landing-shots.json has no "exam" entry');
   const biggest = shot.srcset.reduce((a, b) => (b.w > a.w ? b : a));
+  const multi = shot.srcset.length > 1;
   const srcset = shot.srcset.map((x) => `${x.src} ${x.w}w`).join(', ');
-  // Rendered width: 5/11 of the wrap (about 580px) from 1152px, about 42vw from 900px, the full width from 640px,
-  // below 900px the screenshot shows uncropped.
-  const sizes = '(min-width:1152px) 580px,(min-width:900px) 42vw,(min-width:640px) calc(100vw - 32px),calc(100vw - 32px)';
-  const img = `<img src="${esc(biggest.src)}" srcset="${esc(srcset)}" sizes="${esc(sizes)}" width="${shot.width}" height="${shot.height}" alt="${esc(shot.alt)}" fetchpriority="high" decoding="async" />`;
+  // Rendered width: ~651px at 1920px, ~578px at 1440px, ~500px at 1152px, ~42vw at 900px, full width below 900px.
+  const sizes = '(min-width:1920px) 660px,(min-width:1440px) 580px,(min-width:1152px) 500px,(min-width:900px) 42vw,calc(100vw - 32px)';
+  const resp = multi ? ` srcset="${esc(srcset)}" sizes="${esc(sizes)}"` : '';
+  const img = `<img src="${esc(biggest.src)}"${resp} width="${shot.width}" height="${shot.height}" alt="${esc(shot.alt)}" fetchpriority="high" decoding="async" />`;
   return `<div class="frame crop crop-exam">${img}</div>`;
 }
 
@@ -85,12 +86,12 @@ function buildExamSimulatorPage({ renderPage, model, hasGuide = () => false, has
   });
 
   const related = [
-    ['/oscp-exam-scoring-and-time-budget/', 'OSCP exam scoring and time budget', 'how the 100 points and Dec 1, 2026 100-500 scaled scoring work, plus an hour-by-hour 24h plan', hasGuide('/oscp-exam-scoring-and-time-budget/')],
-    ['/oscp-points-calculator/', 'OSCP points calculator', 'tick the flags you have and see your total against the pass mark', hasRoute('/oscp-points-calculator/')],
-    ['/tj-null-list/', 'TJ Null OSCP list', 'community HTB and Proving Grounds practice boxes mapped into ZeroBox', hasGuide('/tj-null-list/')],
-    ['/oscp-vs-cpts/', 'OSCP vs CPTS', 'side-by-side comparison of exam length, scoring rules and report deadlines', hasGuide('/oscp-vs-cpts/')],
-    ['/oscp-report-template/', 'OSCP report template', 'a Markdown report skeleton to rehearse the write-up with', hasGuide('/oscp-report-template/')],
-    ['/cpts-exam-guide/', 'HTB CPTS exam guide', 'format, flags and a day-by-day plan for the longer Hack The Box exam', hasGuide('/cpts-exam-guide/')],
+    ['/oscp-exam-scoring-and-time-budget/', 'OSCP exam scoring and time budget', 'How the 100 points and Dec 1, 2026 100-500 scaled scoring work, plus an hour-by-hour 24h plan', hasGuide('/oscp-exam-scoring-and-time-budget/')],
+    ['/oscp-points-calculator/', 'OSCP points calculator', 'Tick the flags you have and see your total against the pass mark', hasRoute('/oscp-points-calculator/')],
+    ['/tj-null-list/', 'TJ Null OSCP list', 'Community HTB and Proving Grounds practice boxes mapped into ZeroBox', hasGuide('/tj-null-list/')],
+    ['/oscp-vs-cpts/', 'OSCP vs CPTS', 'Side-by-side comparison of exam length, scoring rules and report deadlines', hasGuide('/oscp-vs-cpts/')],
+    ['/oscp-report-template/', 'OSCP report template', 'A Markdown report skeleton to rehearse the write-up with', hasGuide('/oscp-report-template/')],
+    ['/cpts-exam-guide/', 'HTB CPTS exam guide', 'Format, flags and a day-by-day plan for the longer Hack The Box exam', hasGuide('/cpts-exam-guide/')],
   ].filter((x) => x[3]);
 
   const FAQ = [
@@ -118,13 +119,23 @@ function buildExamSimulatorPage({ renderPage, model, hasGuide = () => false, has
     ['https://help.hackthebox.com/en/articles/12741732-academy-certifications', 'Hack The Box Help Center: Academy Certifications'],
   ];
 
+  const simStats = statRow(
+    [
+      [configs.length, 'Exam tracks'],
+      [oscpTime, 'OSCP clock'],
+      [`${rabbitMinutes} min`, 'Rabbit-hole alert'],
+      ['Offline', 'Browser-local'],
+    ],
+    'Exam simulator highlights'
+  );
+
   const body = [
-    `<div class="sim-intro"><div class="sim-copy"><p class="lead">The ZeroBox exam simulator is a timed practice run for the OSCP, with official-style scoring, live pacing and an evidence checklist for every flag. It is free, runs in your browser and needs no account, and the same simulator also covers ${esc(listAnd(others))}.</p>${heroActions}</div><figure class="sim-shot">${examShot()}<figcaption>The OSCP track three hours into a practice run: score, countdown clock and the first Active Directory targets.</figcaption></figure></div>`,
+    `<div class="sim-intro"><div class="sim-copy"><p class="lead">The ZeroBox exam simulator is a timed practice run for the OSCP, with official-style scoring, live pacing and an evidence checklist for every flag. It is free, runs in your browser and needs no account, and the same simulator also covers ${esc(listAnd(others))}.</p>${simStats}${heroActions}</div><figure class="sim-shot">${examShot()}<figcaption>The OSCP track three hours into a practice run: score, countdown clock and the first Active Directory targets.</figcaption></figure></div>`,
     `<h2>Exam rulesets</h2>`,
     `<p>Pick a certification and the simulator switches to its own clock, pass mark and target layout. Where an exam does not publish a point table, the track is marked objective-based or approximate, so treat those layouts as a rehearsal of the format and not a copy of it.</p>`,
     rulesetTable(rows),
     `<h2>How a practice run works</h2>`,
-    `<ol>` +
+    `<ol class="sim-steps">` +
       `<li><strong>Pick a ruleset.</strong> The setup screen shows each certification's time limit and pass mark, and fills the target slots from the machine catalog. OSCP gets an Active Directory set plus three standalone machines. A roll seed gives the same machines again, and Re-roll targets draws a new set.</li>` +
       `<li><strong>Enter your details.</strong> Add a name, callsign and ID, which appear on the exported report. For OSCP you can also switch from the official point split to one weighted by machine difficulty.</li>` +
       `<li><strong>Start the clock.</strong> The countdown runs from the track's time limit. A pacing view compares your current points per hour with the pace you need, shows the time left per unrooted box, and charts a burn-down toward the pass line. It warns you after ${rabbitMinutes} minutes on one box without a new flag, and it has break timers.</li>` +
@@ -136,7 +147,7 @@ function buildExamSimulatorPage({ renderPage, model, hasGuide = () => false, has
       FAQ.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('') +
     `</div>`,
     related.length
-      ? `<h2>Related guides and tools</h2><ul>${related.map(([h, t, d]) => `<li><a href="${h}">${esc(t)}</a>: ${esc(d)}.</li>`).join('')}</ul>`
+      ? `<h2>Related guides and tools</h2><ul class="sim-related">${related.map(([h, t, d]) => `<li><a href="${h}">${esc(t)}</a><span class="sim-rel-desc">${esc(d)}.</span></li>`).join('')}</ul>`
       : '',
     `<h2>Sources</h2><ul>${SOURCES.map(([h, l]) => `<li><a href="${esc(h)}" rel="noopener">${esc(l)}</a></li>`).join('')}</ul>`,
     ctaBox({ title: 'Rehearse the clock before the real one.', body: 'A timed practice run with scoring, pacing and an evidence checklist. Free, in your browser, no account.', href: APP_PATH, label: LAUNCH }),
