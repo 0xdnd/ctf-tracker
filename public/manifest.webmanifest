@@ -108,21 +108,21 @@
   "screenshots": [
     {
       "src": "/images/landing/table-1938.webp",
-      "sizes": "1938x1773",
+      "sizes": "1938x1782",
       "type": "image/webp",
       "form_factor": "wide",
       "label": "Machine table with filters"
     },
     {
-      "src": "/images/landing/vault-1350.webp",
-      "sizes": "1350x1053",
+      "src": "/images/landing/vault-1440.webp",
+      "sizes": "1440x1230",
       "type": "image/webp",
       "form_factor": "wide",
       "label": "Evidence vault"
     },
     {
-      "src": "/images/landing/hero-app-1050.webp",
-      "sizes": "1050x1352",
+      "src": "/images/landing/hero-app-1578.webp",
+      "sizes": "1578x2211",
       "type": "image/webp",
       "form_factor": "narrow",
       "label": "Tracker on a narrow screen"

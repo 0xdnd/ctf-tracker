@@ -8,7 +8,7 @@
  *   node scripts/capture-landing-shots.mjs --only=graph,table   (re-capture only these shots; the manifest keeps the others)
  *
  * Output:
- *   public/images/landing/{name}-2400.webp, {name}-1600.webp, {name}-800.webp  (hero-app also gets -1050)
+ *   public/images/landing/{name}-{width}.webp  (native width + responsive downscales, no 800w desktop thumbnails)
  *   scripts/templates/landing-shots.json   (read by prerender)
  *
  * How it works
@@ -28,10 +28,12 @@
  *     masked and never reveals one. Writeups, target detail and the exam evidence drawer are not
  *     captured.
  *   - Captures are device-scale 3 crops of one focused region each (no full-window shots).
- *   - Encoding: Lanczos downscale + WebP (Pillow, method 6) at quality 92 -> 88, the highest that
- *     fits the budgets (2400w <= 380 KB, 1600w <= 200 KB, 800w <= 70 KB). Falls back to an in-page
- *     canvas encoder (toDataURL) when Python/Pillow is unavailable or with --canvas. A width larger
- *     than the crop's native pixel width is skipped rather than upscaled.
+ *   - Encoding: Lanczos downscale + lossless-first WebP (Pillow VP8L, method 6) to eliminate
+ *     4:2:0 chroma smearing on dark-mode UI text and 1px borders; falls back to lossy quality
+ *     96 -> 90 only when lossless exceeds the per-width/per-shot byte budget. Target widths within
+ *     5% of the crop's native pixel width snap to native so crisp pixels are never micro-blurred.
+ *     Falls back to an in-page canvas encoder (toDataURL) when Python/Pillow is unavailable or
+ *     with --canvas. A width larger than the crop's native pixel width is skipped rather than upscaled.
  */
 import { chromium } from 'playwright';
 import { spawn, spawnSync } from 'node:child_process';
@@ -50,27 +52,37 @@ const DIST_DIR = path.join(ROOT, '.landing-shots-dist');
 
 const PORT = Number(process.env.LANDING_SHOTS_PORT) || 4173;
 const BASE = `http://localhost:${PORT}`;
-const VIEW_TRACKER = { width: 1100, height: 760 };
+const VIEW_TRACKER = { width: 1100, height: 900 };
 // hero-app: the app's narrowest desktop layout (1024 is where the sidebar and side-by-side lanes appear).
 const VIEW_HERO = { width: 1024, height: 1000 };
 // The graph svg keeps a 4:3 viewBox, so a 1120px-wide crop with no letterbox strips needs a canvas at least 840px tall.
 const VIEW_GRAPH = { width: 1440, height: 1200 };
-const VIEW_EXAM = { width: 1024, height: 900 };
-// Width the app is laid out at for hero-app (rail 58px + two lanes of ~210px); chosen so the crop is <= 533 CSS px.
-const HERO_LAYOUT_W = 600;
+const VIEW_EXAM = { width: 1120, height: 1080 };
+// Width the app is laid out at for hero-app (rail 64px + two lanes of ~210px); chosen so the crop is <= 533 CSS px.
+const HERO_LAYOUT_W = 544;
 // Cards kept per lane in the hero-app crop.
 const HERO_CARDS = 3;
 const SCALE = 3;
 const T0 = new Date('2026-10-01T09:00:00Z');
 const PAUSE_AT = new Date('2026-10-01T09:00:30Z');
-const WIDTHS = [2400, 1600, 800];
-const BUDGET_KB = { 2400: 380, 1600: 200, 1050: 110, 800: 70 };
-// Extra widths for single shots: the hero is shown at calc(100vw - 32px) on phones, where 800w is too small and the native 1575w too big.
-const EXTRA_WIDTHS = { 'hero-app': [1050] };
-const widthsFor = (name) => [...new Set([...WIDTHS, ...(EXTRA_WIDTHS[name] || [])])].sort((a, b) => b - a);
-// WebP quality window (percent). Quality drops below the floor only if a budget cannot be met.
-const Q_MAX = 92;
-const Q_MIN = 88;
+const WIDTHS = [2400, 1600, 1200];
+const BUDGET_KB = { 3360: 420, 2400: 420, 1600: 240, 1200: 150, 1100: 150, 1000: 150 };
+// Per-shot responsive ladders: drop blurry 800w desktop thumbnails, keep SW hero precache tight (2 files for hero-app,
+// 1 native file for burn-chart), and ship full native 3360w for the wide panoramic attack graph on 1920@2x displays.
+const SHOT_WIDTHS = {
+  'hero-app': [1600, 1100],
+  'burn-chart': [1600],
+  graph: [3360, 2400, 1600, 1200],
+  table: [2400, 1600, 1200],
+  vault: [1600, 1000],
+  exam: [2400, 1600, 1200],
+};
+// Tighter per-shot byte caps for eager hero assets (LCP window + pacing card) so lossless quality stays fast.
+const SHOT_MAX_BUDGET_KB = { 'hero-app': 220, 'burn-chart': 60 };
+const widthsFor = (name) => [...new Set(SHOT_WIDTHS[name] || WIDTHS)].sort((a, b) => b - a);
+// Lossy fallback quality window (percent) used only when lossless VP8L exceeds the byte budget.
+const Q_MAX = 96;
+const Q_MIN = 90;
 const PRNG_SEED = 12345;
 
 const args = new Set(process.argv.slice(2));
@@ -197,7 +209,7 @@ function initScript({ seed, credentials }) {
       });
       const edges = [
         edge('shot-e1', 'included', 'bike', 'pivot-ssh', 'compromised', 'SSH tunnel', 22),
-        edge('shot-e2', 'bike', 'unified', 'pivot-chisel', 'compromised', 'chisel :8000', 8000),
+        edge('shot-e2', 'bike', 'unified', 'pivot-chisel', 'compromised', 'chisel', 8000),
         edge('shot-e3', 'unified', 'funnel', 'pivot-ligolo', 'compromised', 'ligolo agent', 11601),
       ];
       localStorage.setItem(KEY, JSON.stringify({ graphNodePositions: {}, graphEdges: edges, nodePositions: {}, edges }));
@@ -206,13 +218,17 @@ function initScript({ seed, credentials }) {
     /* storage unavailable: the graph shot will simply have no edges */
   }
 
-  // Guided tour finished and section tips off, so no tour overlay or hint card covers the app
-  // (same record the app writes in onboardingStorage.ts). The setup modal still appears: its
-  // flag, zerobox_onboarding_completed, is left unset so "Load Demo Baseline" works.
+  // Guided tour finished, section tips off, and backup reminder fresh so no overlay or hint card covers the app.
   try {
     const ONBOARDING_KEY = 'zerobox_onboarding_v1';
     if (!localStorage.getItem(ONBOARDING_KEY)) {
       localStorage.setItem(ONBOARDING_KEY, JSON.stringify({ tourDone: true, dismissedHints: [], tipsOff: true }));
+    }
+    if (!localStorage.getItem('zerobox_onboarding_completed')) {
+      localStorage.setItem('zerobox_onboarding_completed', 'true');
+    }
+    if (!localStorage.getItem('zerobox_backup_v1')) {
+      localStorage.setItem('zerobox_backup_v1', JSON.stringify({ lastBackupAt: '2026-10-01T09:00:00.000Z' }));
     }
   } catch {
     /* storage unavailable */
@@ -387,28 +403,44 @@ import json, os, sys
 from PIL import Image
 src, outdir, name, qmax = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
 widths = json.loads(sys.argv[5]); budgets = json.loads(sys.argv[6])
+shot_cap = int(sys.argv[7]) if len(sys.argv) > 7 and sys.argv[7] else 0
 im = Image.open(src).convert("RGB")
 out = []
 todo = []
+seen = set()
+
+def cap_for(b):
+    return min(b, shot_cap) if shot_cap else b
+
 for w in widths:
     if w <= im.width:
-        todo.append((w, budgets[str(w)]))  # never upscale
+        # Snap near-native targets (within 5%) to exact native pixels to avoid fractional micro-blur (e.g. 2412 -> 2400).
+        tw = im.width if (im.width - w) / im.width <= 0.05 else w
+        if tw not in seen:
+            seen.add(tw)
+            todo.append((tw, cap_for(budgets[str(w)])))
 bigger = [w for w in widths if w > im.width]
-if bigger:
-    # The crop is smaller than the next standard width: also ship it at its native width
-    # (budget of the smallest standard width above it) instead of upscaling.
-    todo.append((im.width, budgets[str(min(bigger))]))
+if bigger and im.width not in seen:
+    # The crop is smaller than the next standard width: ship it at its exact native width instead of upscaling.
+    seen.add(im.width)
+    todo.append((im.width, cap_for(budgets[str(min(bigger))])))
+
 for w, budget in todo:
     h = round(im.height * w / im.width)
     r = im.resize((w, h), Image.Resampling.LANCZOS) if w != im.width else im
+    path = f"{outdir}/{name}-{w}.webp"
+    # Try lossless VP8L first (exact 4:4:4 RGB, zero chroma subsampling blur on dark UI text and 1px hairlines).
+    r.save(path, "WEBP", lossless=True, quality=100, method=6)
+    if os.path.getsize(path) <= budget * 1000:
+        out.append({"w": w, "width": w, "height": h, "quality": 100, "lossless": True, "budget": budget})
+        continue
     q = qmax
     while True:
-        path = f"{outdir}/{name}-{w}.webp"
         r.save(path, "WEBP", quality=q, method=6)
         if os.path.getsize(path) <= budget * 1000 or q <= 40:
             break
         q -= 1
-    out.append({"w": w, "width": w, "height": h, "quality": q, "budget": budget})
+    out.append({"w": w, "width": w, "height": h, "quality": q, "lossless": False, "budget": budget})
 print(json.dumps(out))
 `;
 
@@ -417,15 +449,16 @@ function hasPillow() {
   return r.status === 0;
 }
 
-/** Lanczos resize + WebP with Pillow; quality is the highest (from Q_MAX down) that fits the budget. */
+/** Lanczos resize + lossless-first WebP with Pillow; falls back to lossy from Q_MAX down when lossless exceeds budget. */
 function encodeWithPillow(name, png) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'landing-shots-'));
   try {
     const src = path.join(dir, `${name}.png`);
     fs.writeFileSync(src, png);
+    const shotCap = SHOT_MAX_BUDGET_KB[name] ? String(SHOT_MAX_BUDGET_KB[name]) : '';
     const r = spawnSync(
       'python',
-      ['-I', '-c', PY_ENCODER, src, dir, name, String(Q_MAX), JSON.stringify(widthsFor(name)), JSON.stringify(BUDGET_KB)],
+      ['-I', '-c', PY_ENCODER, src, dir, name, String(Q_MAX), JSON.stringify(widthsFor(name)), JSON.stringify(BUDGET_KB), shotCap],
       { encoding: 'utf8' },
     );
     if (r.status !== 0) throw new Error(`Pillow encoding failed: ${r.stderr}`);
@@ -439,24 +472,44 @@ function encodeWithPillow(name, png) {
   }
 }
 
-/** Fallback: in-page canvas -> toDataURL('image/webp', q). */
+/** Fallback: in-page canvas -> toDataURL('image/webp', q). Mirrors Pillow's width snapping and native-width retention. */
 async function encodeWithCanvas(page, name, png) {
-  const out = [];
-  for (const w of widthsFor(name)) {
-    const enc = await page.evaluate(
-      async ({ b64, width, maxBytes, qMax }) => {
-        const img = new Image();
-        img.src = `data:image/png;base64,${b64}`;
-        await img.decode();
-        if (width > img.naturalWidth) return null; // never upscale
-        const height = Math.round((img.naturalHeight * width) / img.naturalWidth);
+  const widths = widthsFor(name);
+  const shotCap = SHOT_MAX_BUDGET_KB[name] || 0;
+  const encList = await page.evaluate(
+    async ({ b64, widths, budgets, shotCap, qMax }) => {
+      const img = new Image();
+      img.src = `data:image/png;base64,${b64}`;
+      await img.decode();
+      const natW = img.naturalWidth;
+      const capFor = (b) => (shotCap ? Math.min(b, shotCap) : b);
+      const todo = [];
+      const seen = new Set();
+      for (const w of widths) {
+        if (w <= natW) {
+          const tw = (natW - w) / natW <= 0.05 ? natW : w;
+          if (!seen.has(tw)) {
+            seen.add(tw);
+            todo.push({ w: tw, budget: capFor(budgets[String(w)]) });
+          }
+        }
+      }
+      const bigger = widths.filter((w) => w > natW);
+      if (bigger.length && !seen.has(natW)) {
+        seen.add(natW);
+        todo.push({ w: natW, budget: capFor(budgets[String(Math.min(...bigger))]) });
+      }
+      const out = [];
+      for (const { w, budget } of todo) {
+        const height = Math.round((img.naturalHeight * w) / natW);
         const canvas = document.createElement('canvas');
-        canvas.width = width;
+        canvas.width = w;
         canvas.height = height;
         const ctx = canvas.getContext('2d');
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
-        ctx.drawImage(img, 0, 0, width, height);
+        ctx.drawImage(img, 0, 0, w, height);
+        const maxBytes = budget * 1000;
         let q = qMax;
         let url;
         let bytes;
@@ -467,13 +520,22 @@ async function encodeWithCanvas(page, name, png) {
           if (bytes <= maxBytes || q <= 40) break;
           q -= 1;
         }
-        return { b64: url.slice(url.indexOf(',') + 1), width, height, quality: q };
-      },
-      { b64: png.toString('base64'), width: w, maxBytes: BUDGET_KB[w] * 1000, qMax: Q_MAX },
-    );
-    if (enc) out.push({ w, file: `${name}-${w}.webp`, width: enc.width, height: enc.height, quality: enc.quality, data: Buffer.from(enc.b64, 'base64') });
-  }
-  return out;
+        out.push({ w, b64: url.slice(url.indexOf(',') + 1), width: w, height, quality: q, lossless: false, budget });
+      }
+      return out;
+    },
+    { b64: png.toString('base64'), widths, budgets: BUDGET_KB, shotCap, qMax: Q_MAX },
+  );
+  return encList.map((enc) => ({
+    w: enc.w,
+    file: `${name}-${enc.w}.webp`,
+    width: enc.width,
+    height: enc.height,
+    quality: enc.quality,
+    lossless: enc.lossless,
+    budget: enc.budget,
+    data: Buffer.from(enc.b64, 'base64'),
+  }));
 }
 
 // --------------------------------------------------------------------------------------------
@@ -508,19 +570,23 @@ async function main() {
     };
 
     await page.clock.install({ time: T0 });
-    await page.goto(`${BASE}/tracker/`);
-    const demoBtn = page.getByRole('button', { name: /Load Demo Baseline/ });
+    await page.goto(`${BASE}/analytics/`);
+    const demoBtn = page.getByRole('button', { name: /Load demo data/i });
     await demoBtn.waitFor({ state: 'visible' }); // real time: clock still runs here
     // From here on virtual time only moves through clock.runFor().
     await page.clock.pauseAt(PAUSE_AT);
     await demoBtn.click();
     await settle(page, 3000);
+    await page.getByRole('button', { name: /^Tracker( |$)/ }).click();
+    await until(page, page.getByTestId('view-kanban'));
+    await settle(page, 2000);
 
     const themeAttr = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
     if (themeAttr !== 'obsidian') throw new Error(`expected default dark preset "obsidian", got "${themeAttr}"`);
 
-    // Toolbar view switchers (present with the sidebar expanded or collapsed).
-    const viewBtn = (label) => page.getByRole('button', { name: `${label} View`, exact: true });
+    // Sidebar view switchers (present with the sidebar expanded or collapsed).
+    const VIEW_TEST_ID = { Kanban: 'view-kanban', Table: 'view-table', 'Attack Graph': 'view-graph' };
+    const viewBtn = (label) => page.getByTestId(VIEW_TEST_ID[label]);
     const statusPill = (label) => page.getByRole('button', { name: label, exact: true });
 
     // ---- hero-app: the app at its narrowest desktop layout, sidebar collapsed to the icon rail ----
@@ -626,7 +692,8 @@ async function main() {
     // ~640 CSS px: it renders 1:1 in the 7-of-12 column of the 1120px features grid. The crop ends on a column boundary.
     if (want('table')) {
       console.log('> table');
-      await setView({ width: 1300, height: 900 });
+      // 1600px exposes the Platform column (hidden below 1536px) so the trimmed showcase shows Target, Platform, OS and Difficulty.
+      await setView({ width: 1600, height: 900 });
       await viewBtn('Table').click();
       await statusPill('Pwned').click();
       await settle(page, 3000);
@@ -637,8 +704,8 @@ async function main() {
       await settle(page, 600);
       const bar = await rectOf(page.getByText('3 selected').first(), { minW: 400, minH: 30, cls: 'rounded' });
       // The real table is 1120px wide and scrolls sideways, so a plain crop always slices the card. Instead lay the whole
-      // block (bulk bar + table card) out at 644px: keep Target..Difficulty, hide the right-hand columns and the Delete/Clear
-      // buttons, and cut the card after six rows so its right and bottom borders sit inside the crop.
+      // block (bulk bar + table card) out at 644px: keep Target..Difficulty, hide the right-hand columns and the overflow
+      // bulk buttons (Export CSV / Delete / Clear), and cut the card after six rows so its right and bottom borders sit inside the crop.
       const ROWS = 6;
       const clip = await page.evaluate(
         ({ W, ROWS }) => {
@@ -650,7 +717,7 @@ async function main() {
           const scroller = table.parentElement;
           const card = scroller.parentElement;
           const wrap = card.parentElement;
-          for (const b of wrap.querySelectorAll('button')) if (/^(Delete|Clear)$/.test(b.textContent.trim())) b.style.display = 'none';
+          for (const b of wrap.querySelectorAll('button')) if (/^(Export CSV|Delete|Clear)$/.test(b.textContent.trim())) b.style.display = 'none';
           wrap.style.width = W + 'px';
           const rows = [...table.querySelectorAll('tbody tr')];
           const cut = rows[ROWS - 1].getBoundingClientRect().bottom - scroller.getBoundingClientRect().top;
@@ -689,21 +756,33 @@ async function main() {
       await statusPill('Foothold').click();
       await viewBtn('Attack Graph').click();
       await until(page, page.getByTestId('graph-auto-layout'));
-      // The canvas is a fixed 720px tall; the 1600x1200 viewBox only fills a 1120px-wide crop from 840px up.
-      await page.addStyleTag({ content: '[class~="h-[720px]"]{height:900px!important}' });
+      // Focus the graph on personal/engaged targets so subnet hubs expand and Auto layout arranges the pivot chain.
+      const personalBtn = page.getByTestId('graph-personal-only-btn');
+      if ((await personalBtn.count()) > 0 && (await personalBtn.getAttribute('aria-pressed')) !== 'true') {
+        await personalBtn.click();
+        await settle(page, 1200);
+      }
+      // The canvas container caps at 720px tall; the 1600x1200 viewBox only fills a 1120px-wide crop from 840px up.
+      await page.addStyleTag({ content: 'div:has(> #graph-canvas){height:900px!important}' });
       await settle(page, 800);
       await page.getByTestId('graph-auto-layout').click();
       await settle(page, 1500);
       await page.getByTestId('graph-fit-screen').click();
       await settle(page, 2000);
       // Hide the floating quick-copy chip and close the minimap so the canvas is unobstructed.
-      await page.getByRole('button', { name: 'Open Quick Copy Menu' }).evaluate((el) => {
-        let n = el;
-        while (n.parentElement && getComputedStyle(n).position !== 'fixed') n = n.parentElement;
-        n.style.visibility = 'hidden';
-      });
-      await page.getByTestId('graph-minimap-container').getByRole('button').first().click();
-      await settle(page, 600);
+      const quickCopy = page.getByRole('button', { name: 'Open Quick Copy Menu' });
+      if ((await quickCopy.count()) > 0) {
+        await quickCopy.evaluate((el) => {
+          let n = el;
+          while (n.parentElement && getComputedStyle(n).position !== 'fixed') n = n.parentElement;
+          n.style.visibility = 'hidden';
+        });
+      }
+      const minimap = page.getByTestId('graph-minimap-container');
+      if ((await minimap.count()) > 0) {
+        await minimap.getByRole('button').first().click();
+        await settle(page, 600);
+      }
       const nodeRect = (id) => rectOfSelector(page, `[data-testid="attack-node-${id}"]`);
       for (let i = 0; i < 10; i++) {
         const r = await nodeRect('htb-included');
@@ -712,22 +791,21 @@ async function main() {
         await settle(page, 500);
       }
       const GW = 1120;
-      const GH = 490;
+      const GH = 300;
       const svgBox = await rectOfSelector(page, '[data-testid="graph-viewport-svg"]');
-      const toolbar = await rectOfSelector(page, '[data-testid="canvas-nav-toolbar"]');
+      const hudStats = await rectOfSelector(page, '[data-graph-hud="stats"]');
       // preserveAspectRatio "meet" on a 1600x1200 viewBox: the drawn area is centred and may leave strips at the sides.
       const drawnW = Math.min(svgBox.width, (svgBox.height * 4) / 3);
       const drawnX = svgBox.x + (svgBox.width - drawnW) / 2;
       if (drawnW < GW) throw new Error(`graph canvas draws ${drawnW} CSS px wide, need ${GW}`);
       const clip = {
         x: Math.floor(drawnX + (drawnW - GW) / 2),
-        y: Math.ceil(Math.max(svgBox.y, toolbar.y + toolbar.height) + 8),
+        y: Math.ceil(Math.max(svgBox.y, hudStats.y + hudStats.height) + 8),
         width: GW,
         height: GH,
       };
-      if (DEBUG) console.log('  graph', { svgBox, toolbar, drawnW, clip });
-      // Pan (drag the empty canvas) so the first three nodes sit in the middle of the crop.
-      // Choose the zoom so the four-node chain Included -> Funnel is centred with a 28-100px margin on each side.
+      if (DEBUG) console.log('  graph', { svgBox, hudStats, drawnW, clip });
+      // Pan (drag the empty canvas) so the four-node chain Included -> Funnel is centred with a 28-100px margin on each side.
       const zoomBtn = (dir) => page.getByTestId(`graph-zoom-${dir}`);
       const chain = async () => union([await nodeRect('htb-included'), await nodeRect('htb-bike'), await nodeRect('htb-unified'), await nodeRect('htb-funnel')]);
       let last = null;
@@ -745,40 +823,37 @@ async function main() {
           last = 'in';
         } else break;
       }
-      // Frame the pivot chain and the one subnet hub it hangs off: hide the other machines, hubs and the operator rig so no
-      // node or edge is cut by the crop. Only display changes; the layout and the real edges are untouched.
+      // Hide right vertical toolbar rail and corner legend/minimap overlay so the centered crop stays clean.
+      await page.evaluate(() => {
+        for (const sel of ['[data-testid="canvas-nav-toolbar"]', '[data-graph-corner="true"]']) {
+          const el = document.querySelector(sel);
+          if (el) el.style.visibility = 'hidden';
+        }
+      });
+      // Frame the four-node pivot chain cleanly over the SVG grid: hide unrelated machines, hubs, radial spokes and the operator rig
+      // so no cut-off lines or distant hubs leave empty vertical void in the panoramic landing banner.
       await page.evaluate(() => {
         const KEEP = ['htb-included', 'htb-bike', 'htb-unified', 'htb-funnel'];
         const vp = document.getElementById('canvas-viewport');
-        const chainRects = KEEP.map((id) => document.querySelector(`[data-testid="attack-node-${id}"]`).getBoundingClientRect());
-        const chainBottom = Math.max(...chainRects.map((r) => r.bottom));
         const hide = (el) => {
           el.style.display = 'none';
         };
+        // Hide non-kept machine cards (each AttackNodeCard renders an outer <g> holding the card + its sibling text <g>).
+        for (const nodeEl of vp.querySelectorAll('[data-testid^="attack-node-"]')) {
+          const id = (nodeEl.getAttribute('data-testid') || '').slice('attack-node-'.length);
+          if (!KEEP.includes(id)) hide(nodeEl.parentElement || nodeEl);
+        }
         for (const c of [...vp.children]) {
           const tid = c.getAttribute('data-testid') || '';
           if (tid.startsWith('attack-edge-')) continue;
-          if (tid.startsWith('attack-node-')) {
-            if (!KEEP.includes(tid.slice('attack-node-'.length))) hide(c);
-            continue;
-          }
-          if (c.tagName === 'line') {
-            // Spokes from a hub to a machine: keep the ones that end on the chain row.
-            if (c.getBoundingClientRect().top > chainBottom + 5) hide(c);
-            continue;
-          }
-          if (c.tagName === 'g' && c.textContent.includes('Web Surface')) {
-            for (const l of c.querySelectorAll('line')) if (l.getBoundingClientRect().height > 150) hide(l);
-            c.setAttribute('data-keep-hub', '1');
-            continue;
-          }
+          if (c.querySelector('[data-testid^="attack-node-"]')) continue;
           hide(c);
         }
       });
       await settle(page, 600);
       const four = await chain();
       const dx = Math.round(clip.x + (GW - four.width) / 2 - four.x);
-      const dy = Math.round(clip.y + 70 - four.y);
+      const dy = Math.round(clip.y + (GH - four.height) / 2 - four.y);
       const sx = Math.round(svgBox.x + svgBox.width - 40);
       const sy = Math.round(Math.min(svgBox.y + svgBox.height, VIEW_GRAPH.height) - 40);
       if (DEBUG) console.log('  pan', { dx, dy, sx, sy });
@@ -790,12 +865,6 @@ async function main() {
       }
       await page.mouse.up();
       await settle(page, 1000);
-      // Height: 70px above the chain to 50px below the hub label.
-      const hub = await page.locator('[data-keep-hub="1"]').evaluate((el) => {
-        const r = el.getBoundingClientRect();
-        return { bottom: r.bottom };
-      });
-      clip.height = Math.ceil(hub.bottom + 50 - clip.y);
       if (DEBUG) console.log('  graph clip', JSON.stringify(clip), JSON.stringify(await chain()));
       if (clip.x + clip.width > VIEW_GRAPH.width || clip.y + clip.height > VIEW_GRAPH.height) {
         throw new Error(`graph crop outside the viewport ${JSON.stringify(clip)}`);
@@ -821,7 +890,7 @@ async function main() {
       await settle(page, 1500);
       await statusPill('All').click();
       await settle(page, 1500);
-      await page.getByRole('button', { name: /^Vault( |$)/ }).click();
+      await page.getByRole('button', { name: /^(Evidence )?Vault( |$)/ }).click();
       await until(page, page.getByRole('button', { name: 'Reveal secret' }));
       await untilOpaque(page, page.getByRole('button', { name: 'Reveal secret' }));
       await settle(page, 1500);
@@ -846,13 +915,16 @@ async function main() {
       }
       if ((await page.getByRole('button', { name: 'Mask secret' }).count()) > 0) throw new Error('a secret is revealed in the vault');
       if (await page.evaluate((m) => m.some((x) => document.body.innerText.includes(x)), FAKE_SECRETS)) throw new Error('a seeded secret is visible');
-      // ~450 CSS px: it renders 1:1 in the 5-of-12 column. The full table is 960px wide, so for this shot only the Category,
-      // Discovered and Actions columns are hidden and the secret column loses its 320px minimum; every cell shown is the app's own.
+      // ~480 CSS px: renders cleanly in the 5-of-12 column (453px-536px). Hide Category, Discovered and Actions columns
+      // and use fixed table layout so Target, Principal and the masked Secret + Reveal toggle fit completely inside the crop.
+      const VAULT_W = 480;
       await page.addStyleTag({
         content:
-          'table[role="table"]{min-width:0!important;width:450px!important}' +
+          `table[role="table"]{min-width:0!important;width:${VAULT_W}px!important;table-layout:fixed!important}` +
           'table[role="table"] :is(th,td):is(:nth-child(2),:nth-child(5),:nth-child(6)){display:none!important}' +
-          'table[role="table"] th:nth-child(4){min-width:0!important}',
+          'table[role="table"] :is(th,td):nth-child(1){width:154px!important;padding-left:12px!important;padding-right:8px!important}' +
+          'table[role="table"] :is(th,td):nth-child(3){width:104px!important;padding-left:6px!important;padding-right:6px!important}' +
+          'table[role="table"] :is(th,td):nth-child(4){width:222px!important;min-width:0!important;padding-left:8px!important;padding-right:12px!important}',
       });
       await settle(page, 1200);
       const head = await rectOf(page.getByRole('columnheader', { name: 'Target' }), { minW: 100, minH: 20 });
@@ -861,7 +933,7 @@ async function main() {
         return { x: r.x, y: r.y, width: r.width, height: r.height };
       });
       const rowBottoms = await page.locator('table[role="table"] tbody tr').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().bottom));
-      const width = 450;
+      const width = VAULT_W;
       const y = Math.floor(head.y);
       const aim = y + Math.round(width * 0.9);
       const rowEnd = rowBottoms.reduce((a, b) => (Math.abs(b - aim) < Math.abs(a - aim) ? b : a));
@@ -879,7 +951,7 @@ async function main() {
         await page.getByRole('button', { name: 'Expand Sidebar' }).click();
         await settle(page, 1000);
       }
-      await page.getByRole('button', { name: /24h Exam Simulator/ }).click();
+      await page.getByRole('button', { name: /Exam Simulator/ }).click();
       const nameField = page.locator('#candidate-name');
       await until(page, nameField);
       await settle(page, 2500);
@@ -887,21 +959,20 @@ async function main() {
       await nameField.fill('Alex Morgan');
       await page.locator('#candidate-callsign').fill('amorgan');
       await page.locator('#candidate-osid').fill('OS-100000');
-      await page.getByRole('button', { name: /Launch OSCP exam clock/ }).click();
+      await page.getByTestId('exam-start-btn').click();
       await settle(page, 2500);
 
-      // Boxes: AD set (web01 user, srv01 user, dc root) then 3 standalone (user + root each).
+      // Boxes: AD set (web01 user +10, srv01 user +10, dc root +20 — scored per machine) then 3 standalone (user +10, root +10 each).
+      // Three flags in 3 hours -> 30/100 (matching the landing page hero pacing chip "3h in · 30/100").
       const userFlags = page.getByRole('button', { name: /^User Flag/ });
       const rootFlags = page.getByRole('button', { name: /^Root Flag/ });
-      await advance(page, 35); // 00:35 -> first standalone user flag
+      await advance(page, 35); // 00:35 -> first standalone user flag (+10)
       await userFlags.nth(2).click();
-      await advance(page, 50); // 01:25 -> first standalone root flag
+      await advance(page, 50); // 01:25 -> first standalone root flag (+20)
       await rootFlags.nth(1).click();
-      await advance(page, 55); // 02:20 -> second standalone user flag
-      await userFlags.nth(3).click();
-      await advance(page, 25); // 02:45 -> AD foothold (the set only scores once all three boxes fall)
+      await advance(page, 70); // 02:35 -> AD initial access foothold (+30)
       await userFlags.nth(0).click();
-      await advance(page, 15); // 03:00
+      await advance(page, 25); // 03:00
       await scrollTop(page);
       await settle(page, 600);
       {
@@ -929,9 +1000,10 @@ async function main() {
         const score = await rectOf(page.getByText('Total exam score').first(), { minW: 200, minH: 60, cls: 'rounded' });
         const clock = await rectOf(page.getByText('Countdown clock').first(), { minW: 150, minH: 60, cls: 'rounded' });
         const dc = await rectOf(page.getByText('AD Set: Domain Controller').first(), { minW: 200, minH: 100, cls: 'rounded' });
-        const x = Math.floor(score.x - 10);
+        const topRow = union([score, clock]);
+        const x = Math.floor(topRow.x - 10);
         const y = Math.floor(heading.y - 12);
-        const width = Math.ceil(clock.x + clock.width - score.x) + 20;
+        const width = Math.ceil(topRow.width) + 20;
         const clip = { x, y, width, height: Math.ceil(dc.y + dc.height) + 8 - y };
         if (clip.y + clip.height > VIEW_EXAM.height) throw new Error(`exam crop does not fit the viewport ${JSON.stringify(clip)}`);
         await take('exam', clip);
@@ -959,22 +1031,36 @@ async function main() {
       }
       const { png, cssWidth } = results[name];
       const entry = { name, alt: meta.alt, width: 0, height: 0, cssWidth, srcset: [] };
-      const variants = pillow ? encodeWithPillow(name, png) : await encodeWithCanvas(codec, name, png);
+      const variants = (pillow ? encodeWithPillow(name, png) : await encodeWithCanvas(codec, name, png)).sort((a, b) => b.w - a.w);
+      // Pareto filter: native lossless VP8L on flat Chromium UI pixels is often dramatically smaller than Lanczos-resized
+      // downscales (resizing introduces fractional RGB gradients). Drop any narrower variant that doesn't save >= 15% bytes
+      // over the smallest wider kept variant so browsers never download a larger, lower-resolution image.
+      const kept = [];
+      let smallestKept = null;
       for (const v of variants) {
+        if (!smallestKept || v.data.length < smallestKept.data.length * 0.85) {
+          kept.push(v);
+          smallestKept = v;
+        } else {
+          console.log(`  pruned ${v.file}  (${(v.data.length / 1000).toFixed(1)} KB >= 85% of wider ${smallestKept.file} ${(smallestKept.data.length / 1000).toFixed(1)} KB)`);
+        }
+      }
+      for (const v of kept) {
         fs.writeFileSync(path.join(OUT_DIR, v.file), v.data);
-        const note = v.quality < Q_MIN ? '  (below quality floor to fit budget)' : '';
-        console.log(`  ${v.file}  ${v.width}x${v.height}  q=${v.quality}  ${(v.data.length / 1000).toFixed(1)} KB${note}`);
+        const mode = v.lossless ? 'lossless' : `q=${v.quality}`;
+        const note = !v.lossless && v.quality < Q_MIN ? '  (below quality floor to fit budget)' : '';
+        console.log(`  ${v.file}  ${v.width}x${v.height}  ${mode}  ${(v.data.length / 1000).toFixed(1)} KB${note}`);
         const budget = v.budget ?? BUDGET_KB[v.w];
         if (v.data.length > budget * 1000) console.warn(`  !! ${v.file} exceeds ${budget} KB budget`);
         entry.srcset.push({ src: `/images/landing/${v.file}`, w: v.w });
       }
       // Drop widths left over from an earlier capture of this shot.
       for (const f of fs.readdirSync(OUT_DIR)) {
-        if (f.startsWith(`${name}-`) && f.endsWith('.webp') && !variants.some((v) => v.file === f)) fs.rmSync(path.join(OUT_DIR, f));
+        if (f.startsWith(`${name}-`) && f.endsWith('.webp') && !kept.some((v) => v.file === f)) fs.rmSync(path.join(OUT_DIR, f));
       }
       entry.srcset.sort((a, b) => b.w - a.w);
-      // width/height = intrinsic size of the 1600 variant (or the largest one when the crop is smaller).
-      const ref = variants.find((v) => v.w === 1600) || variants.reduce((a, b) => (b.w > a.w ? b : a));
+      // width/height = intrinsic size of the 1600 variant (or the largest kept one when 1600 is absent/pruned).
+      const ref = kept.find((v) => v.w === 1600) || kept.reduce((a, b) => (b.w > a.w ? b : a));
       entry.width = ref.width;
       entry.height = ref.height;
       manifest.push(entry);

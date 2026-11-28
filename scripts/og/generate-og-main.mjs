@@ -13,6 +13,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const pub = (p) => pathToFileURL(path.join(root, 'public', p)).href;
 const out = path.join(root, 'public', 'og.png');
 const MAX_BYTES = 300 * 1024;
+const shots = JSON.parse(fs.readFileSync(path.join(root, 'scripts', 'templates', 'landing-shots.json'), 'utf8'));
+const heroShot = shots.find((s) => s.name === 'hero-app');
+const heroSrc = heroShot.srcset.reduce((a, b) => (b.w > a.w ? b : a)).src.replace(/^\//, '');
 
 const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Inter;font-weight:100 900;src:url(${pub('fonts/inter-latin-var.woff2')}) format("woff2")}
@@ -37,7 +40,7 @@ p{margin-top:22px;font-size:25px;line-height:1.35;color:#a1a1aa}
 <h1>Free offline <em>CTF tracker</em> and OSCP exam simulator</h1>
 <p>Track Hack The Box, TryHackMe, Proving Grounds and VulnHub machines. No signup, data stays in your browser.</p>
 <div class="url">ctftracker.com</div></div>
-<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="${pub('images/landing/hero-app-1575.webp')}" alt=""></div>
+<div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="${pub(heroSrc)}" alt=""></div>
 </body></html>`;
 
 const browser = await chromium.launch();
