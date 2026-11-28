@@ -11,10 +11,12 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Changed
 - Upgraded all landing page and exam simulator screenshots to native 3× Retina lossless WebP (`VP8L`) with Pareto variant pruning, accurate `1920px`/`1440px` responsive sizing, and refreshed `og.png` and PWA manifest screenshots.
 - Isolated Tauri desktop frontend builds into `dist-tauri` and awaited webview flush acknowledgment before window destruction on close.
+- Modularized `ExamSimulatorPage`, `FilterDrawer`, `WriteupStudio`, and `ReconAutomationModal` into cohesive static sibling modules (`<= 800` lines each), centralized safe `localStorage` writes behind `safeLocalStorage` with an ESLint guard, and split pure unit tests into a faster Vitest `node` project.
 
 ### Fixed
 - Hardened `QuickAssignIpModal` Keep/Skip handling, Enter-key form activation, placeholder IP rejection, paused-timer preservation, and session target-IP cleanup across switches, deletes, resets, and profile changes.
-- Hardened modal semantics, focus traps, mobile layout density, delta storage quota resilience, service-worker offline error handling, and static-to-app bridge accessibility.
+- Hardened modal semantics, keyboard focus rings (`outline-none` controls), sub-11px micro-text readability, mobile layout density, delta storage quota resilience, service-worker offline error handling, and static-to-app bridge accessibility.
+- Fixed `gen-release-manifest.cjs` to skip `## [Unreleased]` and prefer the matching `package.json` release section.
 
 ## [2.6.1] - 2026-11-24
 

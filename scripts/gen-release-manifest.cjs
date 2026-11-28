@@ -14,7 +14,7 @@ const ACTIVE_FILE = path.join(ROOT, 'src/data/activeMachines.json');
 const CHANGES_FILE = path.join(ROOT, 'src/data/catalogChanges.json');
 const OUT_FILE = path.join(ROOT, 'public/release-manifest.json');
 
-function parseChangelogHighlights(markdown) {
+function parseChangelogHighlights(markdown, targetVersion = null) {
   const sections = [];
   const lines = markdown.split(/\r?\n/);
   let current = null;
@@ -35,7 +35,12 @@ function parseChangelogHighlights(markdown) {
   }
   if (current) sections.push(current);
 
-  const picked = sections.find((s) => s.bullets.length > 0);
+  const released = sections.filter(
+    (s) => s.version.toLowerCase() !== 'unreleased' && s.bullets.length > 0,
+  );
+  const picked =
+    (targetVersion && released.find((s) => s.version === targetVersion)) ||
+    released[0];
   if (!picked) return { releasedAt: null, highlights: [] };
   return {
     releasedAt: picked.date,
@@ -60,7 +65,7 @@ function dedupeByName(items, limit = 16) {
 function main() {
   const pkg = JSON.parse(fs.readFileSync(PKG_FILE, 'utf8'));
   const changelog = fs.existsSync(CHANGELOG_FILE) ? fs.readFileSync(CHANGELOG_FILE, 'utf8') : '';
-  const { releasedAt, highlights } = parseChangelogHighlights(changelog);
+  const { releasedAt, highlights } = parseChangelogHighlights(changelog, pkg.version);
 
   const activeData = fs.existsSync(ACTIVE_FILE)
     ? JSON.parse(fs.readFileSync(ACTIVE_FILE, 'utf8'))

@@ -9,7 +9,7 @@ import { FIRST_RUN_KEY } from './useFirstRunTour';
 import { useCtfStore } from '../store/useCtfStore';
 import { useExamStore } from '../store/examStore';
 import type { Machine } from '../types';
-import examPageSource from '../pages/ExamSimulatorPage.tsx?raw';
+import examCompletionViewsSource from '../components/exam/ExamCompletionViews.tsx?raw';
 import backupModalSource from '../components/backup/BackupModal.tsx?raw';
 
 const machine = (over: Partial<Machine>): Machine => ({ id: 'abc', name: 'Abc', isActive: false, ...over }) as Machine;
@@ -72,7 +72,7 @@ describe('exam guide availability', () => {
     const reason = status.available === false ? status.reason : '';
     expect(reason).toContain('Start new simulation');
     // The button the reason names is the one on the completion view.
-    expect(examPageSource).toContain('Start new simulation');
+    expect(examCompletionViewsSource).toContain('Start new simulation');
   });
 
   it('the page tip is not offered after an exam is completed, and comes back on the setup view', () => {
