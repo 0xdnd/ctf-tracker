@@ -77,4 +77,25 @@ export default tseslint.config(
       }],
     },
   },
+  {
+    // Direct localStorage.setItem bypasses quota handling and the cross-tab schema write gate.
+    // Only the low-level storage primitives, snapshot restore/rollback, and verified disk-copy helpers may call it directly.
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: [
+      'src/**/*.test.{ts,tsx}',
+      'src/**/*.spec.{ts,tsx}',
+      'src/test/**',
+      'src/utils/safeLocalStorage.ts',
+      'src/utils/schemaWriteGate.ts',
+      'src/store/preMigrationBackup.ts',
+      'src/store/ctfStorage.ts',
+      'src/store/useAuthStore.ts',
+    ],
+    rules: {
+      'no-restricted-syntax': ['error', {
+        selector: "CallExpression[callee.type='MemberExpression'][callee.property.name='setItem'][callee.object.name='localStorage'], CallExpression[callee.type='MemberExpression'][callee.property.name='setItem'][callee.object.type='MemberExpression'][callee.object.property.name='localStorage']",
+        message: 'Use safeLocalStorage.setItem or safeLocalStorage.tryWrite from src/utils/safeLocalStorage instead of raw localStorage.setItem.',
+      }],
+    },
+  },
 );

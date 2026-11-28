@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { NARROW_QUERY, useMediaQuery } from '../../../hooks/useMediaQuery';
 import { playCyberSound } from '../../../utils/helpers';
+import { safeLocalStorage } from '../../../utils/safeLocalStorage';
 
 interface UseNotesPanelsParams {
   viewMode: 'tactical' | 'cpts-manual';
@@ -9,28 +10,17 @@ interface UseNotesPanelsParams {
 
 /** Left and right sidebar open state (persisted), narrow-screen drawers, outline heading requests, and Ctrl+B. */
 export function useNotesPanels({ viewMode, soundEnabled }: UseNotesPanelsParams) {
-  const [isObsidianSidebarOpen, setIsObsidianSidebarOpen] = useState<boolean>(() => {
-    try {
-      const saved = localStorage.getItem('zerobox_obsidian_sidebar_open');
-      return saved !== 'false';
-    } catch {
-      return true;
-    }
-  });
+  const [isObsidianSidebarOpen, setIsObsidianSidebarOpen] = useState<boolean>(
+    () => safeLocalStorage.getItem('zerobox_obsidian_sidebar_open') !== 'false'
+  );
 
   // Right sidebar (backlinks and outline): open state persists like the left one.
-  const [isRightPanelOpen, setIsRightPanelOpen] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem('zerobox_notes_right_panel_open') !== 'false';
-    } catch {
-      return true;
-    }
-  });
+  const [isRightPanelOpen, setIsRightPanelOpen] = useState<boolean>(
+    () => safeLocalStorage.getItem('zerobox_notes_right_panel_open') !== 'false'
+  );
   const setRightPanelOpenPersisted = useCallback((open: boolean) => {
     setIsRightPanelOpen(open);
-    try {
-      localStorage.setItem('zerobox_notes_right_panel_open', String(open));
-    } catch { /* best effort */ }
+    safeLocalStorage.tryWrite('zerobox_notes_right_panel_open', String(open));
   }, []);
   // Under 768 px both sidebars are drawers: transient state, never persisted.
   const isNarrow = useMediaQuery(NARROW_QUERY);
@@ -54,9 +44,7 @@ export function useNotesPanels({ viewMode, soundEnabled }: UseNotesPanelsParams)
     }
     setIsRightPanelOpen((prev) => {
       const next = !prev;
-      try {
-        localStorage.setItem('zerobox_notes_right_panel_open', String(next));
-      } catch { /* best effort */ }
+      safeLocalStorage.tryWrite('zerobox_notes_right_panel_open', String(next));
       return next;
     });
   }, [isNarrow]);
@@ -72,9 +60,7 @@ export function useNotesPanels({ viewMode, soundEnabled }: UseNotesPanelsParams)
     }
     setIsObsidianSidebarOpen((prev) => {
       const next = !prev;
-      try {
-        localStorage.setItem('zerobox_obsidian_sidebar_open', String(next));
-      } catch { /* best effort */ }
+      safeLocalStorage.tryWrite('zerobox_obsidian_sidebar_open', String(next));
       return next;
     });
     if (soundEnabled) playCyberSound('click');

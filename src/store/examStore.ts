@@ -10,6 +10,7 @@
 
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
+import { safeLocalStorage } from '../utils/safeLocalStorage';
 import {
   EXAM_TRACK_CONFIGS,
   generateExamTargetsForTrack,
@@ -57,13 +58,13 @@ if (typeof window !== 'undefined' && 'BroadcastChannel' in window) {
 function playDedupedAlarm() {
   if (typeof window === 'undefined') return;
   const now = Date.now();
-  const lastPlayed = parseInt(localStorage.getItem('zerobox_last_alarm_played_at') || '0', 10);
+  const lastPlayed = parseInt(safeLocalStorage.getItem('zerobox_last_alarm_played_at') || '0', 10);
   if (now - lastPlayed < 4000) return;
+  safeLocalStorage.tryWrite('zerobox_last_alarm_played_at', String(now));
   try {
-    localStorage.setItem('zerobox_last_alarm_played_at', String(now));
     examAlertChannel?.postMessage({ type: 'ALARM_PLAYED', timestamp: now });
   } catch {
-    /* storage or channel unavailable; alarm still plays locally */
+    /* channel unavailable; alarm still plays locally */
   }
   playCyberAlert('alarm');
 }

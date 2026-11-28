@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import { isSchemaWriteGated } from '../utils/schemaWriteGate';
+import { safeLocalStorage } from '../utils/safeLocalStorage';
 
 export const MAX_WEEKLY_ROOT_TARGET = 99;
 export const GOALS_STORAGE_KEY = 'zerobox-goals-v1';
@@ -12,14 +12,14 @@ interface GoalsState {
 }
 
 // Same bytes as the default localStorage persistence, but silent while the schema write gate is engaged
-// (goals are part of the pre-update snapshot, so a restore elsewhere must not be overwritten).
+// and quota-resilient via safeLocalStorage (goals are part of the pre-update snapshot).
 const gatedLocalStorage = createJSONStorage(() => ({
-  getItem: (name: string) => localStorage.getItem(name),
+  getItem: (name: string) => safeLocalStorage.getItem(name),
   setItem: (name: string, value: string) => {
-    if (!isSchemaWriteGated()) localStorage.setItem(name, value);
+    safeLocalStorage.setItem(name, value);
   },
   removeItem: (name: string) => {
-    if (!isSchemaWriteGated()) localStorage.removeItem(name);
+    safeLocalStorage.removeItem(name);
   },
 }));
 

@@ -40,6 +40,7 @@ const NODE_DOM_TESTS = [
   'src/utils/machinesCsvImport.test.ts',
   'src/utils/notificationEngine.test.ts',
   'src/utils/openInNewTab.test.ts',
+  'src/utils/safeLocalStorage.test.ts',
   'src/utils/scanParserUtils.test.ts',
   'src/utils/writeupHtmlExporter.test.ts',
 ];

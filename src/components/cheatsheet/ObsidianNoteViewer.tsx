@@ -14,6 +14,7 @@ import { displayCategory, shouldShowSubCategory } from '../../utils/noteMeta';
 import { useNotesWorkspaceStore, ObsidianViewMode } from '../../store/useNotesWorkspaceStore';
 import { useToastStore } from '../../store/useToastStore';
 import { buildNoteMenuEntries } from '../../utils/noteMenuEntries';
+import { safeLocalStorage } from '../../utils/safeLocalStorage';
 
 type ObsidianNoteLanguage = 'en' | 'he';
 /** 'page' is the full-screen workspace; 'popout' is a detached window. */
@@ -94,40 +95,28 @@ export const ObsidianNoteViewer: React.FC<ObsidianNoteViewerProps> = ({
   const setStoreFontSize = useNotesWorkspaceStore((state) => state.setFontSize);
 
   const [fontSize, setFontSize] = useState<'sm' | 'base' | 'lg' | 'xl'>(() => {
-    try {
-      const saved = localStorage.getItem('zerobox_note_font_size');
-      if (saved === 'sm' || saved === 'base' || saved === 'lg' || saved === 'xl') return saved;
-    } catch {
-      /* storage unavailable */
-    }
+    const saved = safeLocalStorage.getItem('zerobox_note_font_size');
+    if (saved === 'sm' || saved === 'base' || saved === 'lg' || saved === 'xl') return saved;
     return storeFontSize || 'base';
   });
 
   const handleIncreaseFontSize = useCallback(() => {
     const next = fontSize === 'sm' ? 'base' : fontSize === 'base' ? 'lg' : 'xl';
-    try {
-      localStorage.setItem('zerobox_note_font_size', next);
-    } catch {
-      /* storage unavailable */
-    }
+    safeLocalStorage.tryWrite('zerobox_note_font_size', next);
     setFontSize(next);
     setStoreFontSize(next);
   }, [fontSize, setStoreFontSize]);
 
   const handleDecreaseFontSize = useCallback(() => {
     const next = fontSize === 'xl' ? 'lg' : fontSize === 'lg' ? 'base' : 'sm';
-    try {
-      localStorage.setItem('zerobox_note_font_size', next);
-    } catch {
-      /* storage unavailable */
-    }
+    safeLocalStorage.tryWrite('zerobox_note_font_size', next);
     setFontSize(next);
     setStoreFontSize(next);
   }, [fontSize, setStoreFontSize]);
 
   const [pinnedTabIds, setPinnedTabIds] = useState<string[]>(() => {
     try {
-      const saved = localStorage.getItem('zerobox_pinned_tabs_v1');
+      const saved = safeLocalStorage.getItem('zerobox_pinned_tabs_v1');
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -138,11 +127,7 @@ export const ObsidianNoteViewer: React.FC<ObsidianNoteViewerProps> = ({
     (tabId: string) => {
       setPinnedTabIds((prev) => {
         const next = prev.includes(tabId) ? prev.filter((id) => id !== tabId) : [...prev, tabId];
-        try {
-          localStorage.setItem('zerobox_pinned_tabs_v1', JSON.stringify(next));
-        } catch {
-          /* storage unavailable */
-        }
+        safeLocalStorage.tryWrite('zerobox_pinned_tabs_v1', JSON.stringify(next));
         return next;
       });
       if (soundEnabled) playCyberSound('click');

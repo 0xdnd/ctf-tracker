@@ -1,6 +1,7 @@
 import { useLayoutEffect } from 'react';
 import { useOnboardingStore } from './useOnboardingStore';
 import { isFullscreenNotesPath } from '../utils/fullscreenRoutes';
+import { safeLocalStorage } from '../utils/safeLocalStorage';
 
 export const FIRST_RUN_KEY = 'zerobox_onboarding_completed';
 
@@ -16,12 +17,8 @@ export function isFirstRunTourExcludedPath(pathname: string): boolean {
 export function useFirstRunTour(enabled = true): void {
   useLayoutEffect(() => {
     if (!enabled) return;
-    try {
-      if (localStorage.getItem(FIRST_RUN_KEY)) return;
-      localStorage.setItem(FIRST_RUN_KEY, 'true');
-    } catch {
-      return;
-    }
+    if (safeLocalStorage.getItem(FIRST_RUN_KEY)) return;
+    if (!safeLocalStorage.tryWrite(FIRST_RUN_KEY, 'true')) return;
     const s = useOnboardingStore.getState();
     if (!s.tourDone) s.startTour('first-run');
   }, [enabled]);

@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { safeLocalStorage } from './safeLocalStorage';
 
 /** Raw localStorage key. Deliberately outside every backup key list: a restore must not change it. */
 export const BACKUP_REMINDER_KEY = 'zerobox_backup_v1';
@@ -22,7 +23,7 @@ const validIso = (v: unknown): string | undefined =>
 /** Reads the saved state. Missing, corrupt or blocked storage yields an empty state. */
 export function loadBackupReminder(): BackupReminderState {
   try {
-    const raw = window.localStorage.getItem(BACKUP_REMINDER_KEY);
+    const raw = safeLocalStorage.getItem(BACKUP_REMINDER_KEY);
     if (!raw) return {};
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
@@ -42,11 +43,7 @@ export function loadBackupReminder(): BackupReminderState {
 
 /** Writes the saved state. Failures are ignored; the reminder just restarts next visit. */
 export function saveBackupReminder(state: BackupReminderState): void {
-  try {
-    window.localStorage.setItem(BACKUP_REMINDER_KEY, JSON.stringify(state));
-  } catch {
-    /* storage blocked or full */
-  }
+  safeLocalStorage.tryWrite(BACKUP_REMINDER_KEY, JSON.stringify(state));
 }
 
 interface DataShape {

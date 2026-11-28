@@ -10,6 +10,7 @@ import {
 } from '../utils/examComplianceUtils';
 import { generateExamSeed, normalizeExamSeed } from '../utils/examTargetSelection';
 import { isSchemaWriteGated } from '../utils/schemaWriteGate';
+import { safeLocalStorage } from '../utils/safeLocalStorage';
 import {
   DEFAULT_BREAK_STATE,
   NO_ACTIVE_BOX,
@@ -120,33 +121,21 @@ let lastStoredPayload = '';
 
 export const selectiveExamStorage = {
   getItem: (name: string): string | null => {
-    if (typeof window === 'undefined') return null;
-    try {
-      const val = localStorage.getItem(name);
-      lastStoredPayload = val || '';
-      return val;
-    } catch {
-      return null;
-    }
+    const val = safeLocalStorage.getItem(name);
+    lastStoredPayload = val || '';
+    return val;
   },
   setItem: (name: string, value: string): void => {
     if (typeof window === 'undefined' || isSchemaWriteGated()) return;
     if (value === lastStoredPayload) return;
-    try {
-      localStorage.setItem(name, value);
+    if (safeLocalStorage.setItem(name, value)) {
       lastStoredPayload = value;
-    } catch (err) {
-      console.warn('[ExamStore] Failed to write to localStorage:', err);
     }
   },
   removeItem: (name: string): void => {
     if (typeof window === 'undefined' || isSchemaWriteGated()) return;
-    try {
-      localStorage.removeItem(name);
-      lastStoredPayload = '';
-    } catch {
-      /* storage unavailable (private mode); nothing to remove */
-    }
+    safeLocalStorage.removeItem(name);
+    lastStoredPayload = '';
   },
 };
 

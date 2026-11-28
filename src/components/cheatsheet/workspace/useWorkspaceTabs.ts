@@ -13,6 +13,7 @@ import { useToastStore } from '../../../store/useToastStore';
 import { hasUnsavedNoteEdits } from '../../../utils/unsavedNoteEdits';
 import { SplitOrientation } from '../../../types/workspace';
 import type { useNoteIndex } from '../../../hooks/useNoteIndex';
+import { safeLocalStorage } from '../../../utils/safeLocalStorage';
 
 /** Primary-pane tab state (restored from the ?note= param or localStorage) and the pop-out flag. */
 export function useWorkspaceTabState({ location, isManualRoute }: { location: Location; isManualRoute: boolean }) {
@@ -150,14 +151,12 @@ export function useWorkspaceTabs({
 
   // Persist open tabs and active tab to localStorage for seamless session resume
   useEffect(() => {
-    try {
-      localStorage.setItem('zerobox_obsidian_open_tabs', JSON.stringify(openObsidianNotes.map((n) => n.id)));
-      if (activeObsidianNoteId) {
-        localStorage.setItem('zerobox_obsidian_active_tab', activeObsidianNoteId);
-      } else {
-        localStorage.removeItem('zerobox_obsidian_active_tab');
-      }
-    } catch { /* best effort */ }
+    safeLocalStorage.tryWrite('zerobox_obsidian_open_tabs', JSON.stringify(openObsidianNotes.map((n) => n.id)));
+    if (activeObsidianNoteId) {
+      safeLocalStorage.tryWrite('zerobox_obsidian_active_tab', activeObsidianNoteId);
+    } else {
+      safeLocalStorage.removeItem('zerobox_obsidian_active_tab');
+    }
   }, [openObsidianNotes, activeObsidianNoteId]);
 
   // Synchronize active cheatsheet note to the persistent sidecar Notes workspace (staying closed unless already open)
@@ -201,26 +200,18 @@ export function useWorkspaceSplitPanes({
   handleOpenObsidianNote,
 }: UseWorkspaceSplitPanesParams) {
   // Multi-Pane Split Workspace State
-  const [isSplitView, setIsSplitView] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem('zerobox_workspace_is_split_v1') === 'true';
-    } catch {
-      return false;
-    }
-  });
+  const [isSplitView, setIsSplitView] = useState<boolean>(
+    () => safeLocalStorage.getItem('zerobox_workspace_is_split_v1') === 'true'
+  );
 
   const [splitOrientation, setSplitOrientation] = useState<SplitOrientation>(() => {
-    try {
-      const saved = localStorage.getItem('zerobox_workspace_split_orient_v1');
-      return saved === 'vertical' ? 'vertical' : 'horizontal';
-    } catch {
-      return 'horizontal';
-    }
+    const saved = safeLocalStorage.getItem('zerobox_workspace_split_orient_v1');
+    return saved === 'vertical' ? 'vertical' : 'horizontal';
   });
 
   const [secondaryOpenNotes, setSecondaryOpenNotes] = useState<CptsNoteEntry[]>(() => {
     try {
-      const saved = localStorage.getItem('zerobox_workspace_secondary_tabs_v1');
+      const saved = safeLocalStorage.getItem('zerobox_workspace_secondary_tabs_v1');
       if (saved) {
         const ids: string[] = JSON.parse(saved);
         const resolved = ids.map((id) => getNoteById(id)).filter(Boolean) as CptsNoteEntry[];
@@ -230,27 +221,21 @@ export function useWorkspaceSplitPanes({
     return [];
   });
 
-  const [secondaryActiveNoteId, setSecondaryActiveNoteId] = useState<string | null>(() => {
-    try {
-      return localStorage.getItem('zerobox_workspace_secondary_active_v1') || null;
-    } catch {
-      return null;
-    }
-  });
+  const [secondaryActiveNoteId, setSecondaryActiveNoteId] = useState<string | null>(
+    () => safeLocalStorage.getItem('zerobox_workspace_secondary_active_v1') || null
+  );
 
   const [activePaneId, setActivePaneId] = useState<'pane-primary' | 'pane-secondary'>('pane-primary');
 
   useEffect(() => {
-    try {
-      localStorage.setItem('zerobox_workspace_is_split_v1', isSplitView ? 'true' : 'false');
-      localStorage.setItem('zerobox_workspace_split_orient_v1', splitOrientation);
-      localStorage.setItem('zerobox_workspace_secondary_tabs_v1', JSON.stringify(secondaryOpenNotes.map((n) => n.id)));
-      if (secondaryActiveNoteId) {
-        localStorage.setItem('zerobox_workspace_secondary_active_v1', secondaryActiveNoteId);
-      } else {
-        localStorage.removeItem('zerobox_workspace_secondary_active_v1');
-      }
-    } catch { /* best effort */ }
+    safeLocalStorage.tryWrite('zerobox_workspace_is_split_v1', isSplitView ? 'true' : 'false');
+    safeLocalStorage.tryWrite('zerobox_workspace_split_orient_v1', splitOrientation);
+    safeLocalStorage.tryWrite('zerobox_workspace_secondary_tabs_v1', JSON.stringify(secondaryOpenNotes.map((n) => n.id)));
+    if (secondaryActiveNoteId) {
+      safeLocalStorage.tryWrite('zerobox_workspace_secondary_active_v1', secondaryActiveNoteId);
+    } else {
+      safeLocalStorage.removeItem('zerobox_workspace_secondary_active_v1');
+    }
   }, [isSplitView, splitOrientation, secondaryOpenNotes, secondaryActiveNoteId]);
 
   const secondaryActiveNote = useMemo(() => {

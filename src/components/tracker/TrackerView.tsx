@@ -12,6 +12,7 @@ import { createMachineFilter, getActiveTrackIds } from '../../utils/machineFilte
 import { createTrackProgressLookup } from '../../utils/trackProgress';
 import { getOrderedActiveTrack, resolveSortMode, sortMachines } from '../../utils/trackerSort';
 import { parseTrackParam } from '../../utils/trackUrl';
+import { safeLocalStorage } from '../../utils/safeLocalStorage';
 const loadTableView = () => import('./TableView');
 const loadGridView = () => import('./GridView');
 const loadGraphView = () => import('./GraphView');
@@ -185,12 +186,12 @@ export const TrackerView: React.FC = () => {
     () =>
       typeof window !== 'undefined' &&
       window.innerWidth < 768 &&
-      !localStorage.getItem('ctf_tracker_view_mode_set')
+      !safeLocalStorage.getItem('ctf_tracker_view_mode_set')
   );
   React.useEffect(() => {
     if (!mobileGridDefault) return;
     setViewMode('grid');
-    localStorage.setItem('ctf_tracker_view_mode_set', 'true');
+    safeLocalStorage.tryWrite('ctf_tracker_view_mode_set', 'true');
     setMobileGridDefault(false);
   }, [mobileGridDefault, setViewMode]);
   const viewMode = mobileGridDefault ? 'grid' : storeViewMode;

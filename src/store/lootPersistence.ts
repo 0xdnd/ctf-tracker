@@ -28,7 +28,8 @@ import type {
   NewLootItemInput,
 } from '../types/loot';
 import { identifyHash } from '../utils/hashIdentifier';
-import { engageSchemaWriteGate, isSchemaWriteGated } from '../utils/schemaWriteGate';
+import { engageSchemaWriteGate } from '../utils/schemaWriteGate';
+import { safeLocalStorage } from '../utils/safeLocalStorage';
 
 const LOOT_SCHEMA_VERSION = 1;
 const LOOT_STORAGE_KEY_PREFIX = 'zerobox_loot_v2_';
@@ -37,6 +38,7 @@ export const LEGACY_LOOT_KEY = 'zerobox_vault_custom_loot_v1';
 /** Global marker: the legacy unscoped key has been claimed by exactly one profile. */
 export const LEGACY_LOOT_CLAIMED_KEY = 'zerobox_loot_legacy_claimed';
 export const REDACTED = '[REDACTED]';
+const LOOT_QUOTA_MESSAGE = 'Storage is full — credentials and loot are kept in memory only; export a backup.';
 
 export const getLootStorageKey = (profileId?: string): string =>
   `${LOOT_STORAGE_KEY_PREFIX}${profileId || 'guest'}`;
@@ -47,50 +49,15 @@ export const getLegacyProfileLootKey = (profileId?: string): string =>
 const emptyLootState = (): LootState => ({ credentials: [], credAttempts: [], lootItems: [] });
 
 // ---------------------------------------------------------------------------
-// Storage access (localStorage with an in-memory fallback, mirrors safeLocalStorage)
+// Storage access (delegates to shared safeLocalStorage with loot quota wording)
 // ---------------------------------------------------------------------------
 
-const memoryFallback = new Map<string, string>();
-
 const lootStorage = {
-  get(name: string): string | null {
-    if (typeof window === 'undefined') return null;
-    // A value held in memory is newer than the disk copy (its write failed under quota), so it wins.
-    const held = memoryFallback.get(name);
-    if (held !== undefined) return held;
-    try {
-      return localStorage.getItem(name);
-    } catch {
-      return null;
-    }
+  get: (name: string): string | null => safeLocalStorage.getItem(name),
+  set: (name: string, value: string): void => {
+    safeLocalStorage.setItem(name, value, { quotaMessage: LOOT_QUOTA_MESSAGE });
   },
-  set(name: string, value: string): void {
-    if (typeof window === 'undefined' || isSchemaWriteGated()) return;
-    try {
-      localStorage.setItem(name, value);
-      memoryFallback.delete(name);
-    } catch (err: unknown) {
-      const e = err as { name?: string; code?: number; number?: number; message?: string } | null | undefined;
-      memoryFallback.set(name, value);
-      const isQuota = e?.name === 'QuotaExceededError' || e?.code === 22 || e?.number === -2147024882;
-      try {
-        window.dispatchEvent(
-          new CustomEvent('zerobox:storage', {
-            detail: isQuota
-              ? { kind: 'quota', message: 'Storage is full — credentials and loot are kept in memory only; export a backup.', sticky: true }
-              : { kind: 'error', message: String(e?.message || e) },
-          })
-        );
-      } catch { /* event dispatch is best-effort; the in-memory fallback already holds the value */ }
-    }
-  },
-  remove(name: string): void {
-    if (typeof window === 'undefined' || isSchemaWriteGated()) return;
-    memoryFallback.delete(name);
-    try {
-      localStorage.removeItem(name);
-    } catch { /* storage unavailable; the in-memory entry was already removed */ }
-  },
+  remove: (name: string): void => safeLocalStorage.removeItem(name),
 };
 
 // ---------------------------------------------------------------------------

@@ -7,7 +7,7 @@
  * the per-peer "lastSyncedAt" baseline used by syncMerge. `bases[d]` holds the fingerprint of each machine in
  * that file: the common ancestor for the next merge with d. Writes honour the schema write gate.
  */
-import { isSchemaWriteGated } from './schemaWriteGate';
+import { safeLocalStorage } from './safeLocalStorage';
 
 const DEVICE_ID_KEY = 'zerobox_device_id';
 const SYNC_STATE_PREFIX = 'zerobox_sync_state_v1_';
@@ -20,23 +20,9 @@ export interface SyncState {
 
 const validIso = (v: unknown): v is string => typeof v === 'string' && Number.isFinite(Date.parse(v));
 
-const read = (key: string): string | null => {
-  try {
-    return typeof window === 'undefined' ? null : localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-};
+const read = (key: string): string | null => safeLocalStorage.getItem(key);
 
-const write = (key: string, value: string): boolean => {
-  if (typeof window === 'undefined' || isSchemaWriteGated()) return false;
-  try {
-    localStorage.setItem(key, value);
-    return true;
-  } catch {
-    return false;
-  }
-};
+const write = (key: string, value: string): boolean => safeLocalStorage.tryWrite(key, value);
 
 let memoryDeviceId: string | null = null;
 

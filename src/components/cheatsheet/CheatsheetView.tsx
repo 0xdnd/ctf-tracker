@@ -23,6 +23,7 @@ import { NotesRightPanel } from '../notes/NotesRightPanel';
 import { NotesStatusBar } from '../notes/NotesStatusBar';
 import { countWords } from '../../utils/noteMeta';
 import { isFullscreenNotesPath } from '../../utils/fullscreenRoutes';
+import { safeLocalStorage } from '../../utils/safeLocalStorage';
 import { getLastAppRoute } from '../../utils/lastAppRoute';
 import { useNoteIndex } from '../../hooks/useNoteIndex';
 import { NewCptsNoteModal } from './NewCptsNoteModal';
@@ -149,11 +150,7 @@ const CheatsheetViewContent: React.FC<CheatsheetViewProps> = ({ defaultMode }) =
   const setObsidianSidebarOpenPersisted = useCallback(
     (open: boolean) => {
       setIsObsidianSidebarOpen(open);
-      try {
-        localStorage.setItem('zerobox_obsidian_sidebar_open', String(open));
-      } catch {
-        /* best effort */
-      }
+      safeLocalStorage.tryWrite('zerobox_obsidian_sidebar_open', String(open));
     },
     [setIsObsidianSidebarOpen],
   );

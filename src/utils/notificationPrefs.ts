@@ -3,6 +3,8 @@
  * Uses its own localStorage key so no persisted store schema changes. The permission prompt is only
  * ever triggered by enableDesktopNotifications(), which the Settings toggle calls.
  */
+import { safeLocalStorage } from './safeLocalStorage';
+
 const KEY = 'zerobox_notifications_v1';
 export const NOTIF_PREF_EVENT = 'zerobox:notification-pref';
 
@@ -22,7 +24,7 @@ export function notificationsSupported(): boolean {
 
 export function readNotificationState(): NotificationState {
   try {
-    const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(KEY) : null;
+    const raw = safeLocalStorage.getItem(KEY);
     if (!raw) return { ...EMPTY };
     const p = JSON.parse(raw) as Partial<NotificationState>;
     return {
@@ -40,11 +42,7 @@ export function readNotificationState(): NotificationState {
 
 export function writeNotificationState(patch: Partial<NotificationState>): NotificationState {
   const next = { ...readNotificationState(), ...patch };
-  try {
-    localStorage.setItem(KEY, JSON.stringify(next));
-  } catch {
-    /* storage full or blocked: the alert may repeat, never throws */
-  }
+  safeLocalStorage.tryWrite(KEY, JSON.stringify(next));
   if (typeof window !== 'undefined') window.dispatchEvent(new Event(NOTIF_PREF_EVENT));
   return next;
 }

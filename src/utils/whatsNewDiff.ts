@@ -1,4 +1,5 @@
 import type { Difficulty, Machine, OperatingSystem, Platform } from '../types';
+import { safeLocalStorage } from './safeLocalStorage';
 
 const SEEN_RELEASE_KEY = 'zerobox_seen_release_v1';
 
@@ -226,7 +227,7 @@ export function mergeReleaseManifest(
 
 export function readSeenRelease(): SeenReleaseSnapshot | null {
   try {
-    const raw = localStorage.getItem(SEEN_RELEASE_KEY);
+    const raw = safeLocalStorage.getItem(SEEN_RELEASE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<SeenReleaseSnapshot>;
     if (
@@ -250,11 +251,7 @@ export function readSeenRelease(): SeenReleaseSnapshot | null {
 }
 
 export function writeSeenRelease(snapshot: SeenReleaseSnapshot): void {
-  try {
-    localStorage.setItem(SEEN_RELEASE_KEY, JSON.stringify(snapshot));
-  } catch {
-    // Storage quota or private browsing mode: silently skip persistence.
-  }
+  safeLocalStorage.tryWrite(SEEN_RELEASE_KEY, JSON.stringify(snapshot));
 }
 
 export async function fetchReleaseManifest(bypassCache = false): Promise<ReleaseManifest | null> {

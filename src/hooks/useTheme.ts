@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, createContext, useContext, useRef } from 'react';
+import { safeLocalStorage } from '../utils/safeLocalStorage';
 
 type ThemeMode = 'light' | 'dark' | 'system';
 
@@ -29,12 +30,8 @@ const STORAGE_KEY = 'zerobox-theme-mode';
 const STATIC_SITE_THEME_KEY = 'zb-site-theme';
 
 function persistThemeMode(mode: ThemeMode, effective: 'light' | 'dark') {
-  try {
-    localStorage.setItem(STORAGE_KEY, mode);
-    localStorage.setItem(STATIC_SITE_THEME_KEY, effective);
-  } catch {
-    /* storage unavailable (private mode or quota); theme stays in memory */
-  }
+  safeLocalStorage.tryWrite(STORAGE_KEY, mode);
+  safeLocalStorage.tryWrite(STATIC_SITE_THEME_KEY, effective);
 }
 
 function getSystemTheme(): 'light' | 'dark' {
@@ -137,21 +134,17 @@ export function applyThemeToDOM(effective: 'light' | 'dark', animate = true) {
 function useThemeEngine(active = true): ThemeContextValue {
   const [theme, setThemeState] = useState<ThemeMode>(() => {
     if (typeof window === 'undefined') return 'dark';
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY) as ThemeMode | null;
-      if (saved === 'light' || saved === 'dark' || saved === 'system') {
-        if (saved === 'light' || saved === 'dark') {
-          localStorage.setItem(STATIC_SITE_THEME_KEY, saved);
-        }
-        return saved;
+    const saved = safeLocalStorage.getItem(STORAGE_KEY) as ThemeMode | null;
+    if (saved === 'light' || saved === 'dark' || saved === 'system') {
+      if (saved === 'light' || saved === 'dark') {
+        safeLocalStorage.tryWrite(STATIC_SITE_THEME_KEY, saved);
       }
-      const legacy = localStorage.getItem(STATIC_SITE_THEME_KEY);
-      if (legacy === 'light' || legacy === 'dark') {
-        localStorage.setItem(STORAGE_KEY, legacy);
-        return legacy;
-      }
-    } catch {
-      // Ignore localStorage errors
+      return saved;
+    }
+    const legacy = safeLocalStorage.getItem(STATIC_SITE_THEME_KEY);
+    if (legacy === 'light' || legacy === 'dark') {
+      safeLocalStorage.tryWrite(STORAGE_KEY, legacy);
+      return legacy;
     }
     return 'system';
   });

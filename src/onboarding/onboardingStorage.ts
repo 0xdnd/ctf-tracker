@@ -1,3 +1,5 @@
+import { safeLocalStorage } from '../utils/safeLocalStorage';
+
 export const ONBOARDING_STORAGE_KEY = 'zerobox_onboarding_v1';
 
 export interface OnboardingPersisted {
@@ -20,7 +22,7 @@ const onlyStrings = (value: unknown[]): string[] => value.filter((h): h is strin
 export function loadOnboarding(): OnboardingPersisted {
   const fallback = defaultOnboarding();
   try {
-    const raw = window.localStorage.getItem(ONBOARDING_STORAGE_KEY);
+    const raw = safeLocalStorage.getItem(ONBOARDING_STORAGE_KEY);
     if (!raw) return fallback;
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return fallback;
@@ -38,17 +40,13 @@ export function loadOnboarding(): OnboardingPersisted {
 
 /** Writes the saved state. Failures are ignored; the guide just starts over next visit. */
 export function saveOnboarding(state: OnboardingPersisted): void {
-  try {
-    window.localStorage.setItem(
-      ONBOARDING_STORAGE_KEY,
-      JSON.stringify({
-        tourDone: state.tourDone,
-        dismissedHints: state.dismissedHints,
-        tipsOff: state.tipsOff,
-        ...(state.completedGuides?.length ? { completedGuides: state.completedGuides } : {}),
-      }),
-    );
-  } catch {
-    /* storage blocked or full */
-  }
+  safeLocalStorage.tryWrite(
+    ONBOARDING_STORAGE_KEY,
+    JSON.stringify({
+      tourDone: state.tourDone,
+      dismissedHints: state.dismissedHints,
+      tipsOff: state.tipsOff,
+      ...(state.completedGuides?.length ? { completedGuides: state.completedGuides } : {}),
+    }),
+  );
 }

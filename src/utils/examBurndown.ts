@@ -17,6 +17,7 @@
  */
 
 import { calculateExamScore, ExamBox, ExamTrack } from './examComplianceUtils';
+import { safeLocalStorage } from './safeLocalStorage';
 
 interface BurndownPoint {
   /** Epoch milliseconds */
@@ -212,19 +213,11 @@ const EXPIRY_KEY_PREFIX = 'exam-burndown-expiry:';
  * chart window survives a reload while paused. Storage failures are non-fatal.
  */
 export function persistChartExpiry(startedAt: number, examExpiresAt: number): void {
-  try {
-    localStorage.setItem(EXPIRY_KEY_PREFIX + startedAt, String(examExpiresAt));
-  } catch {
-    /* storage unavailable */
-  }
+  safeLocalStorage.tryWrite(EXPIRY_KEY_PREFIX + startedAt, String(examExpiresAt));
 }
 
 export function readPersistedChartExpiry(startedAt: number): number | null {
-  try {
-    const raw = localStorage.getItem(EXPIRY_KEY_PREFIX + startedAt);
-    const n = raw === null ? NaN : Number(raw);
-    return Number.isFinite(n) ? n : null;
-  } catch {
-    return null;
-  }
+  const raw = safeLocalStorage.getItem(EXPIRY_KEY_PREFIX + startedAt);
+  const n = raw === null ? NaN : Number(raw);
+  return Number.isFinite(n) ? n : null;
 }

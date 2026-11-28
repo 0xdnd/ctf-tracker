@@ -9,6 +9,7 @@ import {
 import type { NotesRibbonPanel } from '../../notes/NotesRibbon';
 import type { ObsidianNavView } from './types';
 import type { useNoteIndex } from '../../../hooks/useNoteIndex';
+import { safeLocalStorage } from '../../../utils/safeLocalStorage';
 
 interface UseActiveNotesPoolParams {
   deletedNoteIds: string[];
@@ -101,9 +102,7 @@ export function useNotesTree({
 
   // Persist expanded tree folders
   useEffect(() => {
-    try {
-      localStorage.setItem('zerobox_obsidian_expanded_folders', JSON.stringify(expandedTreeFolders));
-    } catch { /* best effort */ }
+    safeLocalStorage.tryWrite('zerobox_obsidian_expanded_folders', JSON.stringify(expandedTreeFolders));
   }, [expandedTreeFolders]);
 
   // List of all existing folder paths for new note modal

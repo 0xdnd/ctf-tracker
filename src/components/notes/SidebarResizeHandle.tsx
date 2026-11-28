@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { safeLocalStorage } from '../../utils/safeLocalStorage';
 
 const SIDEBAR_MIN_PX = 180;
 const SIDEBAR_ABS_MAX_PX = 600;
@@ -13,23 +14,15 @@ export const clampSidebarWidth = (w: number, shellWidth: number): number =>
   Math.min(sidebarMaxPx(shellWidth), Math.max(SIDEBAR_MIN_PX, Math.round(w)));
 
 export const readStoredSidebarWidth = (key: string): number | null => {
-  try {
-    const raw = window.localStorage.getItem(key);
-    if (raw === null) return null;
-    const n = Number(raw);
-    return Number.isFinite(n) ? n : null;
-  } catch {
-    return null;
-  }
+  const raw = safeLocalStorage.getItem(key);
+  if (raw === null) return null;
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : null;
 };
 
 export const writeStoredSidebarWidth = (key: string, value: number | null): void => {
-  try {
-    if (value === null) window.localStorage.removeItem(key);
-    else window.localStorage.setItem(key, String(value));
-  } catch {
-    // storage unavailable: the width still applies for this session
-  }
+  if (value === null) safeLocalStorage.removeItem(key);
+  else safeLocalStorage.tryWrite(key, String(value));
 };
 
 interface Props {

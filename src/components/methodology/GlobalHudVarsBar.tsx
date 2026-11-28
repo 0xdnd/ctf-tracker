@@ -6,6 +6,7 @@ import { isNtHash } from '../../utils/shellEncoders';
 import { playCyberSound } from '../../utils/helpers';
 import { toast } from '../../store/useToastStore';
 import { useTargetIpField } from '../../hooks/useTargetIpField';
+import { safeLocalStorage } from '../../utils/safeLocalStorage';
 
 export interface GlobalHudVarsBarProps {
   className?: string;
@@ -13,20 +14,10 @@ export interface GlobalHudVarsBarProps {
 
 const VARS_EXPANDED_STORAGE_KEY = 'zb.methodology.varsExpanded';
 
-const readStoredExpanded = (): boolean => {
-  try {
-    return localStorage.getItem(VARS_EXPANDED_STORAGE_KEY) === '1';
-  } catch {
-    return false;
-  }
-};
+const readStoredExpanded = (): boolean => safeLocalStorage.getItem(VARS_EXPANDED_STORAGE_KEY) === '1';
 
 const writeStoredExpanded = (value: boolean): void => {
-  try {
-    localStorage.setItem(VARS_EXPANDED_STORAGE_KEY, value ? '1' : '0');
-  } catch {
-    // Storage may be unavailable (private mode, test env); collapse state just won't persist.
-  }
+  safeLocalStorage.tryWrite(VARS_EXPANDED_STORAGE_KEY, value ? '1' : '0');
 };
 
 export const GlobalHudVarsBar: React.FC<GlobalHudVarsBarProps> = ({ className = '' }) => {
