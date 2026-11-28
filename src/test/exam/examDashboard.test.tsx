@@ -296,8 +296,9 @@ describe('Milestone 3: Dedicated Simulator Dashboard & Evidence Dropzone', () =>
       expect(screen.getByTestId('exam-bio-break-modal')).toBeInTheDocument();
     });
 
-    it('exports markdown exam report when export button is clicked', () => {
+    it('opens report preview modal without triggering an unsolicited download on click', () => {
       useExamStore.getState().startExam('OSCP');
+      vi.mocked(window.URL.createObjectURL).mockClear();
 
       render(
         <MemoryRouter>
@@ -305,11 +306,11 @@ describe('Milestone 3: Dedicated Simulator Dashboard & Evidence Dropzone', () =>
         </MemoryRouter>
       );
 
-      const exportBtn = screen.getByTestId('exam-export-report-btn');
-      fireEvent.click(exportBtn);
+      const reportBtn = screen.getByTestId('exam-export-report-btn');
+      fireEvent.click(reportBtn);
 
-      expect(window.URL.createObjectURL).toHaveBeenCalled();
-      expect(window.URL.revokeObjectURL).toHaveBeenCalled();
+      expect(screen.getByTestId('exam-report-modal')).toBeInTheDocument();
+      expect(window.URL.createObjectURL).not.toHaveBeenCalled();
     });
   });
 

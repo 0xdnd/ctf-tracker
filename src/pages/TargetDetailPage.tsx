@@ -10,34 +10,27 @@ import {
   Play,
   Pause,
   FileText,
-  Check,
-  Copy,
   Eye,
-  EyeOff,
   AlertCircle,
   X,
   Lock,
 } from 'lucide-react';
 import { useCtfStore } from '../store/useCtfStore';
-import { resolveMachineTargetIp } from '../hooks/useActiveTargetIp';
 import { useShallow } from 'zustand/react/shallow';
 import { PipelineStatus } from '../types';
-import { communityLink, ownWriteupHref, resolveHubRootWriteupHref } from '../utils/machineLinks';
 import { isTauriTarget } from '../utils/runtimeTarget';
 import { ChecklistWorkspace } from '../components/checklist/ChecklistWorkspace';
-import { formatSeconds, playCyberSound, triggerRootCelebration, sanitizeExternalUrl, safeCopyToClipboard } from '../utils/helpers';
+import { playCyberSound } from '../utils/helpers';
 import { STARTING_POINT_HUB_LABEL, isStartingPointHubUrl } from '../utils/roomLink';
 import { PlatformBadge } from '../components/common/PlatformBadge';
 import { OsBadge } from '../components/common/OsBadge';
 import { DifficultyBadge } from '../components/common/DifficultyBadge';
 import { EditableIpBadge } from '../components/common/EditableIpBadge';
 import { QuickCommandsTab } from '../components/tracker/QuickCommandsTab';
-import { QuickNotesField } from '../components/tracker/QuickNotesField';
 import { TargetReconDropzone } from '../components/tracker/TargetReconDropzone';
 import { PageHeader } from '../components/common/PageHeader';
 import { BadgeOverflow } from '../components/common/BadgeOverflow';
 import { useMediaQuery, PHONE_QUERY } from '../hooks/useMediaQuery';
-import { entersRootStage } from '../utils/pipeline';
 import { TargetTypeBadge } from '../components/common/TargetTypeBadge';
 import { CyberButton } from '../components/common/CyberButton';
 import { EmptyState } from '../components/common/EmptyState';
@@ -48,18 +41,19 @@ import { LabFindingsPanel } from '../components/tracker/LabFindingsPanel';
 import { LabTimelineAndIndependence } from '../components/tracker/LabTimelineAndIndependence';
 import { MachineSummaryStrip } from '../components/tracker/MachineSummaryStrip';
 import { HostLootPanel } from '../components/tracker/HostLootPanel';
+import {
+  applyMachineStatusChange,
+  resolveTargetExternalLinks,
+  TargetActiveLockout,
+  TargetFieldNotesSection,
+  TargetFlagsVault,
+  TargetHintSection,
+  TargetSessionTimerDisplay,
+  TargetTagsSection,
+} from '../components/tracker/TargetDetailSections';
 import { getMachineLoot } from '../utils/machineLoot';
 import { isUserFlagDone, isRootFlagDone } from '../utils/machineGlance';
 import { findMachineByRouteId } from '../utils/machineRoute';
-
-const TargetDetailTimerDisplay: React.FC<{ machineId: string; fallbackSeconds: number; isActiveTarget: boolean }> = React.memo(({ machineId, fallbackSeconds, isActiveTarget }) => {
-  const activeTimerSeconds = useCtfStore((s) => (s.activeTargetId === machineId ? s.activeTimerSeconds : 0));
-  return (
-    <span className="font-mono tabular-nums text-sm font-semibold text-primary" data-testid="target-timer">
-      {formatSeconds(isActiveTarget ? activeTimerSeconds : fallbackSeconds)}
-    </span>
-  );
-});
 
 export const TargetDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -135,12 +129,6 @@ export const TargetDetailPage: React.FC = () => {
   );
 
   const [activeTab, setActiveTab] = useState<'checklist' | 'overview' | 'commands' | 'recon'>('checklist');
-  const [showUserFlag, setShowUserFlag] = useState(false);
-  const [showRootFlag, setShowRootFlag] = useState(false);
-  const [copiedUser, setCopiedUser] = useState(false);
-  const [copiedRoot, setCopiedRoot] = useState(false);
-  const [showHint, setShowHint] = useState(false);
-  const [newTagInput, setNewTagInput] = useState('');
 
   if (!isCatalogLoaded) {
     return (
@@ -194,43 +182,8 @@ export const TargetDetailPage: React.FC = () => {
   const isUserPwned = isUserFlagDone(machine);
   const isRootPwned = isRootFlagDone(machine);
 
-  const handleCopy = (text: string, type: 'user' | 'root') => {
-    if (!text) return;
-    void safeCopyToClipboard(text);
-    if (type === 'user') {
-      setCopiedUser(true);
-      setTimeout(() => setCopiedUser(false), 2000);
-    } else {
-      setCopiedRoot(true);
-      setTimeout(() => setCopiedRoot(false), 2000);
-    }
-    if (soundEnabled) playCyberSound('copy');
-  };
-
   const handleStatusChange = (newStatus: PipelineStatus) => {
-    const prevStatus = machine.status;
-    updateMachineStatus(machine.id, newStatus);
-    if (newStatus === 'root' || newStatus === 'completed') {
-      if (entersRootStage(prevStatus, newStatus)) triggerRootCelebration();
-      if (soundEnabled) playCyberSound('root');
-    } else {
-      if (soundEnabled) playCyberSound('toggle');
-    }
-  };
-
-  const handleAddTag = () => {
-    if (!newTagInput.trim()) return;
-    const clean = newTagInput.trim();
-    if (!machine.tags.includes(clean)) {
-      updateMachine(machine.id, { tags: [...machine.tags, clean] });
-    }
-    setNewTagInput('');
-  };
-
-  const handleRemoveTag = (tagToRemove: string) => {
-    updateMachine(machine.id, {
-      tags: machine.tags.filter((t) => t !== tagToRemove),
-    });
+    applyMachineStatusChange(machine, newStatus, updateMachineStatus, soundEnabled);
   };
 
   const openWriteup = () => {
@@ -264,16 +217,7 @@ export const TargetDetailPage: React.FC = () => {
     <DifficultyBadge key="difficulty" difficulty={machine.difficulty} size="sm" />,
   ];
 
-  const roomUrl = sanitizeExternalUrl(machine.roomUrl);
-  // A writeupUrl that is actually an external hub root (not a page for this target) resolves to
-  // our own machine page when one exists, or shows no writeup link at all — never a guessed URL.
-  const hubRootWriteup = resolveHubRootWriteupHref(machine);
-  const community = hubRootWriteup !== undefined
-    ? hubRootWriteup
-      ? { href: hubRootWriteup, label: 'Writeup' }
-      : null
-    : communityLink(machine);
-  const ownHref = ownWriteupHref(machine);
+  const { roomUrl, ownHref, community } = resolveTargetExternalLinks(machine);
 
   return (
     <m.div
@@ -401,7 +345,13 @@ export const TargetDetailPage: React.FC = () => {
             )}
             <span className="inline-flex items-center gap-1.5 text-secondary">
               <Clock className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
-              <TargetDetailTimerDisplay machineId={machine.id} fallbackSeconds={machine.timeSpentSeconds} isActiveTarget={isActiveTarget} />
+              <TargetSessionTimerDisplay
+                machineId={machine.id}
+                fallbackSeconds={machine.timeSpentSeconds}
+                isActiveTarget={isActiveTarget}
+                className="font-mono tabular-nums text-sm font-semibold text-primary"
+                testId="target-timer"
+              />
             </span>
             {roomUrl && (
               <a
@@ -437,33 +387,7 @@ export const TargetDetailPage: React.FC = () => {
       </div>
 
       {machine.isActive ? (
-        <div className="rounded-2xl border border-subtle bg-surface-card p-6 sm:p-10 text-center space-y-6 max-w-2xl mx-auto my-8">
-          <div className="w-12 h-12 rounded-xl bg-callout-warn-bg border border-callout-warn-border flex items-center justify-center mx-auto text-callout-warn-fg">
-            <Lock className="w-6 h-6" />
-          </div>
-          <div className="space-y-1.5">
-            <h2 className="text-xl font-semibold text-primary">{machine.name}</h2>
-            <div className="text-xs font-mono uppercase tracking-wider text-muted">
-              Active Seasonal Target · Name Only
-            </div>
-          </div>
-          <p className="text-sm text-secondary leading-relaxed max-w-lg mx-auto">
-            In strict compliance with <strong>Hack The Box Terms of Service (AUP §8.2)</strong>, active machines are restricted to name only. Reconnaissance data, open ports, flags, attack vectors, hints, and notes are prohibited until retirement. You can safely track your practice sessions and elapsed time with 100% peace of mind and zero risk to your HTB account.
-          </p>
-          {roomUrl && (
-            <div className="pt-2">
-              <a
-                href={roomUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-elevated hover:bg-surface-hover border border-subtle text-primary font-medium text-xs transition-colors"
-              >
-                <span>Play on Hack The Box</span>
-                <ExternalLink className="w-3.5 h-3.5 text-muted" />
-              </a>
-            </div>
-          )}
-        </div>
+        <TargetActiveLockout machine={machine} variant="page" />
       ) : (
         <>
           <div data-tour="machine-summary">
@@ -545,99 +469,14 @@ export const TargetDetailPage: React.FC = () => {
           </section>
 
           {/* Flags */}
-          <section aria-labelledby="target-flags-heading">
-            <h2 id="target-flags-heading" className="mb-2 text-sm font-semibold text-primary">Flags</h2>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {/* User flag */}
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-secondary">User flag</span>
-                  {isUserPwned && (
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-callout-success-fg">
-                      <Check className="h-3 w-3" aria-hidden="true" /> Pwned
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <input
-                    id={`target-user-flag-${machine.id}`}
-                    name="target-user-flag"
-                    aria-label="Enter user flag"
-                    type={showUserFlag ? 'text' : 'password'}
-                    value={machine.userFlag || ''}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      updateMachine(machine.id, {
-                        userFlag: val,
-                        ...(val.trim() && !machine.userPwnedAt ? { userPwnedAt: new Date().toISOString() } : {}),
-                        ...(!val.trim() && machine.status !== 'foothold' && machine.status !== 'root' && machine.status !== 'completed' ? { userPwnedAt: undefined } : {})
-                      });
-                    }}
-                    placeholder="Enter user flag..."
-                    className="h-9 min-w-0 flex-1 rounded-lg border border-subtle bg-surface-sunken px-3 font-mono tabular-nums text-xs text-primary transition-colors placeholder:text-muted focus:border-accent focus:outline-none sm:h-8"
-                  />
-                  <button aria-label={showUserFlag ? 'Hide user flag' : 'Reveal user flag'}
-                    onClick={() => setShowUserFlag(!showUserFlag)}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-subtle bg-surface-card text-muted transition-[transform,background-color,color] hover:text-primary active:scale-[0.97] sm:h-8 sm:w-8 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
-                  >
-                    {showUserFlag ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-                  </button>
-                  <button aria-label="Copy user flag"
-                    onClick={() => handleCopy(machine.userFlag || '', 'user')}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-subtle bg-surface-card text-muted transition-[transform,background-color,color] hover:text-primary active:scale-[0.97] sm:h-8 sm:w-8 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
-                  >
-                    {copiedUser ? <Check className="h-3.5 w-3.5 text-callout-success-fg" /> : <Copy className="h-3.5 w-3.5" />}
-                  </button>
-                </div>
-              </div>
-
-              {/* Root flag */}
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-secondary">Root / system flag</span>
-                  {isRootPwned && (
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-callout-success-fg">
-                      <Check className="h-3 w-3" aria-hidden="true" /> Rooted
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <input
-                    id={`target-root-flag-${machine.id}`}
-                    name="target-root-flag"
-                    aria-label="Enter root flag"
-                    type={showRootFlag ? 'text' : 'password'}
-                    value={machine.rootFlag || ''}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      updateMachine(machine.id, {
-                        rootFlag: val,
-                        ...(val.trim() && !machine.rootPwnedAt ? { rootPwnedAt: new Date().toISOString() } : {}),
-                        ...(!val.trim() && machine.status !== 'root' && machine.status !== 'completed' ? { rootPwnedAt: undefined } : {})
-                      });
-                    }}
-                    placeholder="Enter root flag..."
-                    className="h-9 min-w-0 flex-1 rounded-lg border border-subtle bg-surface-sunken px-3 font-mono tabular-nums text-xs text-primary transition-colors placeholder:text-muted focus:border-accent focus:outline-none sm:h-8"
-                  />
-                  <button aria-label={showRootFlag ? 'Hide root flag' : 'Reveal root flag'}
-                    onClick={() => setShowRootFlag(!showRootFlag)}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-subtle bg-surface-card text-muted transition-[transform,background-color,color] hover:text-primary active:scale-[0.97] sm:h-8 sm:w-8 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
-                  >
-                    {showRootFlag ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-                  </button>
-                  <button aria-label="Copy root flag"
-                    onClick={() => handleCopy(machine.rootFlag || '', 'root')}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-subtle bg-surface-card text-muted transition-[transform,background-color,color] hover:text-primary active:scale-[0.97] sm:h-8 sm:w-8 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
-                  >
-                    {copiedRoot ? <Check className="h-3.5 w-3.5 text-callout-success-fg" /> : <Copy className="h-3.5 w-3.5" />}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </section>
+          <TargetFlagsVault
+            machine={machine}
+            isUserPwned={isUserPwned}
+            isRootPwned={isRootPwned}
+            soundEnabled={soundEnabled}
+            updateMachine={updateMachine}
+            variant="page"
+          />
 
           {/* Loot on this host */}
           <HostLootPanel key={machine.id} machine={machine} machineLoot={machineLoot} />
@@ -685,72 +524,19 @@ export const TargetDetailPage: React.FC = () => {
           )}
 
           {/* Spoiler hint */}
-          <section aria-labelledby="target-hint-heading">
-            <div className="mb-2 flex items-center justify-between gap-3">
-              <h2 id="target-hint-heading" className="text-sm font-semibold text-primary">Hint</h2>
-              <button
-                onClick={() => setShowHint(!showHint)}
-                className="text-xs font-medium text-callout-info-fg hover:underline"
-              >
-                {showHint ? 'Hide Hint' : 'Reveal Hint'}
-              </button>
-            </div>
-            <div className={`rounded-lg border px-3 py-2.5 text-sm ${
-              showHint ? 'border-callout-warn-border bg-callout-warn-bg text-primary' : 'select-none border-subtle text-transparent blur-[4px] filter'
-            }`}>
-              {machine.hint || 'No specific hints recorded for this target.'}
-            </div>
-          </section>
+          <TargetHintSection machine={machine} variant="page" />
 
           {/* Tags */}
-          <section aria-labelledby="target-tags-heading" className="space-y-2">
-            <h2 id="target-tags-heading" className="text-sm font-semibold text-primary">Attack vectors & tags</h2>
-            {machine.tags.length > 0 && (
-              <div className="flex flex-wrap gap-1.5">
-                {machine.tags.map((t) => (
-                  <span key={t} className="inline-flex items-center gap-1 rounded border border-subtle bg-surface-sunken px-2 py-0.5 text-xs text-secondary">
-                    <span>{t}</span>
-                    <button aria-label={`Remove tag ${t}`} onClick={() => handleRemoveTag(t)} className="text-muted transition-colors hover:text-callout-danger-fg">✕</button>
-                  </span>
-                ))}
-              </div>
-            )}
-            <div className="flex max-w-sm items-center gap-2">
-              <input
-                id="target-detail-new-tag-input"
-                name="target-detail-new-tag"
-                aria-label="Add vector tag"
-                type="text"
-                value={newTagInput}
-                onChange={(e) => setNewTagInput(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && handleAddTag()}
-                placeholder="Add vector tag..."
-                className="h-9 min-w-0 flex-1 rounded-lg border border-subtle bg-surface-sunken px-3 text-sm text-primary transition-colors placeholder:text-muted focus:border-accent focus:outline-none sm:h-8 sm:text-xs"
-              />
-              <CyberButton variant="secondary" size="md" onClick={handleAddTag} className="[@media(pointer:coarse)]:h-11">
-                Add
-              </CyberButton>
-            </div>
-          </section>
+          <TargetTagsSection machine={machine} updateMachine={updateMachine} variant="page" />
 
           {/* Field notes */}
-          <section className="space-y-2" aria-labelledby="target-notes-heading">
-            <h2 id="target-notes-heading" className="text-sm font-semibold text-primary">Field notes</h2>
-            <QuickNotesField
-              id="target-detail-field-notes"
-              name="target-detail-field-notes"
-              aria-label="Tactical field notes"
-              rows={4}
-              value={machine.quickNotes || ''}
-              onChange={(quickNotes) => updateMachine(machine.id, { quickNotes })}
-              globalVars={globalVars}
-              soundEnabled={soundEnabled}
-              targetIp={resolveMachineTargetIp(machine, globalVars.targetIp)}
-              previewClassName="rounded-xl"
-              placeholder="Record tactical field notes, credentials, and pivot paths (supports Markdown and [[wikilinks]]). Stored strictly offline in your browser."
-              className="w-full resize-none rounded-xl border border-subtle bg-surface-sunken p-3 text-sm text-primary transition-colors placeholder:text-muted focus:border-accent focus:outline-none"
-            />
-          </section>
+          <TargetFieldNotesSection
+            machine={machine}
+            globalVars={globalVars}
+            soundEnabled={soundEnabled}
+            updateMachine={updateMachine}
+            variant="page"
+          />
 
         </div>
       )}

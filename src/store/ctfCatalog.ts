@@ -3,6 +3,7 @@ import { STARTER_MACHINES } from '../data/starterMachines';
 import {
   hasUserProgress,
   isGenuineCustom,
+  isMachineModifiedFromCatalog,
   LEGACY_CROSS_PLATFORM_NAME_SLUGS,
   normalizeMachineSlug,
 } from './machineNormalization';
@@ -44,22 +45,45 @@ export const CATALOG_MACHINE_ALIASES: Record<string, string> = {
   'sau-box': 'htb-sau',
 };
 
+let cachedBaselineSource: Machine[] | null = null;
+let cachedBaselineMap: Map<string, Machine> | null = null;
+
+const getCatalogBaselineMap = (): Map<string, Machine> => {
+  const source = getLoadedMachinesCatalog() ?? STARTER_MACHINES;
+  if (cachedBaselineSource !== source || !cachedBaselineMap) {
+    cachedBaselineSource = source;
+    cachedBaselineMap = new Map(
+      source.map((entry) => {
+        const isActive = Boolean(entry.isActive || isKnownActiveByName(entry));
+        const normalized = isActive ? { ...entry, isActive: true, ...sanitizeActiveMachine(entry) } : entry;
+        return [entry.id, normalized];
+      })
+    );
+  }
+  return cachedBaselineMap;
+};
+
 export const toLeanMachines = (machines: Machine[]): Machine[] => {
   if (!Array.isArray(machines)) return [];
-  return machines
-    .filter((m): m is Machine => m !== null && typeof m === 'object' && typeof m.id === 'string')
-    .map((m) => {
-      // Preserve custom user-added machines completely (including user-entered hints, walkthroughs, etc.)
-      if (m.isCustom || m.platform === 'Custom' || (m.id && m.id.startsWith('custom-'))) {
-        return { ...m, isCustom: true };
-      }
-      // For static catalog machines, strip heavy static content that is deterministically rehydrated by mergeMachinesWithCatalog
-      const userFields = { ...m };
-      delete userFields.officialWalkthrough;
-      delete userFields.officialSynopsis;
-      delete userFields.officialPdf;
-      return userFields as Machine;
-    });
+  const baselineMap = getCatalogBaselineMap();
+  const out: Machine[] = [];
+  for (const m of machines) {
+    if (m === null || typeof m !== 'object' || typeof m.id !== 'string') continue;
+    // Preserve custom user-added machines completely (including user-entered hints, walkthroughs, etc.)
+    if (m.isCustom || m.platform === 'Custom' || (m.id && m.id.startsWith('custom-'))) {
+      out.push({ ...m, isCustom: true });
+      continue;
+    }
+    // Skip untouched backlog catalog rows: mergeMachinesWithCatalog rehydrates them deterministically.
+    if (!isMachineModifiedFromCatalog(m, baselineMap.get(m.id))) continue;
+    // For static catalog machines, strip heavy static content that is deterministically rehydrated by mergeMachinesWithCatalog
+    const userFields = { ...m };
+    delete userFields.officialWalkthrough;
+    delete userFields.officialSynopsis;
+    delete userFields.officialPdf;
+    out.push(userFields as Machine);
+  }
+  return out;
 };
 
 const PG_TIER_TAGS = ['PG-Play', 'PG-Practice'];

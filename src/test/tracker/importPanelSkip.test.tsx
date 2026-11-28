@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { TrackerView, IMPORT_PANEL_HINT_ID } from '../../components/tracker/TrackerView';
 import { useOnboardingStore } from '../../onboarding/useOnboardingStore';
@@ -7,6 +7,14 @@ import { useCtfStore } from '../../store/useCtfStore';
 import type { Machine } from '../../types';
 
 vi.mock('canvas-confetti', () => ({ default: vi.fn() }));
+
+// Pre-warm lazy chunks loaded by TrackerView so cold-worker transform latency never trips findBy* default timeouts.
+beforeAll(async () => {
+  await Promise.all([
+    import('../../components/import/ImportPanels'),
+    import('../../components/tracker/KanbanBoard'),
+  ]);
+});
 
 const box = (id: string, name: string): Machine =>
   ({
@@ -64,7 +72,7 @@ describe('tracker import card skip', () => {
 
   it('?import=1&csv=1 opens the CSV importer under the paste card, and the Import menu has an entry for it', async () => {
     render(view('/tracker?import=1&csv=1'));
-    expect(await screen.findByTestId('csv-import-panel')).toBeInTheDocument();
+    expect(await screen.findByTestId('csv-import-panel', {}, { timeout: 10000 })).toBeInTheDocument();
     expect(screen.getByTestId('paste-import-panel')).toBeInTheDocument();
     await waitFor(() => expect(screen.getByLabelText(/^CSV file/)).toHaveFocus());
     fireEvent.click(screen.getAllByRole('button', { name: 'Import' })[0]);

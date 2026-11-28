@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { m, AnimatePresence } from 'framer-motion';
+import { m } from 'framer-motion';
 import { 
   CheckCircle2, 
   Circle, 
@@ -13,6 +13,7 @@ import {
   Check, 
   Plus, 
   FileCode, 
+  FileText,
   Terminal, 
   ChevronDown, 
   ChevronRight,
@@ -396,7 +397,7 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
           className="p-3.5 rounded-2xl border border-callout-warn-border bg-callout-warn-bg flex flex-wrap items-center justify-between gap-3"
         >
           <div className="flex items-start gap-2.5 max-w-xl">
-            <AlertTriangle className="w-5 h-5 text-callout-warn-fg flex-shrink-0 mt-0.5 animate-bounce" />
+            <AlertTriangle className="w-5 h-5 text-callout-warn-fg flex-shrink-0 mt-0.5" aria-hidden="true" />
             <div>
               <span className="font-semibold text-primary text-xs block">
                 Heuristic alert: potential rabbit hole detected ({rabbitHoleEval.elapsedMinutes}m elapsed)
@@ -497,9 +498,11 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
               >
                 <span>Port {p}</span>
                 <button
+                  type="button"
                   onClick={() => handleTogglePort(p)}
                   className="text-muted hover:text-callout-danger-fg ml-0.5"
                   title="Remove port"
+                  aria-label={`Remove port ${p}`}
                 >
                   ✕
                 </button>
@@ -558,6 +561,8 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
             >
               {/* Phase Header Accordion Trigger */}
               <button
+                type="button"
+                aria-expanded={isExpanded}
                 onClick={() => setExpandedPhaseId(isExpanded ? '' : phase.id)}
                 className={`w-full flex items-center justify-between p-3.5 text-left transition-colors ${
                   isExpanded ? 'bg-surface-card border-b border-subtle' : 'hover:bg-surface-card'
@@ -602,16 +607,15 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
                 </div>
               </button>
 
-              {/* Phase Subcategories & Micro-Tasks */}
-              <AnimatePresence>
-                {isExpanded && (
-                  <m.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={TACTICAL_SPRING}
-                    className="overflow-hidden p-3.5 space-y-4 bg-surface-sunken/40"
-                  >
+              {/* Phase Subcategories & Micro-Tasks (CSS grid-rows accordion avoids JS height:'auto' layout thrash) */}
+              <div
+                className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${
+                  isExpanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                }`}
+              >
+                <div className="overflow-hidden">
+                  {isExpanded && (
+                    <div className="overflow-hidden p-3.5 space-y-4 bg-surface-sunken/40">
                     {phase.subcategories.map((subcat) => {
                       const { letter: subcatLetter, label: subcatLabel } = splitBranchTitle(subcat.title);
                       return (
@@ -656,6 +660,7 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
                                   {/* Left: 4-State Cycle Button & Title */}
                                   <div className="flex items-start gap-2.5 flex-1 min-w-[240px]">
                                     <button
+                                      type="button"
                                       onClick={() => {
                                         // Cycle through states: todo -> in_progress -> done -> na -> todo
                                         const next: ChecklistItemStatus =
@@ -670,6 +675,7 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
                                       }}
                                       className="mt-0.5 p-1 rounded-lg hover:bg-surface-elevated transition-[transform,background-color,border-color,color] active:scale-[0.98]"
                                       title={`Current: ${status.toUpperCase()} (Click to toggle)`}
+                                      aria-label={`Cycle status for ${item.title} (currently ${status.replace('_', ' ')})`}
                                     >
                                       {status === 'done' ? (
                                         <CheckCircle2 className="w-4 h-4 text-callout-success-fg" />
@@ -752,19 +758,28 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
 
                                     {/* Toggle Notes Drawer Button */}
                                     <button
+                                      type="button"
+                                      aria-expanded={isNotesOpen}
                                       onClick={() =>
                                         setNotesOpenMap((prev) => ({
                                           ...prev,
                                           [item.id]: !prev[item.id],
                                         }))
                                       }
-                                      className={`px-2.5 py-1 rounded-md border transition-[transform,background-color,border-color,color] active:scale-[0.98] ${
+                                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md border transition-[transform,background-color,border-color,color] active:scale-[0.98] ${
                                         itemRecord?.notes
                                           ? 'bg-callout-warn-bg border-callout-warn-border text-callout-warn-fg font-semibold'
                                           : 'bg-surface-card border-subtle text-muted hover:text-primary'
                                       }`}
                                     >
-                                      {itemRecord?.notes ? '📝 Note' : '+ Note'}
+                                      {itemRecord?.notes ? (
+                                        <>
+                                          <FileText className="w-3 h-3" aria-hidden="true" />
+                                          <span>Note</span>
+                                        </>
+                                      ) : (
+                                        '+ Note'
+                                      )}
                                     </button>
                                   </div>
                                 </div>
@@ -819,9 +834,10 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
                       </div>
                       );
                     })}
-                  </m.div>
-                )}
-              </AnimatePresence>
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
           );
         })}
@@ -835,7 +851,7 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
         size="lg"
         zIndex="modalNested"
         closeOnBackdrop={false}
-        className="!bg-black/80"
+        className="!bg-surface-inverse/80"
         panelClassName="!max-w-xl !shadow-2xl"
       >
           <div className="p-6 space-y-4">

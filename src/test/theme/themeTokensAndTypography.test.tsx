@@ -54,14 +54,36 @@ describe('Milestone 1: Design Tokens, Typography & Tailwind Bridge Verification'
     });
   });
 
-  describe('4. Light Mode hover:text-white Contrast Neutralization', () => {
-    it('verifies global CSS override neutralizes hover:text-white in light mode to text-primary', () => {
-      expect(cssContent).toContain('html:not(.dark) .hover\\:text-white:hover');
-      expect(cssContent).toContain('color: rgb(var(--text-primary))');
+  describe('4. Light Mode hover:text-white Absence & Semantic Token Cleanliness', () => {
+    function collectAppTsxFiles(dir: string): string[] {
+      const results: string[] = [];
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          if (entry.name === 'test' || entry.name === 'data') continue;
+          results.push(...collectAppTsxFiles(full));
+        } else if (
+          entry.isFile() &&
+          entry.name.endsWith('.tsx') &&
+          !entry.name.endsWith('.test.tsx') &&
+          !entry.name.endsWith('.spec.tsx')
+        ) {
+          results.push(full);
+        }
+      }
+      return results;
+    }
+
+    it('verifies UI components do not use hover:text-white or group-hover:text-white', () => {
+      const offenders = collectAppTsxFiles(path.resolve(process.cwd(), 'src')).filter((file) =>
+        /(?:hover:text-white|group-hover:text-white)/.test(fs.readFileSync(file, 'utf-8'))
+      );
+      expect(offenders).toEqual([]);
     });
 
-    it('verifies group-hover:text-white is also neutralized in light mode', () => {
-      expect(cssContent).toContain('html:not(.dark) .group:hover .group-hover\\:text-white');
+    it('verifies obsolete light-mode !important color override hacks are retired from src/index.css', () => {
+      expect(cssContent).not.toContain('html:not(.dark) .hover\\:text-white');
+      expect(cssContent).not.toContain('html:not(.dark) .group:hover .group-hover\\:text-white');
     });
   });
 

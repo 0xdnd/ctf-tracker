@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { GraphView, AttackNodeCard, getCanvasThemeTokens, GraphNode } from '../../components/tracker/GraphView';
+import { computeEdgeCapsuleWidth, formatEdgeBadgeText } from '../../components/tracker/graph/GraphEdgeLayer';
 import { useCtfStore, safeLocalStorage, ATTACK_GRAPH_STORAGE_KEY } from '../../store/useCtfStore';
 import { Machine } from '../../types';
 import { expandHubContaining } from './graphHubTestUtils';
@@ -88,7 +89,7 @@ describe('Graph node card text is readable at default zoom', () => {
 
   it('gives a long platform label a wider chip and a shorter name so the row cannot overlap', () => {
     const c = renderCard({ platform: 'VulnHub', name: 'KioptrixLevelOne' });
-    const chip = c.querySelector('g[aria-label^="Platform"] rect');
+    const chip = c.querySelector('g[data-platform-chip] rect');
     expect(Number(chip?.getAttribute('width'))).toBeGreaterThanOrEqual(54);
     // 7-char platform leaves ~74px for the name: 8 glyphs including the ellipsis
     expect(screen.getByText('Kioptri…')).toBeInTheDocument();
@@ -158,5 +159,77 @@ describe('Graph controls use plain labels', () => {
     renderGraph();
     fireEvent.click(screen.getByRole('button', { name: 'Hide minimap' }));
     expect(screen.getByRole('button', { name: 'Show minimap' })).toHaveAttribute('title', 'Show minimap');
+  });
+});
+
+describe('Graph pivot edge badge labels and capsule widths', () => {
+  it('avoids duplicating the port suffix when the label already includes :port', () => {
+    expect(formatEdgeBadgeText('chisel :8000', 8000)).toBe('chisel :8000');
+    expect(formatEdgeBadgeText('SSH tunnel', 22)).toBe('SSH tunnel :22');
+    expect(formatEdgeBadgeText('ligolo agent', 11601)).toBe('ligolo agent :11601');
+    expect(formatEdgeBadgeText('Kerberoast')).toBe('Kerberoast');
+    expect(formatEdgeBadgeText('proxy :80001', 8000)).toBe('proxy :80001 :8000');
+    expect(formatEdgeBadgeText(':8000', 8000)).toBe(':8000');
+  });
+
+  it('sizes the edge pill capsule generously enough for 11px monospace text plus padding', () => {
+    const ligoloText = formatEdgeBadgeText('ligolo agent', 11601);
+    const chiselText = formatEdgeBadgeText('chisel :8000', 8000);
+    // 11px JetBrains Mono advances ~6.6px/char; require at least 6.8px/char + 12px padding
+    expect(computeEdgeCapsuleWidth(ligoloText)).toBeGreaterThanOrEqual(Math.ceil(ligoloText.length * 6.8) + 12);
+    expect(computeEdgeCapsuleWidth(chiselText)).toBeGreaterThanOrEqual(Math.ceil(chiselText.length * 6.8) + 12);
+    expect(computeEdgeCapsuleWidth('SSH')).toBeGreaterThanOrEqual(76);
+  });
+
+  it('renders deduplicated edge badge text with a wide-enough capsule in GraphView', () => {
+    safeLocalStorage.removeItem(ATTACK_GRAPH_STORAGE_KEY);
+    useCtfStore.getState().resetGraphLayout();
+    useCtfStore.getState().clearGraphEdges();
+    const pair = [
+      machine({ id: 'm-a', name: 'Bike', ip: '10.129.1.10', status: 'foothold' }),
+      machine({ id: 'm-b', name: 'Unified', ip: '10.129.1.18', status: 'foothold' }),
+      machine({ id: 'm-c', name: 'Funnel', ip: '10.129.1.20', status: 'foothold' }),
+    ];
+    useCtfStore.setState({ machines: pair, themePreset: 'zerobox' });
+    useCtfStore.getState().addGraphEdge({
+      sourceId: 'm-a',
+      targetId: 'm-b',
+      type: 'pivot-chisel',
+      status: 'compromised',
+      label: 'chisel :8000',
+      port: 8000,
+    });
+    useCtfStore.getState().addGraphEdge({
+      sourceId: 'm-b',
+      targetId: 'm-c',
+      type: 'pivot-ligolo',
+      status: 'compromised',
+      label: 'ligolo agent',
+      port: 11601,
+    });
+
+    const { container } = render(
+      <MemoryRouter>
+        <GraphView filteredMachines={pair} />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText('chisel :8000')).toBeInTheDocument();
+    expect(screen.queryByText(/chisel :8000 :8000/)).not.toBeInTheDocument();
+    expect(screen.getByText('ligolo agent :11601')).toBeInTheDocument();
+
+    const edgeGroups = Array.from(container.querySelectorAll('[data-testid^="attack-edge-"]'));
+    expect(edgeGroups).toHaveLength(2);
+    for (const g of edgeGroups) {
+      const rect = g.querySelector('rect');
+      const text = g.querySelector('text');
+      const width = Number(rect?.getAttribute('width') ?? 0);
+      const len = (text?.textContent ?? '').length;
+      expect(width).toBeGreaterThanOrEqual(Math.ceil(len * 6.8) + 12);
+    }
+
+    cleanup();
+    useCtfStore.getState().resetGraphLayout();
+    useCtfStore.getState().clearGraphEdges();
   });
 });

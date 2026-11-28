@@ -24,4 +24,16 @@ describe('CyberBadge Primitive', () => {
     expect(span?.className).toContain('tabular-nums');
     expect(span?.className).toContain('font-mono');
   });
+
+  it('preserves line-height headroom across xs/sm/md so descenders are not clipped by truncate', () => {
+    for (const size of ['xs', 'sm', 'md'] as const) {
+      const { container, unmount } = render(<CyberBadge size={size}>Logged</CyberBadge>);
+      const badge = container.querySelector('span');
+      expect(badge?.className).not.toContain('leading-none');
+      if (size === 'xs') {
+        expect(badge?.className).toContain('h-[18px]');
+      }
+      unmount();
+    }
+  });
 });

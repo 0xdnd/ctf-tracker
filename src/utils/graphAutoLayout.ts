@@ -22,7 +22,7 @@ export interface AutoLayoutOptions {
   nodeWidth?: number;
   /** Node card height. Default 84 (GraphView card is 84 tall). */
   nodeHeight?: number;
-  /** Horizontal gap between layers. Default 90. */
+  /** Horizontal gap between layers. Default 180 (fits pivot edge pills cleanly between cards). */
   gapX?: number;
   /** Vertical gap between rows. Default 40. */
   gapY?: number;
@@ -45,7 +45,7 @@ export interface AutoLayoutOptions {
 export const AUTO_LAYOUT_DEFAULTS = {
   nodeWidth: 180,
   nodeHeight: 84,
-  gapX: 90,
+  gapX: 180,
   gapY: 40,
   originX: 130,
   originY: 90,

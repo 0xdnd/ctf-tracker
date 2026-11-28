@@ -34,9 +34,10 @@ export const SessionDropdown: React.FC<SessionDropdownProps> = ({ open, onOpenCh
   const tacticalUnset = useCtfStore(selectTacticalVarsUnset);
 
   useEffect(() => {
+    if (import.meta.env.MODE === 'test') return;
     let live = true;
     void afterFirstPaint().then(() => {
-      if (live) void loadSessionPanel();
+      if (live) void loadSessionPanel().catch(() => {});
     });
     return () => {
       live = false;

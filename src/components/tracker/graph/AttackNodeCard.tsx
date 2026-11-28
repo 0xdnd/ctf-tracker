@@ -135,7 +135,7 @@ export const AttackNodeCard: React.FC<AttackNodeCardProps> = React.memo(({
           strokeDasharray="8 4"
           className="pointer-events-none"
         >
-          <animate attributeName="stroke-dashoffset" values="0;24" dur="1.2s" repeatCount="indefinite" />
+          {animate && <animate attributeName="stroke-dashoffset" values="0;24" dur="1.2s" repeatCount="indefinite" />}
         </rect>
       )}
 
@@ -207,7 +207,7 @@ export const AttackNodeCard: React.FC<AttackNodeCardProps> = React.memo(({
 
       {/* Row 1: Platform Chip & OS Vector Icon */}
       {node.platform && (
-        <g aria-hidden="true" aria-label={`Platform: ${platformFullName(node.platform)}`} className="pointer-events-none">
+        <g aria-hidden="true" data-platform-chip={node.platform} className="pointer-events-none">
           <title>{`Platform: ${platformFullName(node.platform)}`}</title>
           <rect x={cardX + 8} y={cardY + 7} width={platformChipW} height="18" rx="3" fill={tokens.codeBg} stroke={tokens.codeBorder} strokeWidth="0.8" />
         </g>

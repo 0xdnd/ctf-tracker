@@ -14,7 +14,8 @@ import {
   Zap,
   Award,
   Plus,
-  Lock
+  Lock,
+  GripVertical
 } from 'lucide-react';
 import { Machine, PipelineStatus } from '../../types';
 import { useCtfStore } from '../../store/useCtfStore';
@@ -169,11 +170,10 @@ const KanbanCard = React.memo<KanbanCardProps>(({
     <div
       ref={setNodeRef}
       style={style}
-      {...listeners}
       data-testid="kanban-card"
       role="presentation"
       onClick={() => onSelect(m.id)}
-      className={`group cyber-kanban-contain relative cursor-pointer rounded-lg border p-3 transition-interactive duration-150 surface-card-depth machined-edge active:scale-[0.97] active:cursor-grabbing ${
+      className={`group cyber-kanban-contain relative cursor-pointer rounded-lg border p-3 transition-interactive duration-150 surface-card-depth machined-edge active:scale-[0.97] ${
         isDragging
           ? 'border-dashed border-accent/60 bg-surface-sunken'
           : isActiveTarget
@@ -181,18 +181,31 @@ const KanbanCard = React.memo<KanbanCardProps>(({
           : 'border-subtle bg-surface-card hover:border-strong hover:bg-surface-hover hover:-translate-y-0.5 hover:shadow-md motion-reduce:hover:transform-none'
       }`}
     >
-      {/* Row 1: status dot, name, stage and engage controls */}
-      <div className="flex items-center gap-2">
-        <span
-          aria-hidden="true"
-          className={`h-2 w-2 shrink-0 rounded-full ${LANE_DOT_BY_STATUS[m.status] ?? LANE_DOT_BY_STATUS.backlog}`}
-        />
-        {/* Primary keyboard/drag activator: the card wrapper stays non-interactive so
-            sibling controls are not nested inside a role="button" element. */}
+      {/* Row 1: drag handle, status dot, name, stage and engage controls */}
+      <div className="flex items-center gap-1.5">
         <button
           type="button"
           ref={setActivatorNodeRef}
           {...attributes}
+          {...listeners}
+          onClick={(e) => e.stopPropagation()}
+          className="inline-flex h-6 w-5 -ml-1 shrink-0 items-center justify-center rounded-sm text-muted hover:text-primary hover:bg-surface-hover cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:w-8"
+          aria-label={`Drag ${m.name} to another stage`}
+          title="Drag to move between stages"
+        >
+          <GripVertical className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+        <span
+          aria-hidden="true"
+          className={`h-2 w-2 shrink-0 rounded-full ${LANE_DOT_BY_STATUS[m.status] ?? LANE_DOT_BY_STATUS.backlog}`}
+        />
+        {/* Primary keyboard activator: kept separate from dnd-kit drag listeners so Enter/Space reliably opens details. */}
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onSelect(m.id);
+          }}
           className={`line-clamp-2 min-h-6 min-w-0 flex-1 cursor-pointer break-words rounded-xs ${isActiveTarget ? 'lg:pr-6' : ''} border-0 bg-transparent p-0 text-left font-sans text-sm font-semibold leading-snug text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent`}
         >
           {m.name}

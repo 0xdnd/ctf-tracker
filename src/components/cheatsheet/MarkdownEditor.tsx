@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useRef, useEffect, useCallback, useMemo, useDeferredValue } from 'react';
 import { 
   Bold, 
   Italic, 
@@ -25,7 +25,6 @@ import {
   Columns,
   Sparkles,
   Zap,
-  Search,
   Radar
 } from 'lucide-react';
 import { GlobalVariables } from '../../types';
@@ -37,6 +36,55 @@ import { parseMarkdownToHtml } from '../../utils/writeupHtmlExporter';
 import { NOTE_TEMPLATES } from '../../data/noteTemplates';
 import { useToastStore } from '../../store/useToastStore';
 import { registerUnsavedNoteEdits } from '../../utils/unsavedNoteEdits';
+import {
+  computeMarkdownStats,
+  NmapPopoverPanel,
+  SnippetsPopoverPanel,
+  useToolbarPopoverDismiss,
+} from '../markdown/MarkdownToolPopovers';
+
+type ToolbarPopover = 'callout' | 'vars' | 'templates' | 'snippets' | 'nmap' | null;
+
+type FormatAction =
+  | { kind: 'divider'; id: string }
+  | {
+      kind: 'btn';
+      id: string;
+      prefix: string;
+      suffix: string;
+      placeholder: string;
+      title: string;
+      ariaLabel: string;
+      Icon: React.ComponentType<{ className?: string }>;
+      extraClass?: string;
+    };
+
+const FORMAT_ACTIONS: readonly FormatAction[] = [
+  { kind: 'btn', id: 'h1', prefix: '# ', suffix: '', placeholder: 'Heading 1', title: 'Heading 1 (#)', ariaLabel: 'Heading 1', Icon: Heading1 },
+  { kind: 'btn', id: 'h2', prefix: '## ', suffix: '', placeholder: 'Heading 2', title: 'Heading 2 (##)', ariaLabel: 'Heading 2', Icon: Heading2 },
+  { kind: 'btn', id: 'h3', prefix: '### ', suffix: '', placeholder: 'Heading 3', title: 'Heading 3 (###)', ariaLabel: 'Heading 3', Icon: Heading3 },
+  { kind: 'divider', id: 'd1' },
+  { kind: 'btn', id: 'bold', prefix: '**', suffix: '**', placeholder: 'bold', title: 'Bold (Ctrl+B)', ariaLabel: 'Bold', Icon: Bold, extraClass: 'font-semibold' },
+  { kind: 'btn', id: 'italic', prefix: '*', suffix: '*', placeholder: 'italic', title: 'Italic (Ctrl+I)', ariaLabel: 'Italic', Icon: Italic, extraClass: 'italic' },
+  { kind: 'btn', id: 'strike', prefix: '~~', suffix: '~~', placeholder: 'strikethrough', title: 'Strikethrough (~~)', ariaLabel: 'Strikethrough', Icon: Strikethrough },
+  { kind: 'btn', id: 'code', prefix: '`', suffix: '`', placeholder: 'code', title: 'Inline Code (`)', ariaLabel: 'Inline Code', Icon: Code },
+  { kind: 'divider', id: 'd2' },
+  { kind: 'btn', id: 'bash', prefix: '```bash\n', suffix: '\n```\n', placeholder: '# Terminal command', title: 'Bash / Terminal Code Block', ariaLabel: 'Terminal Code Block', Icon: Terminal, extraClass: 'text-accent' },
+  { kind: 'btn', id: 'ul', prefix: '- ', suffix: '', placeholder: 'List item', title: 'Bullet List (- )', ariaLabel: 'Bullet List', Icon: List },
+  { kind: 'btn', id: 'ol', prefix: '1. ', suffix: '', placeholder: 'Numbered item', title: 'Numbered List (1. )', ariaLabel: 'Numbered List', Icon: ListOrdered },
+  { kind: 'btn', id: 'todo', prefix: '- [ ] ', suffix: '', placeholder: 'Checklist task', title: 'Task Checklist (- [ ] )', ariaLabel: 'Task Checklist', Icon: CheckSquare },
+  { kind: 'divider', id: 'd3' },
+  { kind: 'btn', id: 'link', prefix: '[[', suffix: ']]', placeholder: 'Note Title', title: 'Obsidian Wikilink [[Note Title]] (Ctrl+K)', ariaLabel: 'Wikilink', Icon: LinkIcon, extraClass: 'text-accent' },
+  { kind: 'btn', id: 'table', prefix: '\n| Column 1 | Column 2 | Column 3 |\n| :--- | :--- | :--- |\n| Data 1 | Data 2 | Data 3 |\n', suffix: '', placeholder: '', title: 'Markdown Table', ariaLabel: 'Markdown Table', Icon: Table },
+];
+
+const CALLOUT_OPTIONS = [
+  { tag: 'NOTE', label: 'Note ([!NOTE])', placeholder: 'Note title and details', color: 'text-accent', Icon: Info },
+  { tag: 'TIP', label: 'Tip ([!TIP])', placeholder: 'Pro-tip instructions', color: 'text-callout-success-fg', Icon: Lightbulb },
+  { tag: 'WARNING', label: 'Warning ([!WARNING])', placeholder: 'Warning alert', color: 'text-callout-warn-fg', Icon: AlertTriangle },
+  { tag: 'DANGER', label: 'Danger ([!DANGER])', placeholder: 'Danger / critical caveat', color: 'text-callout-danger-fg', Icon: Flame },
+  { tag: 'QUESTION', label: 'Question ([!QUESTION])', placeholder: 'Question context', color: 'text-accent', Icon: HelpCircle },
+] as const;
 
 export interface MarkdownEditorProps {
   noteId: string;
@@ -70,38 +118,28 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
   const [content, setContent] = useState<string>(initialContent);
   const [, setIsDirty] = useState<boolean>(false);
   const [saveStatus, setSaveStatus] = useState<'saved' | 'saving' | 'dirty'>('saved');
-  const [calloutDropdownOpen, setCalloutDropdownOpen] = useState<boolean>(false);
-  const [varDropdownOpen, setVarDropdownOpen] = useState<boolean>(false);
-  const [templateDropdownOpen, setTemplateDropdownOpen] = useState<boolean>(false);
-  const [snippetDropdownOpen, setSnippetDropdownOpen] = useState<boolean>(false);
+  const [activePopover, setActivePopover] = useState<ToolbarPopover>(null);
   const [snippetQuery, setSnippetQuery] = useState<string>('');
-  const [nmapDropdownOpen, setNmapDropdownOpen] = useState<boolean>(false);
   const [rawNmapInput, setRawNmapInput] = useState<string>('');
   const [showSplitPreview, setShowSplitPreview] = useState<boolean>(false);
 
+  const toolbarRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
   const saveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const updateNoteContent = useCtfStore((s) => s.updateNoteContent);
   const storeGlobalVars = useCtfStore((s) => s.globalVars);
   const cheatsheets = useCtfStore((s) => s.cheatsheets);
-  const filteredSnippets = useMemo(() => {
-    const q = snippetQuery.trim().toLowerCase();
-    if (!q) return cheatsheets.slice(0, 8);
-    return cheatsheets
-      .filter(
-        (c) =>
-          c.title.toLowerCase().includes(q) ||
-          c.commandTemplate.toLowerCase().includes(q) ||
-          c.category.toLowerCase().includes(q) ||
-          c.tags?.some((t) => t.toLowerCase().includes(q))
-      )
-      .slice(0, 8);
-  }, [cheatsheets, snippetQuery]);
+  const closePopover = useCallback(() => setActivePopover(null), []);
+  useToolbarPopoverDismiss(toolbarRef, activePopover !== null, closePopover);
   // Engaged target's IP wins over the global RHOST (shared precedence helper).
   const effectiveVars = useEffectiveGlobalVars(globalVars ?? storeGlobalVars);
-  const previewHtml = useMemo(() => sanitizeHtml(parseMarkdownToHtml(content)), [content]);
   const showPreview = showSplitPreview && !isSplitView;
+  const deferredContent = useDeferredValue(content);
+  const previewHtml = useMemo(
+    () => (showPreview ? sanitizeHtml(parseMarkdownToHtml(deferredContent)) : ''),
+    [showPreview, deferredContent]
+  );
 
   // Give every <pre> in the sanitized preview a Copy button. React never
   // reconciles inside dangerouslySetInnerHTML, so decorating the DOM here is
@@ -365,158 +403,44 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
   };
 
   // Line, character, and word statistics
+  const rawStats = computeMarkdownStats(content);
   const stats = {
-    lines: content ? content.split('\n').length : 0,
-    words: content ? content.trim().split(/\s+/).filter(Boolean).length : 0,
-    chars: content ? content.length : 0,
+    lines: content ? rawStats.lines : 0,
+    words: rawStats.words,
+    chars: rawStats.chars,
   };
 
   return (
     <div className={`flex flex-col rounded-xl border border-strong bg-surface-sunken overflow-hidden machined-edge ${className}`}>
       
       {/* 1. Technical Formatting Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-1 p-1.5 px-2 bg-surface-sunken border-b border-strong select-none text-xs">
+      <div ref={toolbarRef} className="flex flex-wrap items-center justify-between gap-1 p-1.5 px-2 bg-surface-sunken border-b border-strong select-none text-xs">
         
         {/* Left Formatting Cluster */}
         <div className="flex flex-wrap items-center gap-0.5 sm:gap-1">
-          {/* Headings */}
-          <button
-            type="button"
-            onClick={() => insertTextAtCursor('# ', '', 'Heading 1')}
-            className="p-1 sm:p-1.5 rounded hover:bg-surface-hover text-secondary transition-colors"
-            title="Heading 1 (#)"
-            aria-label="Heading 1"
-          >
-            <Heading1 className="w-3.5 h-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => insertTextAtCursor('## ', '', 'Heading 2')}
-            className="p-1 sm:p-1.5 rounded hover:bg-surface-hover text-secondary transition-colors"
-            title="Heading 2 (##)"
-            aria-label="Heading 2"
-          >
-            <Heading2 className="w-3.5 h-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => insertTextAtCursor('### ', '', 'Heading 3')}
-            className="p-1 sm:p-1.5 rounded hover:bg-surface-hover text-secondary transition-colors"
-            title="Heading 3 (###)"
-            aria-label="Heading 3"
-          >
-            <Heading3 className="w-3.5 h-3.5" />
-          </button>
-
-          <div className="w-px h-3.5 bg-surface-hover mx-0.5" />
-
-          {/* Inline Formats */}
-          <button
-            type="button"
-            onClick={() => insertTextAtCursor('**', '**', 'bold')}
-            className="p-1 sm:p-1.5 rounded hover:bg-surface-hover text-secondary transition-colors font-semibold"
-            title="Bold (Ctrl+B)"
-            aria-label="Bold"
-          >
-            <Bold className="w-3.5 h-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => insertTextAtCursor('*', '*', 'italic')}
-            className="p-1 sm:p-1.5 rounded hover:bg-surface-hover text-secondary transition-colors italic"
-            title="Italic (Ctrl+I)"
-            aria-label="Italic"
-          >
-            <Italic className="w-3.5 h-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => insertTextAtCursor('~~', '~~', 'strikethrough')}
-            className="p-1 sm:p-1.5 rounded hover:bg-surface-hover text-secondary transition-colors"
-            title="Strikethrough (~~)"
-            aria-label="Strikethrough"
-          >
-            <Strikethrough className="w-3.5 h-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => insertTextAtCursor('`', '`', 'code')}
-            className="p-1 sm:p-1.5 rounded hover:bg-surface-hover text-secondary transition-colors"
-            title="Inline Code (`)"
-            aria-label="Inline Code"
-          >
-            <Code className="w-3.5 h-3.5" />
-          </button>
-
-          <div className="w-px h-3.5 bg-surface-hover mx-0.5" />
-
-          {/* Code Blocks & Terminal */}
-          <button
-            type="button"
-            onClick={() => insertTextAtCursor('```bash\n', '\n```\n', '# Terminal command')}
-            className="p-1 sm:p-1.5 rounded hover:bg-surface-hover text-accent transition-colors"
-            title="Bash / Terminal Code Block"
-            aria-label="Terminal Code Block"
-          >
-            <Terminal className="w-3.5 h-3.5" />
-          </button>
-
-          {/* Lists & Tasks */}
-          <button
-            type="button"
-            onClick={() => insertTextAtCursor('- ', '', 'List item')}
-            className="p-1 sm:p-1.5 rounded hover:bg-surface-hover text-secondary transition-colors"
-            title="Bullet List (- )"
-            aria-label="Bullet List"
-          >
-            <List className="w-3.5 h-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => insertTextAtCursor('1. ', '', 'Numbered item')}
-            className="p-1 sm:p-1.5 rounded hover:bg-surface-hover text-secondary transition-colors"
-            title="Numbered List (1. )"
-            aria-label="Numbered List"
-          >
-            <ListOrdered className="w-3.5 h-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => insertTextAtCursor('- [ ] ', '', 'Checklist task')}
-            className="p-1 sm:p-1.5 rounded hover:bg-surface-hover text-secondary transition-colors"
-            title="Task Checklist (- [ ] )"
-            aria-label="Task Checklist"
-          >
-            <CheckSquare className="w-3.5 h-3.5" />
-          </button>
-
-          <div className="w-px h-3.5 bg-surface-hover mx-0.5" />
-
-          {/* Wikilink & Table */}
-          <button
-            type="button"
-            onClick={() => insertTextAtCursor('[[', ']]', 'Note Title')}
-            className="p-1 sm:p-1.5 rounded hover:bg-surface-hover text-accent transition-colors"
-            title="Obsidian Wikilink [[Note Title]] (Ctrl+K)"
-            aria-label="Wikilink"
-          >
-            <LinkIcon className="w-3.5 h-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => insertTextAtCursor('\n| Column 1 | Column 2 | Column 3 |\n| :--- | :--- | :--- |\n| Data 1 | Data 2 | Data 3 |\n', '', '')}
-            className="p-1 sm:p-1.5 rounded hover:bg-surface-hover text-secondary transition-colors"
-            title="Markdown Table"
-            aria-label="Markdown Table"
-          >
-            <Table className="w-3.5 h-3.5" />
-          </button>
+          {FORMAT_ACTIONS.map((item) =>
+            item.kind === 'divider' ? (
+              <div key={item.id} className="w-px h-3.5 bg-surface-hover mx-0.5" />
+            ) : (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => insertTextAtCursor(item.prefix, item.suffix, item.placeholder)}
+                className={`p-1 sm:p-1.5 rounded hover:bg-surface-hover transition-colors ${item.extraClass ?? 'text-secondary'}`}
+                title={item.title}
+                aria-label={item.ariaLabel}
+              >
+                <item.Icon className="w-3.5 h-3.5" />
+              </button>
+            ),
+          )}
 
           {/* Obsidian Callouts Dropdown */}
           <div className="relative">
             <button
               type="button"
-              onClick={() => setCalloutDropdownOpen(!calloutDropdownOpen)}
+              onClick={() => setActivePopover((prev) => (prev === 'callout' ? null : 'callout'))}
+              aria-expanded={activePopover === 'callout'}
               className="flex items-center gap-1 px-1.5 py-1 rounded hover:bg-surface-hover text-callout-warn-fg transition-colors cursor-pointer"
               title="Insert Obsidian Callout Box"
               aria-label="Obsidian Callouts"
@@ -526,66 +450,22 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
               <ChevronDown className="w-2.5 h-2.5" />
             </button>
 
-            {calloutDropdownOpen && (
-              <div 
-                className="absolute left-0 top-full mt-1 w-44 p-1 rounded-lg bg-surface-card border border-strong shadow-xl z-50 text-[11px] space-y-0.5"
-                onMouseLeave={() => setCalloutDropdownOpen(false)}
-              >
-                <button
-                  type="button"
-                  onClick={() => {
-                    insertTextAtCursor('> [!NOTE]\n> ', '\n', 'Note title and details');
-                    setCalloutDropdownOpen(false);
-                  }}
-                  className="w-full px-2 py-1 rounded flex items-center gap-1.5 hover:bg-surface-sunken text-left text-accent"
-                >
-                  <Info className="w-3 h-3" />
-                  <span>Note ([!NOTE])</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    insertTextAtCursor('> [!TIP]\n> ', '\n', 'Pro-tip instructions');
-                    setCalloutDropdownOpen(false);
-                  }}
-                  className="w-full px-2 py-1 rounded flex items-center gap-1.5 hover:bg-surface-sunken text-left text-callout-success-fg"
-                >
-                  <Lightbulb className="w-3 h-3" />
-                  <span>Tip ([!TIP])</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    insertTextAtCursor('> [!WARNING]\n> ', '\n', 'Warning alert');
-                    setCalloutDropdownOpen(false);
-                  }}
-                  className="w-full px-2 py-1 rounded flex items-center gap-1.5 hover:bg-surface-sunken text-left text-callout-warn-fg"
-                >
-                  <AlertTriangle className="w-3 h-3" />
-                  <span>Warning ([!WARNING])</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    insertTextAtCursor('> [!DANGER]\n> ', '\n', 'Danger / critical caveat');
-                    setCalloutDropdownOpen(false);
-                  }}
-                  className="w-full px-2 py-1 rounded flex items-center gap-1.5 hover:bg-surface-sunken text-left text-callout-danger-fg"
-                >
-                  <Flame className="w-3 h-3" />
-                  <span>Danger ([!DANGER])</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    insertTextAtCursor('> [!QUESTION]\n> ', '\n', 'Question context');
-                    setCalloutDropdownOpen(false);
-                  }}
-                  className="w-full px-2 py-1 rounded flex items-center gap-1.5 hover:bg-surface-sunken text-left text-accent"
-                >
-                  <HelpCircle className="w-3 h-3" />
-                  <span>Question ([!QUESTION])</span>
-                </button>
+            {activePopover === 'callout' && (
+              <div className="absolute left-0 top-full mt-1 w-44 p-1 rounded-lg bg-surface-card border border-strong shadow-xl z-50 text-[11px] space-y-0.5">
+                {CALLOUT_OPTIONS.map(({ tag, label, placeholder, color, Icon }) => (
+                  <button
+                    key={tag}
+                    type="button"
+                    onClick={() => {
+                      insertTextAtCursor(`> [!${tag}]\n> `, '\n', placeholder);
+                      setActivePopover(null);
+                    }}
+                    className={`w-full px-2 py-1 rounded flex items-center gap-1.5 hover:bg-surface-sunken text-left ${color}`}
+                  >
+                    <Icon className="w-3 h-3" />
+                    <span>{label}</span>
+                  </button>
+                ))}
               </div>
             )}
           </div>
@@ -594,7 +474,8 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
           <div className="relative">
             <button
               type="button"
-              onClick={() => setVarDropdownOpen(!varDropdownOpen)}
+              onClick={() => setActivePopover((prev) => (prev === 'vars' ? null : 'vars'))}
+              aria-expanded={activePopover === 'vars'}
               className="flex items-center gap-1 px-1.5 py-1 rounded hover:bg-surface-hover text-callout-success-fg transition-colors cursor-pointer"
               title="Insert Target Variables (LHOST, RHOST, LPORT)"
               aria-label="Target Variables"
@@ -604,44 +485,59 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
               <ChevronDown className="w-2.5 h-2.5" />
             </button>
 
-            {varDropdownOpen && (
-              <div 
-                className="absolute left-0 top-full mt-1 w-48 p-1 rounded-lg bg-surface-card border border-strong shadow-xl z-50 text-[11px] space-y-0.5"
-                onMouseLeave={() => setVarDropdownOpen(false)}
-              >
-                <button
-                  type="button"
-                  onClick={() => {
-                    insertTextAtCursor(globalVars?.lhost || '{{LHOST}}', '', '');
-                    setVarDropdownOpen(false);
-                  }}
-                  className="w-full px-2 py-1 rounded flex items-center justify-between hover:bg-surface-sunken text-left text-accent"
-                >
-                  <span>LHOST</span>
-                  <span className="font-mono text-[9px] text-muted">{globalVars?.lhost || 'unset'}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    insertTextAtCursor(effectiveVars.targetIp || '{{RHOST}}', '', '');
-                    setVarDropdownOpen(false);
-                  }}
-                  className="w-full px-2 py-1 rounded flex items-center justify-between hover:bg-surface-sunken text-left text-callout-success-fg"
-                >
-                  <span>RHOST</span>
-                  <span className="font-mono text-[9px] text-muted">{effectiveVars.targetIp || 'unset'}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    insertTextAtCursor(globalVars?.lport || '{{LPORT}}', '', '');
-                    setVarDropdownOpen(false);
-                  }}
-                  className="w-full px-2 py-1 rounded flex items-center justify-between hover:bg-surface-sunken text-left text-accent"
-                >
-                  <span>LPORT</span>
-                  <span className="font-mono text-[9px] text-muted">{globalVars?.lport || 'unset'}</span>
-                </button>
+            {activePopover === 'vars' && (
+              <div className="absolute left-0 top-full mt-1 w-56 p-1 rounded-lg bg-surface-card border border-strong shadow-xl z-50 text-[11px] space-y-0.5">
+                {(
+                  [
+                    {
+                      label: 'LHOST',
+                      token: '{LHOST}',
+                      value: effectiveVars.lhost,
+                      color: 'text-accent',
+                      tokenAria: 'Insert portable attacker IP token',
+                    },
+                    {
+                      label: 'RHOST',
+                      token: '{TARGET_IP}',
+                      value: effectiveVars.targetIp,
+                      color: 'text-callout-success-fg',
+                      tokenAria: 'Insert portable target IP token',
+                    },
+                    {
+                      label: 'LPORT',
+                      token: '{LPORT}',
+                      value: effectiveVars.lport,
+                      color: 'text-accent',
+                      tokenAria: 'Insert portable listener port token',
+                    },
+                  ] as const
+                ).map((item) => (
+                  <div key={item.label} className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        insertTextAtCursor(item.value || item.token, '', '');
+                        setActivePopover(null);
+                      }}
+                      className={`flex-1 min-w-0 px-2 py-1 rounded flex items-center justify-between hover:bg-surface-sunken text-left cursor-pointer ${item.color}`}
+                    >
+                      <span>{item.label}</span>
+                      <span className="font-mono text-[9px] text-muted truncate ml-2">{item.value || 'unset'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        insertTextAtCursor(item.token, '', '');
+                        setActivePopover(null);
+                      }}
+                      title={`Insert dynamic ${item.token} token`}
+                      aria-label={item.tokenAria}
+                      className="px-1.5 py-1 rounded border border-subtle bg-surface-sunken hover:border-accent text-[9px] font-mono text-secondary hover:text-primary cursor-pointer flex-shrink-0"
+                    >
+                      {'{}'}
+                    </button>
+                  </div>
+                ))}
               </div>
             )}
           </div>
@@ -650,7 +546,8 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
           <div className="relative">
             <button
               type="button"
-              onClick={() => setTemplateDropdownOpen(!templateDropdownOpen)}
+              onClick={() => setActivePopover((prev) => (prev === 'templates' ? null : 'templates'))}
+              aria-expanded={activePopover === 'templates'}
               className="flex items-center gap-1 px-1.5 py-1 rounded hover:bg-surface-hover text-accent transition-colors cursor-pointer"
               title="Insert Offensive Note Templates (Recon, Web, Foothold, PrivEsc, Loot)"
               aria-label="Note Templates"
@@ -660,11 +557,8 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
               <ChevronDown className="w-2.5 h-2.5" />
             </button>
 
-            {templateDropdownOpen && (
-              <div 
-                className="absolute left-0 top-full mt-1 w-64 p-1.5 rounded-lg bg-surface-card border border-strong shadow-2xl z-50 text-[11px] space-y-1"
-                onMouseLeave={() => setTemplateDropdownOpen(false)}
-              >
+            {activePopover === 'templates' && (
+              <div className="absolute left-0 top-full mt-1 w-64 p-1.5 rounded-lg bg-surface-card border border-strong shadow-2xl z-50 text-[11px] space-y-1">
                 <div className="text-[10px] font-semibold text-muted px-2 py-0.5 uppercase tracking-wider">
                   Offensive Templates
                 </div>
@@ -680,7 +574,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
                       setSaveStatus('dirty');
                       onContentChange(newContent);
                       scheduleSave(newContent);
-                      setTemplateDropdownOpen(false);
+                      setActivePopover(null);
                       if (soundEnabled) playCyberSound('root');
                       useToastStore.getState().addToast({
                         type: 'success',
@@ -696,14 +590,15 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
               </div>
             )}
           </div>
-          {/* Tier 1 Upgrade #3: Quick Cheatsheet Snippet Dropper */}
+          {/* Quick Cheatsheet Snippet Dropper */}
           <div className="relative">
             <button
               type="button"
               onClick={() => {
-                setSnippetDropdownOpen((prev) => !prev);
+                setActivePopover((prev) => (prev === 'snippets' ? null : 'snippets'));
                 setSnippetQuery('');
               }}
+              aria-expanded={activePopover === 'snippets'}
               data-testid="snippets-dropdown-btn"
               className="flex items-center gap-1 px-1.5 py-1 rounded hover:bg-surface-hover text-accent transition-colors cursor-pointer"
               title="Drop Pentest Command Snippet from 85+ Cheatsheets"
@@ -714,78 +609,31 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
               <ChevronDown className="w-2.5 h-2.5" />
             </button>
 
-            {snippetDropdownOpen && (
-              <div
-                data-testid="snippets-dropdown-panel"
-                className="absolute left-0 top-full mt-1 w-80 p-2 rounded-lg bg-surface-card border border-strong shadow-2xl z-50 text-[11px] space-y-1.5"
-              >
-                <div className="flex items-center justify-between px-1">
-                  <span className="text-[10px] font-semibold text-muted uppercase tracking-wider">
-                    Command Snippets ({cheatsheets.length})
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setSnippetDropdownOpen(false)}
-                    className="text-[10px] text-muted hover:text-primary cursor-pointer"
-                  >
-                    Esc
-                  </button>
-                </div>
-                <div className="relative">
-                  <Search className="w-3 h-3 text-muted absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    type="text"
-                    value={snippetQuery}
-                    onChange={(e) => setSnippetQuery(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Escape') {
-                        e.stopPropagation();
-                        setSnippetDropdownOpen(false);
-                      }
-                    }}
-                    placeholder="Search nmap, ffuf, BloodHound, SUID..."
-                    aria-label="Search cheatsheet snippets"
-                    // eslint-disable-next-line jsx-a11y/no-autofocus -- search field opened on demand
-                    autoFocus
-                    className="w-full h-7 pl-6 pr-2 rounded border border-subtle bg-surface-sunken text-[11px] text-primary placeholder-muted focus:outline-none focus:border-accent"
-                  />
-                </div>
-                <div className="max-h-56 overflow-y-auto space-y-0.5 pr-0.5">
-                  {filteredSnippets.length === 0 ? (
-                    <div className="py-3 text-center text-muted text-[10px]">No matching commands</div>
-                  ) : (
-                    filteredSnippets.map((cmd) => (
-                      <button
-                        key={cmd.id}
-                        type="button"
-                        onClick={() => {
-                          insertTextAtCursor(`\n\`\`\`bash\n# ${cmd.title}\n${cmd.commandTemplate}\n\`\`\`\n`, '', '');
-                          setSnippetDropdownOpen(false);
-                          setSnippetQuery('');
-                          useToastStore.getState().addToast({
-                            type: 'success',
-                            message: `Dropped snippet: ${cmd.title}`,
-                          });
-                        }}
-                        className="w-full px-2 py-1.5 rounded flex flex-col text-left hover:bg-surface-sunken transition-colors group cursor-pointer"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-semibold text-accent group-hover:text-primary truncate">{cmd.title}</span>
-                          <span className="text-[9px] text-muted rounded border border-subtle px-1 flex-shrink-0">{cmd.category}</span>
-                        </div>
-                        <code className="text-[10px] text-secondary font-mono truncate mt-0.5">{cmd.commandTemplate}</code>
-                      </button>
-                    ))
-                  )}
-                </div>
-              </div>
+            {activePopover === 'snippets' && (
+              <SnippetsPopoverPanel
+                panelTestId="snippets-dropdown-panel"
+                cheatsheets={cheatsheets}
+                query={snippetQuery}
+                onQueryChange={setSnippetQuery}
+                onClose={() => setActivePopover(null)}
+                onSelect={(cmd) => {
+                  insertTextAtCursor(`\n\`\`\`bash\n# ${cmd.title}\n${cmd.commandTemplate}\n\`\`\`\n`, '', '');
+                  setActivePopover(null);
+                  setSnippetQuery('');
+                  useToastStore.getState().addToast({
+                    type: 'success',
+                    message: `Dropped snippet: ${cmd.title}`,
+                  });
+                }}
+              />
             )}
           </div>
-          {/* Phase 2 Power Tool: Raw Nmap Output to Markdown Table & Port Sync */}
+          {/* Raw Nmap Output to Markdown Table & Port Sync */}
           <div className="relative">
             <button
               type="button"
-              onClick={() => setNmapDropdownOpen((prev) => !prev)}
+              onClick={() => setActivePopover((prev) => (prev === 'nmap' ? null : 'nmap'))}
+              aria-expanded={activePopover === 'nmap'}
               data-testid="nmap-parser-btn"
               className="flex items-center gap-1 px-1.5 py-1 rounded hover:bg-surface-hover text-callout-success-fg transition-colors cursor-pointer"
               title="Paste Nmap Output -> Convert to Markdown Table & Sync Open Ports"
@@ -796,92 +644,33 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
               <ChevronDown className="w-2.5 h-2.5" />
             </button>
 
-            {nmapDropdownOpen && (
-              <div
-                data-testid="nmap-parser-panel"
-                className="absolute left-0 top-full mt-1 w-80 p-2.5 rounded-lg bg-surface-card border border-strong shadow-2xl z-50 text-[11px] space-y-2"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-semibold text-callout-success-fg uppercase tracking-wider">
-                    Paste Raw Nmap Output
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setNmapDropdownOpen(false)}
-                    className="text-[10px] text-muted hover:text-primary cursor-pointer"
-                  >
-                    Esc
-                  </button>
-                </div>
-                <textarea
-                  value={rawNmapInput}
-                  onChange={(e) => setRawNmapInput(e.target.value)}
-                  placeholder={"22/tcp open  ssh     OpenSSH 8.9p1\n80/tcp open  http    Apache httpd 2.4.52\n445/tcp open microsoft-ds"}
-                  aria-label="Raw Nmap output"
-                  rows={4}
-                  className="w-full p-2 rounded border border-subtle bg-surface-sunken font-mono text-[10px] text-primary placeholder-muted focus:outline-none focus:border-accent resize-y"
-                />
-                <button
-                  type="button"
-                  disabled={!rawNmapInput.trim()}
-                  onClick={() => {
-                    const hints: Record<number, string> = {
-                      21: 'Check anonymous login & ftp-anon',
-                      22: 'Test captured creds / SSH key auth',
-                      53: 'Run dig axfr @{TARGET} zone transfer',
-                      80: 'Run ffuf dir/vhost & inspect source',
-                      88: 'Kerberos: AS-REP Roast (GetNPUsers) & Kerberoast',
-                      135: 'RPC: enumdomusers / rpcdump.py',
-                      139: 'SMB: check null session & shares',
-                      389: 'LDAP: domain dump & BloodHound collection',
-                      443: 'Check TLS cert CN/SANs & vhosts',
-                      445: 'SMB: nxc smb {TARGET} --shares & RID brute',
-                      1433: 'MSSQL: check xp_cmdshell & service auth',
-                      3306: 'MySQL: check default creds / UDF / file read',
-                      3389: 'RDP: verify creds with nxc rdp {TARGET}',
-                      5985: 'WinRM: evil-winrm -i {TARGET} -u {USER} -p {PASS}',
-                      8080: 'Web proxy/app: ffuf & check actuator/admin',
-                    };
-                    const lines = rawNmapInput.split(/\r?\n/);
-                    const parsedRows: string[] = [];
-                    const portNums: number[] = [];
-                    for (const line of lines) {
-                      const m = line.trim().match(/^(\d+)\/(tcp|udp)\s+(open|filtered)\s+(\S+)(?:\s+(.*))?$/i);
-                      if (m) {
-                        const portNum = parseInt(m[1], 10);
-                        const proto = m[2].toLowerCase();
-                        const service = m[4];
-                        const version = (m[5] || '-').trim();
-                        const noteHint = hints[portNum] || 'Enumerate service banner & CVEs';
-                        portNums.push(portNum);
-                        parsedRows.push(`| ${portNum}/${proto} | ${service} | ${version} | ${noteHint} |`);
-                      }
-                    }
-                    if (parsedRows.length === 0) {
-                      useToastStore.getState().addToast({
-                        type: 'warning',
-                        message: 'No open port lines (e.g. "80/tcp open http") found in pasted text',
-                      });
-                      return;
-                    }
-                    const tableMd = `\n### Parsed Nmap Scan (${portNums.length} Open Ports)\n| Port | Service | Version | Tactical Next Step |\n| :--- | :--- | :--- | :--- |\n${parsedRows.join('\n')}\n`;
-                    insertTextAtCursor(tableMd, '', '');
-                    const st = useCtfStore.getState();
-                    if (st.activeTargetId && portNums.length > 0) {
-                      st.setMachineOpenPorts(st.activeTargetId, Array.from(new Set(portNums)));
-                    }
-                    setRawNmapInput('');
-                    setNmapDropdownOpen(false);
+            {activePopover === 'nmap' && (
+              <NmapPopoverPanel
+                panelTestId="nmap-parser-panel"
+                value={rawNmapInput}
+                onChange={setRawNmapInput}
+                onClose={() => setActivePopover(null)}
+                onSubmit={({ rows, portNums, tableMarkdown }) => {
+                  if (rows.length === 0) {
                     useToastStore.getState().addToast({
-                      type: 'success',
-                      message: `Inserted ${portNums.length} ports table${st.activeTargetId ? ' & synced to target checklist' : ''}`,
+                      type: 'warning',
+                      message: 'No open port lines (e.g. "80/tcp open http") found in pasted text',
                     });
-                  }}
-                  className="w-full h-7 rounded bg-callout-success-bg hover:bg-surface-hover border border-callout-success-border text-callout-success-fg font-semibold text-[11px] cursor-pointer disabled:opacity-40"
-                >
-                  Convert to Table & Sync Ports
-                </button>
-              </div>
+                    return;
+                  }
+                  insertTextAtCursor(tableMarkdown, '', '');
+                  const st = useCtfStore.getState();
+                  if (st.activeTargetId && portNums.length > 0) {
+                    st.setMachineOpenPorts(st.activeTargetId, Array.from(new Set(portNums)));
+                  }
+                  setRawNmapInput('');
+                  setActivePopover(null);
+                  useToastStore.getState().addToast({
+                    type: 'success',
+                    message: `Inserted ${portNums.length} ports table${st.activeTargetId ? ' & synced to target checklist' : ''}`,
+                  });
+                }}
+              />
             )}
           </div>
         </div>

@@ -35,7 +35,7 @@ const SHORTCUTS: ShortcutEntry[] = [
   { keys: ['u'], description: 'Quick-pwn User flag on active target', category: 'actions' },
   { keys: ['r'], description: 'Quick-pwn Root / SYSTEM flag on active target', category: 'actions' },
   { keys: ['p'], description: 'Open Scan Importer & Payload Crafter', category: 'actions' },
-  { keys: ['v'], description: '1-Click Export Obsidian Vault (.zip)', category: 'actions' },
+  { keys: ['Alt', 'Shift', 'V'], description: 'Export Obsidian Vault (.zip)', category: 'actions' },
 
   // System & Zoom
   { keys: ['-'], description: 'Zoom Out (Make UI Smaller: 90%, 80%)', category: 'system' },

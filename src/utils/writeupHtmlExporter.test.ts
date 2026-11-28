@@ -47,6 +47,15 @@ describe('writeupHtmlExporter', () => {
       const parsedSafe = parseInlineMarkdown(safeLink);
       expect(parsedSafe).toContain('href="https://htb.guide"');
       expect(parsedSafe).toContain('target="_blank"');
+
+      const svgImage = '![Malicious SVG](data:image/svg+xml;base64,PHN2ZyBvbmxvYWQ9YWxlcnQoMSk+PC9zdmc+)';
+      const parsedSvg = parseInlineMarkdown(svgImage);
+      expect(parsedSvg).not.toContain('<img');
+      expect(parsedSvg).toBe('[Image: Malicious SVG]');
+
+      const pngImage = '![Proof Screenshot](data:image/png;base64,iVBORw0KGgo=)';
+      const parsedPng = parseInlineMarkdown(pngImage);
+      expect(parsedPng).toContain('<img src="data:image/png;base64,iVBORw0KGgo="');
     });
   });
 

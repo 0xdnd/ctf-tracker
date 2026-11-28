@@ -23,17 +23,16 @@ export interface ScrollPlan {
   moves: ScrollMove[];
 }
 
-/** The root element is scaled with CSS zoom; fixed-position overlay coordinates live in zoomed space. */
+/** UI scale uses root rem font-size rather than CSS zoom, so fixed overlays share 1:1 viewport coordinates. */
 export function getZoom(): number {
-  const raw = parseFloat(document.documentElement.style.getPropertyValue('--app-zoom'));
-  return Number.isFinite(raw) && raw > 0 ? raw : 1;
+  return 1;
 }
 
-export const toZoomedRect = (r: DOMRect | Rect, z: number): Rect => ({
-  top: r.top / z,
-  left: r.left / z,
-  width: r.width / z,
-  height: r.height / z,
+export const toZoomedRect = (r: DOMRect | Rect): Rect => ({
+  top: r.top,
+  left: r.left,
+  width: r.width,
+  height: r.height,
 });
 
 function scrollAncestors(el: Element): Element[] {
@@ -113,7 +112,7 @@ export function planPhoneScroll(el: HTMLElement, m: PhoneSheetMetrics, z: number
     marginBottom: Math.max(0, scrollerBottom - m.sheetTop + m.gap),
     block: height + m.gap > bottomFree ? 'start' : 'nearest',
   });
-  const bottomRect = toZoomedRect(bottomPlan.rect, z);
+  const bottomRect = toZoomedRect(bottomPlan.rect);
   if (bottomRect.top + bottomRect.height + m.gap / 2 <= m.sheetTop) return { ...bottomPlan, dock: 'bottom' };
 
   const topFree = scrollerBottom - m.gap - m.dockedBottom;
@@ -122,7 +121,7 @@ export function planPhoneScroll(el: HTMLElement, m: PhoneSheetMetrics, z: number
     marginBottom: m.gap,
     block: height + m.gap > topFree ? 'start' : 'nearest',
   });
-  const topRect = toZoomedRect(topPlan.rect, z);
+  const topRect = toZoomedRect(topPlan.rect);
   if (topRect.top - m.gap / 2 >= m.dockedBottom) return { ...topPlan, dock: 'top' };
 
   const shownBottom = Math.min(bottomRect.top + bottomRect.height, m.sheetTop) - Math.max(bottomRect.top, scrollerTop);

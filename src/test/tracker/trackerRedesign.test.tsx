@@ -268,7 +268,14 @@ describe('Wave 2 lane B - tracker redesign', () => {
 
     it('offers scan output and bulk import from one Import menu', async () => {
       wrap(<TrackerView />);
-      const trigger = screen.getByRole('button', { name: 'Import' });
+      const getImportMenuTrigger = () => {
+        const match = screen
+          .getAllByRole('button', { name: 'Import' })
+          .find((el) => el.getAttribute('aria-haspopup') === 'menu');
+        expect(match).toBeDefined();
+        return match!;
+      };
+      const trigger = getImportMenuTrigger();
       expect(trigger).toHaveAttribute('aria-haspopup', 'menu');
       fireEvent.click(trigger);
       const items = screen.getAllByRole('menuitem').map((el) => el.textContent);
@@ -277,7 +284,7 @@ describe('Wave 2 lane B - tracker redesign', () => {
       fireEvent.click(screen.getByRole('menuitem', { name: 'Import scan output' }));
       expect(useCtfStore.getState().reconAutomationModalOpen).toBe(true);
 
-      fireEvent.click(screen.getByRole('button', { name: 'Import' }));
+      fireEvent.click(getImportMenuTrigger());
       fireEvent.click(screen.getByRole('menuitem', { name: 'Bulk import scan records' }));
       expect(await screen.findByRole('dialog', { name: 'Import multiple records' }, { timeout: 4000 })).toBeInTheDocument();
     });

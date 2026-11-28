@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, fireEvent, cleanup, act } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup, act, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { useCtfStore } from '../../store/useCtfStore';
@@ -160,6 +160,8 @@ describe('modal semantics: MobileNav drawer', () => {
     const dialog = await screen.findByRole('dialog', { name: 'Navigation menu' });
     expect(dialog.getAttribute('aria-modal')).toBe('true');
     expect(document.body.style.overflow).toBe('hidden');
+    // Wait for the lazy drawer's passive useFocusTrap effect to move focus inside and attach its Escape listener.
+    await waitFor(() => expect(dialog.contains(document.activeElement)).toBe(true));
 
     pressEscape();
     expect(useCtfStore.getState().mobileMenuOpen).toBe(false);

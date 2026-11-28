@@ -63,15 +63,20 @@ describe('Tier 4 E2E: Air-Gapped Zero-Egress Posture & Network Isolation Invaria
       expect(csp).not.toMatch(/https:\/\//i);
     });
 
-    it('ZERO-EGRESS-02: src/index.css contains ZERO remote @import statements or remote font URLs', () => {
-      const cssPath = path.join(projectRoot, 'src/index.css');
-      expect(fs.existsSync(cssPath)).toBe(true);
-      const cssContent = fs.readFileSync(cssPath, 'utf-8');
+    it('ZERO-EGRESS-02: app stylesheets contain ZERO remote @import statements or remote font URLs', () => {
+      const cssPaths = [
+        path.join(projectRoot, 'src/index.css'),
+        path.join(projectRoot, 'src/styles/utilities.css'),
+      ];
+      for (const cssPath of cssPaths) {
+        expect(fs.existsSync(cssPath)).toBe(true);
+        const cssContent = fs.readFileSync(cssPath, 'utf-8');
 
-      // Assert absence of remote @import or remote font urls
-      expect(cssContent).not.toMatch(/@import\s+url\(["']?https?:\/\//i);
-      expect(cssContent).not.toMatch(/fonts\.googleapis\.com/i);
-      expect(cssContent).not.toMatch(/fonts\.gstatic\.com/i);
+        // Assert absence of remote @import or remote font urls
+        expect(cssContent).not.toMatch(/@import\s+url\(["']?https?:\/\//i);
+        expect(cssContent).not.toMatch(/fonts\.googleapis\.com/i);
+        expect(cssContent).not.toMatch(/fonts\.gstatic\.com/i);
+      }
     });
 
     it('ZERO-EGRESS-03: useAuthStore uses local inline SVG avatar URI with zero Unsplash or external image egress', () => {

@@ -403,7 +403,7 @@ const RunnerView: React.FC<RunnerViewProps> = ({
       const res = planScroll(el, { marginTop, marginBottom, block: fits ? 'nearest' : dockTop ? 'end' : 'start' });
       // A target the card cannot sit beside, even after the scroll, is lit up to the card's edge: its top part
       // when the card takes the bottom edge, its bottom part (where its main button is) when the card takes the top.
-      const end = toZoomedRect(res.rect, z);
+      const end = toZoomedRect(res.rect);
       const clear =
         sideRoom || end.top + end.height + PAD + GAP + cardH <= vh - MARGIN || end.top - PAD - GAP - cardH >= MARGIN;
       holeBounds.current = clear
@@ -420,12 +420,11 @@ const RunnerView: React.FC<RunnerViewProps> = ({
       // An alternative stands in right away: the main anchor is not late, this page state does not have it.
       const el = main && hasSize(main) ? main : ((altAnchor ? findAnchor(altAnchor) : null) ?? main);
       const r = el?.getBoundingClientRect();
-      const z = getZoom();
       if (el && r && r.width > 0 && r.height > 0) {
         if (!planned) {
           planned = true;
           const scrollPlan = plan(el);
-          const final = toZoomedRect(scrollPlan.rect, z);
+          const final = toZoomedRect(scrollPlan.rect);
           moveHole(final, false);
           setRect(final);
           setSettled(true);
@@ -442,7 +441,7 @@ const RunnerView: React.FC<RunnerViewProps> = ({
           measure();
           return;
         }
-        const found = toZoomedRect(r, z);
+        const found = toZoomedRect(r);
         setRect((prev) => (sameRect(prev, found) ? prev : found));
         moveHole(found, jump);
         return;

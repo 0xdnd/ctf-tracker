@@ -805,8 +805,8 @@ export const TableView: React.FC<TableViewProps> = ({ filteredMachines }) => {
         </table>
       </div>
 
-      <div className="flex items-center justify-between px-4 pt-3 text-xs text-muted border-t border-subtle font-sans">
-        <div>
+      <div className="flex items-center justify-between gap-4 px-4 pt-3 text-xs text-muted border-t border-subtle font-sans">
+        <div className="shrink-0 whitespace-nowrap">
           <span className="font-mono tabular-nums font-medium text-primary">{sortedMachines.length}</span> targets
         </div>
         <div className="text-xs text-muted hidden sm:block">

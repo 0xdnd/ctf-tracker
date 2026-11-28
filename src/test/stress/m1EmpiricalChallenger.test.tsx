@@ -260,32 +260,56 @@ describe('Milestone 1 Empirical Challenger: Adversarial Stress & Correctness Sui
   // CHALLENGE 2: Light Mode Hover Text Never Turns White or Illegible
   // ===========================================================================
   describe('CHALLENGE 2: Light Mode Hover Contrast & White Invisibility Neutralization', () => {
-    it('verifies global CSS override neutralizes hover:text-white in light mode to rgb(var(--text-primary))', () => {
-      expect(cssContent).toContain(
-        'html:not(.dark) .hover\\:text-white:hover'
-      );
-      expect(cssContent).toContain(
-        'color: rgb(var(--text-primary)) !important;'
-      );
+    function collectAppTsxFiles(dir: string): string[] {
+      const results: string[] = [];
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          if (entry.name === 'test' || entry.name === 'data') continue;
+          results.push(...collectAppTsxFiles(full));
+        } else if (
+          entry.isFile() &&
+          entry.name.endsWith('.tsx') &&
+          !entry.name.endsWith('.test.tsx') &&
+          !entry.name.endsWith('.spec.tsx')
+        ) {
+          results.push(full);
+        }
+      }
+      return results;
+    }
+
+    it('verifies no component source relies on hover:text-white or group-hover:text-white', () => {
+      const tsxFiles = collectAppTsxFiles(path.resolve(process.cwd(), 'src'));
+      const offenders: string[] = [];
+      for (const file of tsxFiles) {
+        const src = fs.readFileSync(file, 'utf-8');
+        if (/(?:hover:text-white|group-hover:text-white)/.test(src)) {
+          offenders.push(path.relative(process.cwd(), file));
+        }
+      }
+      expect(offenders).toEqual([]);
     });
 
-    it('verifies group-hover:text-white is also neutralized in light mode', () => {
-      expect(cssContent).toContain(
-        'html:not(.dark) .group:hover .group-hover\\:text-white'
-      );
+    it('verifies no component source relies on un-tokenized bg-black/* or border-gray-800/900 classes', () => {
+      const tsxFiles = collectAppTsxFiles(path.resolve(process.cwd(), 'src'));
+      const offenders: string[] = [];
+      for (const file of tsxFiles) {
+        const src = fs.readFileSync(file, 'utf-8');
+        if (/\b(?:border-gray-800|border-gray-900|!?bg-black\/[0-9]+)\b/.test(src)) {
+          offenders.push(path.relative(process.cwd(), file));
+        }
+      }
+      expect(offenders).toEqual([]);
     });
 
-    it('verifies intentional solid dark-background buttons are preserved in the whitelist', () => {
-      // Must not neutralize buttons that have solid dark backgrounds (.bg-cyber-crimson, .bg-red-500, etc.)
-      const overrideRule = cssContent.slice(
-        cssContent.indexOf('/* Light Mode hover:text-white Invisibility Neutralization */')
-      );
-      expect(overrideRule).toContain(':not(.bg-cyber-crimson)');
-      expect(overrideRule).toContain(':not(.bg-red-500)');
-      expect(overrideRule).toContain(':not(.bg-red-600)');
-      expect(overrideRule).toContain(':not(.bg-emerald-600)');
-      expect(overrideRule).toContain(':not(.bg-blue-600)');
-      expect(overrideRule).toContain(':not(.keep-white)');
+    it('verifies legacy light-mode !important color override hacks have been retired from CSS', () => {
+      const utilitiesPath = path.resolve(process.cwd(), 'src/styles/utilities.css');
+      const allCss = cssContent + '\n' + fs.readFileSync(utilitiesPath, 'utf-8');
+      expect(allCss).not.toContain('html:not(.dark) .hover\\:text-white');
+      expect(allCss).not.toContain('html:not(.dark) .group:hover .group-hover\\:text-white');
+      expect(allCss).not.toContain('html:not(.dark) .bg-black\\/');
+      expect(allCss).not.toContain('html:not(.dark) .border-gray-800');
     });
 
     it('empirically verifies textPrimary contrast against surfaceHover in all 3 light presets', () => {

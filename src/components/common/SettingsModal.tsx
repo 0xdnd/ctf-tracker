@@ -165,7 +165,7 @@ export const SettingsModal: React.FC = () => {
       onClose={() => ctf.setSettingsModalOpen(false)}
       ariaLabel="Settings configuration modal"
       size="xl"
-      panelClassName="surface-elevated-depth !max-h-[calc(90dvh/var(--app-zoom,1))]"
+      panelClassName="surface-elevated-depth !max-h-[90dvh]"
     >
       <div className="flex flex-col">
         {/* Sticky Header Bar (Modal owns the single scroll container) */}

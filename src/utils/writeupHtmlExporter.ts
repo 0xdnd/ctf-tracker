@@ -29,7 +29,8 @@ export function parseInlineMarkdown(text: string): string {
       // eslint-disable-next-line no-control-regex -- intentionally strips ASCII control characters from the URL
       const cleanSrc = src.trim().replace(/[\0\x00-\x1f]/g, '');
       // A leading "//" (or "/\") is protocol-relative and resolves to another host, so only "/x" and "./x" pass.
-      if (/^(\/(?![/\\])|\.\/|data:image\/(png|jpeg|jpg|gif|webp|svg\+xml);base64,)/i.test(cleanSrc)) {
+      // SVG data URIs are disallowed here because inline SVG can carry script/event payloads outside safe contexts.
+      if (/^(\/(?![/\\])|\.\/|data:image\/(png|jpeg|jpg|gif|webp);base64,)/i.test(cleanSrc)) {
         return `<img src="${cleanSrc}" alt="${alt}" class="writeup-img" loading="lazy" />`;
       }
       return `[Image: ${alt}]`;

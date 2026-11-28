@@ -71,7 +71,7 @@ const HOTKEY_MAP: Record<string, Binding> = {
   u: { init: { key: 'u' } },
   r: { init: { key: 'r' } },
   p: { init: { key: 'p' }, check: () => ctf().reconAutomationModalOpen },
-  v: { init: { key: 'v' } },
+  'Alt+Shift+V': { init: { key: 'v', altKey: true, shiftKey: true } },
   '-': { init: { key: '-' } },
   '+': { init: { key: '+' } },
   '0': { init: { key: '0' }, check: () => ctf().uiScale === 'normal' },

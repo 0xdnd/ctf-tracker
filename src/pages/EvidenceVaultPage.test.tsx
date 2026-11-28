@@ -3,6 +3,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { BrowserRouter } from 'react-router-dom';
 import { EvidenceVaultPage } from './EvidenceVaultPage';
 import { useCtfStore } from '../store/useCtfStore';
+import { useConfirmStore } from '../store/useConfirmStore';
 
 describe('EvidenceVaultPage component', () => {
   beforeEach(() => {
@@ -195,7 +196,11 @@ describe('EvidenceVaultPage component', () => {
     fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
     fireEvent.click(screen.getByRole('menuitem', { name: 'Download CSV' }));
 
-    expect(blob).toBeDefined();
+    // Plaintext CSV export is gated behind confirmAction when secrets are present
+    expect(useConfirmStore.getState().pending?.options.tone).toBe('danger');
+    useConfirmStore.getState().settle(true);
+
+    await waitFor(() => expect(blob).toBeDefined());
     const bytes = new Uint8Array(await blob!.arrayBuffer());
     expect(Array.from(bytes.slice(0, 3))).toEqual([0xef, 0xbb, 0xbf]);
     const text = new TextDecoder('utf-8', { ignoreBOM: true }).decode(bytes);

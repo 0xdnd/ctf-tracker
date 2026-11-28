@@ -113,9 +113,8 @@ const profileSaveStamps = new Map<string, { content: string; savedAt: string }>(
 /**
  * Writes a profile payload to its key. On quota it retries without writeup/quick-note bodies (those also live in
  * IndexedDB deep storage); if that fails too the full payload is held in memory (and the user alerted) and this
- * returns false so callers don't treat it as saved. The legacy specter_ctf_profile_* mirror is still read
- * (getProfileStorageKey fallback, backups), so it is kept in step, best effort: a mirror that can't be replaced is
- * removed rather than left stale.
+ * returns false so callers don't treat it as saved. Once the modern zerobox_operator_profile_* key lands on disk,
+ * any legacy specter_ctf_profile_* mirror is removed to avoid duplicating the full payload against the 5 MB quota.
  */
 export function writeProfilePayload(
   profileId: string,
@@ -128,7 +127,6 @@ export function writeProfilePayload(
   const savedAt = prev && prev.content === content ? prev.savedAt : new Date().toISOString();
   profileSaveStamps.set(key, { content, savedAt });
   const serialized = `${content.slice(0, -1)},"savedAt":${JSON.stringify(savedAt)}}`;
-  let written = serialized;
   if (!safeLocalStorage.tryWrite(key, serialized)) {
     const lean = JSON.stringify({ ...payload, machines: stripDeepFieldsFromMachines(payload.machines), savedAt });
     if (!safeLocalStorage.tryWrite(key, lean)) {
@@ -136,10 +134,9 @@ export function writeProfilePayload(
       return { saved: false, savedAt };
     }
     console.warn('[ZeroBox] LocalStorage quota reached: saved the profile without writeup bodies (kept in IndexedDB).');
-    written = lean;
   }
   const mirror = `specter_ctf_profile_${profileId || 'guest'}`;
-  if (!safeLocalStorage.tryWrite(mirror, written)) safeLocalStorage.removeItem(mirror);
+  safeLocalStorage.removeItem(mirror);
   return { saved: true, savedAt };
 }
 

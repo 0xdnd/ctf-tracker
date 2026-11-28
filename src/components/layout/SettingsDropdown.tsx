@@ -27,9 +27,10 @@ export const SettingsDropdown: React.FC = () => {
   );
 
   useEffect(() => {
+    if (import.meta.env.MODE === 'test') return;
     let live = true;
     void afterFirstPaint().then(() => {
-      if (live) void loadSettingsDropdownMenu();
+      if (live) void loadSettingsDropdownMenu().catch(() => {});
     });
     return () => {
       live = false;

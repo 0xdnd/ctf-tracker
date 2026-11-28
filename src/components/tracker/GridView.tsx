@@ -202,7 +202,16 @@ const GridCard = React.memo<GridCardProps>(({
           <div className="flex min-w-0 items-center gap-2 font-sans text-base font-semibold leading-5 text-primary">
             <span aria-hidden="true" title={statusLabel} className={`h-2 w-2 shrink-0 rounded-full ${statusDot}`} />
             <span className="sr-only">{statusLabel}:</span>
-            <span className="truncate">{m.name}</span>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onSelectMachine(m.id);
+              }}
+              className="truncate min-w-0 border-0 bg-transparent p-0 text-left font-sans text-base font-semibold leading-5 text-primary cursor-pointer rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              {m.name}
+            </button>
             {m.isActive && (
               <span className="inline-flex h-5 shrink-0 items-center rounded border border-callout-warn-border bg-callout-warn-bg px-1.5 text-xs font-medium text-callout-warn-fg">
                 Active

@@ -252,30 +252,26 @@ const MainAppContent: React.FC = () => {
     whatsNewOpen,
   ]);
 
-  // Handle opt-in UI scale (native 1:1 token sizing by default; no unconditional viewport zoom)
+  // Handle opt-in UI scale via root rem font-size (avoids CSS zoom getBoundingClientRect coordinate drift)
   useEffect(() => {
     if (typeof document === 'undefined') return;
 
-    const zoomMap: Record<Exclude<UiScale, 'auto'>, string> = {
-      tiny: '0.80',
-      compact: '0.90',
+    const scalePercentMap: Record<Exclude<UiScale, 'auto'>, string> = {
+      tiny: '80%',
+      compact: '90%',
       normal: '',
-      large: '1.10',
-      huge: '1.22',
+      large: '110%',
+      huge: '122%',
     };
 
     const rootStyle = document.documentElement.style as CSSStyleDeclaration & { zoom?: string };
-    const zoomVal = uiScale === 'auto' || uiScale === 'normal' ? '' : (zoomMap[uiScale] || '');
+    const fontSizeVal = uiScale === 'auto' || uiScale === 'normal' ? '' : (scalePercentMap[uiScale] || '');
 
     const rafId = requestAnimationFrame(() => {
-      if (!zoomVal) {
-        if (rootStyle.zoom) rootStyle.zoom = '';
-        if (rootStyle.getPropertyValue('--app-zoom')) rootStyle.removeProperty('--app-zoom');
-        return;
-      }
-      if (rootStyle.zoom === zoomVal && rootStyle.getPropertyValue('--app-zoom') === zoomVal) return;
-      rootStyle.zoom = zoomVal;
-      rootStyle.setProperty('--app-zoom', zoomVal);
+      if (rootStyle.zoom) rootStyle.zoom = '';
+      if (rootStyle.getPropertyValue('--app-zoom')) rootStyle.removeProperty('--app-zoom');
+      if (rootStyle.fontSize === fontSizeVal) return;
+      rootStyle.fontSize = fontSizeVal;
     });
     return () => cancelAnimationFrame(rafId);
   }, [uiScale]);
@@ -342,12 +338,8 @@ const MainAppContent: React.FC = () => {
   }
 
   return (
-    <div 
-      style={{
-        height: 'calc(100vh / var(--app-zoom, 1))',
-        maxHeight: 'calc(100vh / var(--app-zoom, 1))',
-      }}
-      className="w-full overflow-hidden bg-slate-50 dark:bg-cyber-bg text-slate-900 dark:text-cyber-text flex flex-col font-sans selection:bg-cyan-500/25 selection:text-current dark:selection:bg-cyan-400/25 dark:selection:text-white relative"
+    <div
+      className="h-screen h-[100dvh] max-h-screen max-h-[100dvh] w-full overflow-hidden bg-slate-50 dark:bg-cyber-bg text-slate-900 dark:text-cyber-text flex flex-col font-sans selection:bg-cyan-500/25 selection:text-current dark:selection:bg-cyan-400/25 dark:selection:text-white relative"
     >
       {chrome.mainLayout !== 'fullscreen' && (
         <a
@@ -498,10 +490,12 @@ const MainAppContent: React.FC = () => {
       <AnimatePresence>
         {storageAlert && (
           <m.div
+            role="alert"
+            data-testid="storage-quota-alert"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
-            className="fixed bottom-4 right-4 z-drawer p-4 rounded-xl bg-surface-inverse text-on-inverse border border-callout-warn-border shadow-xl text-xs font-mono max-w-md flex flex-col gap-2.5"
+            className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] inset-x-3 md:inset-x-auto md:bottom-4 md:right-4 z-drawer p-4 rounded-xl bg-surface-inverse text-on-inverse border border-callout-warn-border shadow-xl text-xs font-mono md:max-w-md flex flex-col gap-2.5"
           >
             <div className="flex items-center gap-2 text-callout-warn-fg font-semibold font-sans">
               <AlertTriangle className="w-4 h-4 shrink-0" />
@@ -517,7 +511,7 @@ const MainAppContent: React.FC = () => {
                   useCtfStore.getState().exportWorkspace();
                   setStorageAlert(null);
                 }}
-                className="px-3 py-1.5 bg-accent text-on-accent font-semibold rounded-lg text-xs hover:bg-accent-hover active:scale-[0.97] transition-[background-color,transform] flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-1.5 bg-accent text-on-accent font-semibold rounded-lg text-xs hover:bg-accent-hover active:scale-[0.97] transition-[background-color,transform] flex items-center gap-1.5 cursor-pointer [@media(pointer:coarse)]:min-h-11"
               >
                 <Database className="w-3.5 h-3.5" />
                 <span>Export Backup</span>
@@ -525,7 +519,7 @@ const MainAppContent: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setStorageAlert(null)}
-                className="px-2 py-1 text-on-inverse-muted hover:text-on-inverse text-xs cursor-pointer"
+                className="px-2 py-1 text-on-inverse-muted hover:text-on-inverse text-xs cursor-pointer [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:px-3"
               >
                 Dismiss
               </button>

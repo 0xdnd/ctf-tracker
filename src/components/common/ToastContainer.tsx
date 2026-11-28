@@ -10,7 +10,7 @@ export const ToastContainer: React.FC = () => {
     <div
       role="region"
       aria-label="Notifications"
-      className="fixed bottom-5 right-5 z-[9999] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"
+      className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] md:bottom-5 right-3 md:right-5 z-[9999] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-1 md:px-0"
     >
       <AnimatePresence mode="popLayout">
         {toasts.map((t) => (
@@ -60,7 +60,7 @@ export const ToastContainer: React.FC = () => {
             <button
               type="button"
               onClick={() => removeToast(t.id)}
-              className="active:scale-[0.97] p-1 rounded-md text-muted hover:text-primary transition-interactive flex-shrink-0 cursor-pointer"
+              className="active:scale-[0.97] p-1 rounded-md text-muted hover:text-primary transition-interactive flex-shrink-0 cursor-pointer inline-flex items-center justify-center [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11"
               aria-label="Dismiss notification"
             >
               <X className="w-3.5 h-3.5" />

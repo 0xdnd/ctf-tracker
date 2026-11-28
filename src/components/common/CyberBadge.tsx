@@ -20,11 +20,11 @@ export const CyberBadge: React.FC<CyberBadgeProps> = ({
   className = '',
   ...props
 }) => {
-  // Compact, consistent heights: xs 16px, sm (default) 20px, md 24px. Sentence case, no glow.
+  // Compact, consistent heights: xs 18px (fits 12px text descenders inside border), sm (default) 20px, md 24px. Sentence case, no glow.
   const sizeClasses = {
-    xs: 'h-4 text-xs leading-none px-1 rounded gap-1',
-    sm: 'h-5 text-xs leading-none px-1.5 rounded gap-1',
-    md: 'h-6 text-xs leading-none px-2 rounded gap-1.5',
+    xs: 'h-[18px] text-xs px-1.5 rounded gap-1',
+    sm: 'h-5 text-xs px-1.5 rounded gap-1',
+    md: 'h-6 text-xs px-2 rounded gap-1.5',
   }[size];
 
   const variantClasses = {

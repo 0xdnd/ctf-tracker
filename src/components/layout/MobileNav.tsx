@@ -41,9 +41,10 @@ export const MobileNav: React.FC = () => {
   const [drawerEverOpened, setDrawerEverOpened] = React.useState(mobileMenuOpen);
   if (mobileMenuOpen && !drawerEverOpened) setDrawerEverOpened(true);
   React.useEffect(() => {
+    if (import.meta.env.MODE === 'test') return;
     let live = true;
     void afterFirstPaint().then(() => {
-      if (live) void loadMobileNavDrawer();
+      if (live) void loadMobileNavDrawer().catch(() => {});
     });
     return () => {
       live = false;

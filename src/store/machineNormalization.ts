@@ -60,3 +60,34 @@ export const hasUserProgress = (m: Partial<Machine> | null | undefined): boolean
   }
   return false;
 };
+
+const sameStringList = (a?: readonly string[], b?: readonly string[]): boolean => {
+  const la = a ?? [];
+  const lb = b ?? [];
+  if (la.length !== lb.length) return false;
+  for (let i = 0; i < la.length; i += 1) {
+    if (la[i] !== lb[i]) return false;
+  }
+  return true;
+};
+
+/**
+ * True when a machine row differs from its bundled catalog baseline (or has no baseline yet) and
+ * therefore must be persisted to localStorage. Untouched backlog catalog rows are deterministically
+ * rehydrated by mergeMachinesWithCatalog and do not need to consume localStorage quota.
+ */
+export const isMachineModifiedFromCatalog = (m: Machine, baseline?: Machine): boolean => {
+  if (isGenuineCustom(m) || m.isCustom) return true;
+  if (!baseline) return true;
+  if (hasUserProgress(m)) return true;
+  if ((m.ip || '') !== (baseline.ip || '')) return true;
+  if ((m.writeupUrl || '') !== (baseline.writeupUrl || '')) return true;
+  if ((m.hint || '') !== (baseline.hint || '')) return true;
+  if (m.nextReviewAt !== undefined) return true;
+  if ((m.reviewCount ?? 0) > 0) return true;
+  if (m.timeToUserSeconds !== undefined || m.timeToRootSeconds !== undefined) return true;
+  if (!sameStringList(m.tags, baseline.tags)) return true;
+  if (!sameStringList(m.certifications, baseline.certifications)) return true;
+  if (!sameStringList(m.skillsLearned, baseline.skillsLearned)) return true;
+  return false;
+};

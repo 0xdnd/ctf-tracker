@@ -456,17 +456,6 @@
   --cyber-box: 9 9 11;
 }
 
-/* Crisp Technical Brand Box Typography (No Neon Glow) */
-.cyber-box-glow {
-  color: rgb(var(--cyber-box, 244 244 245));
-  font-weight: 800;
-  text-shadow: none;
-}
-
-.dark .cyber-box-glow {
-  text-shadow: none;
-}
-
 :root {
   /* Motion & Craft: Easing Tokens (Apple Fluid Interfaces & Kowalski Curves) */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);         /* Crisp, responsive UI entrance */
@@ -480,28 +469,6 @@
   --duration-normal: 150ms;   /* Dropdowns, tooltips, select menus */
   --duration-slow: 200ms;     /* Modals, drawers, overlay panes */
   --duration-layout: 300ms;   /* Sidebar collapse, view-mode transitions */
-}
-
-/* 5-State Interactive Base Contract for Surfaces / Rows / Cards / Tabs */
-.interactive-surface {
-  transition-property: background-color, border-color, color;
-  transition-duration: var(--duration-fast);
-  transition-timing-function: var(--ease-micro);
-}
-@media (hover: hover) and (pointer: fine) {
-  .interactive-surface:hover {
-    background-color: rgb(var(--surface-hover));
-  }
-}
-.interactive-surface:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px rgb(var(--surface-base)), 0 0 0 4px rgb(var(--border-accent));
-}
-.interactive-surface:disabled,
-.interactive-surface[aria-disabled="true"] {
-  opacity: 0.4;
-  cursor: not-allowed;
-  pointer-events: none;
 }
 
 /* 5-State Interactive Contract for Discrete Buttons & Action Chips */
@@ -527,57 +494,6 @@
   opacity: 0.4;
   cursor: not-allowed;
   pointer-events: none;
-}
-
-/* Coarse-pointer hit-area expansion: keeps visual size, guarantees a >= 44x44 tappable area */
-@media (pointer: coarse) {
-  .tap-target,
-  .tap-target-sm {
-    position: relative;
-  }
-  .tap-target::after,
-  .tap-target-sm::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: max(100%, 44px);
-    height: max(100%, 44px);
-    transform: translate(-50%, -50%);
-  }
-}
-
-/* Exact Dimension Dim-Pulse Skeleton (No Dazzling Shimmer) */
-@keyframes skeleton-dim {
-  0%, 100% {
-    opacity: 0.8;
-  }
-  50% {
-    opacity: 0.4;
-  }
-}
-
-.skeleton-dim {
-  animation: skeleton-dim 1.5s ease-in-out infinite;
-  background-color: rgb(var(--surface-sunken, var(--cyber-code)));
-  border-radius: var(--radius-xs, 2px);
-}
-
-/* Card entrance (Kanban + Grid): compositor-only CSS replacement for per-card framer-motion springs.
-   Per-card stagger is set inline via animation-delay. */
-@keyframes card-enter {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.card-enter {
-  animation: card-enter 220ms ease-out backwards;
 }
 
 /* Accessibility & Web Interface Guidelines: Reduced Motion (WCAG 2.3.3) */
@@ -703,27 +619,6 @@ output,
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 0 0 1px rgba(255,255,255,0.03);
 }
 
-/* Precision-machined physical hardware instrument modules */
-.hardware-module {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 1px rgba(255, 255, 255, 0.03);
-}
-
-.hardware-chip {
-  background-color: rgba(9, 9, 11, 0.85);
-  border: 1px solid #27272a;
-  color: #a1a1aa;
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 10px;
-  line-height: 14px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-html:not(.dark) .hardware-chip {
-  background-color: #f4f4f5;
-  border-color: #d4d4d8;
-  color: #3f3f46;
-}
-
 /* Subtle Machined Edge for Secondary / Dark Surfaces */
 .machined-edge-subtle {
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 0 0 1px rgba(255,255,255,0.02);
@@ -766,154 +661,6 @@ html:not(.dark) .hardware-chip {
   text-align: center;
 }
 
-/* Butter-Smooth 120 FPS Instant Theme Transition */
-html.theme-transition,
-html.theme-transition body,
-html.theme-transition header,
-html.theme-transition aside,
-html.theme-transition main,
-html.theme-transition nav,
-html.theme-transition div,
-html.theme-transition button,
-html.theme-transition input,
-html.theme-transition select,
-html.theme-transition span,
-html.theme-transition p,
-html.theme-transition h1,
-html.theme-transition h2,
-html.theme-transition h3 {
-  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
-              border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
-              color 150ms cubic-bezier(0.4, 0, 0.2, 1) !important;
-  transition-delay: 0s !important;
-}
-
-/* Semantic Light Mode Adaptions */
-html:not(.dark) .text-white:not(button *):not(button):not(.bg-cyber-crimson *):not(.bg-cyber-purple *):not(.bg-purple-600 *):not(.bg-purple-700 *):not(.bg-blue-600 *):not(.bg-red-500 *):not(.bg-red-600 *):not(.bg-emerald-600 *):not(.keep-white) {
-  color: rgb(var(--cyber-text));
-}
-
-/* Light Mode hover:text-white Invisibility Neutralization */
-@media (hover: hover) and (pointer: fine) {
-  html:not(.dark) .hover\:text-white:hover:not(.bg-cyber-crimson):not(.bg-cyber-crimson *):not(.bg-red-500):not(.bg-red-600):not(.bg-emerald-600):not(.bg-blue-600):not(.bg-purple-600):not(.bg-purple-700):not(.keep-white):not([data-keep-white="true"]) {
-    color: rgb(var(--text-primary)) !important;
-  }
-}
-
-/* Light Mode group-hover:text-white Neutralization */
-@media (hover: hover) and (pointer: fine) {
-  html:not(.dark) .group:hover .group-hover\:text-white:not(.bg-cyber-crimson):not(.bg-cyber-crimson *):not(.bg-red-500):not(.bg-red-600):not(.bg-emerald-600):not(.bg-blue-600):not(.bg-purple-600):not(.bg-purple-700):not(.keep-white):not([data-keep-white="true"]) {
-    color: rgb(var(--text-primary)) !important;
-  }
-}
-
-html:not(.dark) .bg-black\/40,
-html:not(.dark) .bg-black\/50,
-html:not(.dark) .bg-black\/60,
-html:not(.dark) .bg-black\/70,
-html:not(.dark) .bg-black\/80 {
-  background-color: rgb(var(--cyber-code));
-}
-
-html:not(.dark) .border-gray-800,
-html:not(.dark) .border-gray-900 {
-  border-color: rgb(var(--cyber-border));
-}
-
-/* Compact Terminal Scrollbars (No Neon Glow) - Cross-Browser Firefox & WebKit */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgb(var(--border-strong)) transparent;
-}
-
-::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
-
-::-webkit-scrollbar-track {
-  background: rgb(var(--cyber-bg));
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgb(var(--cyber-border));
-  border-radius: 2px;
-  transition: background-color 0.15s ease;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
-  box-shadow: none;
-}
-
-/* Utility to completely hide scrollbars while preserving scroll functionality */
-.no-scrollbar::-webkit-scrollbar,
-.scrollbar-none::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
-}
-.no-scrollbar,
-.scrollbar-none {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-/* Slow tactical rotation for crosshairs */
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-spin-slow {
-  animation: spin-slow 8s linear infinite;
-}
-
-/* 60/120 FPS Rendering & GPU Acceleration Optimization */
-.cyber-card-contain {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 113px;
-  contain: layout paint;
-  transform: translateZ(0);
-  backface-visibility: hidden;
-}
-
-/* Touch screens get 44px targets, so the card is taller: keep the placeholder honest. */
-@media (pointer: coarse) {
-  .cyber-card-contain {
-    contain-intrinsic-size: 1px 173px;
-  }
-}
-
-.cyber-kanban-contain {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 170px;
-  contain: layout paint;
-}
-
-.cyber-snippet-contain {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 100px;
-  contain: layout paint;
-}
-
-/* View Transitions API overrides for circular theme reveal */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-::view-transition-old(root) {
-  z-index: 1;
-}
-::view-transition-new(root) {
-  z-index: 2;
-}
-
 /* Semantic callout tokens (info/tip/warn/danger/success) - fg >= 4.5:1 on bg.
    Light is the default for every preset; dark overrides under .dark. */
 :root {
@@ -947,12 +694,6 @@ html:not(.dark) .border-gray-900 {
   --syntax-flag: 125 211 252;
   --syntax-variable: 249 168 212;
   --syntax-comment: 150 150 162;
-}
-
-/* Search-hit highlight in field manual notes (CSS Custom Highlight API; no DOM mutation). */
-::highlight(search-hit) {
-  background-color: rgb(var(--border-accent) / 0.15);
-  color: rgb(var(--text-primary));
 }
 
 /* A page tip (src/onboarding/PageHint.tsx) is a slim bar fixed to the bottom edge: keep room under the page while it is up so it never hides content. */

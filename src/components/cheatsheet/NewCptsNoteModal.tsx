@@ -111,7 +111,7 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
       labelledBy="new-cpts-note-title"
       size="xl"
       closeOnBackdrop={false}
-      className="!bg-black/80 backdrop-blur-sm"
+      className="!bg-surface-inverse/80 backdrop-blur-sm"
       panelClassName="!rounded-xl !shadow-2xl"
     >
       <div className="flex flex-col max-h-[90dvh] min-h-0">

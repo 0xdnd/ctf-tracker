@@ -94,6 +94,7 @@ const setPhone = (phone: boolean) => {
 
 afterEach(() => {
   anchors.splice(0).forEach((el) => el.remove());
+  document.documentElement.style.fontSize = '';
   document.documentElement.style.removeProperty('--app-zoom');
   setPhone(false);
 });
@@ -317,14 +318,14 @@ describe('tour', () => {
     expect(screen.queryByTestId('tour-spotlight')).not.toBeInTheDocument();
   });
 
-  it('spotlights a present anchor, dividing its rect by the app zoom', async () => {
-    document.documentElement.style.setProperty('--app-zoom', '0.5');
+  it('spotlights a present anchor with 1:1 viewport coordinates under root rem scaling', async () => {
+    document.documentElement.style.fontSize = '122%';
     addAnchor('sidebar-nav');
     renderAt('/tracker');
     startTourAt(1);
     const spot = await screen.findByTestId('tour-spotlight');
-    // 100 / 0.5 = 200 wide plus 6px padding each side.
-    expect(spot).toHaveStyle({ width: '212px', height: '412px', top: '94px', left: '34px' });
+    // Root rem scaling keeps fixed-overlay coordinates 1:1 with getBoundingClientRect (+6px padding each side).
+    expect(spot).toHaveStyle({ width: '112px', height: '212px', top: '44px', left: '14px' });
   });
 });
 

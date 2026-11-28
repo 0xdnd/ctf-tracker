@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { App } from './App';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import './index.css';
+import './styles/utilities.css';
 import { isTauriTarget } from './utils/runtimeTarget';
 import { installExternalLinkHandler } from './utils/externalLinks';
 import { initServiceWorkerUpdates } from './utils/swUpdate';

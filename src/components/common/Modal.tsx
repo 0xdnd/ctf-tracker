@@ -51,7 +51,7 @@ const Z_CLASS: Record<ModalZIndex, string> = {
 let scrollLockCount = 0;
 let previousBodyOverflow = '';
 
-function lockBodyScroll() {
+export function lockBodyScroll() {
   if (scrollLockCount === 0) {
     previousBodyOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -59,7 +59,7 @@ function lockBodyScroll() {
   scrollLockCount += 1;
 }
 
-function unlockBodyScroll() {
+export function unlockBodyScroll() {
   scrollLockCount = Math.max(0, scrollLockCount - 1);
   if (scrollLockCount === 0) {
     document.body.style.overflow = previousBodyOverflow;

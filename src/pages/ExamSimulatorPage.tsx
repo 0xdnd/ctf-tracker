@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { Link, useLocation } from 'react-router-dom';
 import { confirmAction } from '../store/useConfirmStore';
@@ -11,11 +11,9 @@ import {
   Shuffle, 
   ShieldCheck, 
   AlertTriangle, 
-  Flag, 
   Clock, 
   FileDown, 
-  ChevronRight,
-  ChevronDown,
+  FileText,
   Terminal,
   Trophy,
   Coffee,
@@ -38,7 +36,6 @@ import { triggerRootCelebration } from '../utils/helpers';
 import { playCyberAlert } from '../utils/audioAlerts';
 import { 
   ExamTrack, 
-  ExamBox, 
   ExamSessionState,
   EXAM_TRACK_CONFIGS,
   calculateExamScore, 
@@ -46,7 +43,7 @@ import {
   isActiveDirectoryBox,
   supportsWeightedScoring} from '../utils/examComplianceUtils';
 import { computeExamPacing, formatSecondsToHms } from '../utils/examPacingUtils';
-import { ExamEvidenceDropzone } from '../components/exam/ExamEvidenceDropzone';
+import { ExamTargetCard } from '../components/exam/ExamTargetCard';
 import { ExamBurndownChart } from '../components/exam/ExamBurndownChart';
 import { buildBurndownSeries, resolveChartWindow, readPersistedChartExpiry } from '../utils/examBurndown';
 import { PageHeader } from '../components/common/PageHeader';
@@ -245,7 +242,8 @@ export const ExamSimulatorPage: React.FC = () => {
     if (ok) resetExam(track, pool, solvedIds);
   };
 
-  // Dynamic Pacing Telemetry
+  // Dynamic Pacing Telemetry: refreshes once per elapsed minute (never 1Hz) so warmup & velocity stay accurate
+  const elapsedMinuteBucket = Math.floor(Math.max(0, totalDurationSeconds - currentRemaining) / 60);
   const pacing = useMemo(() => {
     return computeExamPacing(
       {
@@ -262,7 +260,8 @@ export const ExamSimulatorPage: React.FC = () => {
       Date.now(),
       trackConfig
     );
-  }, [startedAt, examExpiresAt, timerPausedRemainingSeconds, totalDurationSeconds, boxes, scoreData, trackConfig]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- elapsedMinuteBucket refreshes pacing once per minute
+  }, [startedAt, examExpiresAt, timerPausedRemainingSeconds, totalDurationSeconds, boxes, scoreData, trackConfig, elapsedMinuteBucket]);
 
   // Burn-down series: memoized on boxes/session only (NOT on the 1Hz tick) so the
   // step path never re-renders; only the "now" marker moves.
@@ -299,9 +298,13 @@ export const ExamSimulatorPage: React.FC = () => {
     prevIsPassingRef.current = scoreData.isPassing;
   }, [scoreData.isPassing, status]);
 
-  // Open 1-Click Submission-Ready Exam Report Modal & trigger export
-  const handleExportReport = () => {
+  // Open report preview modal without triggering an unsolicited download
+  const handleOpenReportPreview = () => {
     setIsReportModalOpen(true);
+  };
+
+  // Explicit Markdown file download action (decoupled from opening the preview modal)
+  const handleDownloadQuickMarkdown = () => {
     const sessionPayload: ExamSessionState = {
       id,
       track,
@@ -323,13 +326,31 @@ export const ExamSimulatorPage: React.FC = () => {
     const a = document.createElement('a');
     a.href = url;
     a.download = `${track}_EXAM_REPORT_${candidateCallsign || 'candidate'}_${new Date().toISOString().slice(0, 10)}.md`;
+    document.body.appendChild(a);
     try {
       a.click();
     } catch {
       // jsdom may not implement anchor navigation; the download click is best-effort.
+    } finally {
+      document.body.removeChild(a);
     }
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
+
+  const handleToggleBoxExpand = useCallback(
+    (boxId: string, currentlyExpanded: boolean) => {
+      if (!currentlyExpanded) {
+        setActiveBox(boxId);
+        setActiveProofTab('user');
+      }
+      setExpandedBoxId(currentlyExpanded ? null : boxId);
+    },
+    [setActiveBox],
+  );
+
+  const handleSnoozeRabbitHole = useCallback(() => {
+    snoozeRabbitHole();
+  }, [snoozeRabbitHole]);
 
   // Toggle Timer Play / Pause
   const handleToggleTimer = () => {
@@ -390,7 +411,7 @@ export const ExamSimulatorPage: React.FC = () => {
                     {track} passing threshold surpassed
                   </h2>
                   <p className="text-xs text-secondary mt-0.5">
-                    Verify every proof screenshot, `whoami` and network output before you export your report.
+                    Verify every proof screenshot, <code className="font-mono">whoami</code> and network output before you export your report.
                   </p>
                 </div>
               </div>
@@ -398,7 +419,7 @@ export const ExamSimulatorPage: React.FC = () => {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={handleExportReport}
+                  onClick={handleDownloadQuickMarkdown}
                   className="px-4 py-2 max-sm:py-3 rounded-lg bg-accent hover:bg-accent-hover text-on-accent font-medium text-xs flex items-center gap-1.5 active:scale-[0.97] transition-interactive"
                 >
                   <FileDown className="w-4 h-4" />
@@ -743,11 +764,11 @@ export const ExamSimulatorPage: React.FC = () => {
                   size="md"
                   data-testid="exam-export-report-btn"
                   className="max-sm:h-11 max-sm:flex-1"
-                  onClick={handleExportReport}
-                  title="Download the exam log as Markdown"
-                  iconLeft={<FileDown className="w-3.5 h-3.5" />}
+                  onClick={handleOpenReportPreview}
+                  title="Preview submission report and export options"
+                  iconLeft={<FileText className="w-3.5 h-3.5" />}
                 >
-                  Export report
+                  Open report preview
                 </CyberButton>
               }
               overflow={[
@@ -756,6 +777,12 @@ export const ExamSimulatorPage: React.FC = () => {
                   label: activeBreak.isActive ? 'Active break' : 'Bio break',
                   icon: <Coffee className="w-3.5 h-3.5" />,
                   onSelect: () => setIsBioBreakModalOpen(true),
+                },
+                {
+                  id: 'download-md',
+                  label: 'Download Markdown (.md)',
+                  icon: <FileDown className="w-3.5 h-3.5" />,
+                  onSelect: handleDownloadQuickMarkdown,
                 },
               ]}
             >
@@ -820,7 +847,7 @@ export const ExamSimulatorPage: React.FC = () => {
                   </span>
                   <div
                     data-testid="exam-countdown-timer"
-                    className="text-4xl min-[420px]:text-5xl sm:text-6xl lg:text-5xl xl:text-6xl font-semibold font-mono text-primary mt-1 tabular-nums leading-none flex-shrink-0"
+                    className="text-4xl min-[420px]:text-5xl sm:text-6xl lg:text-[2rem] xl:text-5xl 2xl:text-6xl font-semibold font-mono text-primary mt-1 tabular-nums leading-none flex-shrink-0"
                   >
                     {formatSecondsToHms(currentRemaining)}
                   </div>
@@ -930,7 +957,7 @@ export const ExamSimulatorPage: React.FC = () => {
                     <span>Proof compliance: {scoreData.complianceIssues.length} items missing</span>
                   </div>
                   <p className="text-[11px] text-callout-warn-fg mt-0.5">
-                    Every flag needs a proof screenshot plus `whoami` and network configuration (`ip a` or `ipconfig`) output. Expand a target below to attach evidence.
+                    Every flag needs a proof screenshot plus <code className="font-mono">whoami</code> and network configuration (<code className="font-mono">ip a</code> or <code className="font-mono">ipconfig</code>) output. Expand a target below to attach evidence.
                   </p>
                 </div>
               </div>
@@ -1012,7 +1039,23 @@ export const ExamSimulatorPage: React.FC = () => {
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                  {adBoxes.map((box) => renderTargetCard(box))}
+                  {adBoxes.map((box) => {
+                    const isBoxRabbitHole = rabbitHole.isRabbitHole && rabbitHole.boxId === box.id;
+                    return (
+                      <ExamTargetCard
+                        key={box.id}
+                        box={box}
+                        isExpanded={expandedBoxId === box.id}
+                        activeProofTab={activeProofTab}
+                        isRabbitHole={isBoxRabbitHole}
+                        rabbitHoleMinutes={isBoxRabbitHole ? Math.floor(rabbitHole.timeSpentSeconds / 60) : 0}
+                        onToggleExpand={handleToggleBoxExpand}
+                        onSelectProofTab={setActiveProofTab}
+                        onTogglePwn={togglePwn}
+                        onSnoozeRabbitHole={handleSnoozeRabbitHole}
+                      />
+                    );
+                  })}
                 </div>
               </div>
             )}
@@ -1031,7 +1074,23 @@ export const ExamSimulatorPage: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                {standaloneBoxes.map((box) => renderTargetCard(box))}
+                {standaloneBoxes.map((box) => {
+                  const isBoxRabbitHole = rabbitHole.isRabbitHole && rabbitHole.boxId === box.id;
+                  return (
+                    <ExamTargetCard
+                      key={box.id}
+                      box={box}
+                      isExpanded={expandedBoxId === box.id}
+                      activeProofTab={activeProofTab}
+                      isRabbitHole={isBoxRabbitHole}
+                      rabbitHoleMinutes={isBoxRabbitHole ? Math.floor(rabbitHole.timeSpentSeconds / 60) : 0}
+                      onToggleExpand={handleToggleBoxExpand}
+                      onSelectProofTab={setActiveProofTab}
+                      onTogglePwn={togglePwn}
+                      onSnoozeRabbitHole={handleSnoozeRabbitHole}
+                    />
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -1130,8 +1189,16 @@ export const ExamSimulatorPage: React.FC = () => {
           <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
             <button
               type="button"
-              onClick={handleExportReport}
+              onClick={handleOpenReportPreview}
               className="px-5 py-2.5 max-sm:py-3.5 rounded-lg bg-accent hover:bg-accent-hover text-on-accent font-medium text-xs flex items-center gap-1.5 transition-interactive active:scale-[0.97]"
+            >
+              <FileText className="w-4 h-4" />
+              <span>Open report preview</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleDownloadQuickMarkdown}
+              className="px-5 py-2.5 max-sm:py-3.5 rounded-lg bg-surface-sunken hover:bg-surface-hover text-primary border border-subtle font-medium text-xs flex items-center gap-1.5 transition-interactive active:scale-[0.97]"
             >
               <FileDown className="w-4 h-4" />
               <span>Export submission report (.md)</span>
@@ -1164,172 +1231,4 @@ export const ExamSimulatorPage: React.FC = () => {
       />
     </div>
   );
-
-  // Helper renderer for Target Cards in Cockpit
-  function renderTargetCard(box: ExamBox) {
-    const isExpanded = expandedBoxId === box.id;
-    const isFullyPwned =
-      (box.userPoints === 0 || box.userPwned) && (box.rootPoints === 0 || box.rootPwned);
-    const effectiveProofTab: 'user' | 'root' =
-      box.userPoints === 0 ? 'root' : box.rootPoints === 0 ? 'user' : activeProofTab;
-
-    return (
-      <div
-        key={box.id}
-        className={`p-4 rounded-2xl border bg-surface-card transition-interactive machined-edge ${
- isFullyPwned
- ? 'border-callout-success-border'
- : 'border-subtle hover:border-strong'
- }`}
-      >
-        {/* Card Header */}
-        <div className="flex items-center justify-between gap-2 mb-2">
-          <span className="text-[11px] px-2 py-0.5 rounded font-semibold bg-surface-sunken text-secondary border border-subtle">
-            {box.label}
-          </span>
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold text-primary px-2 py-0.5 rounded bg-surface-sunken border border-subtle font-mono tabular-nums">
-              {box.userPoints + box.rootPoints} pts total
-            </span>
-            <button aria-label={isExpanded ? 'Collapse evidence drawer' : 'Expand evidence drawer'}
-              type="button"
-              onClick={() => {
-                if (!isExpanded) {
-                  setActiveBox(box.id);
-                  setActiveProofTab('user');
-                }
-                setExpandedBoxId(isExpanded ? null : box.id);
-              }}
-              className="p-1 max-sm:p-3 rounded-lg bg-surface-sunken hover:bg-surface-hover text-muted hover:text-primary transition-interactive border border-subtle active:scale-[0.97]"
-              title={isExpanded ? 'Collapse evidence drawer' : 'Expand evidence drawer'}
-            >
-              {isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Identity & Difficulty */}
-        <div className="flex items-center justify-between gap-2 mb-3">
-          <div>
-            <h3 className="text-base font-semibold text-primary tracking-[-0.01em]">{box.name}</h3>
-            <div className="text-[11px] text-muted flex items-center gap-2 mt-0.5">
-              <span>IP: <strong className="font-medium text-primary font-mono tabular-nums">{box.ip}</strong></span>
-              <span>•</span>
-              <OsBadge os={box.os} size="xs" />
-            </div>
-          </div>
-          <DifficultyBadge difficulty={box.difficulty} size="xs" />
-        </div>
-
-        {rabbitHole.isRabbitHole && rabbitHole.boxId === box.id && (
-          <div
-            role="alert"
-            data-testid={`exam-rabbit-hole-${box.id}`}
-            className="mb-3 p-2 rounded-lg border border-callout-danger-border bg-callout-danger-bg text-callout-danger-fg text-xs flex items-center justify-between gap-2"
-          >
-            <span className="flex items-center gap-1.5">
-              <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-              Rabbit hole: {Math.floor(rabbitHole.timeSpentSeconds / 60)}m without a flag. Pivot to another target.
-            </span>
-            <button
-              type="button"
-              onClick={() => snoozeRabbitHole()}
-              className="px-2 py-1 max-sm:py-2 rounded border border-callout-danger-border font-semibold transition-interactive active:scale-[0.97]"
-            >
-              Snooze 30m
-            </button>
-          </div>
-        )}
-
-        {/* Pwn Quick Action Buttons */}
-        <div className="grid grid-cols-2 gap-2 mb-3">
-          {box.userPoints > 0 ? (
-            <button
-              type="button"
-              onClick={() => togglePwn(box.id, 'user')}
-              className={`p-2 max-sm:p-3 rounded-lg border text-xs flex items-center justify-between transition-interactive active:scale-[0.97] ${
- box.userPwned
- ? 'bg-callout-success-bg border-callout-success-border text-callout-success-fg font-medium'
- : 'bg-surface-sunken hover:bg-surface-hover border-subtle text-muted hover:text-primary'
- }`}
-            >
-              <span className="flex items-center gap-1.5">
-                <Flag className="w-3.5 h-3.5" />
-                <span>User Flag</span>
-              </span>
-              <span className="font-mono tabular-nums">{box.userPwned ? `✓ +${box.userPoints}` : `+${box.userPoints}`}</span>
-            </button>
-          ) : <div />}
-
-          {box.rootPoints > 0 ? (
-            <button
-              type="button"
-              onClick={() => togglePwn(box.id, 'root')}
-              className={`p-2 max-sm:p-3 rounded-lg border text-xs flex items-center justify-between transition-interactive active:scale-[0.97] ${
- box.rootPwned
- ? 'bg-callout-success-bg border-callout-success-border text-callout-success-fg font-medium'
- : 'bg-surface-sunken hover:bg-surface-hover border-subtle text-muted hover:text-primary'
- }`}
-            >
-              <span className="flex items-center gap-1.5">
-                <Trophy className="w-3.5 h-3.5" />
-                <span>Root Flag</span>
-              </span>
-              <span className="font-mono tabular-nums">{box.rootPwned ? `✓ +${box.rootPoints}` : `+${box.rootPoints}`}</span>
-            </button>
-          ) : <div />}
-        </div>
-
-        {/* Expandable Evidence Dropzone Component */}
-        <AnimatePresence>
-          {isExpanded && (
-            <m.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={TACTICAL_SPRING}
-              className="pt-3 border-t border-subtle space-y-3"
-            >
-              {/* Flag Evidence Tabs (User vs Root) */}
-              <div className="flex gap-2">
-                {box.userPoints > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setActiveProofTab('user')}
-                    className={`flex-1 py-1 max-sm:py-3 px-2 rounded-lg text-xs font-medium border transition-interactive active:scale-[0.97] ${
-                      effectiveProofTab === 'user'
-                        ? 'bg-accent-muted border-accent text-accent'
-                        : 'bg-surface-sunken border-subtle text-muted hover:text-primary'
-                    }`}
-                  >
-                    User Evidence ({box.userProof.flagText ? '✓' : '○'})
-                  </button>
-                )}
-
-                {box.rootPoints > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setActiveProofTab('root')}
-                    className={`flex-1 py-1 max-sm:py-3 px-2 rounded-lg text-xs font-medium border transition-interactive active:scale-[0.97] ${
-                      effectiveProofTab === 'root'
-                        ? 'bg-accent-muted border-accent text-accent'
-                        : 'bg-surface-sunken border-subtle text-muted hover:text-primary'
-                    }`}
-                  >
-                    Root Evidence ({box.rootProof.flagText ? '✓' : '○'})
-                  </button>
-                )}
-              </div>
-
-              {/* Render Evidence Dropzone for selected tab */}
-              <ExamEvidenceDropzone
-                box={box}
-                flagType={effectiveProofTab}
-              />
-            </m.div>
-          )}
-        </AnimatePresence>
-      </div>
-    );
-  }
 };

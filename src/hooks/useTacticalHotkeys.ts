@@ -10,6 +10,7 @@ import { ViewMode } from '../types';
 import { stripTrailingSlash } from '../utils/pathUtils';
 import { useOnboardingStore } from '../onboarding/useOnboardingStore';
 import { hasActiveFocusTrap } from './useFocusTrap';
+import { createMachineFilter } from '../utils/machineFilter';
 
 export function useTacticalHotkeys() {
   const navigate = useNavigate();
@@ -383,29 +384,27 @@ export function useTacticalHotkeys() {
         }
       }
 
-      // 6. 1-Click Export Obsidian Vault: 'v'
-      if (e.key === 'v' || e.key === 'V') {
-        if (!e.ctrlKey && !e.altKey && !e.metaKey) {
-          e.preventDefault();
-          try {
-            const currentStore = useCtfStore.getState();
-            const { generateObsidianVaultZip } = await import('../utils/obsidianVaultExporter');
-            const zipBlob = await generateObsidianVaultZip(currentStore.machines, currentStore.cheatsheets);
-            const url = URL.createObjectURL(zipBlob);
-            const link = document.createElement('a');
-            link.href = url;
-            const dateStr = new Date().toISOString().slice(0, 10);
-            link.download = `ZeroBox-Obsidian-Vault-${dateStr}.zip`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-            if (soundEnabled) playCyberSound('root');
-          } catch (err) {
-            console.error('Failed to export Obsidian Vault via hotkey:', err);
-          }
-          return;
+      // 6. Export Obsidian Vault: Alt+Shift+V (modifier required so stray 'v' keystrokes never trigger a zip download)
+      if ((e.key === 'v' || e.key === 'V') && e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        try {
+          const currentStore = useCtfStore.getState();
+          const { generateObsidianVaultZip } = await import('../utils/obsidianVaultExporter');
+          const zipBlob = await generateObsidianVaultZip(currentStore.machines, currentStore.cheatsheets);
+          const url = URL.createObjectURL(zipBlob);
+          const link = document.createElement('a');
+          link.href = url;
+          const dateStr = new Date().toISOString().slice(0, 10);
+          link.download = `ZeroBox-Obsidian-Vault-${dateStr}.zip`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          if (soundEnabled) playCyberSound('root');
+        } catch (err) {
+          console.error('Failed to export Obsidian Vault via hotkey:', err);
         }
+        return;
       }
 
       // 7. Quick User Flag: 'u'
@@ -439,7 +438,9 @@ export function useTacticalHotkeys() {
       // 10. Target Navigation: 'j' or 'Alt+ArrowDown' (Next Target), 'k' or 'Alt+ArrowUp' (Previous Target)
       if ((e.key === 'j' && !e.ctrlKey && !e.altKey && !e.metaKey) || (e.altKey && e.key === 'ArrowDown')) {
         e.preventDefault();
-        const currentMachines = useCtfStore.getState().machines;
+        const store = useCtfStore.getState();
+        const filtered = store.machines.filter(createMachineFilter(store.filters));
+        const currentMachines = filtered.length > 0 ? filtered : store.machines;
         const currentIndex = currentMachines.findIndex((m) => m.id === activeTargetId);
         const nextIndex = currentIndex < currentMachines.length - 1 ? currentIndex + 1 : 0;
         if (currentMachines[nextIndex]) {
@@ -451,7 +452,9 @@ export function useTacticalHotkeys() {
 
       if ((e.key === 'k' && !e.ctrlKey && !e.altKey && !e.metaKey) || (e.altKey && e.key === 'ArrowUp')) {
         e.preventDefault();
-        const currentMachines = useCtfStore.getState().machines;
+        const store = useCtfStore.getState();
+        const filtered = store.machines.filter(createMachineFilter(store.filters));
+        const currentMachines = filtered.length > 0 ? filtered : store.machines;
         const currentIndex = currentMachines.findIndex((m) => m.id === activeTargetId);
         const prevIndex = currentIndex > 0 ? currentIndex - 1 : currentMachines.length - 1;
         if (currentMachines[prevIndex]) {

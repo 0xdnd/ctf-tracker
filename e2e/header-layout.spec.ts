@@ -107,3 +107,48 @@ test('Session popover: focus moves in on open, Escape closes and returns focus t
   await expect(dialog).toHaveCount(0);
   await expect(trigger).toBeFocused();
 });
+
+test('root rem uiScale (compact, normal, huge) keeps header and settings popover aligned with zero CSS zoom', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/tracker', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByTestId('app-header')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Settings and options' }).click();
+  const zoomOut = page.getByRole('button', { name: 'Zoom out' });
+  const zoomIn = page.getByRole('button', { name: 'Zoom in' });
+  await expect(zoomOut).toBeVisible();
+
+  const assertScaleState = async (expectedFontSize: string, label: string) => {
+    await expect.poll(() =>
+      page.evaluate(() => ({
+        fontSize: document.documentElement.style.fontSize,
+        zoom: (document.documentElement.style as CSSStyleDeclaration & { zoom?: string }).zoom || '',
+        appZoom: document.documentElement.style.getPropertyValue('--app-zoom'),
+      })),
+    ).toEqual({ fontSize: expectedFontSize, zoom: '', appZoom: '' });
+
+    const geo = await headerGeometry(page);
+    expect(geo.overlaps, `overlapping header controls at ${label}`).toEqual([]);
+    expect(geo.outside, `header controls outside viewport at ${label}`).toEqual([]);
+    expect(geo.pageOverflow).toBeLessThanOrEqual(0);
+
+    const popoverBox = await page.getByText('Preferences and tools').locator('xpath=..').locator('xpath=..').boundingBox();
+    expect(popoverBox).not.toBeNull();
+    expect(popoverBox!.x).toBeGreaterThanOrEqual(0);
+    expect(popoverBox!.x + popoverBox!.width).toBeLessThanOrEqual(1280);
+    expect(popoverBox!.y + popoverBox!.height).toBeLessThanOrEqual(800);
+  };
+
+  // Default normal (100%)
+  await assertScaleState('', 'normal');
+
+  // Step down to compact (90%)
+  await zoomOut.click();
+  await assertScaleState('90%', 'compact');
+
+  // Step up to normal -> large -> huge (122%)
+  await zoomIn.click();
+  await zoomIn.click();
+  await zoomIn.click();
+  await assertScaleState('122%', 'huge');
+});

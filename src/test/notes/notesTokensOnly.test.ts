@@ -10,6 +10,7 @@ const files = [
     .filter((f) => f.endsWith('.tsx'))
     .map((f) => path.join(notesDir, f)),
   path.join(root, 'components/cheatsheet/ObsidianNoteViewer.tsx'),
+  path.join(root, 'components/cheatsheet/ObsidianTabStrip.tsx'),
   path.join(root, 'components/cheatsheet/ObsidianTabContent.tsx'),
 ];
 

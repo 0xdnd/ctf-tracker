@@ -339,14 +339,14 @@ export function flushPendingProfileSave() {
   if (hasUnsavedProfileChanges(useCtfStore.getState())) flushProfileSave();
 }
 
-export function flushProfileSave() {
+export function flushProfileSave(): Promise<void> {
   cancelPendingProfileSave();
   // Debounced, maxWait, beforeunload, visibility and Tauri-close saves all land here. While gated (newer schema,
   // or a restore in this or another tab) nothing is written and the lastSaved markers stay put, so a released
   // restore lock can re-flush the still-unsaved state.
-  if (typeof window === 'undefined' || isSchemaWriteGated()) return;
+  if (typeof window === 'undefined' || isSchemaWriteGated()) return Promise.resolve();
   const state = useCtfStore.getState();
-  if (!state.currentProfileId) return;
+  if (!state.currentProfileId) return Promise.resolve();
 
   const persistedMachines = overlayActiveTimer(state);
 
@@ -356,14 +356,19 @@ export function flushProfileSave() {
 
   // Dual-tier: asynchronously save deep payloads (writeups & notes) to IndexedDB
   const deepWriteups = extractDeepWriteups(persistedMachines);
+  const idbWrites: Promise<unknown>[] = [];
   // Always written, even when empty: skipping the empty case left the old record in place, and it refilled the
   // cleared writeups/notes on the next load. Not before this profile's deep data has loaded, though: until then
   // the machines may lack bodies that only live in IndexedDB (lean quota saves), and writing would erase them.
   if (state.isDeepStorageLoaded) {
-    saveDeepProfileData(state.currentProfileId, {
-      writeups: deepWriteups,
-      customNotes: state.customNotes,
-    });
+    idbWrites.push(
+      Promise.resolve(
+        saveDeepProfileData(state.currentProfileId, {
+          writeups: deepWriteups,
+          customNotes: state.customNotes,
+        }),
+      ).catch(() => {}),
+    );
   }
 
   const payload = {
@@ -382,12 +387,15 @@ export function flushProfileSave() {
   const { saved, savedAt } = writeProfilePayload(state.currentProfileId, payload);
   // Same stamp on the IndexedDB copy as on the localStorage copy: boot compares them (restoreFromResilientCopy).
   // Written even when localStorage failed (quota), so that newer copy can be restored after a reload.
-  saveWorkspaceToIdb(`zb:workspace:${state.currentProfileId}`, { ...payload, savedAt }).catch(() => {});
+  idbWrites.push(
+    saveWorkspaceToIdb(`zb:workspace:${state.currentProfileId}`, { ...payload, savedAt }).catch(() => {}),
+  );
   // Only a write that reached disk is a save: on failure the markers stay put, so the next save point retries.
   if (saved) {
     markProfileSaved(state);
     broadcastCrossTabMessage('WRITEUPS_UPDATED', { profileId: state.currentProfileId });
   }
+  return Promise.allSettled(idbWrites).then(() => undefined);
 }
 
 /**
@@ -461,20 +469,25 @@ function flushTacticalBlob() {
  * Close/background save: fold the live timer into the active machine first, so the persisted store blob (which
  * wins at boot) carries the exact seconds too, not just the profile copy. Then write through the usual path.
  */
-export function checkpointTimerAndFlush() {
+export function checkpointTimerAndFlush(): Promise<void> {
   const state = useCtfStore.getState();
   const folded = foldActiveTimer(state);
   if (folded !== state.machines) useCtfStore.setState({ machines: folded });
-  flushProfileSave();
+  return flushProfileSave();
 }
 
 // Flush immediately on tab close or backgrounding
 if (typeof window !== 'undefined') {
-  window.addEventListener('beforeunload', checkpointTimerAndFlush);
+  const syncUnloadFlush = () => {
+    void checkpointTimerAndFlush();
+  };
+  window.addEventListener('beforeunload', syncUnloadFlush);
   // pagehide also fires where beforeunload doesn't (mobile Safari, bfcache navigations): same save as hidden.
-  window.addEventListener('pagehide', checkpointTimerAndFlush);
+  window.addEventListener('pagehide', syncUnloadFlush);
   // An aborted restore in another tab released our gate: save whatever was held back while it was engaged.
-  onRestoreLockReleased(flushProfileSave);
+  onRestoreLockReleased(() => {
+    void flushProfileSave();
+  });
   // Same for the tactical persist blob: changes made while gated were never written (see storage.setItem).
   onSchemaWriteGateReleased(flushTacticalBlob);
   document.addEventListener('visibilitychange', () => {
@@ -664,12 +677,16 @@ if (typeof window !== 'undefined') {
     }
   });
 
-  // Tauri v2 native close listener: flush profile immediately before process destruction
+  // Tauri v2 native close listener: await localStorage + IndexedDB flush before signaling Rust to exit
   const isTauri = Boolean((window as unknown as Record<string, unknown>).__TAURI_INTERNALS__ || (window as unknown as Record<string, unknown>).__TAURI__);
   if (isTauri) {
-    import('@tauri-apps/api/event').then(({ listen }) => {
-      listen('tauri-app-close-requested', () => {
-        checkpointTimerAndFlush();
+    import('@tauri-apps/api/event').then(({ listen, emit }) => {
+      void listen('tauri-app-close-requested', async () => {
+        try {
+          await checkpointTimerAndFlush();
+        } finally {
+          await emit('tauri-app-flush-complete').catch(() => {});
+        }
       });
     }).catch(() => {});
   }
