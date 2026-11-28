@@ -5,9 +5,7 @@ import {
   X, 
   Zap, 
   Terminal, 
-  Copy, 
   Check, 
-  Search, 
   ShieldAlert, 
   Flame, 
   Cpu, 
@@ -18,7 +16,6 @@ import {
   FileCode,
   Lock,
   Radio,
-  Sliders,
   AlertTriangle
 } from 'lucide-react';
 import { useCtfStore } from '../../store/useCtfStore';
@@ -33,92 +30,15 @@ import {
   ScanImportResult} from '../../utils/scanParserUtils';
 import { 
   getTacticalPayloads, 
-  applyBypassEncoder, 
-  ENCODER_OPTIONS, 
   BypassEncoderType} from '../../utils/payloadCrafterUtils';
-
-const SAMPLE_LINUX_SCAN = `# Nmap 7.94 scan initiated Wed Sep 2 22:00:00 2026 as: nmap -sC -sV -p- -oN scan.log 10.10.10.3
-Nmap scan report for 10.10.10.3
-Host is up (0.045s latency).
-Not shown: 65530 filtered tcp ports (no-response)
-PORT     STATE SERVICE     VERSION
-21/tcp   open  ftp         vsftpd 2.3.4
-|_ftp-anon: Anonymous FTP login allowed (FTP code 230)
-22/tcp   open  ssh         OpenSSH 4.7p1 Debian 8ubuntu1 (protocol 2.0)
-| ssh-hostkey: 
-|   1024 60:0f:cf:e1:c0:5f:6a:74:d6:90:24:fa:91:b9:fb:0f (DSA)
-80/tcp   open  http        Apache httpd 2.4.49 ((Unix))
-|_http-server-header: Apache/2.4.49
-|_http-title: Tactical Vulnerability Assessment Portal
-139/tcp  open  netbios-ssn Samba smbd 3.X - 4.X (workgroup: WORKGROUP)
-445/tcp  open  netbios-ssn Samba smbd 3.0.20-Debian (workgroup: WORKGROUP)
-3306/tcp open  mysql       MySQL 5.0.51a-3ubuntu5
-|_mysql-info: Protocol: 10, Version: 5.0.51a-3ubuntu5
-Service Info: OSs: Unix, Linux; CPE: cpe:/o:linux:linux_kernel
-
-Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-# Nmap done at Wed Sep 2 22:01:15 2026 -- 1 IP address (1 host up) scanned in 75.00 seconds`;
-
-const SAMPLE_WINDOWS_AD_SCAN = `# Nmap 7.94 scan initiated Wed Sep 2 22:00:00 2026 as: nmap -sC -sV 10.10.11.175
-Nmap scan report for DC01.CORP.LOCAL (10.10.11.175)
-Host is up (0.052s latency).
-PORT     STATE SERVICE       VERSION
-53/tcp   open  domain        Simple DNS Plus
-88/tcp   open  kerberos-sec  Microsoft Windows Kerberos (server time: 2026-09-02 20:00:00Z)
-135/tcp  open  msrpc         Microsoft Windows RPC
-389/tcp  open  ldap          Microsoft Windows Active Directory LDAP (Domain: CORP.LOCAL)
-445/tcp  open  microsoft-ds  Windows Server 2019 Standard 17763 microsoft-ds (workgroup: CORP)
-464/tcp  open  kpasswd5?
-593/tcp  open  ncacn_http    Microsoft Windows RPC over HTTP 1.0
-636/tcp  open  tcpwrapped
-3268/tcp open  ldap          Microsoft Windows Active Directory LDAP (Domain: CORP.LOCAL)
-3389/tcp open  ms-wbt-server Microsoft Terminal Services
-5985/tcp open  http          Microsoft HTTPAPI httpd 2.0 (SSDP/UPnP)
-|_http-server-header: Microsoft-HTTPAPI/2.0
-|_http-title: Not Found
-Service Info: Host: DC01; OS: Windows; CPE: cpe:/o:microsoft:windows`;
-
-const SAMPLE_RUSTSCAN = `[~] Starting Script(s)
-[>] Host script(s) running
-.----. .-. .-. .----..---.  .----. .---.   .--.  .-. .-.
-| {}  }| { } |{ {__ -} }}_}{ {__  /  ___} / {}  |  | |
-| .-. | {_} |.-}_} }| }  .-}_} }     }/  /  |   | |
-\`-' \`-' \`-----'\`----' \`-'-'\`----'  \`---'  \`-'  \`-'\`-' \`-'
-The Modern Day Port Scanner.
-________________________________________
-: https://discord.gg/GFrHRGy
-: https://rustscan.github.io/Rustscan/
-________________________________________
-Open 10.129.228.10:22
-Open 10.129.228.10:80
-Open 10.129.228.10:443
-Open 10.129.228.10:3306
-[PORT] 22
-[PORT] 80
-[PORT] 443
-[PORT] 3306
-Starting Nmap 7.94 ( https://nmap.org ) at 2026-09-02 22:00 UTC
-PORT     STATE SERVICE VERSION
-22/tcp   open  ssh     OpenSSH 8.2p1 Ubuntu 4ubuntu0.5 (Ubuntu Linux; protocol 2.0)
-80/tcp   open  http    nginx 1.18.0 (Ubuntu)
-443/tcp  open  ssl/http nginx 1.18.0 (Ubuntu)
-3306/tcp open  mysql   MySQL 8.0.30`;
-
-const SAMPLE_NMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE nmaprun>
-<nmaprun scanner="nmap" args="nmap -sV -sC 10.10.10.27" start="1725300000" version="7.94">
-<host>
-<status state="up" reason="syn-ack"/>
-<address addr="10.10.10.27" addrtype="ipv4"/>
-<hostnames><hostname name="sniper.htb" type="user"/></hostnames>
-<ports>
-<port protocol="tcp" portid="80"><state state="open" reason="syn-ack"/><service name="http" product="Microsoft IIS httpd" version="10.0"/></port>
-<port protocol="tcp" portid="135"><state state="open" reason="syn-ack"/><service name="msrpc" product="Microsoft Windows RPC"/></port>
-<port protocol="tcp" portid="445"><state state="open" reason="syn-ack"/><service name="microsoft-ds" product="Microsoft Windows Server 2019"/></port>
-<port protocol="tcp" portid="49667"><state state="open" reason="syn-ack"/><service name="msrpc" product="Microsoft Windows RPC"/></port>
-</ports>
-</host>
-</nmaprun>`;
+import {
+  SAMPLE_LINUX_SCAN,
+  SAMPLE_WINDOWS_AD_SCAN,
+  SAMPLE_RUSTSCAN,
+  SAMPLE_NMAP_XML,
+} from './reconAutomationSamples';
+import { ReconPayloadCrafterTab, type PayloadCategoryFilter } from './ReconPayloadCrafterTab';
+import { ReconExploitRulesTab } from './ReconExploitRulesTab';
 
 export const ReconAutomationModal: React.FC = () => {
   const { 
@@ -162,7 +82,7 @@ export const ReconAutomationModal: React.FC = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Payload Crafter state
-  const [payloadCategory, setPayloadCategory] = useState<'all' | 'revshell' | 'web' | 'msfvenom' | 'ad' | 'privesc'>('all');
+  const [payloadCategory, setPayloadCategory] = useState<PayloadCategoryFilter>('all');
   const [selectedEncoder, setSelectedEncoder] = useState<BypassEncoderType>('raw');
   const [payloadSearch, setPayloadSearch] = useState('');
   const [copiedPayloadKey, setCopiedPayloadKey] = useState<string | null>(null);
@@ -547,7 +467,7 @@ export const ReconAutomationModal: React.FC = () => {
                   onChange={(e) => setScanText(e.target.value)}
                   placeholder="Paste or drag-and-drop raw scan logs here... Supports Nmap XML, Standard Nmap (.nmap), Grepable (.gnmap), Rustscan, and raw port lists."
                   rows={6}
-                  className="w-full bg-surface-sunken px-3.5 py-2.5 rounded-xl border border-subtle text-primary font-mono text-xs focus:outline-none focus:border-accent transition-[box-shadow,background-color,border-color,color] shadow-inner leading-relaxed"
+                  className="w-full bg-surface-sunken px-3.5 py-2.5 rounded-xl border border-subtle text-primary font-mono text-xs focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40 transition-[box-shadow,background-color,border-color,color] shadow-inner leading-relaxed"
                 />
 
                 {isDragging && (
@@ -730,298 +650,25 @@ export const ReconAutomationModal: React.FC = () => {
 
           {/* TAB 2: TACTICAL PAYLOAD CRAFTER */}
           {activeTab === 'payloads' && (
-            <div className="space-y-4">
-              {/* Listener & Target HUD Bar */}
-              <div className="p-3 rounded-xl bg-surface-sunken border border-subtle flex items-center justify-between flex-wrap gap-3 text-xs">
-                <div className="flex items-center gap-4 flex-wrap">
-                  <div className="flex items-center gap-2">
-                    <span className="text-muted text-[11px] font-semibold">LHOST (TUN0):</span>
-                    <input
-                      id="recon-lhost-input"
-                      name="recon-lhost"
-                      aria-label="Attacker Host LHOST"
-                      type="text"
-                      value={globalVars.lhost}
-                      onChange={(e) => setGlobalVars({ lhost: e.target.value })}
-                      placeholder="10.10.14.X"
-                      className="w-28 px-2 py-1 rounded bg-surface-card border border-strong text-primary font-mono tabular-nums font-medium text-xs focus:outline-none focus:border-accent"
-                    />
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <span className="text-tertiary text-[11px] font-semibold">LPORT:</span>
-                    <input
-                      id="recon-lport-input"
-                      name="recon-lport"
-                      aria-label="Attacker Port LPORT"
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={5}
-                      value={globalVars.lport}
-                      onChange={(e) => {
-                        const digits = e.target.value.replace(/\D/g, '');
-                        if (!digits) {
-                          setGlobalVars({ lport: '' });
-                        } else {
-                          const num = parseInt(digits, 10);
-                          if (num <= 65535) {
-                            setGlobalVars({ lport: String(num) });
-                          }
-                        }
-                      }}
-                      placeholder="4444"
-                      className="w-16 px-2 py-1 rounded bg-surface-card border border-strong text-primary font-mono tabular-nums font-medium text-xs focus:outline-none focus:border-accent"
-                    />
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <span className="text-tertiary text-[11px] font-semibold">Target IP</span>
-                    <span className="px-2 py-1 rounded bg-surface-card border border-strong text-secondary font-mono tabular-nums font-medium text-xs">
-                      {payloadTargetIp}
-                    </span>
-                  </div>
-                </div>
-
-                <span className="text-[11px] text-muted">
-                  Parameters automatically interpolated in real time
-                </span>
-              </div>
-
-              {/* Bypass Encoder Matrix Pills */}
-              <div className="p-3 rounded-xl bg-surface-card border border-subtle space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-muted flex items-center gap-1.5">
-                    <Sliders className="w-3.5 h-3.5 text-muted" />
-                    REAL-TIME BYPASS ENCODER MATRIX:
-                  </span>
-                  <span className="text-[11px] text-secondary font-semibold">
-                    Active: {ENCODER_OPTIONS.find(e => e.id === selectedEncoder)?.label}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  {ENCODER_OPTIONS.map((enc) => {
-                    const isSelected = selectedEncoder === enc.id;
-                    return (
-                      <button
-                        key={enc.id}
-                        onClick={() => {
-                          setSelectedEncoder(enc.id);
-                          if (soundEnabled) playCyberSound('click');
-                        }}
-                        title={enc.description}
-                        className={`px-2.5 py-1 rounded-md text-xs font-medium transition-[transform,background-color,border-color,color] flex items-center gap-1.5 active:scale-[0.97] ${
-                          isSelected
-                            ? 'bg-callout-success-fg text-on-accent border border-callout-success-border'
-                            : 'bg-surface-sunken border border-subtle text-muted hover:text-primary hover:border-strong'
-                        }`}
-                      >
-                        <span>{enc.badge}</span>
-                        <span className="text-[11px] opacity-80 hidden sm:inline">({enc.label})</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Category Filter & Search Bar */}
-              <div className="flex items-center justify-between gap-3 flex-wrap text-xs">
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  {(['all', 'revshell', 'web', 'msfvenom', 'ad', 'privesc'] as const).map((cat) => (
-                    <button
-                      key={cat}
-                      onClick={() => setPayloadCategory(cat)}
-                      className={`px-3 py-1 rounded-md text-xs font-semibold transition-[transform,background-color,border-color,color] active:scale-[0.98] ${
-                        payloadCategory === cat
-                          ? 'bg-accent-muted border border-subtle text-secondary'
-                          : 'bg-surface-sunken border border-subtle text-muted hover:text-primary'
-                      }`}
-                    >
-                      {cat === 'all' && 'ALL PAYLOADS'}
-                      {cat === 'revshell' && 'Reverse shells'}
-                      {cat === 'web' && 'WEB INJECTION'}
-                      {cat === 'msfvenom' && 'MSFVenom'}
-                      {cat === 'ad' && 'Active Directory'}
-                      {cat === 'privesc' && 'PrivEsc'}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="relative">
-                  <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted" />
-                  <input
-                    id="recon-payload-search-input"
-                    name="recon-payload-search"
-                    aria-label="Search payloads"
-                    type="text"
-                    value={payloadSearch}
-                    onChange={(e) => setPayloadSearch(e.target.value)}
-                    placeholder="Search payloads..."
-                    className="pl-8 pr-3 py-1 rounded bg-surface-sunken border border-subtle text-primary text-xs w-44 sm:w-56 focus:outline-none focus:border-accent"
-                  />
-                </div>
-              </div>
-
-              {/* Payload Cards List */}
-              <div className="space-y-3">
-                {filteredPayloads.map((item) => {
-                  const rawCmd = item.commandTemplate;
-                  const encodedCmd = applyBypassEncoder(rawCmd, selectedEncoder);
-                  const isRawMode = selectedEncoder === 'raw';
-
-                  return (
-                    <div
-                      key={item.id}
-                      className="p-3.5 rounded-xl border border-subtle bg-surface-card space-y-2.5 hover:border-strong transition-colors"
-                    >
-                      <div className="flex items-center justify-between gap-2 flex-wrap">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-semibold text-primary text-xs">{item.title}</span>
-                          <span className="text-[11px] px-2 py-0.5 rounded bg-surface-sunken border border-subtle text-secondary font-semibold">
-                            {item.subCategory}
-                          </span>
-                          {item.os && <OsBadge os={item.os} size="xs" />}
-                        </div>
-
-                        <div className="flex items-center gap-2">
-                          <button
-                            onClick={() => copyPayload(rawCmd, item.id + '-raw')}
-                            className="px-2.5 py-1 rounded-md bg-surface-sunken border border-subtle text-muted hover:text-primary hover:border-strong active:scale-[0.98] text-[11px] flex items-center gap-1 transition-[transform,background-color,border-color,color]"
-                          >
-                            {copiedPayloadKey === item.id + '-raw' ? (
-                              <>
-                                <Check className="w-3 h-3 text-callout-success-fg" />
-                                <span className="text-callout-success-fg font-semibold">COPIED RAW</span>
-                              </>
-                            ) : (
-                              <>
-                                <Copy className="w-3 h-3" />
-                                <span>COPY RAW</span>
-                              </>
-                            )}
-                          </button>
-
-                          <button
-                            onClick={() => copyPayload(encodedCmd, item.id + '-enc')}
-                            className={`px-3 py-1 rounded-md text-[11px] flex items-center gap-1.5 transition-[transform,background-color,border-color,color] font-semibold active:scale-[0.98] ${
-                              copiedPayloadKey === item.id + '-enc'
-                                ? 'bg-callout-success-fg text-on-accent'
-                                : 'bg-accent-muted border border-subtle text-secondary hover:bg-accent hover:text-on-accent'
-                            }`}
-                          >
-                            {copiedPayloadKey === item.id + '-enc' ? (
-                              <>
-                                <Check className="w-3 h-3" />
-                                <span>COPIED!</span>
-                              </>
-                            ) : (
-                              <>
-                                <Zap className="w-3 h-3" />
-                                <span>
-                                  {isRawMode ? 'COPY' : `COPY [${selectedEncoder.toUpperCase()}]`}
-                                </span>
-                              </>
-                            )}
-                          </button>
-                        </div>
-                      </div>
-
-                      <p className="text-[11px] text-muted leading-relaxed">
-                        {item.description}
-                      </p>
-
-                      <div className="p-2.5 rounded-lg bg-surface-inverse text-on-inverse font-mono tabular-nums text-[11px] overflow-x-auto whitespace-pre-wrap break-all">
-                        {encodedCmd}
-                      </div>
-                    </div>
-                  );
-                })}
-
-                {filteredPayloads.length === 0 && (
-                  <div className="p-8 text-center text-muted rounded-xl bg-surface-sunken border border-subtle">
-                    No tactical payloads match your query "{payloadSearch}".
-                  </div>
-                )}
-              </div>
-            </div>
+            <ReconPayloadCrafterTab
+              globalVars={globalVars}
+              setGlobalVars={setGlobalVars}
+              payloadTargetIp={payloadTargetIp}
+              selectedEncoder={selectedEncoder}
+              onSelectEncoder={setSelectedEncoder}
+              payloadCategory={payloadCategory}
+              onSelectCategory={setPayloadCategory}
+              payloadSearch={payloadSearch}
+              onPayloadSearchChange={setPayloadSearch}
+              filteredPayloads={filteredPayloads}
+              copiedPayloadKey={copiedPayloadKey}
+              onCopyPayload={copyPayload}
+              soundEnabled={soundEnabled}
+            />
           )}
 
           {/* TAB 3: EXPLOIT RULE ADVISOR */}
-          {activeTab === 'rules' && (
-            <div className="space-y-3">
-              <div className="p-3 rounded-xl bg-surface-sunken border border-subtle text-xs space-y-1">
-                <div className="font-semibold text-primary flex items-center gap-1.5">
-                  <ShieldAlert className="w-3.5 h-3.5 text-callout-warn-fg" />
-                  <span>Exploit heuristics</span>
-                </div>
-                <p className="text-muted text-[11px]">
-                  These automatic heuristics map discovered ports and daemons directly to tactical exploitation avenues.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div className="p-3 rounded-xl bg-surface-card border border-subtle space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold text-primary text-xs">FTP Anonymous / Backdoor</span>
-                    <span className="text-[11px] text-muted font-mono tabular-nums">PORT 21</span>
-                  </div>
-                  <p className="text-[11px] text-muted">
-                    Attempts anonymous:anonymous login. Flags vsftpd 2.3.4 smiley trigger.
-                  </p>
-                </div>
-
-                <div className="p-3 rounded-xl bg-surface-card border border-subtle space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold text-primary text-xs">Apache Path Traversal</span>
-                    <span className="text-[11px] text-muted font-mono tabular-nums">PORT 80/443</span>
-                  </div>
-                  <p className="text-[11px] text-muted">
-                    Flags Apache 2.4.49 / 2.4.50 for CVE-2021-41773 traversal tests with curl.
-                  </p>
-                </div>
-
-                <div className="p-3 rounded-xl bg-surface-card border border-subtle space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold text-primary text-xs">SMB EternalBlue / Null Session</span>
-                    <span className="text-[11px] text-muted font-mono tabular-nums">PORT 445</span>
-                  </div>
-                  <p className="text-[11px] text-muted">
-                    Executes SMB anonymous IPC$ checks and flags MS17-010 on Windows Server 2008/2012.
-                  </p>
-                </div>
-
-                <div className="p-3 rounded-xl bg-surface-card border border-subtle space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold text-primary text-xs">Kerberoasting / AS-REP Roasting</span>
-                    <span className="text-[11px] text-muted font-mono tabular-nums">PORT 88</span>
-                  </div>
-                  <p className="text-[11px] text-muted">
-                    Automates kerbrute user enumeration and Impacket GetNPUsers hash dumping.
-                  </p>
-                </div>
-
-                <div className="p-3 rounded-xl bg-surface-card border border-subtle space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold text-primary text-xs">WinRM Remote Shell</span>
-                    <span className="text-[11px] text-muted font-mono tabular-nums">PORT 5985/5986</span>
-                  </div>
-                  <p className="text-[11px] text-muted">
-                    Instant evil-winrm interactive PowerShell session using captured credentials or hashes.
-                  </p>
-                </div>
-
-                <div className="p-3 rounded-xl bg-surface-card border border-subtle space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold text-primary text-xs">MSSQL xp_cmdshell</span>
-                    <span className="text-[11px] text-muted font-mono tabular-nums">PORT 1433</span>
-                  </div>
-                  <p className="text-[11px] text-muted">
-                    Tests mssqlclient.py connection, linked database servers, and xp_cmdshell command execution.
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
+          {activeTab === 'rules' && <ReconExploitRulesTab />}
         </div>
 
         {/* Modal Footer */}

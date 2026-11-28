@@ -1,5 +1,4 @@
-import { ScrollFade } from '../common/ScrollFade';
-import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { computeWriteupReadiness } from '../../utils/writeupReadiness';
 import { useParams, useNavigate } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
@@ -7,30 +6,14 @@ import { confirmAction } from '../../store/useConfirmStore';
 import {
   FileText,
   ChevronDown,
-  Circle,
   Download,
   Copy,
-  Check,
   RotateCcw,
-  Code,
   BookOpen,
   Printer,
   Globe,
   Lock,
   ListChecks,
-  Bold,
-  Terminal,
-  Table,
-  CheckSquare,
-  AlertTriangle,
-  Image as ImageIcon,
-  KeyRound,
-  Radar,
-  Flag,
-  Crown,
-  Sparkles,
-  Heading2,
-  Heading3,
 } from 'lucide-react';
 import { useCtfStore, BRAND_THEMES } from '../../store/useCtfStore';
 import { useMediaQuery, PHONE_QUERY } from '../../hooks/useMediaQuery';
@@ -41,8 +24,6 @@ import { downloadWriteupHtml } from '../../utils/writeupHtmlExporter';
 import { sanitizeFilename } from '../../utils/workspaceStorage';
 import { PentestReportModal } from './PentestReportModal';
 import { CptsNoteEntry, searchCptsNotes, getRecommendedNotesForMachine, mergeUserNotePools } from '../../utils/obsidianManualUtils';
-import { PlatformIcon } from '../common/PlatformBadge';
-import { CyberSelect } from '../common/CyberSelect';
 import { PageHeader } from '../common/PageHeader';
 import type { OverflowItem } from '../common/PageHeader';
 import { OverflowMenu } from '../common/OverflowMenu';
@@ -52,31 +33,17 @@ import { IMAGE_URL_SCHEME, compressToWebp, newImageId, putImage } from '../../ut
 import { buildLabSummaryMarkdown } from '../../utils/labMarkdownSummary';
 import { BacklinksPanel, buildBacklinkDocs, getBacklinks } from './BacklinksPanel';
 import { inlineIndexedDbImages } from '../../utils/imageExportInliner';
-import {
-  computeMarkdownStats,
-  NmapPopoverPanel,
-  SnippetsPopoverPanel,
-  useToolbarPopoverDismiss,
-} from '../markdown/MarkdownToolPopovers';
+import { computeMarkdownStats } from '../markdown/MarkdownToolPopovers';
 import {
   DeferredMarkdownPreviewPane,
   generateWriteupTemplate,
   WriteupQuickRefDrawer,
 } from './WriteupStudioPanels';
-import { isPlaceholderIp } from '../../utils/ipInput';
+import { WriteupEditorPane } from './WriteupEditorPane';
+import { WriteupTargetBar, type StudioLayout } from './WriteupTargetBar';
 import { resolveMachineTargetIp } from '../../hooks/useActiveTargetIp';
 
 export const computeWriteupTelemetry = computeMarkdownStats;
-
-const WRITEUP_QUICK_TOOLS = [
-  { id: 'h2', snippet: '\n## Section Heading\n', title: 'Insert H2 Heading', Icon: Heading2 },
-  { id: 'h3', snippet: '\n### Subheading\n', title: 'Insert H3 Heading', Icon: Heading3 },
-  { id: 'bold', snippet: '**bold**', title: 'Bold', Icon: Bold },
-  { id: 'bash', snippet: '\n```bash\n# Command\n```\n', title: 'Insert Bash Code Block', Icon: Terminal, iconClass: 'text-accent', desktopLabel: 'Bash' },
-  { id: 'table', snippet: '\n| Port | Service | Version | Notes |\n| :--- | :--- | :--- | :--- |\n| 80/tcp | http | Apache | Enumerate |\n', title: 'Insert Markdown Table', Icon: Table },
-  { id: 'todo', snippet: '\n- [ ] Task item\n', title: 'Insert Checklist', Icon: CheckSquare },
-  { id: 'callout', snippet: '\n> [!NOTE] Tactical Observation\n> Detail critical finding here\n', title: 'Insert Obsidian Callout', Icon: AlertTriangle, iconClass: 'text-callout-warn-fg', desktopLabel: 'Callout' },
-] as const;
 
 /**
  * Machine the studio opens on: the route id (`/writeup/:id`) wins outright; otherwise the active
@@ -152,19 +119,12 @@ export const WriteupStudio: React.FC = () => {
   const [cptsDrawerOpen, setCptsDrawerOpen] = useState(false);
   const [cptsSearch, setCptsSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
-  const [studioLayout, setStudioLayout] = useState<'split' | 'editor' | 'preview'>(() =>
+  const [studioLayout, setStudioLayout] = useState<StudioLayout>(() =>
     typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 767px)').matches
       ? 'editor'
       : 'split'
   );
-  const [activeToolbarPopover, setActiveToolbarPopover] = useState<'nmap' | 'snippets' | null>(null);
-  const [rawNmapText, setRawNmapText] = useState('');
-  const [snippetQuery, setSnippetQuery] = useState('');
-  const toolbarRef = useRef<HTMLDivElement>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const targetSelectorRef = useRef<HTMLDivElement>(null);
-  const closeToolbarPopover = useCallback(() => setActiveToolbarPopover(null), []);
-  useToolbarPopoverDismiss(toolbarRef, activeToolbarPopover !== null, closeToolbarPopover);
 
   // Debounce search query by 150ms to maintain 120 FPS
   useEffect(() => {
@@ -562,8 +522,6 @@ export const WriteupStudio: React.FC = () => {
 
   const iconBtn =
     'flex items-center justify-center w-8 h-8 max-sm:w-11 max-sm:h-11 rounded-lg bg-surface-card border border-subtle hover:border-strong text-secondary hover:text-primary transition-[transform,background-color,border-color,color] cursor-pointer active:scale-[0.97]';
-  const miniToolBtn =
-    'inline-flex min-h-6 min-w-6 items-center justify-center gap-1 px-1 py-1 rounded hover:bg-surface-hover text-secondary hover:text-primary text-[11px] font-medium transition-colors cursor-pointer active:scale-[0.97]';
 
   // The studio fell back to a sample machine: nothing picked in the route, not the active target, nothing written yet.
   const isSampleTarget = Boolean(
@@ -663,136 +621,23 @@ export const WriteupStudio: React.FC = () => {
         }
         overflow={selectedMachine?.isActive ? [] : overflowItems}
       >
-        {/* Machine selector + Target Intelligence & Writeup Readiness Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 w-full">
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <div ref={targetSelectorRef} data-tour="writeup-target" className="flex items-center gap-1.5 bg-surface-sunken px-2.5 py-1 max-sm:py-1.5 rounded-lg border border-subtle max-sm:w-full">
-              <span className="text-xs font-medium text-muted flex-shrink-0">Target</span>
-              <CyberSelect
-                value={selectedMachine?.id || ''}
-                onChange={(v) => {
-                  setWriteupMachineId(v);
-                  navigate(`/writeup/${encodeURIComponent(v)}`);
-                }}
-                options={retiredMachines.map((m) => ({
-                  value: m.id,
-                  label: `${m.name} (${m.platform})`,
-                  icon: <PlatformIcon platform={m.platform} className="w-3.5 h-3.5" />,
-                  description: `${m.ip} · ${m.difficulty}`,
-                }))}
-                searchable
-                searchPlaceholder="Search box by name, IP..."
-                variant="transparent"
-                size="xs"
-                triggerClassName="py-0 px-1 border-none bg-transparent hover:bg-transparent max-w-[210px] max-sm:max-w-none"
-                soundEnabled={soundEnabled}
-              />
-            </div>
-
-            {selectedMachine && !selectedMachine.isActive && (
-              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                <span className="hidden sm:inline-flex px-2 py-0.5 rounded-md border border-subtle bg-surface-sunken font-mono text-secondary">
-                  {selectedMachine.ip && !isPlaceholderIp(selectedMachine.ip) ? selectedMachine.ip : 'IP unset'}
-                </span>
-                <span className="hidden sm:inline-flex px-2 py-0.5 rounded-md border border-subtle bg-surface-sunken text-secondary">
-                  {selectedMachine.os} · {selectedMachine.difficulty}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => toggleUserFlag(selectedMachine.id)}
-                  className={`inline-flex items-center gap-1 px-2 py-0.5 sm:py-1 rounded-md border font-mono text-[11px] font-semibold cursor-pointer transition-colors ${
-                    userPwned
-                      ? 'border-callout-success-border bg-callout-success-bg text-callout-success-fg'
-                      : 'border-subtle bg-surface-sunken text-muted hover:text-primary'
-                  }`}
-                  title="Toggle user.txt flag"
-                >
-                  <Flag className="w-2.5 h-2.5" />
-                  <span>user.txt</span>
-                  {userPwned && <Check className="w-2.5 h-2.5" />}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => toggleRootFlag(selectedMachine.id)}
-                  className={`inline-flex items-center gap-1 px-2 py-0.5 sm:py-1 rounded-md border font-mono text-[11px] font-semibold cursor-pointer transition-colors ${
-                    rootPwned
-                      ? 'border-callout-danger-border bg-callout-danger-bg text-callout-danger-fg'
-                      : 'border-subtle bg-surface-sunken text-muted hover:text-primary'
-                  }`}
-                  title="Toggle root.txt flag"
-                >
-                  <Crown className="w-2.5 h-2.5" />
-                  <span>root.txt</span>
-                  {rootPwned && <Check className="w-2.5 h-2.5" />}
-                </button>
-              </div>
-            )}
-          </div>
-
-          {/* Writeup Readiness Meter & Layout Mode Switcher */}
-          {selectedMachine && !selectedMachine.isActive && (
-            <div data-testid="writeup-readiness-bar" className="flex flex-wrap items-center gap-1.5 ml-auto">
-              <div
-                data-testid="writeup-readiness"
-                className="hidden md:flex items-center gap-1.5 px-2 py-0.5 rounded-lg border border-subtle bg-surface-sunken text-[11px]"
-              >
-                <span className="font-semibold text-secondary whitespace-nowrap">
-                  <span className="tabular-nums">{readiness.checks.filter((c) => c.ok).length}</span>/
-                  <span className="tabular-nums">{readiness.checks.length}</span>
-                  <span className="sr-only"> sections written</span>
-                </span>
-                <ul className="hidden xl:flex items-center gap-1.5 m-0 p-0 list-none">
-                  {readiness.checks.map((c) => (
-                    <li
-                      key={c.id}
-                      className={`inline-flex items-center gap-0.5 text-[11px] font-medium whitespace-nowrap ${
-                        c.ok ? 'text-callout-success-fg' : 'text-muted'
-                      }`}
-                    >
-                      {c.ok ? (
-                        <Check className="w-3 h-3" aria-hidden="true" />
-                      ) : (
-                        <Circle className="w-3 h-3" aria-hidden="true" />
-                      )}
-                      <span>{c.label}</span>
-                      <span className="sr-only">{c.ok ? ', done' : ', not done'}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="inline-flex items-center rounded-lg border border-subtle bg-surface-sunken p-0.5 text-[11px]">
-                <button
-                  type="button"
-                  onClick={() => setStudioLayout('split')}
-                  className={`hidden md:inline-flex items-center min-h-6 px-2 py-0.5 rounded-md font-medium cursor-pointer transition-colors ${
-                    studioLayout === 'split' ? 'bg-accent-muted text-primary' : 'text-muted hover:text-primary'
-                  }`}
-                >
-                  Split
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setStudioLayout('editor')}
-                  className={`inline-flex items-center min-h-6 px-2 py-0.5 max-md:py-1.5 rounded-md font-medium cursor-pointer transition-colors ${
-                    studioLayout === 'editor' ? 'bg-accent-muted text-primary' : 'text-muted hover:text-primary'
-                  }`}
-                >
-                  Editor
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setStudioLayout('preview')}
-                  className={`inline-flex items-center min-h-6 px-2 py-0.5 max-md:py-1.5 rounded-md font-medium cursor-pointer transition-colors ${
-                    studioLayout === 'preview' ? 'bg-accent-muted text-primary' : 'text-muted hover:text-primary'
-                  }`}
-                >
-                  Preview
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
+        <WriteupTargetBar
+          targetSelectorRef={targetSelectorRef}
+          selectedMachine={selectedMachine}
+          retiredMachines={retiredMachines}
+          soundEnabled={soundEnabled}
+          userPwned={userPwned}
+          rootPwned={rootPwned}
+          readiness={readiness}
+          studioLayout={studioLayout}
+          onSelectMachine={(v) => {
+            setWriteupMachineId(v);
+            navigate(`/writeup/${encodeURIComponent(v)}`);
+          }}
+          onToggleUserFlag={toggleUserFlag}
+          onToggleRootFlag={toggleRootFlag}
+          onChangeLayout={setStudioLayout}
+        />
       </PageHeader>
       {isSampleTarget && (
         <div
@@ -843,172 +688,21 @@ export const WriteupStudio: React.FC = () => {
             
             {/* Left Pane: Raw Markdown Editor + Tactical Authoring Toolbar */}
             {studioLayout !== 'preview' && (
-              <div data-tour="writeup-editor" className="flex flex-col rounded-xl border border-subtle bg-surface-card machined-edge-subtle overflow-hidden" style={{ contain: 'content' }}>
-                <div className="flex items-center justify-between border-b border-subtle px-4 py-2 bg-surface-sunken text-xs">
-                  <span className="font-semibold text-primary flex items-center gap-2">
-                    <Code className="w-4 h-4 text-accent" /> Markdown
-                  </span>
-                  <span className="text-[11px] text-muted font-mono tabular-nums">
-                    {telemetry.chars} chars · {telemetry.words} words · {telemetry.lines} lines
-                  </span>
-                </div>
-
-                {/* Tactical Writeup Authoring Toolbar (single compact row on desktop split & scrolling row on phones) */}
-                <div ref={toolbarRef} className="relative">
-                <ScrollFade
-                  data-testid="writeup-editor-toolbar"
-                  className="flex flex-nowrap items-center gap-0.5 px-2 py-1 bg-surface-sunken/70 border-b border-subtle text-[11px] md:flex-wrap md:overflow-visible [&>*]:flex-shrink-0 [&>*]:whitespace-nowrap"
-                >
-                  {WRITEUP_QUICK_TOOLS.map((tool) => (
-                    <button
-                      key={tool.id}
-                      type="button"
-                      onClick={() => insertAtCursor(tool.snippet)}
-                      className={miniToolBtn}
-                      title={tool.title}
-                      aria-label={tool.title}
-                    >
-                      <tool.Icon className={`w-3.5 h-3.5 ${'iconClass' in tool ? tool.iconClass : ''}`} aria-hidden="true" />
-                      {'desktopLabel' in tool && <span className="hidden 2xl:inline">{tool.desktopLabel}</span>}
-                    </button>
-                  ))}
-
-                  <div className="w-px h-3.5 bg-subtle mx-1" />
-
-                  {/* Upload Screenshot Button */}
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    aria-label="Choose image file to insert"
-                    accept="image/*"
-                    onChange={handleImageFileUpload}
-                    className="hidden"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    data-testid="upload-screenshot-btn"
-                    className="inline-flex items-center gap-1 px-1.5 py-0.5 min-h-6 rounded border border-subtle bg-surface-card text-secondary hover:text-primary hover:bg-surface-hover text-[11px] font-semibold cursor-pointer"
-                    title="Upload & compress screenshot (or Ctrl+V paste in editor)"
-                  >
-                    <ImageIcon className="w-3 h-3 text-accent" aria-hidden="true" />
-                    <span>Image</span>
-                  </button>
-
-                  {/* Pull Field Log from Notes Workspace */}
-                  <button
-                    type="button"
-                    onClick={handlePullFieldLog}
-                    data-testid="pull-field-log-btn"
-                    className="inline-flex items-center gap-1 px-1.5 py-0.5 min-h-6 rounded border border-subtle bg-surface-card text-secondary hover:text-primary hover:bg-surface-hover text-[11px] font-semibold cursor-pointer"
-                    title="Import Field Log note & Quick Notes for this target"
-                  >
-                    <BookOpen className="w-3 h-3 text-accent" aria-hidden="true" />
-                    <span>Field Log</span>
-                  </button>
-
-                  {/* Insert Vault Loot Table */}
-                  <button
-                    type="button"
-                    onClick={handleInsertVaultLoot}
-                    data-testid="insert-vault-loot-btn"
-                    className="inline-flex items-center gap-1 px-1.5 py-0.5 min-h-6 rounded border border-subtle bg-surface-card text-secondary hover:text-primary hover:bg-surface-hover text-[11px] font-semibold cursor-pointer"
-                    title="Insert captured credentials from Vault as a Markdown table"
-                  >
-                    <KeyRound className="w-3 h-3 text-callout-warn-fg" aria-hidden="true" />
-                    <span>Loot</span>
-                  </button>
-
-                  {/* Parse Nmap Popover */}
-                  <div className="md:relative">
-                    <button
-                      type="button"
-                      onClick={() => setActiveToolbarPopover((p) => (p === 'nmap' ? null : 'nmap'))}
-                      aria-expanded={activeToolbarPopover === 'nmap'}
-                      data-testid="writeup-nmap-btn"
-                      className="inline-flex items-center gap-1 px-1.5 py-0.5 min-h-6 rounded border border-subtle bg-surface-card text-secondary hover:text-primary hover:bg-surface-hover text-[11px] font-semibold cursor-pointer"
-                      title="Paste raw Nmap output and convert to Markdown table"
-                    >
-                      <Radar className="w-3 h-3 text-callout-success-fg" aria-hidden="true" />
-                      <span>Nmap</span>
-                    </button>
-                    {activeToolbarPopover === 'nmap' && (
-                      <NmapPopoverPanel
-                        value={rawNmapText}
-                        onChange={setRawNmapText}
-                        onClose={closeToolbarPopover}
-                        title="Paste Raw Nmap"
-                        submitLabel="Convert & Insert"
-                        closeStyle="icon"
-                        widthClass="w-72"
-                        parseOptions={{
-                          heading: '### Nmap Scan Results',
-                          notesHeader: 'Notes',
-                          withTacticalHints: false,
-                        }}
-                        onSubmit={({ rows, tableMarkdown }) => {
-                          if (rows.length > 0) {
-                            insertAtCursor(tableMarkdown);
-                            setRawNmapText('');
-                            closeToolbarPopover();
-                            useToastStore.getState().addToast({ type: 'success', message: `Inserted ${rows.length} ports into writeup` });
-                          }
-                        }}
-                      />
-                    )}
-                  </div>
-
-                  {/* Quick Cheatsheet Snippets Popover */}
-                  <div className="md:relative">
-                    <button
-                      type="button"
-                      onClick={() => setActiveToolbarPopover((p) => (p === 'snippets' ? null : 'snippets'))}
-                      aria-expanded={activeToolbarPopover === 'snippets'}
-                      data-testid="writeup-snippets-btn"
-                      className="inline-flex items-center gap-1 px-1.5 py-0.5 min-h-6 rounded border border-subtle bg-surface-card text-secondary hover:text-primary hover:bg-surface-hover text-[11px] font-semibold cursor-pointer"
-                      title={`Drop command from ${cheatsheets.length} Cheatsheets`}
-                    >
-                      <Sparkles className="w-3 h-3 text-accent" aria-hidden="true" />
-                      <span>Snippets</span>
-                    </button>
-                    {activeToolbarPopover === 'snippets' && (
-                      <SnippetsPopoverPanel
-                        cheatsheets={cheatsheets}
-                        query={snippetQuery}
-                        onQueryChange={setSnippetQuery}
-                        onClose={closeToolbarPopover}
-                        align="right"
-                        showHeader={false}
-                        showCategoryBadge={false}
-                        placeholder={`Search ${cheatsheets.length} commands...`}
-                        onSelect={(cmd) => {
-                          const resolved = interpolateCommand(cmd.commandTemplate, {
-                            ...globalVars,
-                            targetIp: resolveMachineTargetIp(selectedMachine, globalVars.targetIp),
-                          });
-                          insertAtCursor(`\n\`\`\`bash\n# ${cmd.title}\n${resolved}\n\`\`\`\n`);
-                          closeToolbarPopover();
-                        }}
-                      />
-                    )}
-                  </div>
-                </ScrollFade>
-                </div>
-
-                <textarea
-                  ref={editorRef}
-                  id="writeup-markdown-editor"
-                  name="writeup-markdown-editor"
-                  aria-label="Markdown report editor"
-                  value={editorContent}
-                  onChange={handleEditorChange}
-                  onPaste={handlePaste}
-                  onBlur={flushDebouncedSave}
-                  placeholder="Write your penetration testing report or paste notes here..."
-                  className="flex-1 w-full min-h-[320px] p-4 bg-transparent text-primary font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent/50 resize-none leading-relaxed overflow-y-auto"
-                  spellCheck={false}
-                />
-              </div>
+              <WriteupEditorPane
+                editorRef={editorRef}
+                editorContent={editorContent}
+                telemetry={telemetry}
+                cheatsheets={cheatsheets}
+                globalVars={globalVars}
+                selectedMachine={selectedMachine}
+                onEditorChange={handleEditorChange}
+                onPaste={handlePaste}
+                onBlur={flushDebouncedSave}
+                onInsertAtCursor={(snippet) => insertAtCursor(snippet)}
+                onImageFileUpload={handleImageFileUpload}
+                onPullFieldLog={handlePullFieldLog}
+                onInsertVaultLoot={handleInsertVaultLoot}
+              />
             )}
 
             {/* Right Pane: Live Rendered Preview (with Tables, Callouts, Checklists & Copyable Code Blocks) */}

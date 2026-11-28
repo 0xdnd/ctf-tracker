@@ -1,186 +1,37 @@
 import { createPortal } from 'react-dom';
 import React, { useMemo, useState } from 'react';
-import { m, AnimatePresence } from 'framer-motion';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
-import { 
-  X, 
-  RotateCcw, 
-  Check, 
-  ShieldAlert, 
-  Layers, 
-  Tag, 
-  Search,
+import {
+  X,
+  RotateCcw,
+  Check,
+  Layers,
   CheckCircle2,
-  ChevronDown,
-  ChevronRight,
-  Globe,
-  Target,
-  Shield,
-  Key,
-  Terminal,
-  Filter} from 'lucide-react';
-import { useCtfStore, HtbTargetStatus } from '../../store/useCtfStore';
+} from 'lucide-react';
+import { useCtfStore } from '../../store/useCtfStore';
 import { useShallow } from 'zustand/react/shallow';
 import { PRACTICE_TRACKS, TRACK_BY_ID } from '../../data/tracksData';
-import { Platform, Difficulty, OperatingSystem } from '../../types';
 import { VULN_CATEGORIES, VULN_DOMAINS, VulnDomainId, classifyMachine } from '../../utils/categoryUtils';
 import { playCyberSound } from '../../utils/helpers';
-import { AVAILABILITY_LABELS, AvailabilityValue } from '../../utils/availabilityFilter';
+import { AVAILABILITY_LABELS } from '../../utils/availabilityFilter';
 import { createMachineFilter } from '../../utils/machineFilter';
-import { CyberSelect, CyberSelectOption } from '../common/CyberSelect';
-
-const STATUS_OPTIONS: { value: HtbTargetStatus; label: string }[] = [
-  { value: 'ALL', label: 'All Statuses' },
-  { value: 'UNCOMPLETED', label: 'Uncompleted' },
-  { value: 'FOOTHOLD', label: 'Foothold' },
-  { value: 'COMPLETED', label: 'Completed' },
-];
-
-const CERT_OPTIONS: ('ALL' | 'OSCP' | 'CPTS' | 'CRTO')[] = ['ALL', 'OSCP', 'CPTS', 'CRTO'];
-
-const LANGUAGE_OPTIONS: CyberSelectOption<string>[] = [
-  { value: 'ALL', label: 'All Languages' },
-  { value: 'Python', label: 'Python (Django, Flask)' },
-  { value: 'PHP', label: 'PHP (Laravel, WordPress)' },
-  { value: 'NodeJS', label: 'Node.js / JavaScript' },
-  { value: 'Java', label: 'Java (Spring, Tomcat)' },
-  { value: 'C#', label: 'C# / .NET / IIS' },
-  { value: 'C/C++', label: 'C / C++ (Binaries / BOF)' },
-  { value: 'Go', label: 'Go (Golang)' },
-  { value: 'Ruby', label: 'Ruby on Rails' },
-  { value: 'Bash', label: 'Bash / Shell Scripting' },
-  { value: 'PowerShell', label: 'PowerShell (.ps1)' },
-];
-
-const AREA_OF_INTEREST_OPTIONS: CyberSelectOption<string>[] = [
-  { value: 'ALL', label: 'All Areas of Interest' },
-  { value: 'Web Application', label: 'Web Application Exploitation' },
-  { value: 'Active Directory', label: 'Active Directory & Domain Trusts' },
-  { value: 'Cloud Security', label: 'Cloud Security (AWS / Azure)' },
-  { value: 'Binary Exploitation', label: 'Binary Exploitation (Pwn / ROP)' },
-  { value: 'Cryptography', label: 'Cryptography & Ciphers' },
-  { value: 'Reverse Engineering', label: 'Reverse Engineering (Ghidra)' },
-  { value: 'Forensics', label: 'Digital Forensics & PCAP' },
-  { value: 'Network Security', label: 'Network & Protocol Security' },
-];
-
-const VULNERABILITY_OPTIONS: CyberSelectOption<string>[] = [
-  { value: 'ALL', label: 'All Vulnerabilities' },
-  { value: 'SQL Injection', label: 'SQL Injection (SQLi)' },
-  { value: 'RCE / Command Injection', label: 'Remote Code Execution (RCE)' },
-  { value: 'LFI / Path Traversal', label: 'LFI / Path Traversal' },
-  { value: 'SSRF', label: 'Server-Side Request Forgery (SSRF)' },
-  { value: 'Insecure Deserialization', label: 'Insecure Deserialization' },
-  { value: 'Authentication Bypass', label: 'Authentication Bypass' },
-  { value: 'Privilege Escalation', label: 'Privilege Escalation' },
-  { value: 'Buffer Overflow', label: 'Buffer Overflow (BOF)' },
-  { value: 'File Upload Bypass', label: 'Arbitrary File Upload Bypass' },
-  { value: 'IDOR', label: 'IDOR / Broken Object Level Auth' },
-  { value: 'XXE', label: 'XML External Entity (XXE)' },
-  { value: 'CSRF', label: 'Cross-Site Request Forgery (CSRF)' },
-  { value: 'Misconfiguration', label: 'Security Misconfiguration' },
-];
-
-const PLATFORM_FILTER_OPTIONS: { value: Platform | 'ALL'; label: string }[] = [
-  { value: 'ALL', label: 'All' },
-  { value: 'HTB', label: 'HTB' },
-  { value: 'THM', label: 'THM' },
-  { value: 'PG', label: 'PG' },
-  { value: 'VulnHub', label: 'VulnHub' },
-  { value: 'Custom', label: 'Custom' },
-];
-
-const OS_FILTER_OPTIONS: { value: 'ALL' | OperatingSystem; label: string }[] = [
-  { value: 'ALL', label: 'All' },
-  { value: 'Linux', label: 'Linux' },
-  { value: 'Windows', label: 'Windows' },
-  { value: 'BSD', label: 'BSD' },
-  { value: 'Android', label: 'Android' },
-  { value: 'macOS', label: 'macOS' },
-  { value: 'Other', label: 'Other' },
-];
-
-const AVAILABILITY_FILTER_OPTIONS: { value: AvailabilityValue; label: string }[] = (
-  ['ALL', 'ACTIVE', 'RETIRED'] as const
-).map((value) => ({ value, label: AVAILABILITY_LABELS[value] }));
-
-const DIFFICULTY_FILTER_OPTIONS: { value: Difficulty | 'ALL'; label: string }[] = [
-  { value: 'ALL', label: 'All' },
-  { value: 'Very Easy', label: 'Very Easy' },
-  { value: 'Easy', label: 'Easy' },
-  { value: 'Medium', label: 'Medium' },
-  { value: 'Hard', label: 'Hard' },
-  { value: 'Insane', label: 'Insane' },
-];
-
-const FilterChip: React.FC<{ active: boolean; onClick: () => void; children: React.ReactNode }> = ({ active, onClick, children }) => (
-  <button
-    type="button"
-    onClick={onClick}
-    aria-pressed={active}
-    className={`h-7 px-2.5 rounded-lg text-xs font-medium border transition-colors active:scale-[0.97] cursor-pointer [@media(pointer:coarse)]:h-11 ${
-      active
-        ? 'border-accent bg-accent-muted text-accent'
-        : 'border-subtle bg-surface-card text-secondary hover:bg-surface-hover hover:text-primary'
-    }`}
-  >
-    {children}
-  </button>
-);
-
-const AccordionSection: React.FC<{
-  title: string;
-  subtitle?: string;
-  icon?: React.ReactNode;
-  sectionKey: string;
-  isOpen: boolean;
-  onToggle: (key: string) => void;
-  badgeCount?: number;
-  badgeContent?: React.ReactNode;
-  children: React.ReactNode;
-}> = ({ title, subtitle, sectionKey, isOpen, onToggle, badgeCount, badgeContent, children }) => (
-  <div className="border-t border-subtle pt-3">
-    <button
-      type="button"
-      onClick={() => onToggle(sectionKey)}
-      aria-expanded={isOpen}
-      className="w-full flex items-center justify-between gap-2 py-1.5 text-left group rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer [@media(pointer:coarse)]:min-h-11"
-    >
-      <div className="min-w-0">
-        <div className="flex items-center gap-2">
-          <span className="text-sm font-semibold text-primary font-sans">{title}</span>
-          {badgeCount !== undefined && badgeCount > 0 && (
-            <span className="text-xs px-1.5 h-5 inline-flex items-center rounded bg-accent-muted text-accent font-medium tabular-nums border border-accent/30">
-              {badgeCount}
-            </span>
-          )}
-          {badgeContent}
-        </div>
-        {subtitle && (
-          <div className="text-xs text-tertiary truncate font-sans mt-0.5">{subtitle}</div>
-        )}
-      </div>
-      <div className="text-tertiary group-hover:text-primary transition-colors">
-        {isOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-      </div>
-    </button>
-    <AnimatePresence initial={false}>
-      {isOpen && (
-        <m.div
-          initial={{ height: 0, opacity: 0 }}
-          animate={{ height: 'auto', opacity: 1 }}
-          exit={{ height: 0, opacity: 0, transition: { duration: 0.12, ease: 'easeOut' } }}
-          transition={{ duration: 0.2, ease: 'easeOut' }}
-          className="overflow-hidden"
-        >
-          <div className="pt-3 pb-1 space-y-3.5 font-sans text-xs">
-            {children}
-          </div>
-        </m.div>
-      )}
-    </AnimatePresence>
-  </div>
-);
+import {
+  AVAILABILITY_FILTER_OPTIONS,
+  CERT_OPTIONS,
+  DIFFICULTY_FILTER_OPTIONS,
+  getTechniqueOptions,
+  OS_FILTER_OPTIONS,
+  PLATFORM_FILTER_OPTIONS,
+  STATUS_OPTIONS,
+} from './filterDrawerOptions';
+import {
+  AccordionSection,
+  FilterChip,
+  FilterDomainsSection,
+  FilterSpecializedSection,
+  FilterTagsSection,
+  FilterTracksSection,
+} from './FilterDrawerSections';
 
 export const FilterDrawer: React.FC = () => {
   const {
@@ -256,36 +107,7 @@ export const FilterDrawer: React.FC = () => {
     return VULN_CATEGORIES.filter(c => c.domain === drawerDomain);
   }, [drawerDomain, categoryCounts]);
 
-  const techniqueOptions = useMemo((): CyberSelectOption<string>[] => {
-    const os = filters.selectedOs;
-    if (os === 'Linux') {
-      return [
-        { value: 'ALL', label: 'All Techniques' },
-        { value: 'SUID / SGID Exploitation', label: 'SUID / SGID Exploitation' },
-        { value: 'Sudo Rights (sudo -l)', label: 'Sudo Rights (sudo -l)' },
-        { value: 'Cron Jobs / Wildcard Injection', label: 'Cron Jobs / Wildcards' },
-        { value: 'Kernel Exploits / Dirty COW', label: 'Kernel Exploits (Dirty COW)' },
-        { value: 'Docker Breakout / Socket', label: 'Docker Breakout / Socket' },
-      ];
-    } else if (os === 'Windows') {
-      return [
-        { value: 'ALL', label: 'All Techniques' },
-        { value: 'Kerberoasting (TGS Request)', label: 'Kerberoasting (TGS Request)' },
-        { value: 'AS-REP Roasting', label: 'AS-REP Roasting' },
-        { value: 'DCSync / NTDS.dit', label: 'DCSync / NTDS.dit Extraction' },
-        { value: 'SeImpersonate (JuicyPotato / PrintSpoofer)', label: 'SeImpersonate (Juicy / Print)' },
-        { value: 'BloodHound Attack Paths', label: 'BloodHound Attack Paths' },
-      ];
-    }
-    return [
-      { value: 'ALL', label: 'All Techniques' },
-      { value: 'SUID / SGID Exploitation', label: 'Linux: SUID / SGID' },
-      { value: 'Sudo Rights (sudo -l)', label: 'Linux: Sudo Rights' },
-      { value: 'Kerberoasting (TGS Request)', label: 'Win: Kerberoasting' },
-      { value: 'SeImpersonate (JuicyPotato / PrintSpoofer)', label: 'Win: SeImpersonate' },
-      { value: 'BloodHound Attack Paths', label: 'Win: BloodHound Paths' },
-    ];
-  }, [filters.selectedOs]);
+  const techniqueOptions = useMemo(() => getTechniqueOptions(filters.selectedOs), [filters.selectedOs]);
 
   const { allTags, tagCounts } = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -887,308 +709,56 @@ export const FilterDrawer: React.FC = () => {
           </AccordionSection>
 
           {/* Section 2: Practice Tracks */}
-          <AccordionSection
-            title="Curated Practice Tracks"
+          <FilterTracksSection
             subtitle={tracksSubtitle}
-            icon={<Target className="w-4 h-4 text-callout-danger-fg" />}
-            sectionKey="tracks"
             isOpen={openSections.tracks}
             onToggle={toggleSection}
-            badgeCount={activeTrackIds.length}
-          >
-            <div className="space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <button
-                  type="button"
-                  onClick={handleSelectAllTracks}
-                  className="flex-1 px-2.5 py-1.5 rounded-lg border border-subtle text-xs font-semibold text-muted hover:text-primary hover:border-strong transition-colors text-center"
-                >
-                  Select All
-                </button>
-                <button
-                  type="button"
-                  onClick={handleClearTracks}
-                  className="flex-1 px-2.5 py-1.5 rounded-lg border border-subtle text-xs font-semibold text-muted hover:text-primary hover:border-strong transition-colors text-center"
-                >
-                  Clear Tracks
-                </button>
-              </div>
-
-              {/* Track Search */}
-              <div className="relative">
-                <Search className="absolute left-2.5 top-2 w-3.5 h-3.5 text-tertiary" />
-                <input
-                  type="text"
-                  placeholder="Search curated tracks..."
-                  value={trackSearchTerm}
-                  onChange={(e) => setTrackSearchTerm(e.target.value)}
-                  className="w-full pl-8 pr-7 py-1.5 bg-surface-sunken border border-subtle rounded-lg text-xs text-secondary focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
-                />
-                {trackSearchTerm && (
-                  <button aria-label="Clear track search" onClick={() => setTrackSearchTerm('')} className="absolute right-2 top-2">
-                    <X className="w-3.5 h-3.5 text-tertiary hover:text-muted" />
-                  </button>
-                )}
-              </div>
-
-              {/* Track List */}
-              <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1 border border-subtle rounded-xl p-1.5 bg-surface-sunken/50 custom-scrollbar">
-                {displayedTracks.map((track) => {
-                  const isSelected = activeTrackIds.includes(track.id);
-                  const count = trackCounts[track.id] || 0;
-                  return (
-                    <button
-                      key={track.id}
-                      type="button"
-                      onClick={() => handleToggleTrack(track.id)}
-                      className={`w-full px-3 py-2 rounded-lg border text-left flex items-center justify-between transition-colors ${
-                        isSelected
-                          ? 'border-accent/50 bg-accent-muted text-accent font-semibold shadow-sm'
-                          : 'border-transparent hover:bg-surface-sunken text-muted hover:text-primary'
-                      }`}
-                    >
-                      <div className="min-w-0 pr-2">
-                        <div className="truncate text-xs">{track.name}</div>
-                        <div className="text-xs text-tertiary truncate font-normal">{track.description}</div>
-                      </div>
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <span className="text-xs px-1.5 py-0.5 rounded font-mono font-normal bg-surface-hover/60 text-muted">
-                          {count}
-                        </span>
-                        {isSelected && <Check className="w-3.5 h-3.5 text-accent" />}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </AccordionSection>
+            activeTrackIds={activeTrackIds}
+            trackSearchTerm={trackSearchTerm}
+            onTrackSearchChange={setTrackSearchTerm}
+            displayedTracks={displayedTracks}
+            trackCounts={trackCounts}
+            onToggleTrack={handleToggleTrack}
+            onSelectAllTracks={handleSelectAllTracks}
+            onClearTracks={handleClearTracks}
+          />
 
           {/* Section 3: Knowledge Domains */}
-          <AccordionSection
-            title="Vulnerability Domains"
+          <FilterDomainsSection
             subtitle={domainsSubtitle}
-            icon={<ShieldAlert className="w-4 h-4 text-accent" />}
-            sectionKey="domains"
             isOpen={openSections.domains}
             onToggle={toggleSection}
-            badgeCount={filters.selectedVulnCategory && filters.selectedVulnCategory !== 'ALL' ? 1 : 0}
-          >
-            <div className="space-y-3">
-              <div className="flex flex-wrap gap-1.5">
-                {VULN_DOMAINS.map(domain => {
-                  const isActive = drawerDomain === domain.id;
-                  const Icon = domain.id === 'web' ? Globe : domain.id === 'ad' ? Key : domain.id === 'system' ? Terminal : domain.id === 'advanced' ? Shield : Filter;
-                  return (
-                    <button
-                      key={domain.id}
-                      type="button"
-                      onClick={() => setDrawerDomain(domain.id as VulnDomainId)}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-semibold border flex items-center gap-1.5 transition-colors ${
-                        isActive 
-                          ? 'bg-accent-muted border-accent text-accent shadow-sm' 
-                          : 'bg-surface-sunken border-subtle text-muted hover:border-strong'
-                      }`}
-                    >
-                      <Icon className="w-3.5 h-3.5" />
-                      {domain.label}
-                    </button>
-                  );
-                })}
-              </div>
-              
-              <div className="grid grid-cols-2 gap-1.5 max-h-56 overflow-y-auto pr-1 custom-scrollbar">
-                <button
-                  type="button"
-                  onClick={() => setFilters({ selectedVulnCategory: 'ALL' })}
-                  className={`px-2.5 py-1.5 rounded-lg text-xs border transition-colors text-left flex items-center justify-between ${
-                    !filters.selectedVulnCategory || filters.selectedVulnCategory === 'ALL'
-                      ? 'bg-accent-muted border-accent text-accent font-semibold'
-                      : 'border-subtle text-muted hover:text-primary'
-                  }`}
-                >
-                  <span>All Categories</span>
-                  {(!filters.selectedVulnCategory || filters.selectedVulnCategory === 'ALL') && <Check className="w-3 h-3 text-accent" />}
-                </button>
-                {displayedCategories.map(cat => {
-                  const isActive = filters.selectedVulnCategory === cat.id;
-                  const count = categoryCounts[cat.id] || 0;
-                  return (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      onClick={() => setFilters({ selectedVulnCategory: cat.id })}
-                      className={`px-2.5 py-1.5 rounded-lg text-xs border transition-colors text-left flex items-center justify-between ${
-                        isActive
-                          ? 'bg-accent-muted border-accent text-accent font-semibold shadow-sm'
-                          : 'border-subtle text-muted hover:text-primary'
-                      }`}
-                    >
-                      <span className="truncate pr-1">{cat.label}</span>
-                      <span className="text-xs font-mono opacity-70 shrink-0">({count})</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </AccordionSection>
+            drawerDomain={drawerDomain}
+            onSelectDomain={setDrawerDomain}
+            selectedVulnCategory={filters.selectedVulnCategory}
+            onSelectVulnCategory={(selectedVulnCategory) => setFilters({ selectedVulnCategory })}
+            displayedCategories={displayedCategories}
+            categoryCounts={categoryCounts}
+          />
 
           {/* Section 4: Specialized Filters */}
-          <AccordionSection
-            title="Specialized & Tactical Filters"
+          <FilterSpecializedSection
             subtitle={specializedSubtitle}
-            icon={<Layers className="w-4 h-4 text-accent" />}
-            sectionKey="specialized"
             isOpen={openSections.specialized}
             onToggle={toggleSection}
-            badgeCount={(filters.selectedLanguage && filters.selectedLanguage !== 'ALL' ? 1 : 0) + (filters.selectedAreaOfInterest && filters.selectedAreaOfInterest !== 'ALL' ? 1 : 0) + (filters.selectedTechnique && filters.selectedTechnique !== 'ALL' ? 1 : 0)}
-          >
-            <div className="space-y-3.5">
-              <div>
-                <label htmlFor="filter-language" className="text-xs font-semibold text-secondary block mb-1">Target Language / Stack</label>
-                <CyberSelect
-                  id="filter-language"
-                  value={filters.selectedLanguage || 'ALL'}
-                  onChange={(val) => {
-                    setFilters({ selectedLanguage: val });
-                    if (soundEnabled) playCyberSound('toggle');
-                  }}
-                  options={LANGUAGE_OPTIONS}
-                  placeholder="Select Language..."
-                  variant="card"
-                  size="sm"
-                  soundEnabled={soundEnabled}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="filter-area" className="text-xs font-semibold text-secondary block mb-1">Area of Security Focus</label>
-                <CyberSelect
-                  id="filter-area"
-                  value={filters.selectedAreaOfInterest || 'ALL'}
-                  onChange={(val) => {
-                    setFilters({ selectedAreaOfInterest: val });
-                    if (soundEnabled) playCyberSound('toggle');
-                  }}
-                  options={AREA_OF_INTEREST_OPTIONS}
-                  placeholder="Select Area of Focus..."
-                  variant="card"
-                  size="sm"
-                  soundEnabled={soundEnabled}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="filter-vuln" className="text-xs font-semibold text-secondary block mb-1">Specific Vulnerability Vector</label>
-                <CyberSelect
-                  id="filter-vuln"
-                  value={filters.selectedVulnCategory || 'ALL'}
-                  onChange={(val) => {
-                    setFilters({ selectedVulnCategory: val });
-                    if (soundEnabled) playCyberSound('toggle');
-                  }}
-                  options={VULNERABILITY_OPTIONS}
-                  placeholder="Select Vulnerability..."
-                  variant="card"
-                  size="sm"
-                  soundEnabled={soundEnabled}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="filter-technique" className="text-xs font-semibold text-secondary block mb-1">OS-Specific Technique</label>
-                <CyberSelect
-                  id="filter-technique"
-                  value={filters.selectedTechnique || 'ALL'}
-                  onChange={(val) => {
-                    setFilters({ selectedTechnique: val });
-                    if (soundEnabled) playCyberSound('toggle');
-                  }}
-                  options={techniqueOptions}
-                  placeholder="Select Technique..."
-                  variant="card"
-                  size="sm"
-                  soundEnabled={soundEnabled}
-                />
-              </div>
-            </div>
-          </AccordionSection>
+            filters={filters}
+            setFilters={setFilters}
+            techniqueOptions={techniqueOptions}
+            soundEnabled={soundEnabled}
+          />
 
           {/* Section 5: Tags */}
-          <AccordionSection
-            title="Tags & Keywords"
+          <FilterTagsSection
             subtitle={tagsSubtitle}
-            icon={<Tag className="w-4 h-4 text-accent" />}
-            sectionKey="tags"
             isOpen={openSections.tags}
             onToggle={toggleSection}
-            badgeCount={filters.selectedTags.length}
-          >
-            <div className="space-y-3">
-              <div className="relative">
-                <Search className="absolute left-2.5 top-2 w-3.5 h-3.5 text-tertiary" />
-                <input
-                  type="text"
-                  placeholder="Search tags (sqli, cve, privesc)..."
-                  value={tagSearchTerm}
-                  onChange={(e) => setTagSearchTerm(e.target.value)}
-                  className="w-full pl-8 pr-7 py-1.5 bg-surface-sunken border border-subtle rounded-lg text-xs text-secondary focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
-                />
-                {tagSearchTerm && (
-                  <button aria-label="Clear tag search" onClick={() => setTagSearchTerm('')} className="absolute right-2 top-2">
-                    <X className="w-3.5 h-3.5 text-tertiary hover:text-muted" />
-                  </button>
-                )}
-              </div>
-
-              {/* Pinned Selected Tags */}
-              {filters.selectedTags.length > 0 && (
-                <div className="space-y-1">
-                  <span className="text-xs font-semibold text-tertiary">Selected Tags</span>
-                  <div className="flex flex-wrap gap-1">
-                    {filters.selectedTags.map((tag) => (
-                      <button
-                        key={tag}
-                        type="button"
-                        onClick={() => handleTagToggle(tag)}
-                        className="px-2 py-0.5 rounded-md text-xs font-medium bg-accent-muted text-accent border border-accent/40 flex items-center gap-1 transition-colors hover:bg-callout-danger-bg hover:text-callout-danger-fg hover:border-callout-danger-border group"
-                        title="Click to remove tag"
-                      >
-                        <span>#{tag}</span>
-                        <X className="w-2.5 h-2.5 opacity-60 group-hover:opacity-100" />
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-              
-              <div className="flex flex-wrap gap-1.5 max-h-48 overflow-y-auto pr-1 custom-scrollbar">
-                {displayedTags.length === 0 ? (
-                  <div className="text-xs text-tertiary py-4 text-center w-full">No matching tags found</div>
-                ) : (
-                  displayedTags.map((t) => {
-                    const isSelected = filters.selectedTags.includes(t);
-                    const count = tagCounts[t] || 0;
-                    return (
-                      <button
-                        key={t}
-                        type="button"
-                        onClick={() => handleTagToggle(t)}
-                        className={`px-2 py-0.5 rounded-md text-xs transition-colors border flex items-center gap-1 ${
-                          isSelected
-                            ? 'bg-accent-muted border-accent/60 text-accent font-semibold shadow-sm'
-                            : 'bg-surface-sunken border-subtle text-muted hover:border-strong hover:text-primary'
-                        }`}
-                      >
-                        <span>#{t}</span>
-                        <span className="text-xs opacity-60 font-mono">({count})</span>
-                      </button>
-                    );
-                  })
-                )}
-              </div>
-            </div>
-          </AccordionSection>
+            selectedTags={filters.selectedTags}
+            tagSearchTerm={tagSearchTerm}
+            onTagSearchChange={setTagSearchTerm}
+            displayedTags={displayedTags}
+            tagCounts={tagCounts}
+            onToggleTag={handleTagToggle}
+          />
           
         </div>
 
