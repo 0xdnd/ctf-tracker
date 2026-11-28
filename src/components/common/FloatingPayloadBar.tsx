@@ -568,7 +568,7 @@ export const FloatingPayloadBar: React.FC = () => {
                               <span className="sr-only">{cmd}</span>
                               <span
                                 aria-hidden="true"
-                                className="text-[10px] font-mono tabular-nums bg-surface-inverse text-on-inverse rounded px-1.5 py-0.5 truncate max-w-[160px] sm:max-w-[200px]"
+                                className="text-[11px] font-mono tabular-nums bg-surface-inverse text-on-inverse rounded px-1.5 py-0.5 truncate max-w-[160px] sm:max-w-[200px]"
                               >
                                 <SyntaxHighlightedCommand command={cmd} />
                               </span>

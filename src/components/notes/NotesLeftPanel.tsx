@@ -268,7 +268,7 @@ export const NotesLeftPanel: React.FC<NotesLeftPanelProps> = (props) => {
             type="button"
             onClick={onRestoreDeleted}
             title="Click to restore all deleted field notes"
-            className="w-full cursor-pointer rounded-md border border-callout-danger-border/40 bg-callout-danger-bg p-1.5 px-2 text-left text-[10px] font-semibold text-callout-danger-fg transition-colors duration-150 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-1"
+            className="w-full cursor-pointer rounded-md border border-callout-danger-border/40 bg-callout-danger-bg p-1.5 px-2 text-left text-[11px] font-semibold text-callout-danger-fg transition-colors duration-150 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-1"
           >
             ↺ {deletedCount} deleted · Restore
           </button>

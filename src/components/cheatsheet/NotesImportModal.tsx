@@ -462,7 +462,7 @@ export const NotesImportModal: React.FC = () => {
               <div>
                 <h2 id="notes-import-title" className="text-base font-semibold text-primary flex items-center gap-2">
                   <span>Notes vault</span>
-                  <span className="px-2 py-0.5 text-[10px] bg-surface-sunken text-secondary border border-subtle rounded">
+                  <span className="px-2 py-0.5 text-[11px] bg-surface-sunken text-secondary border border-subtle rounded">
                     Local-First
                   </span>
                 </h2>

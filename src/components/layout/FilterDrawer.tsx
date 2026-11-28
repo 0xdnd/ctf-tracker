@@ -922,7 +922,7 @@ export const FilterDrawer: React.FC = () => {
                   placeholder="Search curated tracks..."
                   value={trackSearchTerm}
                   onChange={(e) => setTrackSearchTerm(e.target.value)}
-                  className="w-full pl-8 pr-7 py-1.5 bg-surface-sunken border border-subtle rounded-lg text-xs text-secondary focus:outline-none focus:border-accent"
+                  className="w-full pl-8 pr-7 py-1.5 bg-surface-sunken border border-subtle rounded-lg text-xs text-secondary focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
                 />
                 {trackSearchTerm && (
                   <button aria-label="Clear track search" onClick={() => setTrackSearchTerm('')} className="absolute right-2 top-2">
@@ -1132,7 +1132,7 @@ export const FilterDrawer: React.FC = () => {
                   placeholder="Search tags (sqli, cve, privesc)..."
                   value={tagSearchTerm}
                   onChange={(e) => setTagSearchTerm(e.target.value)}
-                  className="w-full pl-8 pr-7 py-1.5 bg-surface-sunken border border-subtle rounded-lg text-xs text-secondary focus:outline-none focus:border-accent"
+                  className="w-full pl-8 pr-7 py-1.5 bg-surface-sunken border border-subtle rounded-lg text-xs text-secondary focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
                 />
                 {tagSearchTerm && (
                   <button aria-label="Clear tag search" onClick={() => setTagSearchTerm('')} className="absolute right-2 top-2">

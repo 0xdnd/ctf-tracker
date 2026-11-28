@@ -217,7 +217,7 @@ export const NotesWorkspaceTabStrip: React.FC = () => {
           <button
             type="button"
             onClick={closeAllTabs}
-            className="active:scale-[0.97] px-1.5 py-1 rounded-md text-[10px] text-muted hover:text-callout-danger-fg hover:bg-surface-hover transition-interactive flex-shrink-0 cursor-pointer"
+            className="active:scale-[0.97] px-1.5 py-1 rounded-md text-[11px] text-muted hover:text-callout-danger-fg hover:bg-surface-hover transition-interactive flex-shrink-0 cursor-pointer"
             title="Close All Tabs"
           >
             Close All

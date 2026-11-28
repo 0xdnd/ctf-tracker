@@ -275,9 +275,9 @@ export const SettingsModal: React.FC = () => {
                           <span className={`${SWATCH_DOT} z-10`} style={{ backgroundColor: dark[3] }} />
                           <span className={SWATCH_DOT} style={{ backgroundColor: light[3] }} />
                         </span>
-                        {isSelected && <span className="text-[10px] font-semibold text-accent">Active</span>}
+                        {isSelected && <span className="text-[11px] font-semibold text-accent">Active</span>}
                       </div>
-                      <span className={`px-1.5 py-0.5 rounded-xs text-[10px] font-medium text-secondary ${INSET_CLS}`}>
+                      <span className={`px-1.5 py-0.5 rounded-xs text-[11px] font-medium text-secondary ${INSET_CLS}`}>
                         {badge}
                       </span>
                     </div>
@@ -332,7 +332,7 @@ export const SettingsModal: React.FC = () => {
                       <div className={BETWEEN_CLS}>
                         <span className="text-[11px] font-semibold text-primary leading-tight">{name}</span>
                         {isCopied ? (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-callout-success-fg shrink-0">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-callout-success-fg shrink-0">
                             <Check className="w-3 h-3" aria-hidden />
                             <span>Copied</span>
                           </span>
@@ -436,8 +436,8 @@ export const SettingsModal: React.FC = () => {
                             : 'border-transparent text-secondary hover:text-primary hover:bg-surface-hover/60'
                         }`}
                       >
-                        <span className="capitalize font-semibold text-[10px] sm:text-[11px] leading-tight">{id}</span>
-                        <span className={`text-[10px] font-mono tabular-nums leading-tight ${isActive ? 'text-accent' : 'text-muted'}`}>
+                        <span className="capitalize font-semibold text-[11px] sm:text-[11px] leading-tight">{id}</span>
+                        <span className={`text-[11px] font-mono tabular-nums leading-tight ${isActive ? 'text-accent' : 'text-muted'}`}>
                           {pct}
                         </span>
                       </button>

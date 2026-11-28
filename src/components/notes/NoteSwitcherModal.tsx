@@ -112,7 +112,7 @@ const SwitcherDialog: React.FC = () => {
             // eslint-disable-next-line jsx-a11y/no-autofocus -- search field of a modal opened on demand
             autoFocus
           />
-          <kbd className="px-2 py-0.5 rounded text-[10px] bg-surface-sunken text-muted border border-subtle font-mono">
+          <kbd className="px-2 py-0.5 rounded text-[11px] bg-surface-sunken text-muted border border-subtle font-mono">
             Esc
           </kbd>
         </div>
@@ -147,7 +147,7 @@ const SwitcherDialog: React.FC = () => {
             ))}
         </div>
         )}
-        <div className="border-t border-subtle bg-surface-card px-4 py-2 flex items-center gap-3 text-[10px] text-muted">
+        <div className="border-t border-subtle bg-surface-card px-4 py-2 flex items-center gap-3 text-[11px] text-muted">
           <span>Navigate <kbd className="bg-surface-sunken px-1 py-0.5 rounded font-mono">↑</kbd> <kbd className="bg-surface-sunken px-1 py-0.5 rounded font-mono">↓</kbd></span>
           <span>{opensInDock ? 'Open in side panel' : 'Open'} <kbd className="bg-surface-sunken px-1 py-0.5 rounded font-mono">Enter</kbd></span>
           {opensInDock && (

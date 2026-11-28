@@ -350,7 +350,7 @@ export const DockNotesList: React.FC<DockNotesListProps> = ({ onOpened, classNam
           />
           <FolderIcon className="w-3.5 h-3.5 text-muted flex-shrink-0" aria-hidden="true" />
           <span className="truncate font-medium flex-1 min-w-0">{row.label}</span>
-          <span className="text-[10px] font-mono tabular-nums px-1.5 rounded bg-surface-sunken border border-subtle text-muted flex-shrink-0">
+          <span className="text-[11px] font-mono tabular-nums px-1.5 rounded bg-surface-sunken border border-subtle text-muted flex-shrink-0">
             {row.count}
           </span>
         </div>
@@ -489,7 +489,7 @@ export const DockNotesList: React.FC<DockNotesListProps> = ({ onOpened, classNam
               />
               <Terminal className="w-3.5 h-3.5 text-muted" aria-hidden="true" />
               <span className="flex-1 text-left">Cheatsheets</span>
-              <span className="text-[10px] font-mono tabular-nums px-1.5 rounded bg-surface-sunken border border-subtle text-muted">
+              <span className="text-[11px] font-mono tabular-nums px-1.5 rounded bg-surface-sunken border border-subtle text-muted">
                 {cheatTotal}
               </span>
             </button>

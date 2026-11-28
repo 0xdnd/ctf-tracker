@@ -143,7 +143,7 @@ export const DockResizeHandle: React.FC = () => {
       onPointerCancel={onPointerUp}
       onDoubleClick={resetDockWidth}
       onKeyDown={onKeyDown}
-      className="group absolute inset-y-0 left-0 z-30 flex w-2 cursor-col-resize touch-none items-center justify-center outline-none"
+      className="group absolute inset-y-0 left-0 z-30 flex w-2 cursor-col-resize touch-none items-center justify-center outline-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
     >
       <span
         aria-hidden="true"

@@ -309,7 +309,7 @@ export const CommandPalette: React.FC = () => {
               <X className="w-4 h-4" />
             </button>
           )}
-          <kbd className="px-2 py-0.5 rounded text-[10px] bg-surface-sunken text-muted border border-subtle font-mono">
+          <kbd className="px-2 py-0.5 rounded text-[11px] bg-surface-sunken text-muted border border-subtle font-mono">
             Esc
           </kbd>
         </div>
@@ -354,7 +354,7 @@ export const CommandPalette: React.FC = () => {
               <span className="flex items-center gap-1.5">
                 <ShieldAlert className="w-3 h-3" /> Targets
               </span>
-              <span className="text-[10px] text-muted tabular-nums">{filteredMachines.length} matches</span>
+              <span className="text-[11px] text-muted tabular-nums">{filteredMachines.length} matches</span>
             </div>
 
             <div className="space-y-1">
@@ -407,7 +407,7 @@ export const CommandPalette: React.FC = () => {
               <div key={key} role="group" aria-label={label}>
                 <div className="px-2 pb-1.5 text-[11px] font-medium text-muted flex items-center justify-between">
                   <span>{label}</span>
-                  <span className="text-[10px] text-muted tabular-nums">{sectionHits.length} matches</span>
+                  <span className="text-[11px] text-muted tabular-nums">{sectionHits.length} matches</span>
                 </div>
                 <div className="space-y-1">
                   {sectionHits.map((h) => {
@@ -463,7 +463,7 @@ export const CommandPalette: React.FC = () => {
                     >
                       <div className="flex items-center justify-between mb-1">
                         <span className="font-medium text-primary">{c.title}</span>
-                        <span className="text-[10px] text-muted">{c.category}</span>
+                        <span className="text-[11px] text-muted">{c.category}</span>
                       </div>
                       <div className="font-mono tabular-nums text-[11px] text-on-inverse truncate bg-surface-inverse px-2 py-1 rounded border border-inverse">
                         {c.commandTemplate}
@@ -476,7 +476,7 @@ export const CommandPalette: React.FC = () => {
           )}
         </div>
 
-        <div className="border-t border-subtle bg-surface-card px-4 py-2 flex items-center justify-between text-[10px] text-muted">
+        <div className="border-t border-subtle bg-surface-card px-4 py-2 flex items-center justify-between text-[11px] text-muted">
           <div className="flex items-center gap-3">
             <span>
               Navigate <kbd className="bg-surface-sunken px-1 py-0.5 rounded font-mono">↑</kbd>{' '}

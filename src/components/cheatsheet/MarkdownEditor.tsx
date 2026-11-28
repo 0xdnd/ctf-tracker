@@ -446,7 +446,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
               aria-label="Obsidian Callouts"
             >
               <AlertTriangle className="w-3.5 h-3.5" />
-              <span className="text-[10px] font-semibold hidden sm:inline">Callout</span>
+              <span className="text-[11px] font-semibold hidden sm:inline">Callout</span>
               <ChevronDown className="w-2.5 h-2.5" />
             </button>
 
@@ -481,7 +481,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
               aria-label="Target Variables"
             >
               <Cpu className="w-3.5 h-3.5" />
-              <span className="text-[10px] font-semibold hidden sm:inline">Vars</span>
+              <span className="text-[11px] font-semibold hidden sm:inline">Vars</span>
               <ChevronDown className="w-2.5 h-2.5" />
             </button>
 
@@ -522,7 +522,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
                       className={`flex-1 min-w-0 px-2 py-1 rounded flex items-center justify-between hover:bg-surface-sunken text-left cursor-pointer ${item.color}`}
                     >
                       <span>{item.label}</span>
-                      <span className="font-mono text-[9px] text-muted truncate ml-2">{item.value || 'unset'}</span>
+                      <span className="font-mono text-[11px] text-muted truncate ml-2">{item.value || 'unset'}</span>
                     </button>
                     <button
                       type="button"
@@ -532,7 +532,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
                       }}
                       title={`Insert dynamic ${item.token} token`}
                       aria-label={item.tokenAria}
-                      className="px-1.5 py-1 rounded border border-subtle bg-surface-sunken hover:border-accent text-[9px] font-mono text-secondary hover:text-primary cursor-pointer flex-shrink-0"
+                      className="px-1.5 py-1 rounded border border-subtle bg-surface-sunken hover:border-accent text-[11px] font-mono text-secondary hover:text-primary cursor-pointer flex-shrink-0"
                     >
                       {'{}'}
                     </button>
@@ -553,13 +553,13 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
               aria-label="Note Templates"
             >
               <Sparkles className="w-3.5 h-3.5" />
-              <span className="text-[10px] font-semibold hidden sm:inline">Templates</span>
+              <span className="text-[11px] font-semibold hidden sm:inline">Templates</span>
               <ChevronDown className="w-2.5 h-2.5" />
             </button>
 
             {activePopover === 'templates' && (
               <div className="absolute left-0 top-full mt-1 w-64 p-1.5 rounded-lg bg-surface-card border border-strong shadow-2xl z-50 text-[11px] space-y-1">
-                <div className="text-[10px] font-semibold text-muted px-2 py-0.5 uppercase tracking-wider">
+                <div className="text-[11px] font-semibold text-muted px-2 py-0.5 uppercase tracking-wider">
                   Offensive Templates
                 </div>
                 {NOTE_TEMPLATES.map((tmpl) => (
@@ -584,7 +584,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
                     className="w-full px-2 py-1.5 rounded flex flex-col text-left hover:bg-surface-sunken transition-colors group cursor-pointer"
                   >
                     <span className="font-semibold text-accent group-hover:text-primary">{tmpl.title}</span>
-                    <span className="text-[10px] text-muted line-clamp-1">{tmpl.description}</span>
+                    <span className="text-[11px] text-muted line-clamp-1">{tmpl.description}</span>
                   </button>
                 ))}
               </div>
@@ -605,7 +605,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
               aria-label="Insert Cheatsheet Snippet"
             >
               <Zap className="w-3.5 h-3.5" />
-              <span className="text-[10px] font-semibold hidden sm:inline">Snippets</span>
+              <span className="text-[11px] font-semibold hidden sm:inline">Snippets</span>
               <ChevronDown className="w-2.5 h-2.5" />
             </button>
 
@@ -640,7 +640,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
               aria-label="Parse Nmap Output to Markdown Table"
             >
               <Radar className="w-3.5 h-3.5" />
-              <span className="text-[10px] font-semibold hidden sm:inline">Parse Nmap</span>
+              <span className="text-[11px] font-semibold hidden sm:inline">Parse Nmap</span>
               <ChevronDown className="w-2.5 h-2.5" />
             </button>
 
@@ -699,7 +699,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
           )}
 
           {/* Status Indicator */}
-          <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded transition-colors flex items-center gap-1 ${
+          <span className={`text-[11px] font-semibold px-1.5 py-0.5 rounded transition-colors flex items-center gap-1 ${
             saveStatus === 'saved'
               ? 'text-callout-success-fg bg-callout-success-bg'
               : saveStatus === 'saving'
@@ -743,9 +743,9 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
               autoCorrect="off"
             />
             <div className="rounded-lg border border-subtle bg-surface-sunken p-4 overflow-y-auto max-h-[700px] machined-edge">
-              <div className="text-[10px] font-semibold text-accent mb-2.5 pb-1.5 border-b border-subtle flex items-center justify-between">
+              <div className="text-[11px] font-semibold text-accent mb-2.5 pb-1.5 border-b border-subtle flex items-center justify-between">
                 <span className="">MARKDOWN PREVIEW</span>
-                <span className="text-[9px] text-callout-success-fg flex items-center gap-1">
+                <span className="text-[11px] text-callout-success-fg flex items-center gap-1">
                   ✓ DOMPurify Neutralized
                 </span>
               </div>
@@ -776,13 +776,13 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
       </div>
 
       {/* 3. Footer Statistics Bar */}
-      <div className="flex items-center justify-between px-3 py-1 bg-surface-sunken border-t border-strong text-[10px] text-muted font-mono tabular-nums">
+      <div className="flex items-center justify-between px-3 py-1 bg-surface-sunken border-t border-strong text-[11px] text-muted font-mono tabular-nums">
         <div className="flex items-center gap-3">
           <span>{stats.lines} lines</span>
           <span>{stats.words} words</span>
           <span>{stats.chars} chars</span>
         </div>
-        <div className="flex items-center gap-2 text-[9px] text-muted">
+        <div className="flex items-center gap-2 text-[11px] text-muted">
           <span>Ctrl+S Save</span>
           <span>•</span>
           <span>Ctrl+B Bold</span>

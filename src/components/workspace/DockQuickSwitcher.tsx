@@ -146,7 +146,7 @@ export const DockQuickSwitcher: React.FC<DockQuickSwitcherProps> = ({ variant, o
           className="w-full bg-transparent text-xs text-primary placeholder:text-muted focus:outline-none"
         />
         {variant === 'popover' && (
-          <kbd className="px-1.5 py-0.5 rounded text-[10px] bg-surface-card text-muted border border-subtle font-mono flex-shrink-0">
+          <kbd className="px-1.5 py-0.5 rounded text-[11px] bg-surface-card text-muted border border-subtle font-mono flex-shrink-0">
             Esc
           </kbd>
         )}
@@ -189,7 +189,7 @@ export const DockQuickSwitcher: React.FC<DockQuickSwitcherProps> = ({ variant, o
                       <span className="truncate font-medium">{item.title}</span>
                     </span>
                     {item.detail && (
-                      <span className="text-[10px] text-muted flex-shrink-0 truncate max-w-[40%]">{item.detail}</span>
+                      <span className="text-[11px] text-muted flex-shrink-0 truncate max-w-[40%]">{item.detail}</span>
                     )}
                   </div>
                 );

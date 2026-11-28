@@ -13,6 +13,8 @@ export interface GlobalHudVarsBarProps {
 }
 
 const VARS_EXPANDED_STORAGE_KEY = 'zb.methodology.varsExpanded';
+const HUD_INPUT_CLASS =
+  'w-full px-2 py-1 h-7 rounded bg-surface-sunken border border-subtle text-primary font-mono text-xs focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40';
 
 const readStoredExpanded = (): boolean => safeLocalStorage.getItem(VARS_EXPANDED_STORAGE_KEY) === '1';
 
@@ -79,13 +81,13 @@ export const GlobalHudVarsBar: React.FC<GlobalHudVarsBarProps> = ({ className = 
           <Terminal className="w-4 h-4 text-accent" />
           <span className="text-xs font-semibold text-primary whitespace-nowrap">Your details</span>
           {credIsHash && (
-            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-callout-warn-bg text-callout-warn-fg border border-callout-warn-border text-[10px] font-mono">
+            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-callout-warn-bg text-callout-warn-fg border border-callout-warn-border text-[11px] font-mono">
               <ShieldAlert className="w-3 h-3" />
               PTH Active (NTLM)
             </span>
           )}
           {globalVars.user && (
-            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-sunken text-secondary border border-subtle text-[10px] font-mono">
+            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-sunken text-secondary border border-subtle text-[11px] font-mono">
               <Key className="w-2.5 h-2.5" />
               {globalVars.domain ? `${globalVars.domain}\\` : ''}{globalVars.user}
             </span>
@@ -115,27 +117,27 @@ export const GlobalHudVarsBar: React.FC<GlobalHudVarsBarProps> = ({ className = 
       {expanded && (
       <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2 text-xs">
         <div className="space-y-1">
-          <label htmlFor={`${uid}-123`} className="text-[10px] font-mono uppercase text-muted block">LHOST</label>
+          <label htmlFor={`${uid}-123`} className="text-[11px] font-mono uppercase text-muted block">LHOST</label>
           <input id={`${uid}-123`}
             type="text"
             value={globalVars.lhost || ''}
             onChange={(e) => handleUpdate('lhost', e.target.value)}
             placeholder="10.10.14.X"
-            className="w-full px-2 py-1 h-7 rounded bg-surface-sunken border border-subtle text-primary font-mono text-xs focus:border-accent focus:outline-none"
+            className={HUD_INPUT_CLASS}
           />
         </div>
         <div className="space-y-1">
-          <label htmlFor={`${uid}-133`} className="text-[10px] font-mono uppercase text-muted block">LPORT</label>
+          <label htmlFor={`${uid}-133`} className="text-[11px] font-mono uppercase text-muted block">LPORT</label>
           <input id={`${uid}-133`}
             type="text"
             value={globalVars.lport || ''}
             onChange={(e) => handleUpdate('lport', e.target.value)}
             placeholder="4444"
-            className="w-full px-2 py-1 h-7 rounded bg-surface-sunken border border-subtle text-primary font-mono text-xs focus:border-accent focus:outline-none"
+            className={HUD_INPUT_CLASS}
           />
         </div>
         <div className="space-y-1">
-          <label htmlFor={`${uid}-143`} className="text-[10px] font-mono uppercase text-muted block">TARGET_IP</label>
+          <label htmlFor={`${uid}-143`} className="text-[11px] font-mono uppercase text-muted block">TARGET_IP</label>
           <input id={`${uid}-143`}
             type="text"
             value={targetIpDraft ?? displayTargetIp}
@@ -149,62 +151,63 @@ export const GlobalHudVarsBar: React.FC<GlobalHudVarsBarProps> = ({ className = 
               if (e.key === 'Enter') e.currentTarget.blur();
             }}
             placeholder="10.10.10.X"
-            className="w-full px-2 py-1 h-7 rounded bg-surface-sunken border border-subtle text-primary font-mono text-xs focus:border-accent focus:outline-none"
+            className={HUD_INPUT_CLASS}
           />
         </div>
         <div className="space-y-1">
-          <label htmlFor={`${uid}-161`} className="text-[10px] font-mono uppercase text-muted block">DOMAIN</label>
+          <label htmlFor={`${uid}-161`} className="text-[11px] font-mono uppercase text-muted block">DOMAIN</label>
           <input id={`${uid}-161`}
             type="text"
             value={globalVars.domain || ''}
             onChange={(e) => handleUpdate('domain', e.target.value)}
             placeholder="CORP.LOCAL"
-            className="w-full px-2 py-1 h-7 rounded bg-surface-sunken border border-subtle text-primary font-mono text-xs focus:border-accent focus:outline-none"
+            className={HUD_INPUT_CLASS}
           />
         </div>
         <div className="space-y-1">
-          <label htmlFor={`${uid}-171`} className="text-[10px] font-mono uppercase text-muted block">DC_IP</label>
+          <label htmlFor={`${uid}-171`} className="text-[11px] font-mono uppercase text-muted block">DC_IP</label>
           <input id={`${uid}-171`}
             type="text"
             value={globalVars.dcIp || ''}
             onChange={(e) => handleUpdate('dcIp', e.target.value)}
             placeholder="10.10.10.1"
-            className="w-full px-2 py-1 h-7 rounded bg-surface-sunken border border-subtle text-primary font-mono text-xs focus:border-accent focus:outline-none"
+            className={HUD_INPUT_CLASS}
           />
         </div>
         <div className="space-y-1">
-          <label htmlFor={`${uid}-181`} className="text-[10px] font-mono uppercase text-muted block">USER</label>
+          <label htmlFor={`${uid}-181`} className="text-[11px] font-mono uppercase text-muted block">USER</label>
           <input id={`${uid}-181`}
             type="text"
             value={globalVars.user || ''}
             onChange={(e) => handleUpdate('user', e.target.value)}
             placeholder="administrator"
-            className="w-full px-2 py-1 h-7 rounded bg-surface-sunken border border-subtle text-primary font-mono text-xs focus:border-accent focus:outline-none"
+            className={HUD_INPUT_CLASS}
           />
         </div>
         <div className="space-y-1">
-          <label className="text-[10px] font-mono uppercase text-muted flex items-center justify-between">
+          <label htmlFor={`${uid}-cred`} className="text-[11px] font-mono uppercase text-muted flex items-center justify-between">
             <span>CRED</span>
-            {credIsHash && <span className="text-callout-warn-fg text-[9px]">NTLM</span>}
+            {credIsHash && <span className="text-callout-warn-fg text-[11px]">NTLM</span>}
           </label>
           <input
+            id={`${uid}-cred`}
             type="text"
             value={globalVars.cred || ''}
             onChange={(e) => handleUpdate('cred', e.target.value)}
             placeholder="Pass or 32-hex hash"
-            className={`w-full px-2 py-1 h-7 rounded bg-surface-sunken border font-mono text-xs focus:outline-none ${
+            className={`w-full px-2 py-1 h-7 rounded bg-surface-sunken border font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 ${
               credIsHash ? 'border-callout-warn-border text-callout-warn-fg' : 'border-subtle text-primary focus:border-accent'
             }`}
           />
         </div>
         <div className="space-y-1">
-          <label htmlFor={`${uid}-206`} className="text-[10px] font-mono uppercase text-muted block">WORDLIST</label>
+          <label htmlFor={`${uid}-206`} className="text-[11px] font-mono uppercase text-muted block">WORDLIST</label>
           <input id={`${uid}-206`}
             type="text"
             value={globalVars.wordlist || ''}
             onChange={(e) => handleUpdate('wordlist', e.target.value)}
             placeholder="/usr/share/wordlists/..."
-            className="w-full px-2 py-1 h-7 rounded bg-surface-sunken border border-subtle text-primary font-mono text-xs focus:border-accent focus:outline-none"
+            className={HUD_INPUT_CLASS}
           />
         </div>
       </div>

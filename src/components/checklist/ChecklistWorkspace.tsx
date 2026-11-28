@@ -267,12 +267,12 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
           {variant === 'methodology' && !machine.isActive ? (
             <div className="flex items-center gap-2">
               <Compass className="w-4 h-4 text-muted" />
-              <span className="text-[10px] text-muted font-semibold">Live checklist</span>
+              <span className="text-[11px] text-muted font-semibold">Live checklist</span>
             </div>
           ) : (
             <div className="flex items-center gap-2">
               <Compass className="w-4 h-4 text-muted" />
-              <span className="text-[10px] text-muted font-semibold ">
+              <span className="text-[11px] text-muted font-semibold ">
                 Current objective:
               </span>
               {currentBreadcrumb ? (
@@ -360,13 +360,13 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
             />
           </div>
 
-          <div className="flex items-center justify-between text-[10px] text-muted font-mono tabular-nums pt-0.5">
+          <div className="flex items-center justify-between text-[11px] text-muted font-mono tabular-nums pt-0.5">
             <span>Completed: <strong className="text-callout-success-fg">{stats.completed}</strong></span>
             <span>In Progress: <strong className="text-secondary">{stats.inProgress}</strong></span>
             <span>Pending: <strong className="text-callout-warn-fg">{stats.activeTotal - stats.completed - stats.inProgress}</strong></span>
             <span>N/A: <strong className="text-muted">{stats.na}</strong></span>
           </div>
-          {hiddenNote && <p className="text-[10px] text-muted pt-0.5">{hiddenNote}</p>}
+          {hiddenNote && <p className="text-[11px] text-muted pt-0.5">{hiddenNote}</p>}
         </div>
 
       </div>
@@ -435,7 +435,7 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
             <span className="font-semibold text-primary text-xs ">
               Service branching & open ports
             </span>
-            <span className="text-[10px] text-muted tabular-nums">
+            <span className="text-[11px] text-muted tabular-nums">
               ({openPorts.length} detected ports)
             </span>
           </div>
@@ -452,7 +452,7 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
 
         {/* Quick Port Presets Chips */}
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[10px] text-muted font-semibold mr-1">
+          <span className="text-[11px] text-muted font-semibold mr-1">
             Quick Toggle:
           </span>
           {commonPortPresets.map((preset) => {
@@ -472,7 +472,7 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
                   }
                   if (soundEnabled) playCyberSound('toggle');
                 }}
-                className={`px-2.5 py-1 rounded-md text-[10px] font-semibold border transition-[transform,background-color,border-color,color] active:scale-[0.98] ${
+                className={`px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-[transform,background-color,border-color,color] active:scale-[0.98] ${
                   hasAny
                     ? 'bg-surface-sunken text-secondary border-subtle'
                     : 'bg-surface-card border-subtle text-muted hover:text-primary'
@@ -576,12 +576,12 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
                     <div className="font-semibold text-primary text-xs sm:text-sm flex items-center gap-2">
                       <span>{phase.title}</span>
                       {phasePct === 100 && (
-                        <span className="text-[9px] px-1.5 py-0.2 rounded bg-callout-success-bg border border-callout-success-border text-callout-success-fg font-semibold">
+                        <span className="text-[11px] px-1.5 py-0.2 rounded bg-callout-success-bg border border-callout-success-border text-callout-success-fg font-semibold">
                           Completed
                         </span>
                       )}
                     </div>
-                    <div className="text-[10px] text-muted mt-0.5">{phase.subtitle}</div>
+                    <div className="text-[11px] text-muted mt-0.5">{phase.subtitle}</div>
                   </div>
                 </div>
 
@@ -594,7 +594,7 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
                         style={{ width: `${phasePct}%` }}
                       />
                     </div>
-                    <span className="text-[10px] font-mono tabular-nums text-callout-success-fg font-semibold w-9 text-right">
+                    <span className="text-[11px] font-mono tabular-nums text-callout-success-fg font-semibold w-9 text-right">
                       {phasePct}%
                     </span>
                   </div>
@@ -624,12 +624,12 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
                         <div className="flex items-center justify-between border-b border-subtle/70 pb-1 text-[11px] font-semibold text-secondary">
                           <span className="inline-flex items-center gap-1.5">
                             {subcatLetter && (
-                              <span className="font-mono text-[9px] text-muted" aria-hidden="true">{subcatLetter}</span>
+                              <span className="font-mono text-[11px] text-muted" aria-hidden="true">{subcatLetter}</span>
                             )}
                             <span>{subcatLabel}</span>
                           </span>
                           {subcat.serviceBranch && subcat.serviceBranch !== 'universal' && (
-                            <span className="text-[9px] px-1.5 py-0.2 rounded bg-accent-muted border border-subtle text-secondary">
+                            <span className="text-[11px] px-1.5 py-0.2 rounded bg-accent-muted border border-subtle text-secondary">
                               {subcat.serviceBranch}
                             </span>
                           )}
@@ -703,7 +703,7 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
                                         {item.title}
                                       </div>
                                       {item.description && (
-                                        <div className="text-[10px] text-muted mt-0.5">
+                                        <div className="text-[11px] text-muted mt-0.5">
                                           {item.description}
                                         </div>
                                       )}
@@ -711,7 +711,7 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
                                   </div>
 
                                   {/* Right: State Selector Pills & Action Buttons */}
-                                  <div className="flex items-center gap-1.5 text-[10px]">
+                                  <div className="flex items-center gap-1.5 text-[11px]">
                                     {/* State Switcher Buttons */}
                                     <div className="flex items-center gap-1 bg-surface-elevated p-0.5 rounded-lg border border-subtle">
                                       <button

@@ -131,7 +131,7 @@ export const MobileNav: React.FC = () => {
             <div className="relative">
               <NotebookText className="w-4 h-4" />
               {openNotesCount > 0 && (
-                <span aria-label={`${openNotesCount} open`} className="absolute -top-1.5 -right-2.5 min-w-[14px] text-center text-[10px] leading-[14px] px-1 rounded-full bg-accent text-on-accent font-medium tabular-nums">
+                <span aria-label={`${openNotesCount} open`} className="absolute -top-1.5 -right-2.5 min-w-[16px] text-center text-[11px] leading-[16px] px-1 rounded-full bg-accent text-on-accent font-medium tabular-nums">
                   {openNotesCount}
                 </span>
               )}

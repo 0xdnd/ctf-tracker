@@ -562,7 +562,7 @@ export const ExamSimulatorPage: React.FC = () => {
                   type="text"
                   value={candidateName}
                   onChange={(e) => setCandidateInfo({ candidateName: e.target.value })}
-                  className="w-full bg-surface-sunken border border-subtle rounded-lg px-3 py-1.5 text-primary text-xs focus:outline-none focus:border-accent transition-colors"
+                  className="w-full bg-surface-sunken border border-subtle rounded-lg px-3 py-1.5 text-primary text-xs focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40 transition-colors"
                   placeholder="Your name"
                 />
               </div>
@@ -577,7 +577,7 @@ export const ExamSimulatorPage: React.FC = () => {
                   type="text"
                   value={candidateCallsign}
                   onChange={(e) => setCandidateInfo({ candidateCallsign: e.target.value })}
-                  className="w-full bg-surface-sunken border border-subtle rounded-lg px-3 py-1.5 text-primary text-xs focus:outline-none focus:border-accent transition-colors"
+                  className="w-full bg-surface-sunken border border-subtle rounded-lg px-3 py-1.5 text-primary text-xs focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40 transition-colors"
                   placeholder="Your callsign"
                 />
               </div>
@@ -592,7 +592,7 @@ export const ExamSimulatorPage: React.FC = () => {
                   type="text"
                   value={osid}
                   onChange={(e) => setCandidateInfo({ osid: e.target.value })}
-                  className="w-full bg-surface-sunken border border-subtle rounded-lg px-3 py-1.5 text-primary text-xs focus:outline-none focus:border-accent transition-colors"
+                  className="w-full bg-surface-sunken border border-subtle rounded-lg px-3 py-1.5 text-primary text-xs focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40 transition-colors"
                   placeholder="Your ID"
                 />
               </div>
@@ -611,7 +611,7 @@ export const ExamSimulatorPage: React.FC = () => {
                       data-testid="exam-weighted-toggle"
                       checked={scoringMode === 'weighted'}
                       onChange={(e) => setScoringMode(e.target.checked ? 'weighted' : 'official', pool, solvedIds)}
-                      className="rounded border-strong bg-surface-sunken text-accent focus:ring-0 h-6 w-6"
+                      className="rounded border-strong bg-surface-sunken text-accent focus-visible:ring-2 focus-visible:ring-accent h-6 w-6"
                     />
                     <span className="font-medium text-secondary">Weight points by difficulty</span>
                   </label>
@@ -672,7 +672,7 @@ export const ExamSimulatorPage: React.FC = () => {
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') applySeedDraft();
                   }}
-                  className="w-40 bg-surface-sunken border border-subtle rounded-lg px-3 py-1.5 text-primary text-xs font-mono tracking-wider focus:outline-none focus:border-accent transition-colors"
+                  className="w-40 bg-surface-sunken border border-subtle rounded-lg px-3 py-1.5 text-primary text-xs font-mono tracking-wider focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40 transition-colors"
                 />
               </div>
               <button
@@ -1002,7 +1002,7 @@ export const ExamSimulatorPage: React.FC = () => {
                 <span>Pivot Graph ({boxes.length + examCustomNodeCount})</span>
                 {examGraphEdgeCount > 0 && (
                   <span
-                    className={`rounded-full px-1.5 text-[10px] font-mono tabular-nums ${
+                    className={`rounded-full px-1.5 text-[11px] font-mono tabular-nums ${
                       workspaceTab === 'graph'
                         ? 'bg-surface-base/20 text-on-accent'
                         : 'bg-surface-sunken text-accent'

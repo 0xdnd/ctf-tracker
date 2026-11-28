@@ -122,7 +122,7 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
             <div>
               <h3 id="new-cpts-note-title" className="text-base font-semibold text-primary flex items-center gap-2">
                 <span>New note</span>
-                <span className="text-[10px] px-2 py-0.5 rounded bg-surface-sunken border border-subtle text-secondary">
+                <span className="text-[11px] px-2 py-0.5 rounded bg-surface-sunken border border-subtle text-secondary">
                   OBSIDIAN COMPATIBLE
                 </span>
               </h3>
@@ -162,7 +162,7 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
                     else if (tmpl.category === 'privesc') setStage('3 — PrivEsc');
                     else if (tmpl.category === 'loot') setStage('2 — Foothold');
                   }}
-                  className="px-2 py-1 rounded-md text-[10px] font-medium bg-surface-card hover:bg-surface-hover text-secondary hover:text-accent border border-subtle hover:border-accent transition-colors cursor-pointer"
+                  className="px-2 py-1 rounded-md text-[11px] font-medium bg-surface-card hover:bg-surface-hover text-secondary hover:text-accent border border-subtle hover:border-accent transition-colors cursor-pointer"
                   title={tmpl.description}
                 >
                   {tmpl.title}
@@ -218,7 +218,7 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
               <button
                 type="button"
                 onClick={() => setUseCustomDir(!useCustomDir)}
-                className="transition-transform active:scale-[0.97] text-[10px] text-callout-info-fg hover:text-callout-info-fg underline font-semibold"
+                className="transition-transform active:scale-[0.97] text-[11px] text-callout-info-fg hover:text-callout-info-fg underline font-semibold"
               >
                 {useCustomDir ? '← Choose Existing Directory' : '+ Create New Sub-directory'}
               </button>
@@ -236,7 +236,7 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
                   placeholder="e.g. 03 Offensive Exploitation/01 Linux Exploitation/05 Kernel Exploits"
                   className="w-full bg-surface-card px-3 py-2 rounded-lg border border-subtle text-primary text-xs focus:outline-none focus:border-accent font-mono"
                 />
-                <span className="text-[10px] text-muted block mt-1">
+                <span className="text-[11px] text-muted block mt-1">
                   Use slashes (/) to create nested sub-folders and sub-sub-folders.
                 </span>
               </div>
@@ -262,7 +262,7 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
           {/* Attack Stage, Tools, Tags */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label htmlFor="new-cpts-note-stage" className="block text-muted font-semibold mb-1 text-[10px]">
+              <label htmlFor="new-cpts-note-stage" className="block text-muted font-semibold mb-1 text-[11px]">
                 Offensive Stage
               </label>
               <CyberSelect
@@ -278,7 +278,7 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
             </div>
 
             <div>
-              <label htmlFor="new-cpts-note-tools" className="block text-muted font-semibold mb-1 text-[10px]">
+              <label htmlFor="new-cpts-note-tools" className="block text-muted font-semibold mb-1 text-[11px]">
                 Tools (comma-separated)
               </label>
               <input
@@ -294,7 +294,7 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
             </div>
 
             <div>
-              <label htmlFor="new-cpts-note-tags" className="block text-muted font-semibold mb-1 text-[10px]">
+              <label htmlFor="new-cpts-note-tags" className="block text-muted font-semibold mb-1 text-[11px]">
                 Tags (comma-separated)
               </label>
               <input
@@ -317,7 +317,7 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
                 <Terminal className="w-3.5 h-3.5 text-muted" />
                 <span>Commands & Payloads (One per line)</span>
               </label>
-              <span className="text-[10px] text-muted">
+              <span className="text-[11px] text-muted">
                 Supports &#x7B;TARGET_IP&#x7D;, &#x7B;LHOST&#x7D;, &#x7B;LPORT&#x7D;
               </span>
             </div>
@@ -336,7 +336,7 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
           {/* Summaries: English & Hebrew */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label htmlFor="new-cpts-note-en-summary" className="block text-muted font-semibold mb-1 text-[10px]">
+              <label htmlFor="new-cpts-note-en-summary" className="block text-muted font-semibold mb-1 text-[11px]">
                 Practical Objective (English Summary)
               </label>
               <textarea
@@ -352,7 +352,7 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
             </div>
 
             <div>
-              <label htmlFor="new-cpts-note-he-summary" className="block text-muted font-semibold mb-1 text-[10px]">
+              <label htmlFor="new-cpts-note-he-summary" className="block text-muted font-semibold mb-1 text-[11px]">
                 מטרה מעשית (תקציר בעברית)
               </label>
               <textarea
@@ -371,7 +371,7 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
 
           {/* Full Markdown (Optional) */}
           <div>
-            <label htmlFor="new-cpts-note-markdown" className="block text-muted font-semibold mb-1 text-[10px]">
+            <label htmlFor="new-cpts-note-markdown" className="block text-muted font-semibold mb-1 text-[11px]">
               Full Obsidian Markdown Content (Optional)
             </label>
             <textarea

@@ -180,7 +180,7 @@ export const NewMachineModal: React.FC = () => {
                       title={`${preset.name}: ${preset.hostCount} hosts, ${preset.flagCount} flags (${preset.examAlignment.join(', ')})`}
                     >
                       {preset.name}
-                      <span className="ml-1 text-[10px] opacity-75">({preset.flagCount}🚩)</span>
+                      <span className="ml-1 text-[11px] opacity-75">({preset.flagCount}🚩)</span>
                     </button>
                   ))}
                 </div>

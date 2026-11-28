@@ -151,7 +151,7 @@ export const LootVerificationMatrix: React.FC<LootVerificationMatrixProps> = ({
                 {targetLabs.map((lab) => (
                   <th key={lab.id} className="py-3 px-3 font-semibold text-center min-w-[110px]">
                     <div className="font-semibold text-primary truncate max-w-[120px]">{lab.name}</div>
-                    <div className="font-mono text-[10px] text-muted">{lab.ip}</div>
+                    <div className="font-mono text-[11px] text-muted">{lab.ip}</div>
                   </th>
                 ))}
               </tr>
@@ -169,7 +169,7 @@ export const LootVerificationMatrix: React.FC<LootVerificationMatrixProps> = ({
                       <div className="font-semibold text-primary flex items-center gap-1.5 flex-wrap">
                         <span>{cred.domain ? `${cred.domain}\\${cred.username}` : cred.username}</span>
                         {cred.type === 'hash' && (
-                          <span className="px-1.5 py-0.2 rounded bg-surface-sunken border border-subtle text-[10px] font-mono text-accent">
+                          <span className="px-1.5 py-0.2 rounded bg-surface-sunken border border-subtle text-[11px] font-mono text-accent">
                             HASH
                           </span>
                         )}
@@ -183,7 +183,7 @@ export const LootVerificationMatrix: React.FC<LootVerificationMatrixProps> = ({
                     <td className="py-3 px-3 whitespace-nowrap">
                       <div className="flex flex-col gap-1.5">
                         {topHash && (
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-sunken border border-subtle text-[10px] font-mono text-secondary w-fit">
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-sunken border border-subtle text-[11px] font-mono text-secondary w-fit">
                             <Sparkles className="w-3 h-3 text-callout-warn-fg" />
                             <span>{topHash.name.split(' ')[0]}</span>
                             {topHash.hashcatMode !== null && (

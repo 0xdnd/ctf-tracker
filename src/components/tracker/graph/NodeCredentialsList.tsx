@@ -70,7 +70,7 @@ export const NodeCredentialsList: React.FC<NodeCredentialsListProps> = ({ creds,
                   {identity || '(no user)'}
                 </div>
                 {cred.secret && (
-                  <div className="truncate text-[10px] text-muted">
+                  <div className="truncate text-[11px] text-muted">
                     {isRevealed ? cred.secret : '••••••••'}
                   </div>
                 )}
@@ -106,7 +106,7 @@ export const NodeCredentialsList: React.FC<NodeCredentialsListProps> = ({ creds,
                 onClick={() => handleUseInHud(cred)}
                 aria-label={`Use ${identity} in Session HUD`}
                 title="Load into Session Connection HUD"
-                className="inline-flex h-6 shrink-0 cursor-pointer items-center gap-1 rounded border border-subtle bg-surface-card px-1.5 font-sans text-[10px] font-medium text-secondary transition-colors hover:border-accent/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex h-6 shrink-0 cursor-pointer items-center gap-1 rounded border border-subtle bg-surface-card px-1.5 font-sans text-[11px] font-medium text-secondary transition-colors hover:border-accent/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 {appliedId === cred.id ? (
                   <Check className="h-2.5 w-2.5 text-callout-success-fg" aria-hidden="true" />

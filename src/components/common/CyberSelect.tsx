@@ -371,9 +371,7 @@ export function CyberSelect<T extends string = string>({
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={searchPlaceholder}
-                    className={`w-full ${
-                      'bg-surface-sunken border-subtle rounded-md text-primary placeholder:text-tertiary focus:border-accent'
-                    } pl-7 pr-6 py-1 border text-xs focus:outline-none`}
+                    className="w-full bg-surface-sunken border-subtle rounded-md text-primary placeholder:text-tertiary focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40 pl-7 pr-6 py-1 border text-xs focus:outline-none"
                     onClick={(e) => e.stopPropagation()}
                   />
                   {searchQuery && (

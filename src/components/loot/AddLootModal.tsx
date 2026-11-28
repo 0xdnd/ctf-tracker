@@ -215,7 +215,7 @@ export const AddLootModal: React.FC<AddLootModalProps> = ({
                       <div className="flex items-center gap-1.5 font-medium text-primary">
                         <Sparkles className="w-3.5 h-3.5 text-accent flex-shrink-0" />
                         <span>Format: <strong className="text-accent">{hashCandidates[0].name}</strong></span>
-                        <span className="text-[10px] px-1.5 py-0.2 rounded bg-surface-sunken text-muted border border-subtle uppercase">
+                        <span className="text-[11px] px-1.5 py-0.2 rounded bg-surface-sunken text-muted border border-subtle uppercase">
                           {hashCandidates[0].confidence} confidence
                         </span>
                       </div>

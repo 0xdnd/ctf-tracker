@@ -68,7 +68,7 @@ export class ErrorBoundary extends Component<Props, State> {
             <div className="p-3 rounded-xl bg-surface-base border border-subtle text-xs text-callout-danger-fg font-mono overflow-x-auto max-h-48">
               <strong>Error:</strong> {this.state.error?.message || 'Unknown runtime error'}
               {this.state.error?.stack && (
-                <pre className="text-[10px] text-muted mt-2 whitespace-pre-wrap">
+                <pre className="text-[11px] text-muted mt-2 whitespace-pre-wrap">
                   {this.state.error.stack}
                 </pre>
               )}

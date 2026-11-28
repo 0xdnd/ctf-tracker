@@ -62,7 +62,7 @@ const TagRow: React.FC<{
         }`}
       >
         <span className="truncate">{node.name}</span>
-        <span className="text-[10px] tabular-nums text-muted">{node.noteIds.size}</span>
+        <span className="text-[11px] tabular-nums text-muted">{node.noteIds.size}</span>
       </button>
       {node.sorted.length > 0 && (
         <ul>

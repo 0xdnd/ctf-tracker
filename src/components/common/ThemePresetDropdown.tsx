@@ -134,9 +134,9 @@ export const ThemePresetDropdown: React.FC<ThemePresetDropdownProps> = ({ compac
         <div className="absolute right-0 top-full mt-1.5 w-72 p-2.5 rounded-xl bg-surface-card border border-subtle shadow-xl z-50 text-xs space-y-2 animate-in fade-in duration-100 machined-edge">
           
           {/* Header */}
-          <div className="text-[10px] text-muted px-2 py-0.5 font-semibold border-b border-subtle flex items-center justify-between">
+          <div className="text-[11px] text-muted px-2 py-0.5 font-semibold border-b border-subtle flex items-center justify-between">
             <span>Theme presets</span>
-            <span className="text-secondary text-[10px] font-medium">{THEME_OPTIONS.length} themes</span>
+            <span className="text-secondary text-[11px] font-medium">{THEME_OPTIONS.length} themes</span>
           </div>
 
           {/* Theme List */}
@@ -174,7 +174,7 @@ export const ThemePresetDropdown: React.FC<ThemePresetDropdownProps> = ({ compac
                         <Icon className="w-3 h-3 text-muted flex-shrink-0" />
                         <span className="font-medium text-xs">{opt.name}</span>
                       </div>
-                      <span className="text-[10px] text-muted truncate">
+                      <span className="text-[11px] text-muted truncate">
                         {opt.tagline}
                       </span>
                     </div>
@@ -190,7 +190,7 @@ export const ThemePresetDropdown: React.FC<ThemePresetDropdownProps> = ({ compac
 
           {/* Clean Dark / Light Mode Switcher Strip */}
           <div className="pt-1.5 border-t border-subtle">
-            <div className="text-[10px] font-semibold text-muted mb-1.5 px-1 flex items-center justify-between">
+            <div className="text-[11px] font-semibold text-muted mb-1.5 px-1 flex items-center justify-between">
               <span>Color mode</span>
               <span className="text-secondary font-medium">{isDark ? 'Dark active' : 'Light active'}</span>
             </div>

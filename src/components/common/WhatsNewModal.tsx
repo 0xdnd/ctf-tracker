@@ -172,7 +172,7 @@ export const WhatsNewModal: React.FC = () => {
                   >
                     <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span className="truncate">{meta.label}</span>
-                    <span className="rounded-full bg-surface-card px-1.5 text-[10px] font-semibold tabular-nums text-primary">
+                    <span className="rounded-full bg-surface-card px-1.5 text-[11px] font-semibold tabular-nums text-primary">
                       {count}
                     </span>
                   </button>

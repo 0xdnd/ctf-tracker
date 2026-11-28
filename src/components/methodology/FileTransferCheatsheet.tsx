@@ -170,7 +170,7 @@ export const FileTransferCheatsheet: React.FC = () => {
                     {item.os === 'server' && <Server className="w-3.5 h-3.5 text-callout-warn-fg" />}
                     <span>{item.title}</span>
                   </h4>
-                  <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-surface-sunken text-muted border border-subtle">
+                  <span className="text-[11px] uppercase font-mono px-1.5 py-0.5 rounded bg-surface-sunken text-muted border border-subtle">
                     {item.category}
                   </span>
                 </div>

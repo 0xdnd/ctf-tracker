@@ -326,7 +326,7 @@ export const DockBody: React.FC<DockBodyProps> = ({
           <span className="truncate">Notes Workspace</span>
         </span>
         {isPinned && (
-          <span className="rounded-md border border-callout-success-border bg-callout-success-bg px-1.5 text-[10px] font-semibold text-callout-success-fg">
+          <span className="rounded-md border border-callout-success-border bg-callout-success-bg px-1.5 text-[11px] font-semibold text-callout-success-fg">
             PINNED
           </span>
         )}

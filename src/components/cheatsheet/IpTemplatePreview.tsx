@@ -71,7 +71,7 @@ const IpRow: React.FC<RowProps> = ({ noteId, change, value, disabled, onSet }) =
           {change.ip}
         </label>
         <span
-          className={`px-1.5 py-0.5 rounded border text-[10px] font-semibold ${CLASS_BADGE[change.ipClass]}`}
+          className={`px-1.5 py-0.5 rounded border text-[11px] font-semibold ${CLASS_BADGE[change.ipClass]}`}
           title={change.reason}
         >
           {CLASS_LABEL[change.ipClass]}
@@ -81,7 +81,7 @@ const IpRow: React.FC<RowProps> = ({ noteId, change, value, disabled, onSet }) =
         <div
           role="group"
           aria-label={`Placeholder for ${change.ip}`}
-          className="ml-auto flex items-center p-0.5 rounded-md bg-surface-hover border border-subtle text-[10px]"
+          className="ml-auto flex items-center p-0.5 rounded-md bg-surface-hover border border-subtle text-[11px]"
         >
           {(['TARGET', 'LHOST'] as IpRole[]).map((r) => (
             <button

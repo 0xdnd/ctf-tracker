@@ -70,7 +70,7 @@ export const TtyStabilizationCheatsheet: React.FC = () => {
                   <h4 className="text-xs font-semibold text-primary flex items-center gap-2">
                     <span>{s.title}</span>
                     {s.isKeystroke && (
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface-sunken text-callout-warn-fg border border-callout-warn-border">
+                      <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-surface-sunken text-callout-warn-fg border border-callout-warn-border">
                         Keystroke
                       </span>
                     )}

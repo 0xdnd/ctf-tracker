@@ -95,7 +95,7 @@ export const CptsTreeItem: React.FC<CptsTreeItemProps> = ({
                 <Plus className="w-3 h-3" />
               </button>
             )}
-            <span className="text-[9px] font-mono tabular-nums px-1.5 py-0.5 rounded bg-surface-hover/80 border border-strong/80 text-secondary">
+            <span className="text-[11px] font-mono tabular-nums px-1.5 py-0.5 rounded bg-surface-hover/80 border border-strong/80 text-secondary">
               {node.count}
             </span>
           </div>

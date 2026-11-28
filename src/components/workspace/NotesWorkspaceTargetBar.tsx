@@ -355,7 +355,7 @@ nmap -sC -sV -p- --min-rate 5000 -oN nmap_${activeMachine.name.toLowerCase().rep
               </span>
               <ChevronDown className="w-2.5 h-2.5 text-muted" />
             </button>
-            <span className="hidden sm:inline-flex items-center rounded border border-subtle bg-surface-sunken px-1.5 py-0.5 text-[10px] font-medium text-secondary">
+            <span className="hidden sm:inline-flex items-center rounded border border-subtle bg-surface-sunken px-1.5 py-0.5 text-[11px] font-medium text-secondary">
               {activeMachine.os || 'Linux'} • {activeMachine.difficulty || 'Medium'}
             </span>
             {!activeMachine.isActive && (
@@ -369,7 +369,7 @@ nmap -sC -sV -p- --min-rate 5000 -oN nmap_${activeMachine.name.toLowerCase().rep
               data-testid="open-target-note-btn"
               aria-label="Open target note"
               title={`Open or create field note bound to ${activeMachine.name}`}
-              className="active:scale-[0.97] inline-flex h-6 items-center gap-1 rounded border border-accent/40 bg-accent-muted px-1.5 text-[10px] font-semibold text-accent hover:bg-surface-hover transition-interactive cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="active:scale-[0.97] inline-flex h-6 items-center gap-1 rounded border border-accent/40 bg-accent-muted px-1.5 text-[11px] font-semibold text-accent hover:bg-surface-hover transition-interactive cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <BookOpen className="w-3 h-3" />
               <span>Target Note</span>
@@ -384,7 +384,7 @@ nmap -sC -sV -p- --min-rate 5000 -oN nmap_${activeMachine.name.toLowerCase().rep
                 aria-label="Toggle user.txt flag"
                 aria-pressed={userPwned}
                 title={userPwned ? 'user.txt captured (click to clear)' : 'Mark user.txt captured'}
-                className={`active:scale-[0.97] inline-flex h-6 items-center gap-1 rounded border px-1.5 font-mono text-[10px] font-semibold transition-interactive cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                className={`active:scale-[0.97] inline-flex h-6 items-center gap-1 rounded border px-1.5 font-mono text-[11px] font-semibold transition-interactive cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                   userPwned
                     ? 'border-callout-success-border bg-callout-success-bg text-callout-success-fg'
                     : 'border-subtle bg-surface-sunken text-muted hover:text-primary hover:border-strong'
@@ -402,7 +402,7 @@ nmap -sC -sV -p- --min-rate 5000 -oN nmap_${activeMachine.name.toLowerCase().rep
                 aria-label="Toggle root.txt flag"
                 aria-pressed={rootPwned}
                 title={rootPwned ? 'root.txt captured (click to clear)' : 'Mark root.txt captured'}
-                className={`active:scale-[0.97] inline-flex h-6 items-center gap-1 rounded border px-1.5 font-mono text-[10px] font-semibold transition-interactive cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                className={`active:scale-[0.97] inline-flex h-6 items-center gap-1 rounded border px-1.5 font-mono text-[11px] font-semibold transition-interactive cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                   rootPwned
                     ? 'border-callout-danger-border bg-callout-danger-bg text-callout-danger-fg'
                     : 'border-subtle bg-surface-sunken text-muted hover:text-primary hover:border-strong'
@@ -426,7 +426,7 @@ nmap -sC -sV -p- --min-rate 5000 -oN nmap_${activeMachine.name.toLowerCase().rep
                 }}
                 data-testid="engage-target-picker-btn"
                 aria-label="Engage target machine"
-                className="active:scale-[0.97] inline-flex h-6 items-center gap-1 rounded border border-accent/40 bg-accent-muted px-1.5 text-[10px] font-semibold text-accent hover:bg-surface-hover transition-interactive cursor-pointer"
+                className="active:scale-[0.97] inline-flex h-6 items-center gap-1 rounded border border-accent/40 bg-accent-muted px-1.5 text-[11px] font-semibold text-accent hover:bg-surface-hover transition-interactive cursor-pointer"
               >
                 <span>Engage</span>
                 <ChevronDown className="w-2.5 h-2.5" />
@@ -448,7 +448,7 @@ nmap -sC -sV -p- --min-rate 5000 -oN nmap_${activeMachine.name.toLowerCase().rep
           className="absolute left-3 top-full mt-1 w-72 p-2 rounded-lg bg-surface-card border border-strong shadow-2xl z-50 text-[11px] space-y-1.5"
         >
           <div className="flex items-center justify-between px-1">
-            <span className="text-[10px] font-semibold text-muted uppercase tracking-wider">
+            <span className="text-[11px] font-semibold text-muted uppercase tracking-wider">
               Select Active Target ({machines.length})
             </span>
             <div className="flex items-center gap-1.5">
@@ -459,7 +459,7 @@ nmap -sC -sV -p- --min-rate 5000 -oN nmap_${activeMachine.name.toLowerCase().rep
                     setActiveTarget(null);
                     setPickerOpen(false);
                   }}
-                  className="text-[10px] text-callout-danger-fg hover:underline cursor-pointer"
+                  className="text-[11px] text-callout-danger-fg hover:underline cursor-pointer"
                 >
                   Disengage
                 </button>
@@ -500,9 +500,9 @@ nmap -sC -sV -p- --min-rate 5000 -oN nmap_${activeMachine.name.toLowerCase().rep
               >
                 <div className="truncate pr-2">
                   <span className="font-semibold">{m.name}</span>
-                  <span className="ml-1.5 text-[10px] text-muted">{m.os} • {m.difficulty}</span>
+                  <span className="ml-1.5 text-[11px] text-muted">{m.os} • {m.difficulty}</span>
                 </div>
-                <span className="font-mono text-[10px] text-secondary flex-shrink-0">{m.ip || 'no IP'}</span>
+                <span className="font-mono text-[11px] text-secondary flex-shrink-0">{m.ip || 'no IP'}</span>
               </button>
             ))}
           </div>
@@ -523,7 +523,7 @@ nmap -sC -sV -p- --min-rate 5000 -oN nmap_${activeMachine.name.toLowerCase().rep
         data-testid="quick-loot-btn"
         aria-label="+ Loot: quick capture credential to Vault"
         title="Capture credential to Vault & inject into active note"
-        className="active:scale-[0.97] inline-flex h-6 items-center gap-1 rounded border border-callout-warn-border bg-callout-warn-bg px-1.5 text-[10px] font-semibold text-callout-warn-fg hover:bg-surface-hover transition-interactive cursor-pointer"
+        className="active:scale-[0.97] inline-flex h-6 items-center gap-1 rounded border border-callout-warn-border bg-callout-warn-bg px-1.5 text-[11px] font-semibold text-callout-warn-fg hover:bg-surface-hover transition-interactive cursor-pointer"
       >
         <KeyRound className="w-3 h-3" />
         <span>+ Loot</span>
@@ -536,7 +536,7 @@ nmap -sC -sV -p- --min-rate 5000 -oN nmap_${activeMachine.name.toLowerCase().rep
           className="absolute right-3 top-full mt-1 w-72 p-2.5 rounded-lg bg-surface-card border border-strong shadow-2xl z-50 text-[11px] space-y-2"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold text-callout-warn-fg uppercase tracking-wider flex items-center gap-1">
+            <span className="text-[11px] font-semibold text-callout-warn-fg uppercase tracking-wider flex items-center gap-1">
               <KeyRound className="w-3 h-3" />
               Capture Loot to Vault
             </span>
@@ -573,14 +573,14 @@ nmap -sC -sV -p- --min-rate 5000 -oN nmap_${activeMachine.name.toLowerCase().rep
                 value={lootType}
                 onChange={(e) => setLootType(e.target.value as CredentialType)}
                 aria-label="Loot credential type"
-                className="h-7 px-1.5 rounded border border-subtle bg-surface-sunken text-[10px] text-primary focus:outline-none focus:border-accent"
+                className="h-7 px-1.5 rounded border border-subtle bg-surface-sunken text-[11px] text-primary focus:outline-none focus:border-accent"
               >
                 <option value="password">Password</option>
                 <option value="hash">Hash</option>
                 <option value="key">SSH / Key</option>
                 <option value="token">Token / Ticket</option>
               </select>
-              <label className="inline-flex items-center gap-1 text-[10px] text-secondary cursor-pointer">
+              <label className="inline-flex items-center gap-1 text-[11px] text-secondary cursor-pointer">
                 <input
                   type="checkbox"
                   checked={lootSyncVars}
@@ -642,7 +642,7 @@ nmap -sC -sV -p- --min-rate 5000 -oN nmap_${activeMachine.name.toLowerCase().rep
               {NOTES_WORKSPACE_SHORTCUTS.map((s) => (
                 <li key={s.keys} className="flex items-center justify-between gap-3">
                   <span>{s.label}</span>
-                  <kbd className="rounded border border-subtle bg-surface-sunken px-1 font-mono text-[10px]">{s.keys}</kbd>
+                  <kbd className="rounded border border-subtle bg-surface-sunken px-1 font-mono text-[11px]">{s.keys}</kbd>
                 </li>
               ))}
             </ul>

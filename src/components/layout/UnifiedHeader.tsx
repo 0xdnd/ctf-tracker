@@ -315,7 +315,7 @@ export const UnifiedHeader: React.FC = () => {
                       <span className="font-medium truncate">{m.name}</span>
                     </div>
                     {m.ip && !isPlaceholderIp(m.ip) && (
-                      <span className="text-[10px] text-muted font-mono tabular-nums flex-shrink-0">{m.ip}</span>
+                      <span className="text-[11px] text-muted font-mono tabular-nums flex-shrink-0">{m.ip}</span>
                     )}
                   </button>
                 ))}

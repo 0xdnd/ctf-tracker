@@ -311,7 +311,7 @@ export const ObsidianTabStrip: React.FC<ObsidianTabStripProps> = ({
                 <BookOpen className="w-3 h-3 text-accent" />
                 Notes quick picker
               </span>
-              <span className="text-[10px] text-muted">Esc to close</span>
+              <span className="text-[11px] text-muted">Esc to close</span>
             </div>
 
             <div className="relative">
@@ -359,14 +359,14 @@ export const ObsidianTabStrip: React.FC<ObsidianTabStripProps> = ({
                     >
                       <div className="truncate flex-1">
                         <div className="font-semibold text-secondary truncate">{n.titleEn || n.title}</div>
-                        <div className="text-[10px] text-muted truncate">
+                        <div className="text-[11px] text-muted truncate">
                           {[displayCategory(n), shouldShowSubCategory(n) ? `› ${n.subCategory}` : '']
                             .filter(Boolean)
                             .join(' ')}
                         </div>
                       </div>
                       {isOpen ? (
-                        <span className="text-[10px] font-semibold text-callout-info-fg bg-accent-muted border border-subtle px-1.5 py-0.5 rounded flex-shrink-0">
+                        <span className="text-[11px] font-semibold text-callout-info-fg bg-accent-muted border border-subtle px-1.5 py-0.5 rounded flex-shrink-0">
                           Open
                         </span>
                       ) : (
@@ -382,7 +382,7 @@ export const ObsidianTabStrip: React.FC<ObsidianTabStripProps> = ({
       </div>
 
       {/* Right tab strip controls */}
-      <div dir="ltr" className="flex items-center gap-1.5 sm:gap-2 pl-2 sm:pl-3 text-[10px] text-muted flex-shrink-0">
+      <div dir="ltr" className="flex items-center gap-1.5 sm:gap-2 pl-2 sm:pl-3 text-[11px] text-muted flex-shrink-0">
         <div className="relative" ref={tabsDrawerRef}>
           <button
             type="button"
@@ -419,7 +419,7 @@ export const ObsidianTabStrip: React.FC<ObsidianTabStripProps> = ({
                       onCloseAllTabs();
                       setIsTabsDrawerOpen(false);
                     }}
-                    className="cursor-pointer rounded-sm px-1 text-[10px] text-callout-danger-fg hover:underline transition-colors duration-150 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-1"
+                    className="cursor-pointer rounded-sm px-1 text-[11px] text-callout-danger-fg hover:underline transition-colors duration-150 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-1"
                   >
                     Close All
                   </button>

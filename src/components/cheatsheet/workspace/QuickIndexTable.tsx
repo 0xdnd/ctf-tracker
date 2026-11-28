@@ -26,7 +26,7 @@ export const QuickIndexTable: React.FC<QuickIndexTableProps> = ({
     <div className="rounded-xl border border-subtle bg-surface-card overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="bg-surface-sunken/95 border-b border-subtle text-muted text-[10px] sticky top-0 z-10 backdrop-blur">
+          <thead className="bg-surface-sunken/95 border-b border-subtle text-muted text-[11px] sticky top-0 z-10 backdrop-blur">
             <tr>
               <th className="py-2.5 px-3 w-12 text-center">#</th>
               <th className="py-2.5 px-3 w-48">Topic / folder</th>
@@ -61,7 +61,7 @@ export const QuickIndexTable: React.FC<QuickIndexTableProps> = ({
                   </td>
                   <td className="py-2 px-3 text-center">
                     {displayNoteMeta(note, 'stage') && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-surface-sunken text-muted">
+                      <span className="text-[11px] px-1.5 py-0.5 rounded bg-surface-sunken text-muted">
                         {note.stage}
                       </span>
                     )}

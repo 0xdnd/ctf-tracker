@@ -256,7 +256,7 @@ export const LabFindingsPanel: React.FC<LabFindingsPanelProps> = ({ machine, cla
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="font-semibold text-xs text-primary">{f.title}</span>
                         <span
-                          className={`px-1.5 py-0.5 rounded text-[10px] font-bold uppercase border ${badge.bg} ${badge.text} ${badge.border}`}
+                          className={`px-1.5 py-0.5 rounded text-[11px] font-bold uppercase border ${badge.bg} ${badge.text} ${badge.border}`}
                         >
                           {f.severity}
                         </span>

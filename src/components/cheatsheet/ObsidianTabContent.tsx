@@ -286,7 +286,7 @@ export const ObsidianTabContent: React.FC<ObsidianTabContentProps> = ({
                 <div className="text-xs font-semibold text-accent group-hover:text-accent truncate">
                   {b.titleEn || b.title}
                 </div>
-                <div className="text-[10px] text-muted truncate">
+                <div className="text-[11px] text-muted truncate">
                   {[displayCategory(b), b.subCategory ? `› ${b.subCategory}` : ''].filter(Boolean).join(' ')}
                 </div>
               </button>
@@ -375,7 +375,7 @@ export const ObsidianTabContent: React.FC<ObsidianTabContentProps> = ({
               <span>{langMode === 'he' ? (note.titleHe || note.title) : (note.titleEn || note.title)}</span>
             </h1>
 
-            <div className="flex items-center gap-1.5 flex-wrap text-[10px]">
+            <div className="flex items-center gap-1.5 flex-wrap text-[11px]">
               {displayNoteMeta(note, 'stage') && (
                 <span className="px-2 py-0.5 rounded font-semibold bg-surface-sunken text-accent border border-accent/30">
                   Stage: {note.stage}
@@ -448,7 +448,7 @@ export const ObsidianTabContent: React.FC<ObsidianTabContentProps> = ({
               {note.tags && note.tags.length > 0 && (
                 <div className="flex items-center gap-1 flex-wrap">
                   {note.tags.map((t) => {
-                    const chipClass = 'text-[10px] px-2 py-0.5 rounded bg-accent-muted border border-accent/40 text-primary inline-flex min-h-6 items-center';
+                    const chipClass = 'text-[11px] px-2 py-0.5 rounded bg-accent-muted border border-accent/40 text-primary inline-flex min-h-6 items-center';
                     return onTagClick ? (
                       <button
                         key={t}
@@ -468,11 +468,11 @@ export const ObsidianTabContent: React.FC<ObsidianTabContentProps> = ({
               )}
               {note.tools && note.tools.length > 0 && (
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-[10px] text-muted">Tools:</span>
+                  <span className="text-[11px] text-muted">Tools:</span>
                   {note.tools.map((tool) => (
                     <span
                       key={tool}
-                      className="text-[10px] px-2 py-0.5 rounded bg-callout-success-bg text-callout-success-fg border border-callout-success-fg/30 font-mono font-semibold"
+                      className="text-[11px] px-2 py-0.5 rounded bg-callout-success-bg text-callout-success-fg border border-callout-success-fg/30 font-mono font-semibold"
                     >
                       {tool}
                     </span>

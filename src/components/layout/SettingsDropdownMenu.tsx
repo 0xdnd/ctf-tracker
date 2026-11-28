@@ -53,7 +53,7 @@ const ROW_BASE =
   'group w-full px-2 flex items-center justify-between gap-2 text-left transition-interactive active:scale-[0.985] cursor-pointer [@media(pointer:coarse)]:min-h-11';
 const ITEM_CLS = `${ROW_BASE} py-1.5 rounded-md hover:bg-surface-hover text-secondary hover:text-primary`;
 const ICON_CLS = 'w-3.5 h-3.5 text-muted group-hover:text-primary transition-colors shrink-0';
-const CHIP_CLS = `inline-flex items-center justify-center rounded-xs px-1.5 font-mono text-[10px] font-medium text-secondary dark:text-muted ${INSET_BG}`;
+const CHIP_CLS = `inline-flex items-center justify-center rounded-xs px-1.5 font-mono text-[11px] font-medium text-secondary dark:text-muted ${INSET_BG}`;
 const KBD_CLS = `${CHIP_CLS} h-5 min-w-[20px] shadow-xs [@media(pointer:coarse)]:hidden`;
 const STEP_BTN_CLS = `inline-flex h-6 w-6 ${COARSE_BTN} items-center justify-center rounded-xs text-secondary hover:bg-surface-card hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed transition-interactive active:scale-[0.95] cursor-pointer`;
 const LINK_CLS = 'inline-flex min-h-6 items-center hover:text-primary underline-offset-2 hover:underline';
@@ -127,7 +127,7 @@ const SettingsDropdownMenu: React.FC<SettingsDropdownMenuProps> = ({ onClose, on
         {unexportedChangesCount > 0 && (
           <span
             title="Changes since your last export. Your data is saved in this browser; the count resets when you export a backup."
-            className="inline-flex items-center rounded-full border border-callout-warn-border/60 bg-callout-warn-bg px-1.5 py-0.5 text-[10px] font-medium text-callout-warn-fg tabular-nums shrink-0 whitespace-nowrap"
+            className="inline-flex items-center rounded-full border border-callout-warn-border/60 bg-callout-warn-bg px-1.5 py-0.5 text-[11px] font-medium text-callout-warn-fg tabular-nums shrink-0 whitespace-nowrap"
           >
             {unexportedChangesCount} not backed up
           </span>

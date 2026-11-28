@@ -48,7 +48,7 @@ export const NotesCardsGallery: React.FC<NotesCardsGalleryProps> = ({
                 {note.titleEn || note.title}
               </h4>
               {formatNoteNumberBadge(note) && (
-                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface-sunken text-muted border border-subtle flex-shrink-0">
+                <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-surface-sunken text-muted border border-subtle flex-shrink-0">
                   #{formatNoteNumberBadge(note)}
                 </span>
               )}

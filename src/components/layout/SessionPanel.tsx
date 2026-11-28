@@ -367,11 +367,11 @@ const SessionPanel: React.FC<SessionPanelProps> = ({ position, panelRef, initial
           <KeyRound className="h-3 w-3 shrink-0" aria-hidden="true" />
           <span className="truncate">Target &amp; AD creds</span>
           {filledCredCount > 0 ? (
-            <span className="ml-auto rounded-full bg-accent/15 px-1.5 text-[10px] font-semibold tabular-nums text-accent">
+            <span className="ml-auto rounded-full bg-accent/15 px-1.5 text-[11px] font-semibold tabular-nums text-accent">
               {filledCredCount}
             </span>
           ) : targetVaultCreds.length > 0 ? (
-            <span className="ml-auto rounded-full border border-subtle bg-surface-sunken px-1.5 text-[10px] font-medium text-secondary">
+            <span className="ml-auto rounded-full border border-subtle bg-surface-sunken px-1.5 text-[11px] font-medium text-secondary">
               Vault ({targetVaultCreds.length})
             </span>
           ) : null}
@@ -496,7 +496,7 @@ const SessionPanel: React.FC<SessionPanelProps> = ({ position, panelRef, initial
 
             {targetVaultCreds.length > 0 && (
               <div className="flex flex-wrap items-center gap-1 pt-0.5" aria-label="Load from Vault">
-                <span className="text-[10px] font-medium text-muted">Vault:</span>
+                <span className="text-[11px] font-medium text-muted">Vault:</span>
                 {targetVaultCreds.map((cred) => {
                   const displayLabel = cred.domain ? `${cred.domain}\\${cred.username}` : cred.username;
                   return (
@@ -505,7 +505,7 @@ const SessionPanel: React.FC<SessionPanelProps> = ({ position, panelRef, initial
                       type="button"
                       onClick={() => applyVaultCred(cred)}
                       title={`Use ${displayLabel} (${cred.type}) in Connection HUD`}
-                      className="inline-flex max-w-[200px] cursor-pointer items-center gap-1 truncate rounded-md border border-subtle bg-surface-sunken px-1.5 py-0.5 font-mono text-[10px] text-secondary transition-colors hover:border-accent/50 hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      className="inline-flex max-w-[200px] cursor-pointer items-center gap-1 truncate rounded-md border border-subtle bg-surface-sunken px-1.5 py-0.5 font-mono text-[11px] text-secondary transition-colors hover:border-accent/50 hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       <KeyRound className="h-2.5 w-2.5 shrink-0 text-accent" aria-hidden="true" />
                       <span className="truncate">{displayLabel}</span>

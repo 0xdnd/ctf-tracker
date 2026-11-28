@@ -44,7 +44,7 @@ export const NextUpCard: React.FC<NextUpCardProps> = ({
 
   return (
     <div data-testid="next-up-card" className="p-3.5 rounded-2xl border border-subtle bg-surface-card machined-edge space-y-2.5">
-      <div className="flex items-center gap-2 text-[10px] font-semibold text-muted">
+      <div className="flex items-center gap-2 text-[11px] font-semibold text-muted">
         <Compass className="w-4 h-4 text-muted" aria-hidden="true" />
         <span>Next up</span>
         {phaseNumber != null && (

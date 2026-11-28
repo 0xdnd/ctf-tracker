@@ -57,12 +57,12 @@ export const SnippetList: React.FC<SnippetListProps> = ({
                       {cmd.title}
                     </span>
                     {cmd.isCustom && (
-                      <span className="text-[9px] px-1.5 py-0.2 rounded bg-surface-sunken border border-subtle text-secondary font-semibold">
+                      <span className="text-[11px] px-1.5 py-0.2 rounded bg-surface-sunken border border-subtle text-secondary font-semibold">
                         CUSTOM
                       </span>
                     )}
                     {cmd.platform && (
-                      <span className="text-[9px] px-1.5 py-0.2 rounded bg-surface-sunken border border-subtle text-muted">
+                      <span className="text-[11px] px-1.5 py-0.2 rounded bg-surface-sunken border border-subtle text-muted">
                         {cmd.platform}
                       </span>
                     )}

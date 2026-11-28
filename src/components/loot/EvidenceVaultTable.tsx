@@ -175,7 +175,7 @@ export const EvidenceVaultTable: React.FC<EvidenceVaultTableProps> = ({
                       return (
                         <div className="mt-1 flex items-center gap-1.5 flex-wrap">
                           <span
-                            className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface-sunken text-accent border border-subtle"
+                            className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-surface-sunken text-accent border border-subtle"
                             title={hashCandidates[0].hashcatMode !== null ? `Hashcat mode -m ${hashCandidates[0].hashcatMode}` : undefined}
                           >
                             {hashCandidates[0].name}
@@ -186,7 +186,7 @@ export const EvidenceVaultTable: React.FC<EvidenceVaultTableProps> = ({
                             <button
                               type="button"
                               onClick={() => handleCopyCrackingCmd(cracking.hashcat!, `hc-${item.id}`, 'Hashcat')}
-                              className="inline-flex min-h-6 items-center gap-0.5 px-1.5 py-0.5 rounded bg-surface-sunken hover:bg-surface-hover border border-subtle text-[10px] font-mono text-secondary hover:text-accent cursor-pointer transition-colors active:scale-[0.97]"
+                              className="inline-flex min-h-6 items-center gap-0.5 px-1.5 py-0.5 rounded bg-surface-sunken hover:bg-surface-hover border border-subtle text-[11px] font-mono text-secondary hover:text-accent cursor-pointer transition-colors active:scale-[0.97]"
                               title={cracking.hashcat}
                             >
                               {isCopiedHc ? <Check className="w-2.5 h-2.5 text-callout-success-fg" /> : <Terminal className="w-2.5 h-2.5" />}
@@ -198,7 +198,7 @@ export const EvidenceVaultTable: React.FC<EvidenceVaultTableProps> = ({
                             <button
                               type="button"
                               onClick={() => handleCopyCrackingCmd(cracking.john!, `jtr-${item.id}`, 'John')}
-                              className="inline-flex min-h-6 items-center gap-0.5 px-1.5 py-0.5 rounded bg-surface-sunken hover:bg-surface-hover border border-subtle text-[10px] font-mono text-secondary hover:text-accent cursor-pointer transition-colors active:scale-[0.97]"
+                              className="inline-flex min-h-6 items-center gap-0.5 px-1.5 py-0.5 rounded bg-surface-sunken hover:bg-surface-hover border border-subtle text-[11px] font-mono text-secondary hover:text-accent cursor-pointer transition-colors active:scale-[0.97]"
                               title={cracking.john}
                             >
                               {isCopiedJtr ? <Check className="w-2.5 h-2.5 text-callout-success-fg" /> : <Terminal className="w-2.5 h-2.5" />}

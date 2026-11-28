@@ -341,7 +341,7 @@ export const ReconAutomationModal: React.FC = () => {
                 <h2 id="recon-automation-title" className="text-sm font-semibold text-primary">
                   ZEROBOX TACTICAL AUTOMATION HUB
                 </h2>
-                <span className="text-[10px] px-2 py-0.5 rounded-md bg-surface-card border border-subtle text-secondary font-semibold">
+                <span className="text-[11px] px-2 py-0.5 rounded-md bg-surface-card border border-subtle text-secondary font-semibold">
                   MULTI-FORMAT SCAN & PAYLOAD CRAFTER
                 </span>
               </div>
@@ -364,7 +364,7 @@ export const ReconAutomationModal: React.FC = () => {
         {/* Target Machine Selection Bar */}
         <div className="flex-shrink-0 px-4 py-2.5 bg-surface-sunken border-b border-subtle flex items-center justify-between gap-4 flex-wrap text-xs">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-muted text-[10px] font-semibold">Target workspace</span>
+            <span className="text-muted text-[11px] font-semibold">Target workspace</span>
             <CyberSelect
               value={targetMachineId}
               onChange={setTargetMachineId}
@@ -382,7 +382,7 @@ export const ReconAutomationModal: React.FC = () => {
             />
 
             {isTargetFrozen && (
-              <span className="flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-callout-warn-bg border border-callout-warn-border text-callout-warn-fg font-semibold">
+              <span className="flex items-center gap-1 text-[11px] px-2 py-0.5 rounded bg-callout-warn-bg border border-callout-warn-border text-callout-warn-fg font-semibold">
                 <Lock className="w-3 h-3 text-callout-warn-fg" />
                 <span>Solve frozen</span>
               </span>
@@ -430,7 +430,7 @@ export const ReconAutomationModal: React.FC = () => {
             <Terminal className="w-3.5 h-3.5" />
             <span>Nmap importer</span>
             {parsedResults && parsedResults.ports.length > 0 && (
-              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-surface-sunken text-secondary font-semibold">
+              <span className="text-[11px] px-1.5 py-0.2 rounded-full bg-surface-sunken text-secondary font-semibold">
                 {parsedResults.ports.length} ports
               </span>
             )}
@@ -446,7 +446,7 @@ export const ReconAutomationModal: React.FC = () => {
           >
             <Flame className="w-3.5 h-3.5" />
             <span>Payload crafter</span>
-            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-callout-success-bg text-callout-success-fg font-semibold">
+            <span className="text-[11px] px-1.5 py-0.2 rounded-full bg-callout-success-bg text-callout-success-fg font-semibold">
               {tacticalPayloads.length}
             </span>
           </button>
@@ -472,7 +472,7 @@ export const ReconAutomationModal: React.FC = () => {
               {/* Controls bar */}
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-[10px] font-semibold text-muted">Load samples</span>
+                  <span className="text-[11px] font-semibold text-muted">Load samples</span>
                   <button
                     onClick={() => setScanText(SAMPLE_LINUX_SCAN)}
                     className="px-2.5 py-1 rounded-md bg-surface-sunken border border-subtle text-secondary hover:border-strong active:scale-[0.98] text-[11px] transition-[transform,background-color,border-color,color] flex items-center gap-1 font-semibold"
@@ -565,7 +565,7 @@ export const ReconAutomationModal: React.FC = () => {
                 <div className="flex items-center justify-between gap-2 flex-wrap px-3 py-2 rounded-lg bg-surface-sunken border border-subtle text-[11px]">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-muted font-semibold">Detected format</span>
-                    <span className={`px-2 py-0.5 rounded font-semibold text-[10px] ${
+                    <span className={`px-2 py-0.5 rounded font-semibold text-[11px] ${
                       parsedResults.format === 'nmap-xml'
                         ? 'bg-callout-success-bg border border-callout-success-border text-callout-success-fg'
                         : parsedResults.format === 'rustscan'
@@ -643,7 +643,7 @@ export const ReconAutomationModal: React.FC = () => {
                         DISCOVERED OPEN SERVICES ({parsedResults.ports.length})
                       </span>
                       {parsedResults.detectedOs && (
-                        <span className="text-[10px] px-2 py-0.5 rounded bg-surface-card border border-subtle text-muted">
+                        <span className="text-[11px] px-2 py-0.5 rounded bg-surface-card border border-subtle text-muted">
                           OS: {parsedResults.detectedOs}
                         </span>
                       )}
@@ -693,7 +693,7 @@ export const ReconAutomationModal: React.FC = () => {
                             <span className="font-semibold text-secondary text-sm">
                               {p.port}/{p.protocol}
                             </span>
-                            <span className="px-1.5 py-0.2 rounded bg-surface-sunken border border-subtle font-semibold text-[10px] text-primary">
+                            <span className="px-1.5 py-0.2 rounded bg-surface-sunken border border-subtle font-semibold text-[11px] text-primary">
                               {p.service}
                             </span>
                             <span className="text-muted text-xs">
@@ -714,7 +714,7 @@ export const ReconAutomationModal: React.FC = () => {
                           {p.suggestedTools.map((tool) => (
                             <span
                               key={tool}
-                              className="text-[9px] px-2 py-0.5 rounded bg-surface-sunken border border-subtle text-secondary"
+                              className="text-[11px] px-2 py-0.5 rounded bg-surface-sunken border border-subtle text-secondary"
                             >
                               {tool}
                             </span>
@@ -735,7 +735,7 @@ export const ReconAutomationModal: React.FC = () => {
               <div className="p-3 rounded-xl bg-surface-sunken border border-subtle flex items-center justify-between flex-wrap gap-3 text-xs">
                 <div className="flex items-center gap-4 flex-wrap">
                   <div className="flex items-center gap-2">
-                    <span className="text-muted text-[10px] font-semibold">LHOST (TUN0):</span>
+                    <span className="text-muted text-[11px] font-semibold">LHOST (TUN0):</span>
                     <input
                       id="recon-lhost-input"
                       name="recon-lhost"
@@ -749,7 +749,7 @@ export const ReconAutomationModal: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="text-tertiary text-[10px] font-semibold">LPORT:</span>
+                    <span className="text-tertiary text-[11px] font-semibold">LPORT:</span>
                     <input
                       id="recon-lport-input"
                       name="recon-lport"
@@ -775,14 +775,14 @@ export const ReconAutomationModal: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="text-tertiary text-[10px] font-semibold">Target IP</span>
+                    <span className="text-tertiary text-[11px] font-semibold">Target IP</span>
                     <span className="px-2 py-1 rounded bg-surface-card border border-strong text-secondary font-mono tabular-nums font-medium text-xs">
                       {payloadTargetIp}
                     </span>
                   </div>
                 </div>
 
-                <span className="text-[10px] text-muted">
+                <span className="text-[11px] text-muted">
                   Parameters automatically interpolated in real time
                 </span>
               </div>
@@ -790,11 +790,11 @@ export const ReconAutomationModal: React.FC = () => {
               {/* Bypass Encoder Matrix Pills */}
               <div className="p-3 rounded-xl bg-surface-card border border-subtle space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-semibold text-muted flex items-center gap-1.5">
+                  <span className="text-[11px] font-semibold text-muted flex items-center gap-1.5">
                     <Sliders className="w-3.5 h-3.5 text-muted" />
                     REAL-TIME BYPASS ENCODER MATRIX:
                   </span>
-                  <span className="text-[10px] text-secondary font-semibold">
+                  <span className="text-[11px] text-secondary font-semibold">
                     Active: {ENCODER_OPTIONS.find(e => e.id === selectedEncoder)?.label}
                   </span>
                 </div>
@@ -817,7 +817,7 @@ export const ReconAutomationModal: React.FC = () => {
                         }`}
                       >
                         <span>{enc.badge}</span>
-                        <span className="text-[10px] opacity-80 hidden sm:inline">({enc.label})</span>
+                        <span className="text-[11px] opacity-80 hidden sm:inline">({enc.label})</span>
                       </button>
                     );
                   })}
@@ -877,7 +877,7 @@ export const ReconAutomationModal: React.FC = () => {
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="font-semibold text-primary text-xs">{item.title}</span>
-                          <span className="text-[9px] px-2 py-0.5 rounded bg-surface-sunken border border-subtle text-secondary font-semibold">
+                          <span className="text-[11px] px-2 py-0.5 rounded bg-surface-sunken border border-subtle text-secondary font-semibold">
                             {item.subCategory}
                           </span>
                           {item.os && <OsBadge os={item.os} size="xs" />}
@@ -963,7 +963,7 @@ export const ReconAutomationModal: React.FC = () => {
                 <div className="p-3 rounded-xl bg-surface-card border border-subtle space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-primary text-xs">FTP Anonymous / Backdoor</span>
-                    <span className="text-[10px] text-muted font-mono tabular-nums">PORT 21</span>
+                    <span className="text-[11px] text-muted font-mono tabular-nums">PORT 21</span>
                   </div>
                   <p className="text-[11px] text-muted">
                     Attempts anonymous:anonymous login. Flags vsftpd 2.3.4 smiley trigger.
@@ -973,7 +973,7 @@ export const ReconAutomationModal: React.FC = () => {
                 <div className="p-3 rounded-xl bg-surface-card border border-subtle space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-primary text-xs">Apache Path Traversal</span>
-                    <span className="text-[10px] text-muted font-mono tabular-nums">PORT 80/443</span>
+                    <span className="text-[11px] text-muted font-mono tabular-nums">PORT 80/443</span>
                   </div>
                   <p className="text-[11px] text-muted">
                     Flags Apache 2.4.49 / 2.4.50 for CVE-2021-41773 traversal tests with curl.
@@ -983,7 +983,7 @@ export const ReconAutomationModal: React.FC = () => {
                 <div className="p-3 rounded-xl bg-surface-card border border-subtle space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-primary text-xs">SMB EternalBlue / Null Session</span>
-                    <span className="text-[10px] text-muted font-mono tabular-nums">PORT 445</span>
+                    <span className="text-[11px] text-muted font-mono tabular-nums">PORT 445</span>
                   </div>
                   <p className="text-[11px] text-muted">
                     Executes SMB anonymous IPC$ checks and flags MS17-010 on Windows Server 2008/2012.
@@ -993,7 +993,7 @@ export const ReconAutomationModal: React.FC = () => {
                 <div className="p-3 rounded-xl bg-surface-card border border-subtle space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-primary text-xs">Kerberoasting / AS-REP Roasting</span>
-                    <span className="text-[10px] text-muted font-mono tabular-nums">PORT 88</span>
+                    <span className="text-[11px] text-muted font-mono tabular-nums">PORT 88</span>
                   </div>
                   <p className="text-[11px] text-muted">
                     Automates kerbrute user enumeration and Impacket GetNPUsers hash dumping.
@@ -1003,7 +1003,7 @@ export const ReconAutomationModal: React.FC = () => {
                 <div className="p-3 rounded-xl bg-surface-card border border-subtle space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-primary text-xs">WinRM Remote Shell</span>
-                    <span className="text-[10px] text-muted font-mono tabular-nums">PORT 5985/5986</span>
+                    <span className="text-[11px] text-muted font-mono tabular-nums">PORT 5985/5986</span>
                   </div>
                   <p className="text-[11px] text-muted">
                     Instant evil-winrm interactive PowerShell session using captured credentials or hashes.
@@ -1013,7 +1013,7 @@ export const ReconAutomationModal: React.FC = () => {
                 <div className="p-3 rounded-xl bg-surface-card border border-subtle space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-primary text-xs">MSSQL xp_cmdshell</span>
-                    <span className="text-[10px] text-muted font-mono tabular-nums">PORT 1433</span>
+                    <span className="text-[11px] text-muted font-mono tabular-nums">PORT 1433</span>
                   </div>
                   <p className="text-[11px] text-muted">
                     Tests mssqlclient.py connection, linked database servers, and xp_cmdshell command execution.

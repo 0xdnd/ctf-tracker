@@ -20,7 +20,7 @@ interface TrackPickerProps {
 const EDGE_GAP = 8;
 
 const ITEM_BASE =
-  'flex w-full flex-shrink-0 items-center gap-2 rounded-md px-2 text-left text-[13px] font-medium transition-colors duration-100 focus:outline-none focus:bg-surface-hover [@media(pointer:coarse)]:min-h-11';
+  'flex w-full flex-shrink-0 items-center gap-2 rounded-md px-2 text-left text-[13px] font-medium transition-colors duration-100 focus:outline-none focus:bg-surface-hover focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11';
 
 /**
  * Compact "Tracks" control for the tracker toolbar. One button, one menu of practice tracks with progress.

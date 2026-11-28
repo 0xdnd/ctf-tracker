@@ -82,7 +82,7 @@ export const FieldManualHeader: React.FC<FieldManualHeaderProps> = ({
           <span className="text-primary font-semibold">
             Your notes
           </span>
-          <span className="text-[10px] px-2 py-0.5 rounded bg-accent-muted text-accent font-semibold">
+          <span className="text-[11px] px-2 py-0.5 rounded bg-accent-muted text-accent font-semibold">
             {selectedCptsCategory === 'ALL'
               ? allActiveNotes.length > 0
                 ? `All notes (${allActiveNotes.length})`
@@ -90,7 +90,7 @@ export const FieldManualHeader: React.FC<FieldManualHeaderProps> = ({
               : selectedCptsCategory}
           </span>
           {selectedCptsSubCategory !== 'ALL' && (
-            <span className="text-[10px] px-2 py-0.5 rounded bg-accent-muted border border-accent/40 text-accent flex items-center gap-1 font-semibold">
+            <span className="text-[11px] px-2 py-0.5 rounded bg-accent-muted border border-accent/40 text-accent flex items-center gap-1 font-semibold">
               <span>📁 {selectedCptsSubCategory}</span>
               <button
                 type="button"
@@ -173,11 +173,11 @@ export const FieldManualHeader: React.FC<FieldManualHeaderProps> = ({
                               <span className="text-primary text-xs font-semibold group-hover:text-accent truncate flex-1">
                                 {note.titleEn || note.title}
                               </span>
-                              <span className="text-[9px] px-1 rounded bg-surface-sunken text-accent flex-shrink-0">
+                              <span className="text-[11px] px-1 rounded bg-surface-sunken text-accent flex-shrink-0">
                                 {note.category.split(' ')[0]}
                               </span>
                             </div>
-                            <span className="text-[10px] text-muted truncate block">
+                            <span className="text-[11px] text-muted truncate block">
                               {note.subCategory || note.category}
                             </span>
                           </button>
@@ -304,7 +304,7 @@ export const FieldManualHeader: React.FC<FieldManualHeaderProps> = ({
           <button
             type="button"
             onClick={() => setSelectedTreePath(null)}
-            className="text-[10px] text-accent hover:text-accent underline font-semibold flex-shrink-0 cursor-pointer ml-2"
+            className="text-[11px] text-accent hover:text-accent underline font-semibold flex-shrink-0 cursor-pointer ml-2"
           >
             ✕ Clear Filter
           </button>
@@ -345,7 +345,7 @@ export const FieldManualHeader: React.FC<FieldManualHeaderProps> = ({
                 }`}
               >
                 <span>📁 {tg.group}</span>
-                <span className={`text-[9px] px-1 rounded-full ${isGroupActive ? 'bg-accent text-on-accent' : 'bg-surface-hover text-accent'}`}>
+                <span className={`text-[11px] px-1 rounded-full ${isGroupActive ? 'bg-accent text-on-accent' : 'bg-surface-hover text-accent'}`}>
                   {tg.count}
                 </span>
               </button>

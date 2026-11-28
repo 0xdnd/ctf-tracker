@@ -169,13 +169,13 @@ export function SnippetsPopoverPanel<T extends SnippetCommandItem>({
     >
       {showHeader && (
         <div className="flex items-center justify-between px-1">
-          <span className="text-[10px] font-semibold text-muted uppercase tracking-wider">
+          <span className="text-[11px] font-semibold text-muted uppercase tracking-wider">
             Command Snippets ({cheatsheets.length})
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="text-[10px] text-muted hover:text-primary cursor-pointer"
+            className="text-[11px] text-muted hover:text-primary cursor-pointer"
           >
             Esc
           </button>
@@ -202,7 +202,7 @@ export function SnippetsPopoverPanel<T extends SnippetCommandItem>({
       </div>
       <div className="max-h-56 overflow-y-auto space-y-0.5 pr-0.5">
         {filtered.length === 0 ? (
-          <div className="py-3 text-center text-muted text-[10px]">No matching commands</div>
+          <div className="py-3 text-center text-muted text-[11px]">No matching commands</div>
         ) : (
           filtered.map((cmd) => (
             <button
@@ -214,12 +214,12 @@ export function SnippetsPopoverPanel<T extends SnippetCommandItem>({
               <div className="flex items-center justify-between gap-2">
                 <span className="font-semibold text-accent group-hover:text-primary truncate">{cmd.title}</span>
                 {showCategoryBadge && (
-                  <span className="text-[9px] text-muted rounded border border-subtle px-1 flex-shrink-0">
+                  <span className="text-[11px] text-muted rounded border border-subtle px-1 flex-shrink-0">
                     {cmd.category}
                   </span>
                 )}
               </div>
-              <code className="text-[10px] text-secondary font-mono truncate mt-0.5">{cmd.commandTemplate}</code>
+              <code className="text-[11px] text-secondary font-mono truncate mt-0.5">{cmd.commandTemplate}</code>
             </button>
           ))
         )}
@@ -258,12 +258,12 @@ export const NmapPopoverPanel: React.FC<NmapPopoverPanelProps> = ({
     className={`absolute left-0 top-full mt-1 ${widthClass} p-2.5 rounded-lg bg-surface-card border border-strong shadow-2xl z-50 text-[11px] space-y-2`}
   >
     <div className="flex items-center justify-between">
-      <span className="text-[10px] font-semibold text-callout-success-fg uppercase tracking-wider">{title}</span>
+      <span className="text-[11px] font-semibold text-callout-success-fg uppercase tracking-wider">{title}</span>
       <button
         type="button"
         onClick={onClose}
         aria-label="Close Nmap parser"
-        className="text-[10px] text-muted hover:text-primary cursor-pointer"
+        className="text-[11px] text-muted hover:text-primary cursor-pointer"
       >
         {closeStyle === 'icon' ? <X className="w-3 h-3" /> : 'Esc'}
       </button>
@@ -274,7 +274,7 @@ export const NmapPopoverPanel: React.FC<NmapPopoverPanelProps> = ({
       placeholder={'22/tcp open  ssh     OpenSSH 8.9p1\n80/tcp open  http    Apache httpd 2.4.52\n445/tcp open microsoft-ds'}
       aria-label="Raw Nmap output"
       rows={4}
-      className="w-full p-2 rounded border border-subtle bg-surface-sunken font-mono text-[10px] text-primary placeholder-muted focus:outline-none focus:border-accent resize-y"
+      className="w-full p-2 rounded border border-subtle bg-surface-sunken font-mono text-[11px] text-primary placeholder-muted focus:outline-none focus:border-accent resize-y"
     />
     <button
       type="button"

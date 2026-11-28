@@ -700,7 +700,7 @@ export const WriteupStudio: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => toggleUserFlag(selectedMachine.id)}
-                  className={`inline-flex items-center gap-1 px-2 py-0.5 sm:py-1 rounded-md border font-mono text-[10px] font-semibold cursor-pointer transition-colors ${
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 sm:py-1 rounded-md border font-mono text-[11px] font-semibold cursor-pointer transition-colors ${
                     userPwned
                       ? 'border-callout-success-border bg-callout-success-bg text-callout-success-fg'
                       : 'border-subtle bg-surface-sunken text-muted hover:text-primary'
@@ -714,7 +714,7 @@ export const WriteupStudio: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => toggleRootFlag(selectedMachine.id)}
-                  className={`inline-flex items-center gap-1 px-2 py-0.5 sm:py-1 rounded-md border font-mono text-[10px] font-semibold cursor-pointer transition-colors ${
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 sm:py-1 rounded-md border font-mono text-[11px] font-semibold cursor-pointer transition-colors ${
                     rootPwned
                       ? 'border-callout-danger-border bg-callout-danger-bg text-callout-danger-fg'
                       : 'border-subtle bg-surface-sunken text-muted hover:text-primary'
@@ -745,7 +745,7 @@ export const WriteupStudio: React.FC = () => {
                   {readiness.checks.map((c) => (
                     <li
                       key={c.id}
-                      className={`inline-flex items-center gap-0.5 text-[10px] font-medium whitespace-nowrap ${
+                      className={`inline-flex items-center gap-0.5 text-[11px] font-medium whitespace-nowrap ${
                         c.ok ? 'text-callout-success-fg' : 'text-muted'
                       }`}
                     >
@@ -888,7 +888,7 @@ export const WriteupStudio: React.FC = () => {
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     data-testid="upload-screenshot-btn"
-                    className="inline-flex items-center gap-1 px-1.5 py-0.5 min-h-6 rounded border border-subtle bg-surface-card text-secondary hover:text-primary hover:bg-surface-hover text-[10px] font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 min-h-6 rounded border border-subtle bg-surface-card text-secondary hover:text-primary hover:bg-surface-hover text-[11px] font-semibold cursor-pointer"
                     title="Upload & compress screenshot (or Ctrl+V paste in editor)"
                   >
                     <ImageIcon className="w-3 h-3 text-accent" aria-hidden="true" />
@@ -900,7 +900,7 @@ export const WriteupStudio: React.FC = () => {
                     type="button"
                     onClick={handlePullFieldLog}
                     data-testid="pull-field-log-btn"
-                    className="inline-flex items-center gap-1 px-1.5 py-0.5 min-h-6 rounded border border-subtle bg-surface-card text-secondary hover:text-primary hover:bg-surface-hover text-[10px] font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 min-h-6 rounded border border-subtle bg-surface-card text-secondary hover:text-primary hover:bg-surface-hover text-[11px] font-semibold cursor-pointer"
                     title="Import Field Log note & Quick Notes for this target"
                   >
                     <BookOpen className="w-3 h-3 text-accent" aria-hidden="true" />
@@ -912,7 +912,7 @@ export const WriteupStudio: React.FC = () => {
                     type="button"
                     onClick={handleInsertVaultLoot}
                     data-testid="insert-vault-loot-btn"
-                    className="inline-flex items-center gap-1 px-1.5 py-0.5 min-h-6 rounded border border-subtle bg-surface-card text-secondary hover:text-primary hover:bg-surface-hover text-[10px] font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 min-h-6 rounded border border-subtle bg-surface-card text-secondary hover:text-primary hover:bg-surface-hover text-[11px] font-semibold cursor-pointer"
                     title="Insert captured credentials from Vault as a Markdown table"
                   >
                     <KeyRound className="w-3 h-3 text-callout-warn-fg" aria-hidden="true" />
@@ -926,7 +926,7 @@ export const WriteupStudio: React.FC = () => {
                       onClick={() => setActiveToolbarPopover((p) => (p === 'nmap' ? null : 'nmap'))}
                       aria-expanded={activeToolbarPopover === 'nmap'}
                       data-testid="writeup-nmap-btn"
-                      className="inline-flex items-center gap-1 px-1.5 py-0.5 min-h-6 rounded border border-subtle bg-surface-card text-secondary hover:text-primary hover:bg-surface-hover text-[10px] font-semibold cursor-pointer"
+                      className="inline-flex items-center gap-1 px-1.5 py-0.5 min-h-6 rounded border border-subtle bg-surface-card text-secondary hover:text-primary hover:bg-surface-hover text-[11px] font-semibold cursor-pointer"
                       title="Paste raw Nmap output and convert to Markdown table"
                     >
                       <Radar className="w-3 h-3 text-callout-success-fg" aria-hidden="true" />
@@ -965,7 +965,7 @@ export const WriteupStudio: React.FC = () => {
                       onClick={() => setActiveToolbarPopover((p) => (p === 'snippets' ? null : 'snippets'))}
                       aria-expanded={activeToolbarPopover === 'snippets'}
                       data-testid="writeup-snippets-btn"
-                      className="inline-flex items-center gap-1 px-1.5 py-0.5 min-h-6 rounded border border-subtle bg-surface-card text-secondary hover:text-primary hover:bg-surface-hover text-[10px] font-semibold cursor-pointer"
+                      className="inline-flex items-center gap-1 px-1.5 py-0.5 min-h-6 rounded border border-subtle bg-surface-card text-secondary hover:text-primary hover:bg-surface-hover text-[11px] font-semibold cursor-pointer"
                       title={`Drop command from ${cheatsheets.length} Cheatsheets`}
                     >
                       <Sparkles className="w-3 h-3 text-accent" aria-hidden="true" />
