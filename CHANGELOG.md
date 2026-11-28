@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+- Shared UI primitives (`CyberMultiSelect`, unified Markdown preview renderer) and modularized view/store internals across Attack Graph, Tracker, Evidence Vault, Writeup Studio, Operator Profile, Backup, and Exam Store.
+- App-matched 5-tier difficulty badges, platform dots, topic icon tiles, blue phase/step badges, and a subtle top sky-blue ambient glow across the static marketing and reference pages.
+
+### Changed
+- Upgraded all landing page and exam simulator screenshots to native 3× Retina lossless WebP (`VP8L`) with Pareto variant pruning, accurate `1920px`/`1440px` responsive sizing, and refreshed `og.png` and PWA manifest screenshots.
+- Isolated Tauri desktop frontend builds into `dist-tauri` and awaited webview flush acknowledgment before window destruction on close.
+
+### Fixed
+- Hardened `QuickAssignIpModal` Keep/Skip handling, Enter-key form activation, placeholder IP rejection, paused-timer preservation, and session target-IP cleanup across switches, deletes, resets, and profile changes.
+- Hardened modal semantics, focus traps, mobile layout density, delta storage quota resilience, service-worker offline error handling, and static-to-app bridge accessibility.
+
 ## [2.6.1] - 2026-11-24
 
 ### Fixed
