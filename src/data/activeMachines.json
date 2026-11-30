@@ -1,8 +1,14 @@
 {
-  "asOf": "2026-11-17",
+  "asOf": "2026-11-30",
   "source": "labs.hackthebox.com API, automated sync",
   "note": "Hack The Box active seasonal pool (20 active machines). Maintained in strict name-only compliance with HTB AUP §8.2 (zero spoilers, zero flags, zero walkthroughs).",
   "machines": [
+    {
+      "name": "Handler",
+      "os": "Windows",
+      "difficulty": "Insane",
+      "releasedAt": "2026-11-21"
+    },
     {
       "name": "RedEye",
       "os": "Windows",
@@ -116,12 +122,6 @@
       "os": "Linux",
       "difficulty": "Easy",
       "releasedAt": "2026-06-06"
-    },
-    {
-      "name": "PingPong",
-      "os": "Windows",
-      "difficulty": "Insane",
-      "releasedAt": "2026-04-25"
     }
   ]
 }

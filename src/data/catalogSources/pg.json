@@ -283,6 +283,7 @@
 {"id":"pg-sirol","name":"Sirol","os":"Linux","difficulty":"Hard","tier":"Practice"},
 {"id":"pg-skillforge","name":"SkillForge","os":"Linux","difficulty":"Medium","tier":"Practice"},
 {"id":"pg-slort","name":"Slort","os":"Windows","difficulty":"Medium","tier":"Practice","certifications":["OSCP"]},
+{"id":"pg-sneaky","name":"Sneaky","os":"Linux","difficulty":"Medium","tier":"Practice"},
 {"id":"pg-snookums","name":"Snookums","os":"Linux","difficulty":"Medium","tier":"Practice","certifications":["OSCP"]},
 {"id":"pg-sona","name":"Sona","os":"Linux","difficulty":"Medium","tier":"Practice"},
 {"id":"pg-sorcerer","name":"Sorcerer","os":"Linux","difficulty":"Medium","tier":"Practice"},
