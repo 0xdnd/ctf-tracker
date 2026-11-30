@@ -1,5 +1,13 @@
 {
-  "asOf": "2026-11-23",
+  "asOf": "2026-11-30",
   "source": "labs.hackthebox.com API, auto-archived on retirement",
-  "machines": []
+  "machines": [
+    {
+      "name": "PingPong",
+      "os": "Windows",
+      "difficulty": "Insane",
+      "releasedAt": "2026-04-25",
+      "retiredAt": "2026-11-30"
+    }
+  ]
 }

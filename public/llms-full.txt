@@ -1,6 +1,6 @@
 # ZeroBox CTF Tracker — Full Reference & Practice Catalog (ctftracker.com)
 
-> ZeroBox is a free, offline-first OSCP study tracker and CTF tracker running in the browser, built to track OSCP prep progress. It tracks 2,186 machines across Hack The Box, TryHackMe, Proving Grounds and VulnHub (1,139 of them Hack The Box and TryHackMe, the rest listed without pages), 10 official HTB Pro Labs, 8 methodology phases, 7 cheatsheet topics, 21 technique hubs, 12 pentest methodology notes, and a 7-track exam simulator (OSCP, CPTS, CRTO, OSEP, CRTP, PNPT, OSWE). Site: https://ctftracker.com/
+> ZeroBox is a free, offline-first OSCP study tracker and CTF tracker running in the browser, built to track OSCP prep progress. It tracks 2,188 machines across Hack The Box, TryHackMe, Proving Grounds and VulnHub (1,140 of them Hack The Box and TryHackMe, the rest listed without pages), 10 official HTB Pro Labs, 8 methodology phases, 7 cheatsheet topics, 21 technique hubs, 12 pentest methodology notes, and a 7-track exam simulator (OSCP, CPTS, CRTO, OSEP, CRTP, PNPT, OSWE). Site: https://ctftracker.com/
 
 ZeroBox is an independent project and is not affiliated with Hack The Box, TryHackMe, OffSec or Zero-Point Security.
 
@@ -16,7 +16,7 @@ Last updated: 2026-11-24
 
 ### Summary of Certification & Track Lists
 - **[OSCP](https://ctftracker.com/oscp-like-machines/)**: 105 machines (57 Windows, 48 Linux), 71 with IppSec video walkthroughs
-- **[HTB Active Directory](https://ctftracker.com/active-directory-machines/)**: 85 machines (85 Windows), 58 with IppSec video walkthroughs
+- **[HTB Active Directory](https://ctftracker.com/active-directory-machines/)**: 86 machines (86 Windows), 58 with IppSec video walkthroughs
 - **[CWEE](https://ctftracker.com/cwee-like-machines/)**: 82 machines (70 Linux, 10 Windows, 2 BSD), 70 with IppSec video walkthroughs
 - **[CPTS](https://ctftracker.com/cpts-like-machines/)**: 50 machines (38 Linux, 12 Windows), 44 with IppSec video walkthroughs
 - **[Unofficial IppSec CPTS](https://ctftracker.com/ippsec-cpts-machines/)**: 44 machines (33 Linux, 11 Windows), 44 with IppSec video walkthroughs
@@ -222,6 +222,7 @@ The HTB Active Directory Track groups Windows domain controllers and joined work
 | Infiltrator | HTB | Windows | Insane | Yes |  | https://app.hackthebox.com/machines/Infiltrator |
 | Mist | HTB | Windows | Insane | Yes |  | https://app.hackthebox.com/machines/Mist |
 | Multimaster | HTB | Windows | Insane | Yes | CVE-2020-1472, Password-Cracking, SQLi, VS-Code | https://app.hackthebox.com/machines/multimaster |
+| PingPong | HTB | Windows | Insane | No |  | https://app.hackthebox.com/machines/PingPong |
 | PivotAPI | HTB | Windows | Insane | Yes | Metadata | https://app.hackthebox.com/machines/pivotapi |
 | Rabbit | HTB | Windows | Insane | Yes | Authorisation-bypass, Payload-creation | https://app.hackthebox.com/machines/rabbit |
 | Rebound | HTB | Windows | Insane | Yes |  | https://app.hackthebox.com/machines/rebound |
@@ -551,9 +552,9 @@ CRTO, the Certified Red Team Operator from Zero-Point Security, tests red team t
 - **[OSCP Exam Scoring (100-500) & 24h Time Budget | 2026](https://ctftracker.com/oscp-exam-scoring-and-time-budget/)**: Dec 1, 2026 OSCP+ scaled scoring update (100-500 scale, 400 to pass), 70/100 legacy rules, 24h exam time budget, 90m rabbit-hole cap and OSCP+ renewal.
 - **[TJ Null OSCP List (2026): HTB & Proving Grounds Boxes](https://ctftracker.com/tj-null-list/)**: TJ Null OSCP list checked 2026-10-29: 54 Hack The Box and 88 Proving Grounds machines in ZeroBox, a study order, and a free offline tracker.
 - **[OSCP Report Template (Markdown) with CVSS Findings](https://ctftracker.com/oscp-report-template/)**: Copyable Markdown OSCP report skeleton, a finding template, a CVSS 3.1 worked example (9.8 Critical), proof screenshot rules and packaging steps.
-- **[OSCP & CTF Progress Tracker: HTB, THM, PG (Offline)](https://ctftracker.com/htb-progress-tracker/)**: Free offline OSCP and CTF progress tracker for 2,186 HTB, TryHackMe, Proving Grounds and VulnHub machines, with Nmap imports and local notes.
+- **[OSCP & CTF Progress Tracker: HTB, THM, PG (Offline)](https://ctftracker.com/htb-progress-tracker/)**: Free offline OSCP and CTF progress tracker for 2,188 HTB, TryHackMe, Proving Grounds and VulnHub machines, with Nmap imports and local notes.
 - **[HTB CPTS Exam Guide: Flags, Passing Score, Pacing](https://ctftracker.com/cpts-exam-guide/)**: HTB CPTS exam format, the 10 day window, flags and passing requirement, the report, and a day-by-day pacing plan, with sources cited.
-- **[HTB vs TryHackMe: Which for OSCP, Beginners, AD?](https://ctftracker.com/htb-vs-tryhackme/)**: HTB vs TryHackMe compared with catalog data: 580 HTB and 559 THM machines by OS, difficulty and OSCP tags, and which to use. Free.
+- **[HTB vs TryHackMe: Which for OSCP, Beginners, AD?](https://ctftracker.com/htb-vs-tryhackme/)**: HTB vs TryHackMe compared with catalog data: 581 HTB and 559 THM machines by OS, difficulty and OSCP tags, and which to use. Free.
 - **[HTB Pro Labs Guide: Dante, Zephyr, Offshore Compared](https://ctftracker.com/htb-pro-labs-guide/)**: Compare all 10 Hack The Box Pro Labs (Genesis, Dante, Zephyr, Offshore, RastaLabs, Cybernetics) by hosts, flags, difficulty and CPTS, OSCP or CRTO fit.
 - **[OSCP vs CPTS: Exam Length, Format and Pass Rules](https://ctftracker.com/oscp-vs-cpts/)**: OSCP vs CPTS side by side: exam length, format, what counts as a pass, report deadlines and OSCP+ expiry, with links to the full guide for each exam.
 - **[OSCP Exam Simulator](https://ctftracker.com/oscp-exam-simulator/)**: free timed practice run in the browser for 7 tracks (OSCP, CPTS, CRTO, OSEP, CRTP, PNPT, OSWE), with the time limit, pass mark and target layout of each ruleset

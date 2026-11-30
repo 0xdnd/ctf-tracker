@@ -1,7 +1,7 @@
 {
   "version": "2.6.0",
   "releasedAt": "2026-11-24",
-  "catalogAsOf": "2026-11-17",
+  "catalogAsOf": "2026-11-30",
   "activePoolCount": 20,
   "highlights": [
     "Target & AD credentials HUD (DOMAIN, DC IP, USER, PASS) in the Session popover with password reveal and Evidence Vault quick-fill.",
@@ -12,8 +12,29 @@
     "Notes file explorer now expands cleanly with the resizable sidebar divider on /notes/ and in the docked Notes workspace."
   ],
   "machines": {
-    "added": [],
+    "added": [
+      {
+        "name": "Handler",
+        "platform": "HTB",
+        "os": "Windows",
+        "difficulty": "Insane",
+        "releasedAt": "2026-11-21"
+      },
+      {
+        "name": "Sneaky",
+        "platform": "PG",
+        "os": "Linux",
+        "difficulty": "Medium"
+      }
+    ],
     "active": [
+      {
+        "name": "Handler",
+        "platform": "HTB",
+        "os": "Windows",
+        "difficulty": "Insane",
+        "releasedAt": "2026-11-21"
+      },
       {
         "name": "RedEye",
         "platform": "HTB",
@@ -48,15 +69,15 @@
         "os": "Windows",
         "difficulty": "Insane",
         "releasedAt": "2026-10-17"
-      },
-      {
-        "name": "Stream",
-        "platform": "HTB",
-        "os": "Linux",
-        "difficulty": "Medium",
-        "releasedAt": "2026-10-10"
       }
     ],
-    "retired": []
+    "retired": [
+      {
+        "name": "PingPong",
+        "platform": "HTB",
+        "os": "Windows",
+        "difficulty": "Insane"
+      }
+    ]
   }
 }
