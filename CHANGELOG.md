@@ -2,18 +2,23 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [2.7.0] - 2026-11-30
 
 ### Added
+- Preview-matched **Save as PDF / Print** and **HTML report** exports in Writeup Studio that preserve your active theme preset (`obsidian`, `htb`, `offsec`) and dark/light mode colors, rounded accent tables, dark code blocks, Obsidian callouts, wikilinks, RTL text, and embedded screenshots (Web + Desktop).
+- Writeup Studio reporting toolkit: **CTF Walkthrough**, **OSCP / CPTS Exam**, and **Client Pentest Report** templates, 1-click structured **Finding** blocks, offline OPSEC-safe **AI Brief** copy bundles (flags & secrets redacted by default, preserving `zerobox-img://` links), drag-and-drop screenshots, selection-wrapping shortcuts (`Ctrl+B`/`E`/`K`/`S`), and clickable preview section jumps.
 - Shared UI primitives (`CyberMultiSelect`, unified Markdown preview renderer) and modularized view/store internals across Attack Graph, Tracker, Evidence Vault, Writeup Studio, Operator Profile, Backup, and Exam Store.
 - App-matched 5-tier difficulty badges, platform dots, topic icon tiles, blue phase/step badges, and a subtle top sky-blue ambient glow across the static marketing and reference pages.
 
 ### Changed
 - Upgraded all landing page and exam simulator screenshots to native 3× Retina lossless WebP (`VP8L`) with Pareto variant pruning, accurate `1920px`/`1440px` responsive sizing, and refreshed `og.png` and PWA manifest screenshots.
 - Isolated Tauri desktop frontend builds into `dist-tauri` and awaited webview flush acknowledgment before window destruction on close.
+- Executive Report (`PentestReportModal`) now prioritizes and renders formatted `writeupMarkdown` (with resolved `zerobox-img://` screenshots) and prints cleanly across multiple pages without clipping or printing background modals.
 - Modularized `ExamSimulatorPage`, `FilterDrawer`, `WriteupStudio`, and `ReconAutomationModal` into cohesive static sibling modules (`<= 800` lines each), centralized safe `localStorage` writes behind `safeLocalStorage` with an ESLint guard, and split pure unit tests into a faster Vitest `node` project.
 
 ### Fixed
+- Fixed inline-code underscore corruption (e.g. `THM{I_AM_ADMIN999}`, `nmap_quick.txt`), wikilink ReDoS backtracking, dead code-block Copy buttons, and dark-mode print contrast in exported HTML reports.
+- Prevented CTF flags (`THM{...}`, `HTB{...}`, `FLAG{...}`) from triggering unresolved amber placeholder chips in Writeup Studio preview while preserving command templates like `nikto_{TARGET_IP}.html`.
 - Hardened `QuickAssignIpModal` Keep/Skip handling, Enter-key form activation, placeholder IP rejection, paused-timer preservation, and session target-IP cleanup across switches, deletes, resets, and profile changes.
 - Hardened modal semantics, keyboard focus rings (`outline-none` controls), sub-11px micro-text readability, mobile layout density, delta storage quota resilience, service-worker offline error handling, and static-to-app bridge accessibility.
 - Fixed `gen-release-manifest.cjs` to skip `## [Unreleased]` and prefer the matching `package.json` release section.

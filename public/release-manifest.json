@@ -1,11 +1,15 @@
 {
-  "version": "2.6.1",
-  "releasedAt": "2026-11-24",
+  "version": "2.7.0",
+  "releasedAt": "2026-11-30",
   "catalogAsOf": "2026-11-30",
   "activePoolCount": 20,
   "highlights": [
-    "Unified target IP resolution across the header RHOST chip, Session popover, Target header badge, Checklist commands, Floating Payload Bar, Snippets, Reverse Shell Crafter, Methodology, Notes, and Command Palette so switching to an unassigned target never leaks a previous box's IP or raw catalog placeholder (10.10.x.x).",
-    "Clicking an unset target chip in the Floating Payload Bar now opens Quick Assign IP for non-active machines while preserving Hack The Box ToS protections on active live boxes."
+    "Preview-matched Save as PDF / Print and HTML report exports in Writeup Studio that preserve your active theme preset (obsidian, htb, offsec) and dark/light mode colors, rounded accent tables, dark code blocks, Obsidian callouts, wikilinks, RTL text, and embedded screenshots (Web + Desktop).",
+    "Writeup Studio reporting toolkit: CTF Walkthrough, OSCP / CPTS Exam, and Client Pentest Report templates, 1-click structured Finding blocks, offline OPSEC-safe AI Brief copy bundles (flags & secrets redacted by default, preserving zerobox-img:// links), drag-and-drop screenshots, selection-wrapping shortcuts (Ctrl+B/E/K/S), and clickable preview section jumps.",
+    "Shared UI primitives (CyberMultiSelect, unified Markdown preview renderer) and modularized view/store internals across Attack Graph, Tracker, Evidence Vault, Writeup Studio, Operator Profile, Backup, and Exam Store.",
+    "App-matched 5-tier difficulty badges, platform dots, topic icon tiles, blue phase/step badges, and a subtle top sky-blue ambient glow across the static marketing and reference pages.",
+    "Upgraded all landing page and exam simulator screenshots to native 3× Retina lossless WebP (VP8L) with Pareto variant pruning, accurate 1920px/1440px responsive sizing, and refreshed og.png and PWA manifest screenshots.",
+    "Isolated Tauri desktop frontend builds into dist-tauri and awaited webview flush acknowledgment before window destruction on close."
   ],
   "machines": {
     "added": [
