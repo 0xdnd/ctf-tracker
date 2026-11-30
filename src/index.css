@@ -713,3 +713,51 @@ html[data-page-hint] [data-testid='app-sidebar'] {
     padding-bottom: 10rem;
   }
 }
+
+/* Isolated print scopes for Writeup Studio PDF export and Executive Report modal */
+#zerobox-writeup-print-root {
+  display: none;
+}
+@media print {
+  body[data-print-scope="writeup"] > :not(#zerobox-writeup-print-root) {
+    display: none !important;
+  }
+  body[data-print-scope="writeup"] #zerobox-writeup-print-root {
+    display: block !important;
+  }
+  body[data-print-scope="writeup"],
+  body[data-print-scope="executive-report"] {
+    background: rgb(var(--surface-base)) !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body[data-print-scope="executive-report"] > :not(.executive-report-print-backdrop) {
+    display: none !important;
+  }
+  body[data-print-scope="executive-report"] .executive-report-print-backdrop {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    padding: 0 !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+  }
+  body[data-print-scope="executive-report"] .executive-report-print-backdrop [role="dialog"] {
+    position: static !important;
+    max-width: none !important;
+    max-height: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+  body[data-print-scope="executive-report"] .executive-report-print-backdrop [role="dialog"] > div {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+}

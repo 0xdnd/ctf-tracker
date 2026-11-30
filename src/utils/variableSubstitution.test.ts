@@ -113,6 +113,17 @@ describe('resolveTemplate - no substitution inside other tools\' variable syntax
     const r = resolveTemplate('echo %LPORT%% and %TARGET_IP%', ctx);
     expect(r.text).toBe('echo %LPORT%% and %TARGET_IP%');
   });
+
+  it('does not treat CTF flag formats like THM{...} or HTB{...} as placeholders while keeping nikto_{TARGET_IP}', () => {
+    const flagRes = resolveTemplate('THM{I_AM_ADMIN999} HTB{user_flag} FLAG{demo}', ctx);
+    expect(flagRes.text).toBe('THM{I_AM_ADMIN999} HTB{user_flag} FLAG{demo}');
+    expect(flagRes.ranges).toEqual([]);
+    expect(flagRes.unresolved).toEqual([]);
+
+    const niktoRes = resolveTemplate('nikto -h http://{TARGET_IP} -o nikto_{TARGET_IP}.html', ctx);
+    expect(niktoRes.text).toBe('nikto -h http://10.10.10.50 -o nikto_10.10.10.50.html');
+    expect(niktoRes.unresolved).toEqual([]);
+  });
 });
 
 describe('resolveTemplate - repeated variables', () => {

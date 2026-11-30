@@ -175,4 +175,57 @@ Target Devel was compromised via Anonymous FTP write permissions leading to IIS 
       clickSpy.mockRestore();
     });
   });
+
+  describe('preview parity: themes, callouts, inline-code protection & copy delegation', () => {
+    it('does not corrupt underscores inside inline code or URLs and expands code inside links', () => {
+      const line = 'Captured `THM{I_AM_ADMIN999}` and `THM{GOT_THE_FLAG001}` via [`nmap_quick.txt`](https://nmap.org)';
+      const html = parseInlineMarkdown(line);
+      expect(html).not.toContain('<em>');
+      expect(html).not.toContain('\u0000');
+      expect(html).toContain('THM{I_AM_ADMIN999}');
+      expect(html).toContain('THM{GOT_THE_FLAG001}');
+      expect(html).toContain('<a href="https://nmap.org"');
+      expect(html).toContain('<code class="inline-code">nmap_quick.txt</code>');
+    });
+
+    it('renders Obsidian callouts, foldable callouts, wikilinks, RTL paragraphs, and unclosed fences', () => {
+      const md = [
+        '> [!WARNING]- Hidden Caveat',
+        '> Check `nmap_scan.txt` and [[Kerberos#AS-REP|AS-REP Guide]].',
+        '',
+        'שלום עולם',
+        '',
+        '```bash',
+        'id',
+      ].join('\n');
+      const html = parseMarkdownToHtml(md);
+      expect(html).toContain('class="callout callout-warn"');
+      expect(html).toContain('<details class="callout callout-warn">');
+      expect(html).toContain('class="wikilink">AS-REP Guide</span>');
+      expect(html).toContain('dir="rtl"');
+      expect(html).toContain('class="language-bash">id</code>');
+    });
+
+    it('embeds the active theme preset and dark/light mode tokens plus delegated copy script', () => {
+      const htbLight = exportWriteupToHtml(mockMachine, '# Report\n`echo {TARGET}`', {
+        themePreset: 'htb',
+        colorMode: 'light',
+        globalVars: { targetIp: '10.10.10.5', lhost: '10.10.14.2', lport: '4444', interface: 'tun0', customVars: {} },
+      });
+      expect(htbLight).toContain('data-theme="htb" data-mode="light" class="light"');
+      expect(htbLight).toContain('class="light-theme"');
+      expect(htbLight).toContain('18 95 46');
+      expect(htbLight).toContain('echo 10.10.10.5');
+      expect(htbLight).toContain('.codeblock-copy-btn');
+      expect(htbLight).toContain("addEventListener('click'");
+      expect(htbLight).toContain('print-color-adjust:exact');
+
+      const offsecDark = exportWriteupToHtml(mockMachine, '# Report', {
+        themePreset: 'offsec',
+        colorMode: 'dark',
+      });
+      expect(offsecDark).toContain('data-theme="offsec" data-mode="dark" class="dark"');
+      expect(offsecDark).toContain('255 82 82');
+    });
+  });
 });

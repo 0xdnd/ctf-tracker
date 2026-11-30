@@ -29,7 +29,8 @@ export function sanitizeHtml(dirty: string): string {
     ],
     ALLOWED_ATTR: [
       'href', 'title', 'class', 'id', 'target', 'rel', 'src', 'alt', 'width', 'height',
-      'loading', 'type', 'checked', 'disabled', 'aria-label', 'aria-hidden', 'role', 'name'
+      'loading', 'type', 'checked', 'disabled', 'aria-label', 'aria-hidden', 'role', 'name',
+      'dir', 'open'
     ],
     ALLOW_DATA_ATTR: false,
     FORBID_TAGS: ['script', 'iframe', 'object', 'embed', 'form', 'style', 'link', 'meta', 'base', 'applet'],
