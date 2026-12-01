@@ -16,6 +16,7 @@ import {
 import { Machine, TargetServicePort } from '../../types';
 import type { PortTriageStatus } from '../../types/labStudy';
 import { detectAndParseScan, ScanImportResult, ParsedHost } from '../../utils/scanParserUtils';
+import { detectPrivEscHint, formatPrivEscHintLabel, type DetectedPrivEscHint } from '../../utils/privescDetect';
 import { buildMachineDraftFromHost, deriveServiceTags, toTargetServices } from '../../utils/scanCardHelper';
 import { useCtfStore } from '../../store/useCtfStore';
 import { MultiHostImportPanel } from './MultiHostImportPanel';
@@ -27,6 +28,8 @@ interface TargetReconDropzoneProps {
   onUpdateMachine: (id: string, updates: Partial<Machine>) => void;
   soundEnabled?: boolean;
 }
+
+const MAX_DROPZONE_FILE_BYTES = 3 * 1024 * 1024;
 
 const SAMPLE_NMAP_SCAN = `# Nmap 7.94 scan initiated Wed Sep 2 22:00:00 2026 as: nmap -sC -sV -p- -oN scan.log 10.10.10.3
 Nmap scan report for 10.10.10.3
@@ -55,10 +58,12 @@ export const TargetReconDropzone: React.FC<TargetReconDropzoneProps> = ({
   const [copiedTool, setCopiedTool] = useState<string | null>(null);
   const [appliedSuccess, setAppliedSuccess] = useState(false);
   const [pendingMultiHost, setPendingMultiHost] = useState<{ result: ScanImportResult; rawText: string } | null>(null);
+  const [pendingPrivEsc, setPendingPrivEsc] = useState<{ hint: DetectedPrivEscHint; rawText: string } | null>(null);
   const [createdCount, setCreatedCount] = useState<number | null>(null);
   const machines = useCtfStore((s) => s.machines);
   const addCustomMachine = useCtfStore((s) => s.addCustomMachine);
   const setPortTriage = useCtfStore((s) => s.setPortTriage);
+  const openReconAutomationWithHandoff = useCtfStore((s) => s.openReconAutomationWithHandoff);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Existing machine services or local parsed state
@@ -94,8 +99,19 @@ export const TargetReconDropzone: React.FC<TargetReconDropzoneProps> = ({
   const handleProcessScanText = useCallback((rawText: string) => {
     if (!rawText.trim()) return;
 
+    const privEscHint = detectPrivEscHint(rawText);
     const result: ScanImportResult | null = detectAndParseScan(rawText);
     setCreatedCount(null);
+    setPendingPrivEsc(null);
+
+    // Route PEAS / PrivEsc output before loose raw-ports fallback can ingest garbage ports or persist raw PEAS logs
+    if (privEscHint && (!result || result.format === 'raw-ports' || result.ports.length === 0)) {
+      setPendingMultiHost(null);
+      setPendingPrivEsc({ hint: privEscHint, rawText });
+      if (soundEnabled) playCyberSound('engage');
+      return;
+    }
+
     // Multi-host scans (>1 host) let the operator pick which hosts become new targets
     if (result?.hosts && result.hosts.length > 1) {
       setPendingMultiHost({ result, rawText });
@@ -137,6 +153,7 @@ export const TargetReconDropzone: React.FC<TargetReconDropzoneProps> = ({
     const file = e.dataTransfer.files?.[0];
     if (!file) return;
 
+    const slice = file.size > MAX_DROPZONE_FILE_BYTES ? file.slice(0, MAX_DROPZONE_FILE_BYTES) : file;
     const reader = new FileReader();
     reader.onload = (event) => {
       const content = event.target?.result as string;
@@ -144,13 +161,14 @@ export const TargetReconDropzone: React.FC<TargetReconDropzoneProps> = ({
         handleProcessScanText(content);
       }
     };
-    reader.readAsText(file);
+    reader.readAsText(slice);
   };
 
   const handleFileInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    const slice = file.size > MAX_DROPZONE_FILE_BYTES ? file.slice(0, MAX_DROPZONE_FILE_BYTES) : file;
     const reader = new FileReader();
     reader.onload = (event) => {
       const content = event.target?.result as string;
@@ -158,7 +176,7 @@ export const TargetReconDropzone: React.FC<TargetReconDropzoneProps> = ({
         handleProcessScanText(content);
       }
     };
-    reader.readAsText(file);
+    reader.readAsText(slice);
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
@@ -327,6 +345,37 @@ export const TargetReconDropzone: React.FC<TargetReconDropzoneProps> = ({
             onApplyFirstHost={handleApplyFirstHost}
             onCancel={() => setPendingMultiHost(null)}
           />
+        )}
+
+        {pendingPrivEsc && (
+          <div role="status" className="p-3 rounded-lg bg-callout-warn-bg border border-callout-warn-border text-callout-warn-fg text-xs flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <ShieldAlert className="w-4 h-4 flex-shrink-0" />
+              <span>
+                Detected <strong>{formatPrivEscHintLabel(pendingPrivEsc.hint)}</strong>. Open in PrivEsc &amp; PEAS Triage to review full-path findings and opt-in imports.
+              </span>
+            </div>
+            {!machine.isActive && machine.status !== 'completed' ? (
+              <button
+                type="button"
+                onClick={() => {
+                  openReconAutomationWithHandoff({
+                    tab: 'privesc',
+                    text: pendingPrivEsc.rawText,
+                    machineId: machine.id,
+                  });
+                  setPendingPrivEsc(null);
+                }}
+                className="px-3 py-1 rounded-lg bg-accent text-on-accent font-semibold text-xs hover:brightness-110"
+              >
+                Open PrivEsc Triage
+              </button>
+            ) : (
+              <span className="text-[11px] font-semibold">
+                {machine.isActive ? 'Protected (Active Box)' : 'Protected (Completed Solve)'}
+              </span>
+            )}
+          </div>
         )}
 
         {createdCount !== null && (

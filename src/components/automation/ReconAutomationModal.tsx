@@ -39,10 +39,14 @@ import {
 } from './reconAutomationSamples';
 import { ReconPayloadCrafterTab, type PayloadCategoryFilter } from './ReconPayloadCrafterTab';
 import { ReconExploitRulesTab } from './ReconExploitRulesTab';
+import { PrivEscTriageTab } from './PrivEscTriageTab';
+import { detectPrivEscHint, formatPrivEscHintLabel } from '../../utils/privescDetect';
 
 export const ReconAutomationModal: React.FC = () => {
   const { 
     setReconAutomationModalOpen, 
+    reconHandoff,
+    clearReconHandoff,
     machines, 
     selectedMachineId, 
     activeTargetId,
@@ -50,6 +54,8 @@ export const ReconAutomationModal: React.FC = () => {
     updateMachineStatus,
     setMachineOpenPorts,
     setChecklistItemStatus,
+    addFinding,
+    addCredential,
     globalVars,
     setGlobalVars,
     soundEnabled 
@@ -57,6 +63,8 @@ export const ReconAutomationModal: React.FC = () => {
     useShallow((s) => ({
       reconAutomationModalOpen: s.reconAutomationModalOpen,
       setReconAutomationModalOpen: s.setReconAutomationModalOpen,
+      reconHandoff: s.reconHandoff,
+      clearReconHandoff: s.clearReconHandoff,
       machines: s.machines,
       selectedMachineId: s.selectedMachineId,
       activeTargetId: s.activeTargetId,
@@ -64,6 +72,8 @@ export const ReconAutomationModal: React.FC = () => {
       updateMachineStatus: s.updateMachineStatus,
       setMachineOpenPorts: s.setMachineOpenPorts,
       setChecklistItemStatus: s.setChecklistItemStatus,
+      addFinding: s.addFinding,
+      addCredential: s.addCredential,
       globalVars: s.globalVars,
       setGlobalVars: s.setGlobalVars,
       soundEnabled: s.soundEnabled,
@@ -74,8 +84,9 @@ export const ReconAutomationModal: React.FC = () => {
     return machines.filter((m) => !m.isActive);
   }, [machines]);
 
-  const [activeTab, setActiveTab] = useState<'parser' | 'payloads' | 'rules'>('parser');
+  const [activeTab, setActiveTab] = useState<'parser' | 'privesc' | 'payloads' | 'rules'>('parser');
   const [scanText, setScanText] = useState('');
+  const [privescText, setPrivescText] = useState('');
   const [targetMachineId, setTargetMachineId] = useState<string>('');
   const [isDragging, setIsDragging] = useState(false);
   const [appliedSuccess, setAppliedSuccess] = useState(false);
@@ -87,18 +98,20 @@ export const ReconAutomationModal: React.FC = () => {
   const [payloadSearch, setPayloadSearch] = useState('');
   const [copiedPayloadKey, setCopiedPayloadKey] = useState<string | null>(null);
 
-  // Auto-tune target machine selection when modal opens (strictly excluding active machines)
+  // Auto-initialize target machine selection only when unset/invalid and no explicit handoff target is pending
   React.useEffect(() => {
+    if (reconHandoff?.machineId) return;
+    if (targetMachineId && availableMachines.some((m) => m.id === targetMachineId)) return;
     const selected = machines.find((m) => m.id === selectedMachineId);
     const active = machines.find((m) => m.id === activeTargetId);
     if (selected && !selected.isActive) {
       setTargetMachineId(selected.id);
     } else if (active && !active.isActive) {
       setTargetMachineId(active.id);
-    } else if (availableMachines.length > 0 && (!targetMachineId || !availableMachines.some((m) => m.id === targetMachineId))) {
+    } else if (availableMachines.length > 0) {
       setTargetMachineId(availableMachines[0].id);
     }
-  }, [selectedMachineId, activeTargetId, machines, availableMachines, targetMachineId]);
+  }, [reconHandoff?.machineId, selectedMachineId, activeTargetId, machines, availableMachines, targetMachineId]);
 
   const targetMachine = useMemo(() => {
     return availableMachines.find((m) => m.id === targetMachineId) || availableMachines[0];
@@ -108,6 +121,23 @@ export const ReconAutomationModal: React.FC = () => {
   const isTargetFrozen = useMemo(() => {
     return targetMachine?.status === 'completed';
   }, [targetMachine]);
+
+  // Consume transient handoff from TargetReconDropzone (never persisted to localStorage)
+  React.useEffect(() => {
+    if (!reconHandoff) return;
+    setActiveTab(reconHandoff.tab);
+    if (reconHandoff.tab === 'privesc') {
+      setPrivescText(reconHandoff.text);
+    } else {
+      setScanText(reconHandoff.text);
+    }
+    if (reconHandoff.machineId && availableMachines.some((m) => m.id === reconHandoff.machineId)) {
+      setTargetMachineId(reconHandoff.machineId);
+    }
+    clearReconHandoff();
+  }, [reconHandoff, availableMachines, clearReconHandoff]);
+
+  const detectedPrivEscInScanBox = useMemo(() => detectPrivEscHint(scanText), [scanText]);
 
   // Universal Auto-detecting Multi-Format Scan Parser Engine
   const parsedResults = useMemo<ScanImportResult | null>(() => {
@@ -357,6 +387,18 @@ export const ReconAutomationModal: React.FC = () => {
           </button>
 
           <button
+            onClick={() => setActiveTab('privesc')}
+            className={`px-3 py-2 border-b-2 font-semibold transition-colors flex items-center gap-2 ${
+              activeTab === 'privesc'
+                ? 'border-callout-warn-border text-callout-warn-fg bg-callout-warn-bg'
+                : 'border-transparent text-muted hover:text-primary'
+            }`}
+          >
+            <ShieldAlert className="w-3.5 h-3.5" />
+            <span>PrivEsc &amp; PEAS</span>
+          </button>
+
+          <button
             onClick={() => setActiveTab('payloads')}
             className={`px-3 py-2 border-b-2 font-semibold transition-colors flex items-center gap-2 ${
               activeTab === 'payloads'
@@ -389,6 +431,28 @@ export const ReconAutomationModal: React.FC = () => {
           {/* TAB 1: SCAN & NMAP IMPORTER */}
           {activeTab === 'parser' && (
             <div className="space-y-4">
+              {detectedPrivEscInScanBox && (
+                <div className="p-3 rounded-xl bg-callout-warn-bg border border-callout-warn-border flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="flex items-center gap-2 text-callout-warn-fg">
+                    <ShieldAlert className="w-4 h-4 flex-shrink-0" />
+                    <span>
+                      Detected <strong>{formatPrivEscHintLabel(detectedPrivEscInScanBox)}</strong> — triage full-path findings, SUID/capabilities, and WinPEAS vectors in the PrivEsc tab.
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPrivescText(scanText);
+                      setScanText('');
+                      setActiveTab('privesc');
+                    }}
+                    className="px-2.5 py-1 rounded-lg bg-accent text-on-accent font-semibold text-xs hover:brightness-110 inline-flex items-center gap-1"
+                  >
+                    <span>Open in PrivEsc &amp; PEAS</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </button>
+                </div>
+              )}
               {/* Controls bar */}
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <div className="flex items-center gap-2 flex-wrap">
@@ -648,7 +712,21 @@ export const ReconAutomationModal: React.FC = () => {
             </div>
           )}
 
-          {/* TAB 2: TACTICAL PAYLOAD CRAFTER */}
+          {/* TAB 2: PRIVESC & PEAS TRIAGE */}
+          {activeTab === 'privesc' && (
+            <PrivEscTriageTab
+              rawText={privescText}
+              onRawTextChange={setPrivescText}
+              targetMachine={targetMachine}
+              isTargetFrozen={isTargetFrozen}
+              soundEnabled={soundEnabled}
+              onAddFinding={addFinding}
+              onAddCredential={addCredential}
+              onUpdateMachine={updateMachine}
+            />
+          )}
+
+          {/* TAB 3: TACTICAL PAYLOAD CRAFTER */}
           {activeTab === 'payloads' && (
             <ReconPayloadCrafterTab
               globalVars={globalVars}

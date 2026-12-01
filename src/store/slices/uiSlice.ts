@@ -6,6 +6,13 @@ import { ThemePreset, normalizeThemePreset, UiScale, applyThemePreset } from '..
 
 /** Workspace store slice: UI state (tabs, modals, theme, scale, view mode) and the tracker filters. */
 
+/** Transient handoff payload for opening ReconAutomationModal prefilled from TargetReconDropzone. Not persisted. */
+export interface ReconHandoff {
+  tab: 'parser' | 'privesc';
+  text: string;
+  machineId?: string;
+}
+
 export interface UiSliceState {
   // UI States
   appBrand: string;
@@ -18,6 +25,8 @@ export interface UiSliceState {
   newMachineModalOpen: boolean;
   backupModalOpen: boolean;
   reconAutomationModalOpen: boolean;
+  /** Transient handoff text/tab for ReconAutomationModal. Never persisted to localStorage. */
+  reconHandoff: ReconHandoff | null;
   operatorModalOpen: boolean;
   mobileMenuOpen: boolean;
   crtOverlay: boolean;
@@ -46,6 +55,8 @@ export interface UiSliceState {
   setNewMachineModalOpen: (open: boolean) => void;
   setBackupModalOpen: (open: boolean) => void;
   setReconAutomationModalOpen: (open: boolean) => void;
+  openReconAutomationWithHandoff: (handoff: ReconHandoff) => void;
+  clearReconHandoff: () => void;
   setOperatorModalOpen: (open: boolean) => void;
   licenseModalOpen: boolean;
   setLicenseModalOpen: (open: boolean) => void;
@@ -95,6 +106,8 @@ export const createUiSlice: StateCreator<CtfStoreState, [['zustand/persist', unk
   backupModalOpen: false,
 
   reconAutomationModalOpen: false,
+
+  reconHandoff: null,
 
   operatorModalOpen: false,
 
@@ -160,7 +173,13 @@ export const createUiSlice: StateCreator<CtfStoreState, [['zustand/persist', unk
 
   setBackupModalOpen: (open) => set({ backupModalOpen: open }),
 
-  setReconAutomationModalOpen: (open) => set({ reconAutomationModalOpen: open }),
+  setReconAutomationModalOpen: (open) =>
+    set(open ? { reconAutomationModalOpen: true } : { reconAutomationModalOpen: false, reconHandoff: null }),
+
+  openReconAutomationWithHandoff: (handoff) =>
+    set({ reconAutomationModalOpen: true, reconHandoff: handoff }),
+
+  clearReconHandoff: () => set({ reconHandoff: null }),
 
   setOperatorModalOpen: (open) => set({ operatorModalOpen: open }),
 

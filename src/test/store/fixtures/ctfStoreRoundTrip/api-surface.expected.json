@@ -88,6 +88,10 @@
   "function"
  ],
  [
+  "clearReconHandoff",
+  "function"
+ ],
+ [
   "clearUserNotes",
   "function"
  ],
@@ -288,6 +292,10 @@
   "boolean"
  ],
  [
+  "openReconAutomationWithHandoff",
+  "function"
+ ],
+ [
   "operatorModalOpen",
   "boolean"
  ],
@@ -298,6 +306,10 @@
  [
   "reconAutomationModalOpen",
   "boolean"
+ ],
+ [
+  "reconHandoff",
+  "object"
  ],
  [
   "removeFinding",
@@ -509,6 +521,10 @@
  ],
  [
   "setThemePreset",
+  "function"
+ ],
+ [
+  "setTimerSeconds",
   "function"
  ],
  [

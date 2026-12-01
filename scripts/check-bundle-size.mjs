@@ -26,7 +26,8 @@ const MAX_ENTRY_BYTES = 486 * KB;
 // user-approved 2026-11-17: +30 KB for THM catalog refresh (559 THM rows); measured ~3,415 KB total vs 3,388.4 KB limit (entry limit unchanged).
 // user-approved 2026-11-30: +15 KB for preview-matched HTML/PDF writeup exports (all 6 theme presets x modes), report templates, and offline AI Brief (entry limit unchanged).
 // user-approved 2026-12-01: +60 KB for Writeup Guided Builder, Finding Composer, and Inline Timer Editor (entry limit unchanged).
-const BASELINE_TOTAL_BYTES = 3_015_000 + 150 * 1024 + 30 * 1024 + 15 * 1024 + 60 * 1024;
+// user-approved 2026-12-01: +75 KB for lazy PrivEsc & PEAS Triage (LinPEAS, WinPEAS, sudo -l, SUID, capabilities) + Full-Path Unix Binary Reference (entry limit unchanged).
+const BASELINE_TOTAL_BYTES = 3_015_000 + 150 * 1024 + 30 * 1024 + 15 * 1024 + 60 * 1024 + 75 * 1024;
 const MAX_TOTAL_BYTES = Math.floor(BASELINE_TOTAL_BYTES * 1.10);
 // Mermaid (notes diagrams) loads only when a note with a mermaid block is read, so its chunks
 // are budgeted on their own. Measured 3,421,491 B (57 files) on 2026-11-08; limit = +10%.
