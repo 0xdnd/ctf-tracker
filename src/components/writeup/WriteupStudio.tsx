@@ -36,6 +36,7 @@ import {
   generateWriteupTemplate,
   WriteupQuickRefDrawer,
 } from './WriteupStudioPanels';
+import { WRITEUP_TEMPLATES } from '../../utils/writeupTemplates';
 import { WriteupEditorPane } from './WriteupEditorPane';
 import { WriteupTargetBar, type StudioLayout } from './WriteupTargetBar';
 import { useWriteupExportActions } from './useWriteupExportActions';
@@ -214,10 +215,10 @@ export const WriteupStudio: React.FC = () => {
 
   const telemetry = useMemo(() => computeWriteupTelemetry(editorContent), [editorContent]);
 
-  // Memoize the baseline template independently of editorContent / writeupMarkdown so typing does not regenerate it.
+  // Memoize baseline templates independently of editorContent / writeupMarkdown so typing does not regenerate them.
   const selectedTagsKey = selectedMachine ? selectedMachine.tags.join(',') : '';
-  const machineTemplate = useMemo(
-    () => (selectedMachine ? generateWriteupTemplate(selectedMachine) : ''),
+  const allTemplates = useMemo(
+    () => (selectedMachine ? WRITEUP_TEMPLATES.map((t) => generateWriteupTemplate(selectedMachine, t.id)) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally keyed on template fields, excluding writeupMarkdown
     [
       selectedMachine?.id,
@@ -231,35 +232,60 @@ export const WriteupStudio: React.FC = () => {
       selectedMachine?.userFlag,
       selectedMachine?.rootFlag,
       selectedMachine?.timeSpentSeconds,
+      selectedMachine?.services,
+      selectedMachine?.openPorts,
+      selectedMachine?.findings,
       selectedTagsKey,
     ],
   );
-
-  // Writeup Completeness & Quality Readiness Meter
-  const readiness = useMemo(
-    () => computeWriteupReadiness(editorContent, machineTemplate),
-    [editorContent, machineTemplate],
+  const machineTemplate = useMemo(
+    () => (selectedMachine ? generateWriteupTemplate(selectedMachine) : ''),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- matches allTemplates dependencies
+    [allTemplates],
   );
 
-  const handleEditorChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    const val = e.target.value;
+  // Writeup Completeness & Quality Readiness Meter: score against the closest matching template so any untouched template scores 0%.
+  const readiness = useMemo(() => {
+    if (allTemplates.length === 0) return computeWriteupReadiness(editorContent, '');
+    return allTemplates.reduce(
+      (best, tpl) => {
+        const candidate = computeWriteupReadiness(editorContent, tpl);
+        return candidate.words < best.words || (candidate.words === best.words && candidate.score < best.score)
+          ? candidate
+          : best;
+      },
+      computeWriteupReadiness(editorContent, allTemplates[0]),
+    );
+  }, [editorContent, allTemplates]);
+
+  const handleDraftChange = (val: string, selection?: { start: number; end: number }) => {
+    editorContentRef.current = val;
     setEditorContent(val);
     if (selectedMachine) {
       setSaveStatus('saving');
       pendingMachineIdRef.current = selectedMachine.id;
       pendingContentRef.current = val;
-      if (debounceTimerRef.current) {
-        clearTimeout(debounceTimerRef.current);
-      }
+      if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
       debounceTimerRef.current = setTimeout(() => {
         if (selectedMachine) {
           updateMachine(selectedMachine.id, { writeupMarkdown: val });
           pendingMachineIdRef.current = null;
+          pendingContentRef.current = '';
           setSaveStatus('saved');
         }
       }, 400);
     }
+    if (selection) {
+      requestAnimationFrame(() => {
+        const target = editorRef.current;
+        if (!target) return;
+        target.focus();
+        target.setSelectionRange(selection.start, selection.end);
+      });
+    }
   };
+
+  const handleEditorChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => handleDraftChange(e.target.value);
 
   const editorRef = useRef<HTMLTextAreaElement>(null);
   const editorContentRef = useRef('');
@@ -268,30 +294,39 @@ export const WriteupStudio: React.FC = () => {
   selectedMachineIdRef.current = selectedMachine?.id;
   const profileId = currentProfileId || 'guest';
 
-  // Insert at the textarea cursor (or replace its selection); appends when the editor never had focus.
-  const insertAtCursor = (snippet: string, range?: { start: number; end: number }) => {
-    if (!selectedMachine || selectedMachine.isActive) return;
-    const current = editorContentRef.current;
-    const el = editorRef.current;
-    const start = Math.min(range?.start ?? el?.selectionStart ?? current.length, current.length);
-    const end = Math.min(range?.end ?? el?.selectionEnd ?? start, current.length);
-    const updated = current.slice(0, start) + snippet + current.slice(end);
+  const commitEditorEdit = (updated: string, selStart: number, selEnd: number) => {
+    if (!selectedMachine) return;
     if (debounceTimerRef.current) {
       clearTimeout(debounceTimerRef.current);
       debounceTimerRef.current = null;
     }
     pendingMachineIdRef.current = null;
+    pendingContentRef.current = '';
     editorContentRef.current = updated;
     setEditorContent(updated);
     setSaveStatus('saved');
     updateMachine(selectedMachine.id, { writeupMarkdown: updated });
-    const caret = start + snippet.length;
     requestAnimationFrame(() => {
       const target = editorRef.current;
       if (!target) return;
       target.focus();
-      target.setSelectionRange(caret, caret);
+      target.setSelectionRange(selStart, selEnd);
     });
+  };
+
+  // Insert at the textarea cursor (or replace its selection); appends when the editor never had focus.
+  const insertAtCursor = (
+    snippet: string | ((beforeCursor: string) => string),
+    range?: { start: number; end: number },
+  ) => {
+    if (!selectedMachine || selectedMachine.isActive) return;
+    const current = editorContentRef.current;
+    const el = editorRef.current;
+    const start = Math.min(range?.start ?? el?.selectionStart ?? current.length, current.length);
+    const end = Math.min(range?.end ?? el?.selectionEnd ?? start, current.length);
+    const text = typeof snippet === 'function' ? snippet(current.slice(0, start)) : snippet;
+    const caret = start + text.length;
+    commitEditorEdit(current.slice(0, start) + text + current.slice(end), caret, caret);
   };
 
   const wrapSelection = (before: string, after: string, fallbackText: string) => {
@@ -301,29 +336,14 @@ export const WriteupStudio: React.FC = () => {
     const start = Math.min(el?.selectionStart ?? current.length, current.length);
     const end = Math.min(el?.selectionEnd ?? start, current.length);
     const selected = current.slice(start, end) || fallbackText;
-    const wrapped = `${before}${selected}${after}`;
-    const updated = current.slice(0, start) + wrapped + current.slice(end);
-    if (debounceTimerRef.current) {
-      clearTimeout(debounceTimerRef.current);
-      debounceTimerRef.current = null;
-    }
-    pendingMachineIdRef.current = null;
-    editorContentRef.current = updated;
-    setEditorContent(updated);
-    setSaveStatus('saved');
-    updateMachine(selectedMachine.id, { writeupMarkdown: updated });
     const selStart = start + before.length;
-    const selEnd = selStart + selected.length;
-    requestAnimationFrame(() => {
-      const target = editorRef.current;
-      if (!target) return;
-      target.focus();
-      target.setSelectionRange(selStart, selEnd);
-    });
+    commitEditorEdit(current.slice(0, start) + before + selected + after + current.slice(end), selStart, selStart + selected.length);
   };
 
+  type InsertFn = (snippet: string | ((beforeCursor: string) => string)) => void;
+
   // Pull Field Log from Notes Workspace or Machine Quick Notes
-  const handlePullFieldLog = () => {
+  const handlePullFieldLog = (customInsert?: InsertFn) => {
     if (!selectedMachine) return;
     const targetLower = selectedMachine.name.toLowerCase();
     const boundNote =
@@ -346,16 +366,13 @@ export const WriteupStudio: React.FC = () => {
     if (quick) {
       parts.push(`\n\n---\n\n## Imported Quick Notes\n\n${quick}`);
     }
-    insertAtCursor(parts.join('\n') + '\n');
+    (customInsert ?? insertAtCursor)(parts.join('\n') + '\n');
     if (soundEnabled) playCyberSound('root');
-    useToastStore.getState().addToast({
-      type: 'success',
-      message: `Pulled Field Log into ${selectedMachine.name} writeup`,
-    });
+    useToastStore.getState().addToast({ type: 'success', message: `Pulled Field Log into ${selectedMachine.name} writeup` });
   };
 
   // Insert Captured Credentials from Vault
-  const handleInsertVaultLoot = () => {
+  const handleInsertVaultLoot = (customInsert?: InsertFn) => {
     if (!selectedMachine) return;
     const pool = credentials.filter((c) => c.sourceMachineId === selectedMachine.id);
     if (pool.length === 0) {
@@ -369,15 +386,12 @@ export const WriteupStudio: React.FC = () => {
       (c) => `| \`${c.username}\` | \`${c.secret}\` | ${c.type} | ${c.notes || selectedMachine.name} |`
     );
     const tableMd = `\n\n### Captured Credentials & Loot\n| Username | Secret / Hash | Type | Notes |\n| :--- | :--- | :--- | :--- |\n${rows.join('\n')}\n`;
-    insertAtCursor(tableMd);
+    (customInsert ?? insertAtCursor)(tableMd);
     if (soundEnabled) playCyberSound('root');
-    useToastStore.getState().addToast({
-      type: 'success',
-      message: `Inserted ${pool.length} credential(s) from Vault`,
-    });
+    useToastStore.getState().addToast({ type: 'success', message: `Inserted ${pool.length} credential(s) from Vault` });
   };
 
-  const embedImageFile = (file: File) => {
+  const embedImageFile = (file: File, customInsert?: InsertFn) => {
     if (!selectedMachine || selectedMachine.isActive) return;
     const machineId = selectedMachine.id;
     void (async () => {
@@ -386,12 +400,9 @@ export const WriteupStudio: React.FC = () => {
         const imageId = newImageId();
         await putImage(profileId, imageId, compressed);
         if (selectedMachineIdRef.current !== machineId) return;
-        insertAtCursor(`\n![screenshot](${IMAGE_URL_SCHEME}${imageId})\n`);
+        (customInsert ?? insertAtCursor)(`\n![screenshot](${IMAGE_URL_SCHEME}${imageId})\n`);
         if (soundEnabled) playCyberSound('root');
-        useToastStore.getState().addToast({
-          type: 'success',
-          message: 'Screenshot compressed to WebP & embedded in writeup',
-        });
+        useToastStore.getState().addToast({ type: 'success', message: 'Screenshot compressed to WebP & embedded in writeup' });
       } catch (err) {
         console.warn('Could not store uploaded image', err);
       }
@@ -399,10 +410,10 @@ export const WriteupStudio: React.FC = () => {
   };
 
   // Handle Screenshot File Upload Button
-  const handleImageFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageFileUpload = (e: React.ChangeEvent<HTMLInputElement>, customInsert?: InsertFn) => {
     const file = e.target.files?.[0];
     e.target.value = '';
-    if (file) embedImageFile(file);
+    if (file) embedImageFile(file, customInsert);
   };
 
   const labSummary = useMemo(
@@ -458,6 +469,7 @@ export const WriteupStudio: React.FC = () => {
     handleCopyAiBrief,
     handleResetToTemplate,
     handleSelectTemplate,
+    handleAutoFillTarget,
   } = useWriteupExportActions({
     selectedMachine,
     editorContent,
@@ -487,66 +499,17 @@ export const WriteupStudio: React.FC = () => {
   });
 
   const exportItems: OverflowItem[] = [
-    {
-      id: 'export-pdf',
-      label: 'Save as PDF / Print',
-      icon: <Printer className="w-3.5 h-3.5" />,
-      onSelect: handleExportPdf,
-    },
-    {
-      id: 'export-html',
-      label: 'HTML report',
-      icon: <Globe className="w-3.5 h-3.5" />,
-      onSelect: handleDownloadHtml,
-    },
-    {
-      id: 'export-md',
-      label: 'Markdown (.md)',
-      icon: <Download className="w-3.5 h-3.5" />,
-      onSelect: handleDownloadMarkdown,
-    },
-    {
-      id: 'executive-report',
-      label: 'Executive report',
-      icon: <FileText className="w-3.5 h-3.5" />,
-      onSelect: () => setReportModalOpen(true),
-    },
+    { id: 'export-pdf', label: 'Save as PDF / Print', icon: <Printer className="w-3.5 h-3.5" />, onSelect: handleExportPdf },
+    { id: 'export-html', label: 'HTML report', icon: <Globe className="w-3.5 h-3.5" />, onSelect: handleDownloadHtml },
+    { id: 'export-md', label: 'Markdown (.md)', icon: <Download className="w-3.5 h-3.5" />, onSelect: handleDownloadMarkdown },
+    { id: 'executive-report', label: 'Executive report', icon: <FileText className="w-3.5 h-3.5" />, onSelect: () => setReportModalOpen(true) },
   ];
 
   const overflowItems: OverflowItem[] = [
-    ...(hasUserNotes
-      ? [
-          {
-            id: 'field-manual',
-            label: cptsDrawerOpen ? 'Hide your notes' : `Your notes (${matchingNotes.length})`,
-            icon: <BookOpen className="w-3.5 h-3.5" />,
-            onSelect: () => setCptsDrawerOpen((prev) => !prev),
-          },
-        ]
-      : []),
-    ...(labSummary
-      ? [
-          {
-            id: 'lab-summary',
-            label: 'Insert lab summary',
-            icon: <ListChecks className="w-3.5 h-3.5" />,
-            onSelect: () => handleInsertLabSummary(),
-          },
-        ]
-      : []),
-    {
-      id: 'copy-raw',
-      label: copied ? 'Copied' : 'Copy raw Markdown',
-      icon: <Copy className="w-3.5 h-3.5" />,
-      onSelect: handleCopyMarkdown,
-    },
-    {
-      id: 'reset-template',
-      label: 'Reset to template',
-      icon: <RotateCcw className="w-3.5 h-3.5" />,
-      onSelect: handleResetToTemplate,
-      danger: true,
-    },
+    ...(hasUserNotes ? [{ id: 'field-manual', label: cptsDrawerOpen ? 'Hide your notes' : `Your notes (${matchingNotes.length})`, icon: <BookOpen className="w-3.5 h-3.5" />, onSelect: () => setCptsDrawerOpen((p) => !p) }] : []),
+    ...(labSummary ? [{ id: 'lab-summary', label: 'Insert lab summary', icon: <ListChecks className="w-3.5 h-3.5" />, onSelect: () => handleInsertLabSummary() }] : []),
+    { id: 'copy-raw', label: copied ? 'Copied' : 'Copy raw Markdown', icon: <Copy className="w-3.5 h-3.5" />, onSelect: handleCopyMarkdown },
+    { id: 'reset-template', label: 'Reset to template', icon: <RotateCcw className="w-3.5 h-3.5" />, onSelect: handleResetToTemplate, danger: true },
   ];
 
   const iconBtn =
@@ -726,6 +689,7 @@ export const WriteupStudio: React.FC = () => {
                 globalVars={globalVars}
                 selectedMachine={selectedMachine}
                 onEditorChange={handleEditorChange}
+                onDraftChange={handleDraftChange}
                 onPaste={handlePaste}
                 onBlur={flushDebouncedSave}
                 onSaveNow={() => {
@@ -739,6 +703,7 @@ export const WriteupStudio: React.FC = () => {
                 onPullFieldLog={handlePullFieldLog}
                 onInsertVaultLoot={handleInsertVaultLoot}
                 onSelectTemplate={handleSelectTemplate}
+                onAutoFillTarget={handleAutoFillTarget}
                 onCopyAiBrief={handleCopyAiBrief}
               />
             )}

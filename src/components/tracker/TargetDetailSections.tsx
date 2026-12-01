@@ -24,6 +24,7 @@ import { entersRootStage } from '../../utils/pipeline';
 import { communityLink, ownWriteupHref, resolveHubRootWriteupHref } from '../../utils/machineLinks';
 import { resolveMachineTargetIp } from '../../hooks/useActiveTargetIp';
 import { QuickNotesField } from './QuickNotesField';
+import { InlineTimerEditor } from '../common/InlineTimerEditor';
 
 export type TargetSurfaceVariant = 'drawer' | 'page';
 
@@ -81,6 +82,7 @@ export const TargetActiveLockout: React.FC<{
   variant: TargetSurfaceVariant;
   actions?: React.ReactNode;
 }> = ({ machine, variant, actions }) => {
+  const isActiveTarget = useCtfStore((s) => s.activeTargetId === machine.id);
   const roomUrl = sanitizeExternalUrl(machine.roomUrl);
   const isDrawer = variant === 'drawer';
   const Heading = isDrawer ? 'h3' : 'h2';
@@ -100,6 +102,17 @@ export const TargetActiveLockout: React.FC<{
         <Heading className="text-xl font-semibold text-primary">{machine.name}</Heading>
         <p className="text-xs font-mono uppercase tracking-wider text-muted">Active Seasonal Target · Name Only</p>
       </div>
+      {isDrawer && (
+        <div className="inline-flex items-center gap-1.5 rounded-lg border border-subtle bg-surface-sunken px-3 py-1.5">
+          <TargetSessionTimerDisplay
+            machineId={machine.id}
+            fallbackSeconds={machine.timeSpentSeconds}
+            isActiveTarget={isActiveTarget}
+            className="font-mono tabular-nums text-sm font-semibold text-primary"
+          />
+          <InlineTimerEditor machineId={machine.id} showReset />
+        </div>
+      )}
       <p className="text-sm text-secondary leading-relaxed max-w-lg mx-auto">
         In strict compliance with <strong>Hack The Box Terms of Service (AUP §8.2)</strong>, active machines are restricted to name only. Reconnaissance data, open ports, flags, attack vectors, hints, and notes are prohibited until retirement. You can safely track your practice sessions and elapsed time with 100% peace of mind and zero risk to your HTB account.
       </p>

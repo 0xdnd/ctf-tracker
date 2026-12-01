@@ -11,6 +11,7 @@ import { resolveMachineTargetIp } from '../../hooks/useActiveTargetIp';
 import { useResolvedImageUrls } from '../../hooks/useResolvedImageUrls';
 import { ScrollFade } from '../common/ScrollFade';
 import { ObsidianMarkdownBody } from '../cheatsheet/ObsidianMarkdownBody';
+import { forEachNonFencedLine } from '../../utils/writeupTemplates';
 export { generateWriteupTemplate } from '../../utils/writeupTemplates';
 
 export const DeferredMarkdownPreviewPane: React.FC<{ content: string; targetIp?: string }> = React.memo(
@@ -24,18 +25,26 @@ export const DeferredMarkdownPreviewPane: React.FC<{ content: string; targetIp?:
     const imageUrls = useResolvedImageUrls(deferredContent, profileId);
     const scrollContainerRef = useRef<HTMLDivElement>(null);
 
-    const headings = useMemo(
-      () =>
-        deferredContent
-          .split('\n')
-          .filter((l) => l.startsWith('## '))
-          .map((l) => {
-            const label = l.replace('## ', '').trim();
-            return { label, slug: slugifyHeading(label) };
-          })
-          .slice(0, 8),
-      [deferredContent],
-    );
+    const { frontmatter, bodyContent } = useMemo(() => {
+      const match = /^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(deferredContent);
+      if (!match) return { frontmatter: '', bodyContent: deferredContent };
+      return { frontmatter: match[1], bodyContent: deferredContent.slice(match[0].length) };
+    }, [deferredContent]);
+
+    const headings = useMemo(() => {
+      const out: { label: string; slug: string; sub: boolean }[] = [];
+      forEachNonFencedLine(bodyContent, (line) => {
+        if (line.startsWith('## ')) {
+          const label = line.slice(3).trim();
+          if (label) out.push({ label, slug: slugifyHeading(label), sub: false });
+        } else if (/^### \d+\.\d+\b/.test(line)) {
+          const label = line.slice(4).trim();
+          if (label) out.push({ label, slug: slugifyHeading(label), sub: true });
+        }
+        return out.length < 16;
+      });
+      return out;
+    }, [bodyContent]);
 
     const scrollToSection = (slug: string) => {
       const container = scrollContainerRef.current;
@@ -44,12 +53,6 @@ export const DeferredMarkdownPreviewPane: React.FC<{ content: string; targetIp?:
       const target = container.querySelector<HTMLElement>(`#section-${safeSlug}`);
       target?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
     };
-
-    const { frontmatter, bodyContent } = useMemo(() => {
-      const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(deferredContent);
-      if (!match) return { frontmatter: '', bodyContent: deferredContent };
-      return { frontmatter: match[1], bodyContent: deferredContent.slice(match[0].length) };
-    }, [deferredContent]);
 
     return (
       <div
@@ -68,10 +71,13 @@ export const DeferredMarkdownPreviewPane: React.FC<{ content: string; targetIp?:
                     key={`${h.slug}-${i}`}
                     type="button"
                     onClick={() => scrollToSection(h.slug)}
-                    className="px-1.5 py-0.5 rounded bg-surface-card border border-subtle hover:border-strong text-[11px] text-secondary hover:text-primary whitespace-nowrap flex-shrink-0 cursor-pointer transition-colors"
+                    className={`px-1.5 py-0.5 rounded bg-surface-card border border-subtle hover:border-strong text-[11px] hover:text-primary whitespace-nowrap flex-shrink-0 cursor-pointer transition-colors ${
+                      h.sub ? 'text-muted font-mono' : 'text-secondary font-medium'
+                    }`}
+                    aria-label={h.sub ? `Jump to ${h.label}` : undefined}
                     title={`Jump to ${h.label}`}
                   >
-                    {h.label}
+                    {h.sub ? h.label.split(/\s+/)[0] : h.label}
                   </button>
                 ))}
               </ScrollFade>

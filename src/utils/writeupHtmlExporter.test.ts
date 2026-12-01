@@ -227,5 +227,30 @@ Target Devel was compromised via Anonymous FTP write permissions leading to IIS 
       expect(offsecDark).toContain('data-theme="offsec" data-mode="dark" class="dark"');
       expect(offsecDark).toContain('255 82 82');
     });
+
+    it('prefers frontmatter time_spent, user_flag, and admin_flag/root_flag over stale machine fields in the HUD card', () => {
+      const staleMachine = {
+        ...mockMachine,
+        timeSpentSeconds: 149 * 60,
+        userFlag: undefined,
+        rootFlag: undefined,
+      };
+      const md = [
+        '---  ',
+        'time_spent: "70 minutes"',
+        'user_flag: "THM{GOT_THE_FLAG001}"',
+        'root_flag: "FLAG{...}"',
+        'admin_flag: "THM{I_AM_ADMIN999}"',
+        'author: "Daniel"',
+        '--- ',
+        '# Support',
+      ].join('\n');
+      const html = exportWriteupToHtml(staleMachine, md);
+      expect(html).toContain('<div class="target-field-val">70 minutes</div>');
+      expect(html).not.toContain('149 mins');
+      expect(html).toContain('<div class="target-field-val">THM{GOT_THE_FLAG001}</div>');
+      expect(html).toContain('<div class="target-field-val">THM{I_AM_ADMIN999}</div>');
+      expect(html).toContain('OPERATOR: Daniel');
+    });
   });
 });

@@ -428,11 +428,18 @@ export function useTacticalHotkeys() {
       }
 
       // 9. Inspect Selected Target Modal: 'Space'
-      if (e.key === ' ' && !selectedMachineId && activeTargetId) {
-        e.preventDefault();
-        setSelectedMachineId(activeTargetId);
-        if (soundEnabled) playCyberSound('click');
-        return;
+      // Never hijack Space when modifiers are held, an earlier keydown handler claimed it,
+      // or a focused interactive control (such as a drag handle or button) owns Space.
+      if (e.key === ' ' && !e.ctrlKey && !e.altKey && !e.metaKey && !e.defaultPrevented && !selectedMachineId && activeTargetId) {
+        const focusedInteractive = activeEl?.closest(
+          'button, a[href], summary, [role="button"], [role="checkbox"], [role="switch"], [role="tab"], [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"], [role="radio"], [role="slider"], [role="combobox"], [aria-roledescription="draggable"]'
+        );
+        if (!focusedInteractive) {
+          e.preventDefault();
+          setSelectedMachineId(activeTargetId);
+          if (soundEnabled) playCyberSound('click');
+          return;
+        }
       }
 
       // 10. Target Navigation: 'j' or 'Alt+ArrowDown' (Next Target), 'k' or 'Alt+ArrowUp' (Previous Target)

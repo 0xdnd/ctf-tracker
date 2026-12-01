@@ -36,19 +36,48 @@ function getEmbeddedScript(rawMarkdown: string): string {
 const field = (label: string, val: string) =>
   `<div class="target-field"><div class="target-field-label">${label}</div><div class="target-field-val">${escapeHtml(val)}</div></div>`;
 
+function parseFrontmatterMap(md: string): Record<string, string> {
+  const m = /^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(md);
+  if (!m) return {};
+  const map: Record<string, string> = {};
+  for (const line of m[1].split(/\r?\n/)) {
+    const idx = line.indexOf(':');
+    if (idx <= 0) continue;
+    const key = line.slice(0, idx).trim().toLowerCase();
+    const raw = line.slice(idx + 1).trim();
+    const unquoted = raw.replace(/^(['"])(.*)\1$/, '$2').trim();
+    if (key && unquoted) map[key] = unquoted;
+  }
+  return map;
+}
+
+const isPlaceholderFlag = (v?: string) => !v || v === 'FLAG{...}';
+
 /** Renders the shared report body markup reused by HTML export and direct PDF print. */
 export function buildWriteupReportBodyHtml(
   machine: Machine,
   markdownContent: string,
   options: WriteupExportOptions = {},
 ): string {
+  const fm = parseFrontmatterMap(markdownContent);
   const brand = options.brandName || 'ZEROBOX';
-  const author = options.author || 'ZeroBox Operator';
-  const generatedDate = new Date().toISOString().slice(0, 10);
+  const author = options.author || fm.author || 'ZeroBox Operator';
+  const generatedDate = fm.date || new Date().toISOString().slice(0, 10);
+  const targetIp = fm.target_ip || machine.ip || 'N/A';
+  const platform = fm.platform || machine.platform;
+  const os = fm.os || machine.os;
+  const difficulty = fm.difficulty || machine.difficulty;
+  const status = fm.status || machine.status || 'todo';
+  const timeSpent = fm.time_spent || `${Math.round((machine.timeSpentSeconds || 0) / 60)} mins`;
+  const fmUserFlag = fm.user_flag;
+  const fmRootFlag = [fm.root_flag, fm.admin_flag, fm.system_flag].find((v) => !isPlaceholderFlag(v));
+  const userFlag = !isPlaceholderFlag(fmUserFlag) ? fmUserFlag : machine.userFlag || 'FLAG{...}';
+  const rootFlag = fmRootFlag || machine.rootFlag || 'FLAG{...}';
+
   const bodyHtml = sanitizeHtml(
     parseMarkdownToHtml(markdownContent, {
       globalVars: options.globalVars,
-      targetIp: options.targetIp ?? machine.ip,
+      targetIp: options.targetIp ?? (fm.target_ip || machine.ip),
     }),
   );
   const ports = machine.openPorts && machine.openPorts.length > 0 ? machine.openPorts.join(', ') : 'None recorded';
@@ -57,14 +86,14 @@ export function buildWriteupReportBodyHtml(
     `<main class="container"><div class="report-sheet">` +
     `<section class="target-card"><div class="target-header">` +
     `<div><div class="target-title">${escapeHtml(machine.name)}</div><div class="target-sub">Target Host Assessment &amp; Exploit Walkthrough</div></div>` +
-    `<div class="badge-group"><span class="badge badge-accent">${escapeHtml(machine.platform)}</span><span class="badge">${escapeHtml(machine.os)}</span><span class="badge">${escapeHtml(machine.difficulty)}</span></div>` +
+    `<div class="badge-group"><span class="badge badge-accent">${escapeHtml(platform)}</span><span class="badge">${escapeHtml(os)}</span><span class="badge">${escapeHtml(difficulty)}</span></div>` +
     `</div><div class="target-grid">` +
-    field('Target IP', machine.ip || 'N/A') +
-    field('Status', machine.status || 'todo') +
-    field('Time Spent', `${Math.round((machine.timeSpentSeconds || 0) / 60)} mins`) +
+    field('Target IP', targetIp) +
+    field('Status', status) +
+    field('Time Spent', timeSpent) +
     field('Open Ports', ports) +
-    field('User Flag', machine.userFlag || 'FLAG{...}') +
-    field('Root Flag', machine.rootFlag || 'FLAG{...}') +
+    field('User Flag', userFlag) +
+    field('Root Flag', rootFlag) +
     `</div></section>` +
     `<article class="writeup-body">\n${bodyHtml}\n</article>` +
     `<footer class="writeup-footer"><div>OPERATOR: ${escapeHtml(author)} // CLASSIFICATION: CONFIDENTIAL</div><div>EXPORTED: ${escapeHtml(generatedDate)} via ${escapeHtml(brand)}</div></footer>` +

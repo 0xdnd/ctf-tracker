@@ -7,7 +7,13 @@ import { useCtfStore } from '../../store/useCtfStore';
 import { useToastStore } from '../../store/useToastStore';
 import { ThemeProvider } from '../../hooks/useTheme';
 import { buildWriteupAiBrief } from '../../utils/writeupAiBrief';
-import { generateWriteupTemplate, FINDING_BLOCK_SNIPPET } from '../../utils/writeupTemplates';
+import {
+  buildNumberedFindingSnippet,
+  buildNumberedHeadingSnippet,
+  FINDING_BLOCK_SNIPPET,
+  generateWriteupTemplate,
+} from '../../utils/writeupTemplates';
+import { computeWriteupReadiness } from '../../utils/writeupReadiness';
 import { printWriteupAsPdf } from '../../utils/writeupPrintExporter';
 import { WriteupStudio } from '../../components/writeup/WriteupStudio';
 import { PentestReportModal } from '../../components/writeup/PentestReportModal';
@@ -95,12 +101,75 @@ describe('buildWriteupAiBrief (offline OPSEC-safe brief builder)', () => {
   });
 });
 
-describe('generateWriteupTemplate (report templates)', () => {
-  it('generates distinct CTF, Exam, and Client Pentest structures', () => {
-    expect(generateWriteupTemplate(supportBox, 'ctf')).toContain('Support - Writeup & Penetration Testing Report');
-    expect(generateWriteupTemplate(supportBox, 'exam')).toContain('Exam Penetration Testing Report');
-    expect(generateWriteupTemplate(supportBox, 'pentest')).toContain('Findings Summary Matrix');
+describe('generateWriteupTemplate (report templates & numbered headings)', () => {
+  it('generates distinct Structured (1.1/3.1), CTF, Exam, and Client Pentest structures', () => {
+    const structured = generateWriteupTemplate(supportBox, 'structured');
+    expect(structured).toContain('Support — Penetration Testing Report & Writeup');
+    expect(structured).toContain('### 1.1 Scope & Methodology');
+    expect(structured).toContain('### 1.2 Attack Chain Overview');
+    expect(structured).toContain('### 3.1 [Primary Vulnerability Title]');
+    expect(structured).toContain('### 5.1 Captured Loot');
+    expect(structured).toContain('### 5.2 Findings & Remediation Matrix');
+
+    const ctf = generateWriteupTemplate(supportBox, 'ctf');
+    expect(ctf).toContain('Support - Writeup & Penetration Testing Report');
+    expect(ctf).toContain('### 3.1 ');
+
+    const exam = generateWriteupTemplate(supportBox, 'exam');
+    expect(exam).toContain('Exam Penetration Testing Report');
+    expect(exam).toContain('### 3.1 ');
+
+    const pentest = generateWriteupTemplate(supportBox, 'pentest');
+    expect(pentest).toContain('Findings Summary Matrix');
+    expect(pentest).toContain('### 3.1 ');
+
     expect(FINDING_BLOCK_SNIPPET).toContain('### [High] Vulnerability Title');
+  });
+
+  it('auto-numbers H2, H3, and Finding blocks while handling nested/mismatched fences and inline backticks', () => {
+    const doc = [
+      '## 2. Recon',
+      '````markdown',
+      '```bash',
+      '## 99. fake heading inside nested fence',
+      '### 99.9 fake subsection',
+      '```',
+      '## 88. still inside 4-backtick fence',
+      '````',
+      '```inline code``` on one line must not open a fence',
+      '## 3. Vulnerability Analysis',
+      '### 3.1 Brute-Force',
+      '### 3.2 Cookie Tampering',
+    ].join('\n');
+    expect(buildNumberedHeadingSnippet(doc, 2)).toBe('\n## 4. Section Heading\n');
+    expect(buildNumberedHeadingSnippet(doc, 3)).toBe('\n### 3.3 Subheading\n');
+    expect(buildNumberedFindingSnippet(doc)).toContain('### 3.3 Vulnerability Title');
+    expect(buildNumberedFindingSnippet(doc)).toContain('- **Affected Asset:**');
+
+    const afterH2 = `${doc}\n## 4. Escalation\n`;
+    expect(buildNumberedHeadingSnippet(afterH2, 3)).toBe('\n### 4.1 Subheading\n');
+
+    // Untouched structured template scores 0% against itself
+    const structured = generateWriteupTemplate(supportBox, 'structured');
+    expect(computeWriteupReadiness(structured, structured).score).toBe(0);
+
+    // Switching to Structured Report in WriteupStudio must also show 0% readiness
+    const untouchedBox = { ...supportBox, writeupMarkdown: undefined };
+    useCtfStore.setState({ machines: [untouchedBox], isDeepStorageLoaded: true } as never);
+    render(
+      <ThemeProvider>
+        <MemoryRouter initialEntries={['/writeup/thm-support']}>
+          <Routes>
+            <Route path="/writeup/:id" element={<WriteupStudio />} />
+          </Routes>
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+    fireEvent.click(screen.getByTestId('writeup-template-btn'));
+    fireEvent.click(screen.getByText('Structured Report (1.1 / 3.1)'));
+    expect(screen.getByLabelText('Markdown report editor')).toHaveProperty('value', structured);
+    expect(screen.getByTestId('writeup-readiness').textContent).toContain('0/5');
+    cleanup();
   });
 });
 
@@ -183,7 +252,7 @@ describe('WriteupStudio upgraded workflows & PentestReportModal rendering', () =
     expect(copied).not.toContain('SuperSecret123!');
   });
 
-  it('wraps selected text with Bold shortcut and provides clickable preview outline buttons', () => {
+  it('wraps selected text with Bold shortcut and provides clickable preview outline buttons', async () => {
     render(
       <ThemeProvider>
         <MemoryRouter initialEntries={['/writeup/thm-support']}>
@@ -206,6 +275,18 @@ describe('WriteupStudio upgraded workflows & PentestReportModal rendering', () =
     editor.setSelectionRange(6, 11);
     fireEvent.keyDown(editor, { key: 'b', ctrlKey: true });
     expect(editor.value).toBe('hello **world**');
+
+    // Auto-numbered H3 toolbar button picks up section 3 -> 3.1 -> 3.2
+    fireEvent.change(editor, { target: { value: '## 3. Vulns\n### 3.1 IDOR\n' } });
+    editor.setSelectionRange(editor.value.length, editor.value.length);
+    fireEvent.click(screen.getByLabelText('Insert numbered subsection (### N.M)'));
+    expect(editor.value).toContain('### 3.2 Subheading');
+    // Preview outline includes numbered 3.1 / 3.2 subsection chips
+    await waitFor(() => {
+      const liveOutline = screen.getByRole('region', { name: 'Preview outline' });
+      expect(liveOutline.textContent).toContain('3.1');
+      expect(liveOutline.textContent).toContain('3.2');
+    });
   });
 
   it('PentestReportModal renders writeupMarkdown (over quickNotes) as formatted HTML instead of raw text', async () => {

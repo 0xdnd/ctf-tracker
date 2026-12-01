@@ -14,9 +14,9 @@ export interface WriteupAiBriefInput {
 }
 
 const PROMPTS: Record<AiBriefMode, string> = {
-  draft: 'Convert this target data and notes into a complete Markdown pentest report (Executive Summary, Recon table, Exploitation PoC, PrivEsc, Findings & Remediation table).',
-  polish: 'Polish this Markdown pentest report for clarity, structure, and remediation quality without inventing facts.',
-  findings: 'Extract all vulnerabilities into a Markdown Findings Summary table (Finding | Severity | CWE/CVE | Asset | Remediation) plus short remediation steps.',
+  draft: 'Convert this target data and notes into a complete numbered Markdown pentest report (1.1 Scope & Methodology, 1.2 Attack Chain Overview, 2.1–2.2 Recon tables, 3.1–3.N Vulnerability Analysis with Affected Asset bullets, 4.1–4.N PrivEsc & Flags, 5.1 Captured Loot, 5.2 Findings & Remediation Matrix).',
+  polish: 'Polish this Markdown pentest report using numbered sections/subsections (1.1, 2.1, 3.1, 3.2, 4.1, 5.1, 5.2) for clarity, structure, and remediation quality without inventing facts.',
+  findings: 'Extract all vulnerabilities into a numbered 5.2 Findings & Remediation Matrix (Finding | Severity | CWE | Affected Asset | Recommended Fix) plus 5.1 Captured Loot (Item | Value | Source).',
 };
 
 const REDACTED = '[REDACTED]';

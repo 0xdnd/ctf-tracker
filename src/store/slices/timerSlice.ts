@@ -27,6 +27,7 @@ export interface TimerSliceState {
   startTimer: () => void;
   pauseTimer: () => void;
   resetTimer: (machineId?: string) => void;
+  setTimerSeconds: (seconds: number, machineId?: string) => void;
   tickTimer: () => void;
 }
 
@@ -114,20 +115,54 @@ export const createTimerSlice = (boot: CtfBootData): StateCreator<CtfStoreState,
   },
 
   resetTimer: (machineId) => {
+    let shouldFlush = false;
     set((state) => {
       const targetId = machineId || state.activeTargetId;
       if (!targetId) return { isTimerRunning: false, activeTimerSeconds: 0, timerLastTick: null };
-      const updated = state.machines.map((m) =>
-        m.id === targetId ? withTimeSpent(m, 0) : m
-      );
+      const isActive = targetId === state.activeTargetId;
+      const existing = state.machines.find((m) => m.id === targetId);
+      const hadSavedTime = Boolean(existing && existing.timeSpentSeconds > 0);
+      const hadLiveTime = isActive && (state.activeTimerSeconds > 0 || state.isTimerRunning);
+      if (!hadSavedTime && !hadLiveTime) return {};
+      shouldFlush = true;
+      const updated = hadSavedTime
+        ? state.machines.map((m) => (m.id === targetId ? withTimeSpent(m, 0) : m))
+        : state.machines;
       return {
         machines: updated,
-        activeTimerSeconds: targetId === state.activeTargetId ? 0 : state.activeTimerSeconds,
-        isTimerRunning: false,
-        timerLastTick: null,
+        activeTimerSeconds: isActive ? 0 : state.activeTimerSeconds,
+        isTimerRunning: isActive ? false : state.isTimerRunning,
+        timerLastTick: isActive ? null : state.timerLastTick,
+        unexportedChangesCount: (state.unexportedChangesCount || 0) + (hadSavedTime || (isActive && state.activeTimerSeconds > 0) ? 1 : 0),
       };
     });
-    flushPendingProfileSave();
+    if (shouldFlush) flushPendingProfileSave();
+  },
+
+  setTimerSeconds: (seconds, machineId) => {
+    if (!Number.isFinite(seconds)) return;
+    const clamped = Math.max(0, Math.min(86400 * 99, Math.round(seconds)));
+    let shouldFlush = false;
+    set((state) => {
+      const targetId = machineId || state.activeTargetId;
+      if (!targetId) return {};
+      const existing = state.machines.find((m) => m.id === targetId);
+      if (!existing) return {};
+      const isActive = targetId === state.activeTargetId;
+      const changed = existing.timeSpentSeconds !== clamped || (isActive && state.activeTimerSeconds !== clamped);
+      if (!changed) return {};
+      shouldFlush = true;
+      const updated = existing.timeSpentSeconds !== clamped
+        ? state.machines.map((m) => (m.id === targetId ? withTimeSpent(m, clamped) : m))
+        : state.machines;
+      return {
+        machines: updated,
+        activeTimerSeconds: isActive ? clamped : state.activeTimerSeconds,
+        timerLastTick: isActive && state.isTimerRunning ? Date.now() : state.timerLastTick,
+        unexportedChangesCount: (state.unexportedChangesCount || 0) + 1,
+      };
+    });
+    if (shouldFlush) flushPendingProfileSave();
   },
 
   tickTimer: () => {

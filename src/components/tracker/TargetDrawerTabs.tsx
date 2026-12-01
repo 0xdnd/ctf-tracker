@@ -16,7 +16,6 @@ import {
   Play,
   Printer,
   Radio,
-  RotateCcw,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
@@ -25,7 +24,6 @@ import {
 } from 'lucide-react';
 import { Difficulty, GlobalVariables, Machine } from '../../types';
 import { BRAND_THEMES } from '../../store/useCtfStore';
-import { confirmAction } from '../../store/useConfirmStore';
 import {
   formatSeconds,
   interpolateCommand,
@@ -41,6 +39,7 @@ import { CptsNoteEntry } from '../../utils/obsidianManualUtils';
 import { platformFullName } from '../common/PlatformBadge';
 import { ObsidianMarkdownBody } from '../cheatsheet/ObsidianMarkdownBody';
 import { TargetSessionTimerDisplay } from './TargetDetailSections';
+import { InlineTimerEditor } from '../common/InlineTimerEditor';
 
 const FINDING_RANK: Readonly<Record<string, number>> = {
   critical: 0,
@@ -161,24 +160,25 @@ export const TargetSessionMetricsBar: React.FC<{
   machine: Machine;
   isActiveTarget: boolean;
   isTimerRunning: boolean;
-  soundEnabled: boolean;
   onEngage: () => void;
   onStartTimer: () => void;
   onPauseTimer: () => void;
-  onResetTimer: () => void;
-}> = ({ machine, isActiveTarget, isTimerRunning, soundEnabled, onEngage, onStartTimer, onPauseTimer, onResetTimer }) => (
+}> = ({ machine, isActiveTarget, isTimerRunning, onEngage, onStartTimer, onPauseTimer }) => (
   <div className="p-3.5 rounded-lg bg-surface-sunken border border-subtle grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
     <div>
       <div className="text-xs font-semibold text-tertiary flex items-center gap-1">
         <Clock className="w-3 h-3 text-callout-info-fg" /> Session timer
       </div>
-      <TargetSessionTimerDisplay
-        machineId={machine.id}
-        fallbackSeconds={machine.timeSpentSeconds}
-        isActiveTarget={isActiveTarget}
-        as="div"
-        className="text-xl font-semibold text-primary mt-0.5 font-mono"
-      />
+      <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
+        <TargetSessionTimerDisplay
+          machineId={machine.id}
+          fallbackSeconds={machine.timeSpentSeconds}
+          isActiveTarget={isActiveTarget}
+          as="div"
+          className="text-xl font-semibold text-primary font-mono"
+        />
+        <InlineTimerEditor machineId={machine.id} showReset />
+      </div>
       <div className="text-xs text-tertiary">{isActiveTarget ? 'Active Engagement' : 'Standby'}</div>
     </div>
 
@@ -192,40 +192,18 @@ export const TargetSessionMetricsBar: React.FC<{
           <Crosshair className="w-3.5 h-3.5" /> Set Active Target
         </button>
       ) : (
-        <>
-          <button
-            type="button"
-            onClick={isTimerRunning ? onPauseTimer : onStartTimer}
-            className={`flex items-center gap-1 px-3 py-1.5 rounded-md border font-semibold transition-colors ${
-              isTimerRunning
-                ? 'bg-callout-warn-bg border-callout-warn-border text-callout-warn-fg hover:bg-callout-warn-fg hover:text-primary'
-                : 'bg-callout-success-bg border-callout-success-border text-callout-success-fg hover:bg-callout-success-fg hover:text-primary'
-            }`}
-          >
-            {isTimerRunning ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-            {isTimerRunning ? 'Pause' : 'Resume'}
-          </button>
-          <button
-            type="button"
-            onClick={async () => {
-              const ok = await confirmAction({
-                title: 'Reset session timer?',
-                body: 'The elapsed session time for this machine will be cleared.',
-                confirmLabel: 'Reset timer',
-                tone: 'danger',
-              });
-              if (ok) {
-                onResetTimer();
-                if (soundEnabled) playCyberSound('click');
-              }
-            }}
-            className="p-1.5 rounded-md bg-surface-card border border-subtle text-muted hover:text-primary"
-            title="Reset Timer"
-            aria-label="Reset session timer"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-          </button>
-        </>
+        <button
+          type="button"
+          onClick={isTimerRunning ? onPauseTimer : onStartTimer}
+          className={`flex items-center gap-1 px-3 py-1.5 rounded-md border font-semibold transition-colors ${
+            isTimerRunning
+              ? 'bg-callout-warn-bg border-callout-warn-border text-callout-warn-fg hover:bg-callout-warn-fg hover:text-primary'
+              : 'bg-callout-success-bg border-callout-success-border text-callout-success-fg hover:bg-callout-success-fg hover:text-primary'
+          }`}
+        >
+          {isTimerRunning ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+          {isTimerRunning ? 'Pause' : 'Resume'}
+        </button>
       )}
     </div>
 

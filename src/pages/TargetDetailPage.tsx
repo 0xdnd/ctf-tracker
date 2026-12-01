@@ -26,6 +26,7 @@ import { PlatformBadge } from '../components/common/PlatformBadge';
 import { OsBadge } from '../components/common/OsBadge';
 import { DifficultyBadge } from '../components/common/DifficultyBadge';
 import { EditableIpBadge } from '../components/common/EditableIpBadge';
+import { InlineTimerEditor } from '../components/common/InlineTimerEditor';
 import { QuickCommandsTab } from '../components/tracker/QuickCommandsTab';
 import { TargetReconDropzone } from '../components/tracker/TargetReconDropzone';
 import { PageHeader } from '../components/common/PageHeader';
@@ -86,7 +87,6 @@ export const TargetDetailPage: React.FC = () => {
       isTimerRunning: s.isTimerRunning,
       startTimer: s.startTimer,
       pauseTimer: s.pauseTimer,
-      resetTimer: s.resetTimer,
       soundEnabled: s.soundEnabled,
       globalVars: s.globalVars,
       setWriteupMachineId: s.setWriteupMachineId,
@@ -352,6 +352,7 @@ export const TargetDetailPage: React.FC = () => {
                 className="font-mono tabular-nums text-sm font-semibold text-primary"
                 testId="target-timer"
               />
+              <InlineTimerEditor machineId={machine.id} showReset />
             </span>
             {roomUrl && (
               <a

@@ -26,6 +26,7 @@ import { useOpenTabCount } from '../../hooks/useOpenTabCount';
 import { isPlaceholderIp } from '../../utils/ipInput';
 import { formatSeconds, playCyberSound, triggerRootCelebration } from '../../utils/helpers';
 import { type CopyKey, useCopyFlash } from './useCopyFlash';
+import { InlineTimerEditor } from '../common/InlineTimerEditor';
 
 export type SessionField = 'lhost' | 'rhost';
 
@@ -526,8 +527,9 @@ const SessionPanel: React.FC<SessionPanelProps> = ({ position, panelRef, initial
       {activeMachine && (
         <div role="group" aria-label="Engaged target" className="space-y-1.5 border-t border-subtle py-2">
           <p className={`${groupLabelCls} truncate`}>Engaged: {activeMachine.name}</p>
-          <div className="flex items-center gap-1.5 px-1">
+          <div className="flex flex-wrap items-center gap-1.5 px-1">
             <TimerDisplay />
+            <InlineTimerEditor machineId={activeMachine.id} />
             <span className="flex-1" />
             <button
               type="button"

@@ -41,10 +41,16 @@ import {
   KeyboardSensor,
   useSensor,
   useSensors,
-  DragStartEvent,
-  DragEndEvent,
+  type DragStartEvent,
+  type DragEndEvent,
 } from '@dnd-kit/core';
-import { CSS } from '@dnd-kit/utilities';
+import {
+  POINTER_SENSOR_OPTIONS,
+  kanbanCollisionDetection,
+  shouldIgnoreCardDragStart,
+} from './kanbanDnd';
+
+export { kanbanCollisionDetection, shouldIgnoreCardDragStart };
 
 
 interface KanbanBoardProps {
@@ -141,15 +147,25 @@ const KanbanCard = React.memo<KanbanCardProps>(({
   const hasUser = Boolean(m.userPwnedAt || m.userFlag);
   const hasRoot = Boolean(m.rootPwnedAt || m.rootFlag);
 
-  const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, isDragging } = useDraggable({
+  const { attributes, listeners, setNodeRef, setActivatorNodeRef, isDragging } = useDraggable({
     id: m.id,
     data: { machine: m },
   });
 
-  const style = {
-    transform: CSS.Translate.toString(transform),
-    opacity: isDragging ? 0.5 : undefined,
-    zIndex: isDragging ? 999 : undefined,
+  // Whole-card dragging works for mouse/pen (ignoring editable inputs); touch drags start
+  // exclusively from the 44px touch-none grip handle so vertical lane swipes scroll naturally.
+  const handleCardPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch' || shouldIgnoreCardDragStart(e.target)) return;
+    listeners?.onPointerDown?.(e);
+  };
+
+  const handleDragHandlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    listeners?.onPointerDown?.(e);
+  };
+
+  const handleDragHandleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    listeners?.onKeyDown?.(e);
   };
 
   const flagChip = (captured: boolean, tone: 'warn' | 'success') =>
@@ -169,13 +185,13 @@ const KanbanCard = React.memo<KanbanCardProps>(({
   return (
     <div
       ref={setNodeRef}
-      style={style}
+      onPointerDown={handleCardPointerDown}
       data-testid="kanban-card"
       role="presentation"
       onClick={() => onSelect(m.id)}
-      className={`group cyber-kanban-contain relative cursor-pointer rounded-lg border p-3 transition-interactive duration-150 surface-card-depth machined-edge active:scale-[0.97] ${
+      className={`group cyber-kanban-contain relative cursor-pointer active:cursor-grabbing rounded-lg border p-3 transition-interactive duration-150 surface-card-depth machined-edge ${
         isDragging
-          ? 'border-dashed border-accent/60 bg-surface-sunken'
+          ? 'opacity-40 border-dashed border-accent/60 bg-surface-sunken'
           : isActiveTarget
           ? 'border-accent bg-accent-muted ring-1 ring-accent/40'
           : 'border-subtle bg-surface-card hover:border-strong hover:bg-surface-hover hover:-translate-y-0.5 hover:shadow-md motion-reduce:hover:transform-none'
@@ -187,9 +203,10 @@ const KanbanCard = React.memo<KanbanCardProps>(({
           type="button"
           ref={setActivatorNodeRef}
           {...attributes}
-          {...listeners}
+          onPointerDown={handleDragHandlePointerDown}
+          onKeyDown={handleDragHandleKeyDown}
           onClick={(e) => e.stopPropagation()}
-          className="inline-flex h-6 w-5 -ml-1 shrink-0 items-center justify-center rounded-sm text-muted hover:text-primary hover:bg-surface-hover cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:w-8"
+          className="inline-flex h-6 w-5 -ml-1 shrink-0 items-center justify-center rounded-sm text-muted hover:text-primary hover:bg-surface-hover cursor-grab active:cursor-grabbing touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:w-8"
           aria-label={`Drag ${m.name} to another stage`}
           title="Drag to move between stages"
         >
@@ -333,7 +350,9 @@ interface KanbanLaneProps {
   lane: LaneConfig;
   /** Read once in KanbanBoard (one media-query listener for the board, not one per lane). */
   isPhone: boolean;
+  isDesktop: boolean;
   isMobileActive: boolean;
+  isDraggingAny: boolean;
   laneMachines: Machine[];
   limit: number;
   setLaneLimits: React.Dispatch<React.SetStateAction<Record<string, number>>>;
@@ -349,11 +368,12 @@ interface KanbanLaneProps {
 }
 
 const KanbanLane = React.memo<KanbanLaneProps>(({
-  lane, isPhone, isMobileActive, laneMachines, limit, setLaneLimits, displayedMachines, activeTargetId, prevLane, nextLane, setSelectedMachineId, handleSetTarget, handleAdvance, handleRetreat, setReportMachineId
+  lane, isPhone, isDesktop, isMobileActive, isDraggingAny, laneMachines, limit, setLaneLimits, displayedMachines, activeTargetId, prevLane, nextLane, setSelectedMachineId, handleSetTarget, handleAdvance, handleRetreat, setReportMachineId
 }) => {
   const { setNodeRef, isOver } = useDroppable({
     id: lane.id,
-    data: { lane },
+    data: { lane, laneId: lane.id },
+    disabled: !isDesktop && !isMobileActive,
   });
 
   const handleLaneScroll = (e: React.UIEvent<HTMLDivElement>) => {
@@ -371,6 +391,7 @@ const KanbanLane = React.memo<KanbanLaneProps>(({
   return (
     <div
       ref={setNodeRef}
+      data-lane-id={lane.id}
       className={`rounded-xl border transition-colors duration-150 machined-edge overflow-hidden surface-card-depth ${
         isOver 
           ? 'border-accent bg-accent/[0.10] ring-2 ring-accent/50' 
@@ -403,7 +424,7 @@ const KanbanLane = React.memo<KanbanLaneProps>(({
         </div>
 
         <div className="flex items-center gap-1.5 flex-shrink-0">
-          <span className="font-mono text-xs font-medium text-muted tabular-nums select-none">
+          <span data-testid="kanban-lane-count" className="font-mono text-xs font-medium text-muted tabular-nums select-none">
             {laneMachines.length}
           </span>
         </div>
@@ -411,7 +432,7 @@ const KanbanLane = React.memo<KanbanLaneProps>(({
 
       <div 
         onScroll={handleLaneScroll}
-        className="flex-1 p-2 space-y-2 md:overflow-y-auto scroll-smooth"
+        className={`flex-1 p-2 space-y-2 md:overflow-y-auto ${isDraggingAny ? '' : 'scroll-smooth'}`}
       >
         {isPhone ? (
           // Phones: the same compact row the Cards layout uses (6+ targets per screen); stage moves go through the flags.
@@ -477,6 +498,49 @@ const KanbanLane = React.memo<KanbanLaneProps>(({
   );
 });
 
+interface MobileLaneTabProps {
+  lane: LaneConfig;
+  laneCount: number;
+  isSelected: boolean;
+  isDesktop: boolean;
+  onSelect: (laneId: PipelineStatus) => void;
+}
+
+const MobileLaneTab = React.memo<MobileLaneTabProps>(({
+  lane,
+  laneCount,
+  isSelected,
+  isDesktop,
+  onSelect,
+}) => {
+  const { setNodeRef, isOver } = useDroppable({
+    id: `tab-${lane.id}`,
+    data: { laneId: lane.id },
+    disabled: isDesktop,
+  });
+
+  return (
+    <button
+      ref={setNodeRef}
+      type="button"
+      aria-pressed={isSelected}
+      onClick={() => onSelect(lane.id)}
+      className={`px-3 py-1.5 min-h-[44px] rounded-lg text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition-colors active:scale-[0.97] cursor-pointer ${
+        isOver
+          ? 'bg-accent/15 border border-accent text-accent ring-2 ring-accent/50'
+          : isSelected
+          ? 'bg-surface-card border border-accent text-accent'
+          : 'bg-surface-card text-tertiary border border-subtle'
+      }`}
+    >
+      <span>{lane.title}</span>
+      <span className="font-mono text-xs tabular-nums">
+        {laneCount}
+      </span>
+    </button>
+  );
+});
+
 export const KanbanBoard: React.FC<KanbanBoardProps> = ({ filteredMachines }) => {
   const {
     setSelectedMachineId,
@@ -497,8 +561,11 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({ filteredMachines }) =>
   );
 
   const isPhone = useMediaQuery(PHONE_QUERY);
+  const isDesktop = useMediaQuery(LG_QUERY);
   const [laneLimits, setLaneLimits] = React.useState<Record<string, number>>({});
   const [mobileActiveLane, setMobileActiveLane] = React.useState<PipelineStatus>('backlog');
+  const [activeDragMachine, setActiveDragMachine] = React.useState<Machine | null>(null);
+  const isDraggingAny = activeDragMachine !== null;
 
   // Fill the main scroll area: lane height = visible main height - board offset - 20px gap.
   // The wrapper's lg:-mb-7 cancels most of main's 48px bottom padding so no page-level scrollbar appears.
@@ -537,19 +604,20 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({ filteredMachines }) =>
   const handleAdvance = React.useCallback((e: React.MouseEvent, m: Machine, nextStatus: PipelineStatus) => {
     e.stopPropagation();
     updateMachineStatus(m.id, nextStatus);
+    const shouldPlaySound = useCtfStore.getState().soundEnabled;
     if (nextStatus === 'root' || nextStatus === 'completed') {
       if (entersRootStage(m.status, nextStatus)) triggerRootCelebration();
-      if (soundEnabled) playCyberSound('root');
+      if (shouldPlaySound) playCyberSound('root');
     } else {
-      if (soundEnabled) playCyberSound('toggle');
+      if (shouldPlaySound) playCyberSound('toggle');
     }
-  }, [updateMachineStatus, soundEnabled]);
+  }, [updateMachineStatus]);
 
   const handleRetreat = React.useCallback((e: React.MouseEvent, m: Machine, prevStatus: PipelineStatus) => {
     e.stopPropagation();
     updateMachineStatus(m.id, prevStatus);
-    if (soundEnabled) playCyberSound('toggle');
-  }, [updateMachineStatus, soundEnabled]);
+    if (useCtfStore.getState().soundEnabled) playCyberSound('toggle');
+  }, [updateMachineStatus]);
 
   const engage = useEngageTarget();
   const handleSetTarget = React.useCallback((e: React.MouseEvent, machineId: string) => {
@@ -558,10 +626,10 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({ filteredMachines }) =>
   }, [engage]);
 
   const visibleLanes = React.useMemo(() => {
-    if (!hideEmptyLanes) return LANES;
+    if (!hideEmptyLanes || isDraggingAny) return LANES;
     const populated = LANES.filter((lane) => filteredMachines.some((m) => m.status === lane.id));
     return populated.length > 0 ? populated : LANES;
-  }, [hideEmptyLanes, filteredMachines]);
+  }, [hideEmptyLanes, isDraggingAny, filteredMachines]);
 
   // If the active mobile lane is hidden by empty-lanes filter, fallback to first visible lane
   React.useEffect(() => {
@@ -603,18 +671,16 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({ filteredMachines }) =>
   }, [filteredMachines, laneLimits, activeTargetId]);
 
   const sensors = useSensors(
-    useSensor(PointerSensor, {
-      activationConstraint: {
-        distance: 5,
-      },
-    }),
+    useSensor(PointerSensor, POINTER_SENSOR_OPTIONS),
     useSensor(KeyboardSensor)
   );
 
-  const [activeDragMachine, setActiveDragMachine] = React.useState<Machine | null>(null);
-
   const handleDragStart = (e: DragStartEvent) => {
     setActiveDragMachine(e.active.data.current?.machine || null);
+  };
+
+  const handleDragCancel = () => {
+    setActiveDragMachine(null);
   };
 
   const handleDragEnd = (e: DragEndEvent) => {
@@ -623,7 +689,7 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({ filteredMachines }) =>
     if (!over) return;
 
     const machine = active.data.current?.machine as Machine;
-    const newStatus = over.id as PipelineStatus;
+    const newStatus = (over.data.current?.laneId ?? over.id) as PipelineStatus;
 
     if (machine && newStatus && machine.status !== newStatus) {
       if (soundEnabled) playCyberSound('flag');
@@ -634,39 +700,33 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({ filteredMachines }) =>
     }
   };
 
+  const handleSelectMobileLane = React.useCallback((laneId: PipelineStatus) => {
+    setMobileActiveLane(laneId);
+    if (soundEnabled) playCyberSound('toggle');
+  }, [soundEnabled]);
+
   return (
-    <DndContext 
-      sensors={sensors} 
-      onDragStart={handleDragStart} 
+    <DndContext
+      sensors={sensors}
+      collisionDetection={kanbanCollisionDetection}
+      onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
+      onDragCancel={handleDragCancel}
     >
       <div style={laneHeight ? ({ '--kanban-h': `${laneHeight}px` } as React.CSSProperties) : undefined} className="w-full pb-8 lg:pb-0 lg:h-[calc(var(--kanban-h,calc(100vh-270px))-28px)] lg:min-h-[452px]">
       {/* 1. MOBILE RESPONSIVE STICKY LANE TABS (< lg) - Eliminates Nested Scroll Trap & Pinching */}
       <div className="lg:hidden sticky top-0 z-20 bg-surface-sunken/95 py-1.5 mb-2 backdrop-blur-md border-b border-subtle">
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
-          {visibleLanes.map((lane) => {
-            const laneCount = laneData.get(lane.id)?.laneMachines.length ?? 0;
-            const isSelected = mobileActiveLane === lane.id;
-            return (
-              <button
-                key={lane.id}
-                onClick={() => {
-                  setMobileActiveLane(lane.id);
-                  if (soundEnabled) playCyberSound('toggle');
-                }}
-                className={`px-3 py-1.5 min-h-[44px] rounded-lg text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition-colors active:scale-[0.97] cursor-pointer ${
-                  isSelected
-                    ? 'bg-surface-card border border-accent text-accent'
-                    : 'bg-surface-card text-tertiary border border-subtle'
-                }`}
-              >
-                <span>{lane.title}</span>
-                <span className="font-mono text-xs tabular-nums">
-                  {laneCount}
-                </span>
-              </button>
-            );
-          })}
+          {visibleLanes.map((lane) => (
+            <MobileLaneTab
+              key={lane.id}
+              lane={lane}
+              laneCount={laneData.get(lane.id)?.laneMachines.length ?? 0}
+              isSelected={mobileActiveLane === lane.id}
+              isDesktop={isDesktop}
+              onSelect={handleSelectMobileLane}
+            />
+          ))}
         </div>
       </div>
 
@@ -678,7 +738,7 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({ filteredMachines }) =>
         fadeSize="56px"
         role="region"
         aria-label="Kanban lanes, scroll horizontally"
-        className="grid grid-cols-1 gap-3.5 lg:gap-2.5 items-start transition-colors lg:flex lg:overflow-x-auto lg:snap-x lg:snap-mandatory lg:pb-3 lg:scroll-pl-0 rounded-xl"
+        className={`grid grid-cols-1 gap-3.5 lg:gap-2.5 items-start transition-colors lg:flex lg:overflow-x-auto ${isDraggingAny ? '' : 'lg:snap-x lg:snap-mandatory'} lg:pb-3 lg:scroll-pl-0 rounded-xl`}
       >
         {visibleLanes.map((lane) => {
           const { laneMachines, displayedMachines } = laneData.get(lane.id)!;
@@ -694,7 +754,9 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({ filteredMachines }) =>
               key={lane.id}
               lane={lane}
               isPhone={isPhone}
+              isDesktop={isDesktop}
               isMobileActive={isMobileActive}
+              isDraggingAny={isDraggingAny}
               laneMachines={laneMachines}
               limit={limit}
               setLaneLimits={setLaneLimits}

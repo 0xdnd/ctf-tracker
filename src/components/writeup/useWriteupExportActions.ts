@@ -10,7 +10,12 @@ import { inlineIndexedDbImages } from '../../utils/imageExportInliner';
 import { downloadWriteupHtml } from '../../utils/writeupHtmlExporter';
 import { printWriteupAsPdf } from '../../utils/writeupPrintExporter';
 import { buildWriteupAiBrief, type AiBriefMode } from '../../utils/writeupAiBrief';
-import { generateWriteupTemplate, WRITEUP_TEMPLATES, type WriteupTemplateId } from '../../utils/writeupTemplates';
+import {
+  buildAutoFilledTargetReport,
+  generateWriteupTemplate,
+  WRITEUP_TEMPLATES,
+  type WriteupTemplateId,
+} from '../../utils/writeupTemplates';
 import { sanitizeFilename } from '../../utils/workspaceStorage';
 import { resolveMachineTargetIp } from '../../hooks/useActiveTargetIp';
 import type { CptsNoteEntry } from '../../utils/obsidianManualUtils';
@@ -158,6 +163,59 @@ export function useWriteupExportActions({
     });
   };
 
+  const handleAutoFillTarget = async () => {
+    if (!selectedMachine) return;
+    const targetLower = selectedMachine.name.toLowerCase();
+    const boundNote =
+      customNotes.find((n) => n.title.toLowerCase().includes(targetLower)) ||
+      userNotes.find((n) => n.title.toLowerCase().includes(targetLower));
+
+    const { markdown, stats } = buildAutoFilledTargetReport({
+      machine: selectedMachine,
+      credentials,
+      fieldLogTitle: boundNote?.title,
+      fieldLogMarkdown: boundNote?.rawMarkdown,
+    });
+
+    if (!markdown) {
+      useToastStore.getState().addToast({
+        type: 'info',
+        message: `No recorded ports, findings, vault loot, or notes found for ${selectedMachine.name} yet.`,
+      });
+      return;
+    }
+
+    const parts = [
+      stats.ports > 0 ? `${stats.ports} port${stats.ports === 1 ? '' : 's'}` : '',
+      stats.findings > 0 ? `${stats.findings} finding${stats.findings === 1 ? '' : 's'}` : '',
+      stats.creds > 0 ? `${stats.creds} credential${stats.creds === 1 ? '' : 's'}` : '',
+      stats.hasNotes ? 'notes' : '',
+    ].filter(Boolean);
+
+    const summaryLabel = parts.length > 0 ? parts.join(', ') : 'lab telemetry';
+
+    const hasExistingEdits =
+      Boolean(selectedMachine.writeupMarkdown?.trim()) ||
+      (Boolean(editorContent.trim()) && editorContent !== machineTemplate);
+
+    if (hasExistingEdits) {
+      const ok = await confirmAction({
+        title: `Auto-fill Executive Report for ${selectedMachine.name}?`,
+        body: `This replaces the current draft with an Executive Report populated from ${summaryLabel}.`,
+        confirmLabel: 'Auto-fill report',
+        tone: 'danger',
+      });
+      if (!ok) return;
+    }
+
+    onReplaceContent(markdown);
+    if (soundEnabled) playCyberSound('root');
+    useToastStore.getState().addToast({
+      type: 'success',
+      message: `Auto-filled Executive Report (${summaryLabel})`,
+    });
+  };
+
   return {
     copied,
     handleCopyMarkdown,
@@ -167,5 +225,6 @@ export function useWriteupExportActions({
     handleCopyAiBrief,
     handleResetToTemplate,
     handleSelectTemplate,
+    handleAutoFillTarget,
   };
 }

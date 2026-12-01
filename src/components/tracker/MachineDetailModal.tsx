@@ -104,7 +104,6 @@ export const MachineDetailModal: React.FC = () => {
     isTimerRunning,
     startTimer,
     pauseTimer,
-    resetTimer,
     soundEnabled,
     appBrand,
     setActiveTab,
@@ -127,7 +126,6 @@ export const MachineDetailModal: React.FC = () => {
       isTimerRunning: s.isTimerRunning,
       startTimer: s.startTimer,
       pauseTimer: s.pauseTimer,
-      resetTimer: s.resetTimer,
       soundEnabled: s.soundEnabled,
       appBrand: s.appBrand,
       setActiveTab: s.setActiveTab,
@@ -624,11 +622,9 @@ export const MachineDetailModal: React.FC = () => {
             machine={machine}
             isActiveTarget={isActiveTarget}
             isTimerRunning={isTimerRunning}
-            soundEnabled={soundEnabled}
             onEngage={() => engage(machine.id, { sound: 'timer', beforeNavigate: () => setSelectedMachineId(null) })}
             onStartTimer={startTimer}
             onPauseTimer={pauseTimer}
-            onResetTimer={resetTimer}
           />
 
           <TargetFlagsVault
