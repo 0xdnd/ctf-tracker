@@ -64,7 +64,9 @@ self.addEventListener('fetch', (event) => {
           if (exact) return exact;
           // App routes fall back to the SPA shell; the landing page (/) falls back to its own copy first
           const isLanding = url.pathname === '/' || url.pathname === '/index.html';
-          const cached = (await caches.match(APP_SHELL)) || (isLanding ? await caches.match('/') : null);
+          const cached = isLanding
+            ? (await caches.match('/')) || (await caches.match(APP_SHELL))
+            : await caches.match(APP_SHELL);
           return cached || Response.error();
         })
     );
@@ -89,7 +91,11 @@ self.addEventListener('fetch', (event) => {
       if (url.pathname.includes('/assets/')) {
         return hit || fetchPromise;
       }
-      return hit ? fetchPromise.then((fresh) => fresh || hit).catch(() => hit) : fetchPromise;
+      if (hit) {
+        event.waitUntil(fetchPromise);
+        return hit;
+      }
+      return fetchPromise;
     })
   );
 });

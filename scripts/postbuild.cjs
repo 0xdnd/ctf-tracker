@@ -71,15 +71,24 @@ iconFiles.forEach(file => {
 });
 console.log(`✓ Mirrored all icon and favicon variants into ${targetArg} and ${targetArg}/assets`);
 
-// 4. Safety assertion: Ensure no .env or sensitive files were ever copied to dist
-const sensitiveChecks = ['.env', '.env.local', 'secrets.json', 'cpts-notes-vault-export.json'];
-for (const s of sensitiveChecks) {
-  if (fs.existsSync(path.join(distDir, s))) {
-    console.error(`CRITICAL SECURITY FAILURE: ${s} found in dist! Deleting and aborting build!`);
-    fs.unlinkSync(path.join(distDir, s));
-    process.exit(1);
+// 4. Safety assertion: Ensure no .env, private keys, or sensitive files were ever copied to dist
+const sensitiveNames = new Set(['.env', '.env.local', 'secrets.json', 'cpts-notes-vault-export.json']);
+const isSensitiveFile = (name) =>
+  sensitiveNames.has(name) || /^\.env(\.|$)/i.test(name) || /\.(key|pem|p12|pfx)$/i.test(name);
+
+const scanSensitive = (dir) => {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      scanSensitive(full);
+    } else if (isSensitiveFile(entry.name)) {
+      console.error(`CRITICAL SECURITY FAILURE: ${path.relative(distDir, full)} found in dist! Deleting and aborting build!`);
+      fs.unlinkSync(full);
+      process.exit(1);
+    }
   }
-}
+};
+scanSensitive(distDir);
 
 console.log('✓ Security check passed: zero sensitive/env files in build outputs');
 console.log('✓ Post-build static bundle preparation complete.');

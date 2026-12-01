@@ -36,4 +36,17 @@ describe('boot splash prerender markers (real index.html)', () => {
     expect(page.match(SPLASH_RE)![0]).toBe(splash);
     expect(count(page, /<div[\s>]/g)).toBe(count(page, /<\/div>/g));
   });
+
+  it('renders the A+ machined glass orbit hub with all 4 platform logos and a reduced-motion fallback', () => {
+    const splash = shell.match(SPLASH_RE)![0];
+    expect(splash).toContain('class="bs-hub');
+    expect(splash).toContain('class="bs-ring"');
+    expect(splash).toContain('href="#bs-i-htb"');
+    expect(splash).toContain('href="#bs-i-thm"');
+    expect(splash).toContain('href="#bs-i-pg"');
+    expect(splash).toContain('href="#bs-i-vh"');
+    expect(shell).toContain('@property --bs-spin');
+    expect(shell).toContain('@media (prefers-reduced-motion:reduce)');
+    expect(shell).not.toMatch(/\.light\.js\s+#boot-splash\{[^}]*display\s*:/);
+  });
 });

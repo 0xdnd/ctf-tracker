@@ -134,3 +134,7 @@ src-tauri/updater2.key.pub
 # Promo/preview scratch folders (not part of the app)
 promo-*/
 design-preview/
+
+# Local AI helper / growth-team tooling
+.impeccable/
+tools/zerobox-growth-team/

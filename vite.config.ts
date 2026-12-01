@@ -173,9 +173,9 @@ export default defineConfig(({ mode }) => {
   build: {
     outDir: isTauri ? 'dist-tauri' : 'dist',
     sourcemap: false,
-    // Entry budget is 549 KB (MAX_ENTRY_BYTES in scripts/check-bundle-size.mjs); machinesCatalog is a lazy chunk loaded via loadMachinesCatalog().
+    // Entry budget is 486 KB (MAX_ENTRY_BYTES in scripts/check-bundle-size.mjs); machinesCatalog is a lazy chunk loaded via loadMachinesCatalog().
     // Keep this in step with the entry budget; lazy chunks (mermaid) may still warn.
-    chunkSizeWarningLimit: 549,
+    chunkSizeWarningLimit: 486,
     // App code importing the lazy mermaid glue is already running, so the app chunks it depends on
     // are loaded; skip their preload list there. Imports inside mermaid keep normal preloading.
     modulePreload: {

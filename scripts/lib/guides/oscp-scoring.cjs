@@ -115,7 +115,7 @@ function build({ esc }) {
     description:
       'Dec 1, 2026 OSCP+ scaled scoring update (100-500 scale, 400 to pass), 70/100 legacy rules, 24h exam time budget, 90m rabbit-hole cap and OSCP+ renewal.',
     h1: 'OSCP exam scoring and a 24 hour time budget',
-    lead: 'Starting 1 December 2026 at 08:00 GMT, OffSec moves OSCP+ exams to equated scaled scoring (100 to 500, 400 to pass); earlier exams keep the fixed 70 of 100 raw-points mark across one Active Directory set and three standalones. This page covers both systems plus a 24-hour exam plan.',
+    lead: 'As of 1 December 2026 at 08:00 GMT, OffSec uses equated scaled scoring for OSCP+ exams (100 to 500, 400 to pass); earlier exams kept the fixed 70 of 100 raw-points mark across one Active Directory set and three standalones. This page covers both systems plus a 24-hour exam plan.',
     directAnswer: `<h2>How many points do you need to pass the OSCP?</h2>
 <p>For OSCP+ exams starting on or after 1 December 2026 at 08:00 GMT, OffSec reports an equated scaled score from 100 to 500 with 400 required to pass (raw points per set vary and are unpublished). Exams starting before that cutoff require 70 of 100 raw points across the 40-point Active Directory set (10, 10 and 20 per machine) and three 20-point standalones.</p>`,
     body,
