@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.8.0] - 2026-12-01
+
+### Added
+- **PrivEsc & PEAS Paste Triage** tab inside Tactical Automation Hub (with zero-dependency auto-detect handoff from `TargetReconDropzone`) supporting offline **LinPEAS** (ANSI Red-on-Yellow 95% confidence + plain-text fallback), **WinPEAS**, `sudo -l`, SUID/SGID scans, `getcap -r /` capabilities, `whoami /all` token privileges, dangerous groups, internal listening ports, and exposed credential artifacts.
+- **Full-Path Unix Binary Audit Reference** (~300+ indexed Unix binaries) with versioned binary normalization (`python3.11` → `python3`, `vim.basic` → `vim`), custom-path anomaly badges, POSIX-safe path quoting, context-specific "Why Full Path Matters" explanations, verification commands, and remediation guidance.
+- Writeup Studio **Guided Builder**, **Structured Finding Composer**, **Inline Timer Editor**, and **Kanban drag-and-drop** stage moves with touch-safe handle separation.
+
+### Fixed
+- Shortened home page `/` `<title>` (and matching OG/Twitter titles) to 58 characters while keeping **CTF Tracker** first to satisfy the Dec 1 SEO gate, and updated OSCP+ Dec 1 scaled-scoring copy to present tense.
+- Fixed `public/sw.js` offline landing fallback order and true Stale-While-Revalidate behavior, hardened `scripts/postbuild.cjs` against `*.key`/`*.pem`/`.env.*` leakage, and removed duplicate re-exports in `src/types/index.ts`.
+
 ## [2.7.0] - 2026-11-30
 
 ### Added

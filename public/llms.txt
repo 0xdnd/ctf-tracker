@@ -6,7 +6,7 @@ This ZeroBox is a CTF and penetration-testing practice tracker, unrelated to oth
 
 ZeroBox is an independent project and is not affiliated with Hack The Box, TryHackMe, OffSec or Zero-Point Security.
 
-Last updated: 2026-11-30
+Last updated: 2026-12-01
 
 ## Catalog
 Tracks 2,188 CTF machines across Hack The Box, TryHackMe, Proving Grounds and VulnHub.

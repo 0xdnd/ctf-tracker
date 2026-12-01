@@ -1,15 +1,14 @@
 {
-  "version": "2.7.0",
-  "releasedAt": "2026-11-30",
+  "version": "2.8.0",
+  "releasedAt": "2026-12-01",
   "catalogAsOf": "2026-11-30",
   "activePoolCount": 20,
   "highlights": [
-    "Preview-matched Save as PDF / Print and HTML report exports in Writeup Studio that preserve your active theme preset (obsidian, htb, offsec) and dark/light mode colors, rounded accent tables, dark code blocks, Obsidian callouts, wikilinks, RTL text, and embedded screenshots (Web + Desktop).",
-    "Writeup Studio reporting toolkit: CTF Walkthrough, OSCP / CPTS Exam, and Client Pentest Report templates, 1-click structured Finding blocks, offline OPSEC-safe AI Brief copy bundles (flags & secrets redacted by default, preserving zerobox-img:// links), drag-and-drop screenshots, selection-wrapping shortcuts (Ctrl+B/E/K/S), and clickable preview section jumps.",
-    "Shared UI primitives (CyberMultiSelect, unified Markdown preview renderer) and modularized view/store internals across Attack Graph, Tracker, Evidence Vault, Writeup Studio, Operator Profile, Backup, and Exam Store.",
-    "App-matched 5-tier difficulty badges, platform dots, topic icon tiles, blue phase/step badges, and a subtle top sky-blue ambient glow across the static marketing and reference pages.",
-    "Upgraded all landing page and exam simulator screenshots to native 3× Retina lossless WebP (VP8L) with Pareto variant pruning, accurate 1920px/1440px responsive sizing, and refreshed og.png and PWA manifest screenshots.",
-    "Isolated Tauri desktop frontend builds into dist-tauri and awaited webview flush acknowledgment before window destruction on close."
+    "PrivEsc & PEAS Paste Triage tab inside Tactical Automation Hub (with zero-dependency auto-detect handoff from TargetReconDropzone) supporting offline LinPEAS (ANSI Red-on-Yellow 95% confidence + plain-text fallback), WinPEAS, sudo -l, SUID/SGID scans, getcap -r / capabilities, whoami /all token privileges, dangerous groups, internal listening ports, and exposed credential artifacts.",
+    "Full-Path Unix Binary Audit Reference (~300+ indexed Unix binaries) with versioned binary normalization (python3.11 → python3, vim.basic → vim), custom-path anomaly badges, POSIX-safe path quoting, context-specific \"Why Full Path Matters\" explanations, verification commands, and remediation guidance.",
+    "Writeup Studio Guided Builder, Structured Finding Composer, Inline Timer Editor, and Kanban drag-and-drop stage moves with touch-safe handle separation.",
+    "Shortened home page / <title> (and matching OG/Twitter titles) to 58 characters while keeping CTF Tracker first to satisfy the Dec 1 SEO gate, and updated OSCP+ Dec 1 scaled-scoring copy to present tense.",
+    "Fixed public/sw.js offline landing fallback order and true Stale-While-Revalidate behavior, hardened scripts/postbuild.cjs against *.key/*.pem/.env.* leakage, and removed duplicate re-exports in src/types/index.ts."
   ],
   "machines": {
     "added": [
