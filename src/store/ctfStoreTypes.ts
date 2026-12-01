@@ -68,7 +68,7 @@ export interface FilterState {
   hideEmptyLanes: boolean;
 }
 
-export type ActiveTab = 'tracker' | 'cheatsheet' | 'revshell' | 'field-manual' | 'writeup' | 'analytics' | 'methodology' | 'exam' | 'theme' | 'vault';
+export type ActiveTab = 'tracker' | 'cheatsheet' | 'revshell' | 'privesc' | 'field-manual' | 'writeup' | 'analytics' | 'methodology' | 'exam' | 'theme' | 'vault';
 
 /** The whole store: every slice's state (and actions) in one flat object. */
 export type CtfStoreState = MachinesSliceState &

@@ -21,7 +21,8 @@ import {
   NotebookPen,
   Timer,
   NotebookText,
-  ExternalLink
+  ExternalLink,
+  ShieldAlert
 } from 'lucide-react';
 import { useCtfStore } from '../../store/useCtfStore';
 import { useExamStore } from '../../store/examStore';
@@ -119,6 +120,13 @@ export const Sidebar: React.FC = () => {
       icon: SquareTerminal,
     },
     {
+      id: 'privesc',
+      path: '/privesc',
+      label: 'PrivEsc & PEAS',
+      icon: ShieldAlert,
+      badge: 'PEAS',
+    },
+    {
       id: 'cheatsheet',
       path: '/cheatsheets',
       label: 'Snippets',
@@ -190,6 +198,7 @@ export const Sidebar: React.FC = () => {
             stripTrailingSlash(location.pathname) === item.path ||
             (item.id === 'tracker' && (stripTrailingSlash(location.pathname) === '/' || location.pathname.startsWith('/target'))) ||
             (item.id === 'cheatsheet' && (location.pathname.startsWith('/cheatsheet') || location.pathname.startsWith('/cpts'))) ||
+            (item.id === 'privesc' && location.pathname.startsWith('/privesc')) ||
             (item.id === 'vault' && (location.pathname.startsWith('/vault') || location.pathname.startsWith('/evidence') || location.pathname.startsWith('/loot')));
           return (
             <m.button

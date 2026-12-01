@@ -25,7 +25,8 @@ import {
   Plus,
   Terminal,
   Code,
-  Filter
+  Filter,
+  ShieldAlert
 } from 'lucide-react';
 import { useCtfStore } from '../store/useCtfStore';
 import { resolveMachineTargetIp, useEffectiveGlobalVars } from '../hooks/useActiveTargetIp';
@@ -749,6 +750,28 @@ export const MethodologyPage: React.FC = () => {
                           transition={TACTICAL_SPRING}
                           className="space-y-6 overflow-hidden pb-5 pl-0 sm:pl-9"
                         >
+                          {phase.id === 'phase-07-privilege-escalation' && (
+                            <div className="p-3.5 rounded-xl border border-callout-warn-border bg-callout-warn-bg/60 flex flex-wrap items-center justify-between gap-3">
+                              <div className="flex items-start gap-2.5 min-w-0">
+                                <ShieldAlert className="h-4 w-4 text-callout-warn-fg flex-shrink-0 mt-0.5" aria-hidden="true" />
+                                <div className="min-w-0">
+                                  <div className="text-xs font-semibold text-primary">
+                                    Offline LinPEAS / WinPEAS Triage &amp; Full-Path Unix Binary Reference
+                                  </div>
+                                  <p className="text-xs text-secondary mt-0.5">
+                                    Paste <code className="font-mono">linpeas</code>, <code className="font-mono">winpeas</code>, <code className="font-mono">sudo -l</code>, SUID, <code className="font-mono">getcap</code>, or <code className="font-mono">whoami /all</code> to extract full-path vectors and remediation offline.
+                                  </p>
+                                </div>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => navigate('/privesc')}
+                                className="px-3 py-1.5 rounded-lg bg-accent text-on-accent text-xs font-semibold hover:brightness-110 flex-shrink-0 cursor-pointer"
+                              >
+                                Open PrivEsc &amp; PEAS
+                              </button>
+                            </div>
+                          )}
                           {phase.subcategories.map((subcat) => (
                             <div key={subcat.id} className="space-y-1">
                               <div className="flex items-center justify-between pb-1">

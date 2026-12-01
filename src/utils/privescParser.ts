@@ -16,6 +16,7 @@ import {
   BinaryCommandAudit,
   BinaryContext,
   STANDARD_OS_SUID_BINARIES,
+  buildBinaryReferenceUrl,
   buildFullPathAuditCommands,
   extractBinaryBasename,
   isNonStandardBinaryPath,
@@ -314,7 +315,7 @@ function buildBinaryFinding(params: {
     explanation: params.explanation,
     fullPathSummary,
     remediation: params.remediation,
-    referenceUrl: params.profile?.referenceUrl,
+    referenceUrl: params.profile ? buildBinaryReferenceUrl(params.profile.name, params.context) : undefined,
     technique: params.technique,
     commands,
   };

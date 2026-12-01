@@ -32,6 +32,7 @@ import {
   sanitizeExternalUrl,
 } from '../../utils/helpers';
 import { applyScanTextToMachine } from '../../utils/scanCardHelper';
+import { detectPrivEscHint } from '../../utils/privescDetect';
 import { classifyMachine, VULN_CATEGORIES } from '../../utils/categoryUtils';
 import { resolveMachineTargetIp } from '../../hooks/useActiveTargetIp';
 import { STARTING_POINT_HUB_LABEL, isStartingPointHubUrl } from '../../utils/roomLink';
@@ -49,17 +50,23 @@ const FINDING_RANK: Readonly<Record<string, number>> = {
   info: 4,
 };
 
+const MAX_HUD_DROP_BYTES = 3 * 1024 * 1024;
+
 export const TargetReconIntakeHud: React.FC<{
   machine: Machine;
   soundEnabled: boolean;
   updateMachine: (id: string, patch: Partial<Machine>) => void;
   onOpenAdvancedRecon: () => void;
-}> = ({ machine, soundEnabled, updateMachine, onOpenAdvancedRecon }) => {
+  onOpenPrivEsc?: () => void;
+  onHandoffPrivEsc?: (rawText: string) => void;
+}> = ({ machine, soundEnabled, updateMachine, onOpenAdvancedRecon, onOpenPrivEsc, onHandoffPrivEsc }) => {
   const [isDragOver, setIsDragOver] = useState(false);
   const [scanToast, setScanToast] = useState<{ message: string; isError?: boolean } | null>(null);
 
   const handleFileDrop = (files: FileList | null) => {
     if (!files || files.length === 0) return;
+    const file = files[0];
+    const slice = file.size > MAX_HUD_DROP_BYTES ? file.slice(0, MAX_HUD_DROP_BYTES) : file;
     const reader = new FileReader();
     reader.onload = (event) => {
       const content = event.target?.result as string;
@@ -68,7 +75,13 @@ export const TargetReconIntakeHud: React.FC<{
         setTimeout(() => setScanToast(null), 2500);
         return;
       }
+      const privEscHint = detectPrivEscHint(content);
       const res = applyScanTextToMachine(machine, content);
+      if (privEscHint && (!res || res.format === 'raw-ports') && onHandoffPrivEsc) {
+        if (soundEnabled) playCyberSound('engage');
+        onHandoffPrivEsc(content);
+        return;
+      }
       if (res) {
         updateMachine(machine.id, res.updatedMachine);
         if (soundEnabled) playCyberSound('engage');
@@ -78,7 +91,7 @@ export const TargetReconIntakeHud: React.FC<{
       }
       setTimeout(() => setScanToast(null), 3000);
     };
-    reader.readAsText(files[0]);
+    reader.readAsText(slice);
   };
 
   return (
@@ -107,11 +120,22 @@ export const TargetReconIntakeHud: React.FC<{
         <span className="text-xs font-semibold text-callout-info-fg flex items-center gap-1.5">
           <Radio className="w-3.5 h-3.5" /> Recon intake &amp; open ports ({machine.openPorts?.length || 0})
         </span>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <label className="cursor-pointer px-2.5 py-1 rounded bg-surface-card border border-strong hover:border-accent text-secondary text-xs font-semibold flex items-center gap-1.5 transition-colors">
             <Upload className="w-3 h-3" /> Drop / Upload Scan
-            <input type="file" accept=".nmap,.gnmap,.xml,.txt" className="hidden" onChange={(e) => handleFileDrop(e.target.files)} />
+            <input type="file" accept=".nmap,.gnmap,.xml,.txt,.log" className="hidden" onChange={(e) => handleFileDrop(e.target.files)} />
           </label>
+          {onOpenPrivEsc && (
+            <button
+              type="button"
+              onClick={onOpenPrivEsc}
+              className="px-2 py-1 rounded bg-callout-warn-bg border border-callout-warn-border text-callout-warn-fg text-xs font-semibold flex items-center gap-1 transition-colors hover:brightness-110"
+              title="Open PrivEsc & PEAS Triage (LinPEAS, WinPEAS, sudo -l, SUID, full-path binary reference)"
+            >
+              <ShieldAlert className="w-3 h-3" />
+              <span>PrivEsc / PEAS</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={onOpenAdvancedRecon}

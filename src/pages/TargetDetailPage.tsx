@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, Suspense, lazy } from 'react';
 import { ScrollFade } from '../components/common/ScrollFade';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { m } from 'framer-motion';
@@ -56,6 +56,10 @@ import { getMachineLoot } from '../utils/machineLoot';
 import { isUserFlagDone, isRootFlagDone } from '../utils/machineGlance';
 import { findMachineByRouteId } from '../utils/machineRoute';
 
+const PrivEscTriageTab = lazy(() =>
+  import('../components/automation/PrivEscTriageTab').then((m) => ({ default: m.PrivEscTriageTab }))
+);
+
 export const TargetDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -67,6 +71,8 @@ export const TargetDetailPage: React.FC = () => {
     machines,
     updateMachine,
     updateMachineStatus,
+    addFinding,
+    addCredential,
     activeTargetId,
     setActiveTarget,
     isTimerRunning,
@@ -82,6 +88,8 @@ export const TargetDetailPage: React.FC = () => {
       machines: s.machines,
       updateMachine: s.updateMachine,
       updateMachineStatus: s.updateMachineStatus,
+      addFinding: s.addFinding,
+      addCredential: s.addCredential,
       activeTargetId: s.activeTargetId,
       setActiveTarget: s.setActiveTarget,
       isTimerRunning: s.isTimerRunning,
@@ -128,7 +136,12 @@ export const TargetDetailPage: React.FC = () => {
     [credentials, credAttempts, lootItems, machineId]
   );
 
-  const [activeTab, setActiveTab] = useState<'checklist' | 'overview' | 'commands' | 'recon'>('checklist');
+  const [activeTab, setActiveTab] = useState<'checklist' | 'overview' | 'commands' | 'recon' | 'privesc'>('checklist');
+  const [privescPasteText, setPrivescPasteText] = useState('');
+
+  useEffect(() => {
+    setPrivescPasteText('');
+  }, [machineId]);
 
   if (!isCatalogLoaded) {
     return (
@@ -208,6 +221,7 @@ export const TargetDetailPage: React.FC = () => {
     { id: 'checklist', testId: 'tab-checklist', label: 'Checklist' },
     { id: 'overview', testId: 'tab-flags', label: 'Flags & intel' },
     { id: 'recon', testId: 'tab-recon', label: 'Recon', count: machine.services?.length || undefined },
+    { id: 'privesc', testId: 'tab-privesc', label: 'PrivEsc & PEAS' },
     { id: 'commands', testId: 'tab-commands', label: 'Commands' },
   ];
 
@@ -441,6 +455,27 @@ export const TargetDetailPage: React.FC = () => {
             soundEnabled={soundEnabled}
           />
         </div>
+      ) : activeTab === 'privesc' ? (
+        <Suspense
+          fallback={
+            <SkeletonRegion label="Loading PrivEsc & PEAS Triage…" className="space-y-3">
+              <Skeleton height={44} width="100%" />
+              <SkeletonText lines={5} />
+            </SkeletonRegion>
+          }
+        >
+          <PrivEscTriageTab
+            key={machine.id}
+            rawText={privescPasteText}
+            onRawTextChange={setPrivescPasteText}
+            targetMachine={machine}
+            isTargetFrozen={machine.status === 'completed'}
+            soundEnabled={soundEnabled}
+            onAddFinding={addFinding}
+            onAddCredential={addCredential}
+            onUpdateMachine={updateMachine}
+          />
+        </Suspense>
       ) : (
         <div className="space-y-8">
 

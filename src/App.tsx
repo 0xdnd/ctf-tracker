@@ -74,6 +74,7 @@ const WriteupStudio = lazy(() => import('./components/writeup/WriteupStudio').th
 const AnalyticsView = lazy(() => import('./components/analytics/AnalyticsView').then(m => ({ default: m.AnalyticsView })));
 const TargetDetailPage = lazy(() => import('./pages/TargetDetailPage').then(m => ({ default: m.TargetDetailPage })));
 const ReverseShellsPage = lazy(() => import('./pages/ReverseShellsPage').then(m => ({ default: m.ReverseShellsPage })));
+const PrivEscPage = lazy(() => import('./pages/PrivEscPage').then(m => ({ default: m.PrivEscPage })));
 const MethodologyPage = lazy(() => import('./pages/MethodologyPage').then(m => ({ default: m.MethodologyPage })));
 const ExamSimulatorPage = lazy(() => import('./pages/ExamSimulatorPage').then(m => ({ default: m.ExamSimulatorPage })));
 const OscpPointsCalculatorPage = lazy(() => import('./pages/OscpPointsCalculatorPage').then(m => ({ default: m.OscpPointsCalculatorPage })));
@@ -306,6 +307,8 @@ const MainAppContent: React.FC = () => {
       setActiveTab('methodology');
     } else if (path.startsWith('/reverse-shell')) {
       setActiveTab('revshell');
+    } else if (path.startsWith('/privesc')) {
+      setActiveTab('privesc');
     } else if (path.startsWith('/field-manual')) {
       setActiveTab('field-manual');
     } else if (path.startsWith('/cheatsheet') || path.startsWith('/notes') || path.startsWith('/cpts')) {
@@ -569,6 +572,7 @@ const MainAppContent: React.FC = () => {
                     <Route path="/targets/:id/focus" element={<TargetDetailPage />} />
                     <Route path="/methodology" element={<MethodologyPage />} />
                     <Route path="/reverse-shell" element={<ReverseShellsPage />} />
+                    <Route path="/privesc" element={<PrivEscPage />} />
                     <Route path="/cheatsheets" element={<CheatsheetView />} />
                     <Route path="/cheatsheet" element={<CheatsheetView />} />
                     <Route path="/notes" element={<CheatsheetView defaultMode="cpts-manual" />} />

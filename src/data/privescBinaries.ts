@@ -202,7 +202,7 @@ const PACKED_UNIX_BINARIES: readonly string[] = [
   // File readers & text processors
   'cat:SUR:R', 'head:SUR:R', 'tail:SUR:R', 'tac:SUR:R', 'nl:SUR:R',
   'od:SUR:R', 'xxd:SURW:R', 'hexdump:SUR:R', 'hd:SUR:R', 'base64:SUR:R',
-  'base32:SUR:R', 'basenc:SUR:R', 'base58:SUR:R', 'strings:SUR:R', 'grep:SUR:R',
+  'base32:SUR:R', 'basenc:SUR:R', 'strings:SUR:R', 'grep:SUR:R',
   'egrep:SUR:R', 'fgrep:SUR:R', 'rg:SUR:R', 'ag:SUR:R', 'sort:SUR:R',
   'uniq:SUR:R', 'cut:SUR:R', 'tr:SR:R', 'paste:SUR:R', 'diff:SUR:R',
   'comm:SUR:R', 'fold:SUR:R', 'fmt:SUR:R', 'column:SUR:R', 'rev:SUR:R',
@@ -247,7 +247,7 @@ const PACKED_UNIX_BINARIES: readonly string[] = [
   'rpmquery:SH:K', 'rpmverify:SH:K', 'yum:SH:K', 'dnf:SH:K', 'zypper:SH:K',
   'pacman:SH:K', 'apk:SH:K', 'opkg:SH:K', 'pkg:SH:K', 'snap:SH:K',
   'pip:SRWH:K', 'pip3:SRWH:K', 'easy_install:SRWH:K', 'gem:SH:K', 'npm:SH:K',
-  'yarn:SH:K', 'cpan:SH:K', 'luarocks:SH:K', 'cargo-install:SH:K',
+  'yarn:SH:K', 'cpan:SH:K', 'luarocks:SH:K',
   // Databases
   'sqlite3:SURWH:D', 'mysql:SH:D', 'psql:SH:D', 'redis-cli:SW:D', 'tdbtool:SH:D',
   'mongo:SH:D', 'mongosh:SH:D',
@@ -257,7 +257,7 @@ const PACKED_UNIX_BINARIES: readonly string[] = [
   // Misc specialized utilities
   'scrot:SH:M', 'svn:SH:M', 'hg:SH:M', 'cvs:SH:M', 'pdftoppm:SR:M',
   'pdftotext:SR:M', 'pandoc:SRW:M', 'convert:SRW:M', 'ffmpeg:SRW:M', 'sox:SR:M',
-  'openssl-pkcs12:SR:M', 'gpg:SR:M', 'keytool:SR:M', 'crontab-edit:SH:M',
+  'gpg:SR:M', 'keytool:SR:M',
 ];
 
 const BINARY_MAP = new Map<string, BinaryAuditProfile>();
@@ -303,6 +303,22 @@ for (const row of PACKED_UNIX_BINARIES) {
     remediation: buildRemediation(name, contexts),
     referenceUrl: `https://gtfobins.github.io/gtfobins/${encodeURIComponent(name)}/`,
   });
+}
+
+const CONTEXT_ANCHOR: Record<BinaryContext, string> = {
+  sudo: 'sudo',
+  suid: 'suid',
+  cap: 'capabilities',
+  'file-read': 'file-read',
+  'file-write': 'file-write',
+  shell: 'shell',
+  'lib-load': 'library-load',
+};
+
+/** Builds an optional external reference URL anchored to a specific privilege context (never fetched at runtime). */
+export function buildBinaryReferenceUrl(name: string, context?: BinaryContext): string {
+  const base = `https://gtfobins.github.io/gtfobins/${encodeURIComponent(name)}/`;
+  return context ? `${base}#${CONTEXT_ANCHOR[context]}` : base;
 }
 
 /** Total unique Unix binaries indexed in the offline audit catalog. */

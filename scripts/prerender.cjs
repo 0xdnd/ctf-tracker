@@ -80,6 +80,17 @@ fs.writeFileSync(
   'utf8'
 );
 
+// /privesc is an SPA-only route for offline LinPEAS/WinPEAS triage and the full-path Unix binary audit reference.
+const PRIVESC_TITLE = 'PrivEsc & PEAS Triage — Full-Path Reference | ZeroBox';
+fs.mkdirSync(path.join(distDir, 'privesc'), { recursive: true });
+fs.writeFileSync(
+  path.join(distDir, 'privesc', 'index.html'),
+  appShellHtml
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${PRIVESC_TITLE}</title>`)
+    .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")/g, `$1${PRIVESC_TITLE}$2`),
+  'utf8'
+);
+
 // Precache the shell's hashed JS/CSS so the app works offline after the first visit.
 // The static landing page and content pages share a hashed stylesheet and self-hosted fonts; precache them so an offline `/` stays styled.
 const { ogImageFor } = require('./og/pages.cjs');

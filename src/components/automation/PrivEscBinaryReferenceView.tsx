@@ -12,6 +12,7 @@ import {
   BinaryAuditProfile,
   BinaryContext,
   TOTAL_INDEXED_UNIX_BINARIES,
+  buildBinaryReferenceUrl,
   buildFullPathAuditCommands,
   isNonStandardBinaryPath,
   listAllUnixBinaryProfiles,
@@ -271,7 +272,12 @@ export const PrivEscBinaryReferenceView: React.FC<PrivEscBinaryReferenceViewProp
                 </div>
 
                 <a
-                  href={activeProfile.referenceUrl}
+                  href={buildBinaryReferenceUrl(
+                    activeProfile.name,
+                    contextFilter !== 'all' && activeProfile.contexts.includes(contextFilter)
+                      ? contextFilter
+                      : undefined
+                  )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[11px] px-2.5 py-1 rounded-lg border border-subtle bg-surface-sunken text-secondary hover:text-primary hover:border-strong inline-flex items-center gap-1"

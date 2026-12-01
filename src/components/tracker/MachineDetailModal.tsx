@@ -111,6 +111,7 @@ export const MachineDetailModal: React.FC = () => {
     setReportMachineId,
     deleteMachine,
     setReconAutomationModalOpen,
+    openReconAutomationWithHandoff,
     setAssignIpMachineId,
     globalVars,
     userNotes = [],
@@ -133,6 +134,7 @@ export const MachineDetailModal: React.FC = () => {
       setReportMachineId: s.setReportMachineId,
       deleteMachine: s.deleteMachine,
       setReconAutomationModalOpen: s.setReconAutomationModalOpen,
+      openReconAutomationWithHandoff: s.openReconAutomationWithHandoff,
       setAssignIpMachineId: s.setAssignIpMachineId,
       setFilters: s.setFilters,
       globalVars: s.globalVars,
@@ -564,6 +566,12 @@ export const MachineDetailModal: React.FC = () => {
                 soundEnabled={soundEnabled}
                 updateMachine={updateMachine}
                 onOpenAdvancedRecon={() => setReconAutomationModalOpen(true)}
+                onOpenPrivEsc={() =>
+                  openReconAutomationWithHandoff({ tab: 'privesc', text: '', machineId: machine.id })
+                }
+                onHandoffPrivEsc={(rawText) =>
+                  openReconAutomationWithHandoff({ tab: 'privesc', text: rawText, machineId: machine.id })
+                }
               />
 
           {/* Section 1: Attack lifecycle (progress stepper) */}

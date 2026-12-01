@@ -103,6 +103,7 @@ const SessionPanel: React.FC<SessionPanelProps> = ({ position, panelRef, initial
     setSnippetsDrawerOpen,
     setNewMachineModalOpen,
     setReconAutomationModalOpen,
+    openReconAutomationWithHandoff,
     setReportMachineId,
   } = useCtfStore(
     useShallow((s) => ({
@@ -121,6 +122,7 @@ const SessionPanel: React.FC<SessionPanelProps> = ({ position, panelRef, initial
       setSnippetsDrawerOpen: s.setSnippetsDrawerOpen,
       setNewMachineModalOpen: s.setNewMachineModalOpen,
       setReconAutomationModalOpen: s.setReconAutomationModalOpen,
+      openReconAutomationWithHandoff: s.openReconAutomationWithHandoff,
       setReportMachineId: s.setReportMachineId,
     })),
   );
@@ -614,6 +616,15 @@ const SessionPanel: React.FC<SessionPanelProps> = ({ position, panelRef, initial
         >
           <Zap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span className="min-w-0 flex-1 truncate">Scans Hub</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => runTool(() => openReconAutomationWithHandoff({ tab: 'privesc', text: '' }))}
+          className={rowBtnCls}
+          title="PrivEsc & PEAS Triage (LinPEAS, WinPEAS, sudo -l, SUID, full-path binary reference)"
+        >
+          <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span className="min-w-0 flex-1 truncate">PrivEsc &amp; PEAS</span>
         </button>
         <button type="button" onClick={() => runTool(() => setRevShellModalOpen(true))} className={rowBtnCls} title="Open Rapid Reverse Shell Crafter (Alt+R)" aria-keyshortcuts="Alt+R">
           <Radio className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

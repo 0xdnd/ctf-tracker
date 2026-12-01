@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router-dom';
 import { m, AnimatePresence } from 'framer-motion';
 import { useShallow } from 'zustand/react/shallow';
-import { X, Volume2, VolumeX, Database, Plus, Search, Server, Copy, Check, ChevronRight, ChevronDown, Save, Coffee, Scale, Settings, User, KeyRound, SquareTerminal, NotebookPen, Timer, Compass } from 'lucide-react';
+import { X, Volume2, VolumeX, Database, Plus, Search, Server, Copy, Check, ChevronRight, ChevronDown, Save, Coffee, Scale, Settings, User, KeyRound, SquareTerminal, NotebookPen, Timer, Compass, ShieldAlert } from 'lucide-react';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { stripTrailingSlash } from '../../utils/pathUtils';
 import { useCtfStore, type ActiveTab } from '../../store/useCtfStore';
@@ -300,6 +300,17 @@ const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ onNavigate }) => {
                     <div className="flex items-center gap-2.5">
                       <SquareTerminal className={iconCls} />
                       <span>Reverse Shells</span>
+                    </div>
+                    <ChevronRight className="w-3.5 h-3.5 text-muted" />
+                  </button>
+
+                  <button
+                    onClick={() => onNavigate('/privesc', 'privesc')}
+                    className={`${rowBase} ${rowState(location.pathname.startsWith('/privesc'))}`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <ShieldAlert className={iconCls} />
+                      <span>PrivEsc &amp; PEAS</span>
                     </div>
                     <ChevronRight className="w-3.5 h-3.5 text-muted" />
                   </button>

@@ -5,8 +5,8 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [2.8.0] - 2026-12-01
 
 ### Added
-- **PrivEsc & PEAS Paste Triage** tab inside Tactical Automation Hub (with zero-dependency auto-detect handoff from `TargetReconDropzone`) supporting offline **LinPEAS** (ANSI Red-on-Yellow 95% confidence + plain-text fallback), **WinPEAS**, `sudo -l`, SUID/SGID scans, `getcap -r /` capabilities, `whoami /all` token privileges, dangerous groups, internal listening ports, and exposed credential artifacts.
-- **Full-Path Unix Binary Audit Reference** (~300+ indexed Unix binaries) with versioned binary normalization (`python3.11` → `python3`, `vim.basic` → `vim`), custom-path anomaly badges, POSIX-safe path quoting, context-specific "Why Full Path Matters" explanations, verification commands, and remediation guidance.
+- **PrivEsc & PEAS Paste Triage** across the whole app — dedicated `/privesc` page (Sidebar, Mobile Drawer, Session menu, `Ctrl+K`), a 5th **PrivEsc & PEAS** tab on every Machine Page (`/target/:id`), Machine Modal dropzone handoff, Methodology Phase 07 link, and Tactical Automation Hub — supporting offline **LinPEAS** (ANSI Red-on-Yellow 95% confidence + plain-text fallback), **WinPEAS**, `sudo -l`, SUID/SGID scans, `getcap -r /` capabilities, `whoami /all` token privileges, dangerous groups, internal listening ports, and exposed credential artifacts.
+- **Full-Path Unix Binary Audit Reference** (434 indexed Unix binaries) with versioned binary normalization (`python3.11` → `python3`, `vim.basic` → `vim`), custom-path anomaly badges, POSIX/Windows path-safety checks, context-specific "Why Full Path Matters" explanations, verification commands, remediation guidance, and context-anchored external reference links.
 - Writeup Studio **Guided Builder**, **Structured Finding Composer**, **Inline Timer Editor**, and **Kanban drag-and-drop** stage moves with touch-safe handle separation.
 
 ### Fixed

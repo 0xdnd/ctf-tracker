@@ -14,6 +14,7 @@ import {
   Plus,
   Route,
   Settings,
+  ShieldAlert,
   SquareTerminal,
   Terminal,
   Timer,
@@ -34,6 +35,7 @@ const ACTION_GROUPS: Record<string, ActionGroup> = {
   'action-exam': 'Pages',
   'action-vault': 'Pages',
   'action-reverse-shells': 'Pages',
+  'action-privesc': 'Pages',
   'action-methodology': 'Pages',
   'action-writeup': 'Pages',
   'action-oscp-points-calculator': 'Pages',
@@ -187,6 +189,17 @@ export function buildQuickActions({
       execute: () => {
         close();
         navigate('/reverse-shell');
+      },
+    },
+    {
+      id: 'action-privesc',
+      label: 'PrivEsc & PEAS Triage (Full-Path Binary Reference)',
+      keywords: ['linpeas', 'winpeas', 'privesc', 'sudo', 'suid', 'getcap', 'capabilities', 'gtfobins', 'full path', 'whoami'],
+      icon: ShieldAlert,
+      execute: () => {
+        close();
+        ctf().setActiveTab('privesc');
+        navigate('/privesc');
       },
     },
     {

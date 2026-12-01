@@ -231,7 +231,7 @@ export const TargetReconDropzone: React.FC<TargetReconDropzoneProps> = ({
                 )}
               </h3>
               <p className="text-xs text-muted">
-                Drop Nmap XML, GNMAP, Rustscan, or plain text scan outputs to automatically map target attack surface.
+                Drop Nmap, Rustscan, LinPEAS, WinPEAS, <code className="font-mono">sudo -l</code>, SUID, or <code className="font-mono">getcap</code> outputs to map attack surface or triage PrivEsc vectors.
               </p>
             </div>
           </div>
@@ -311,7 +311,7 @@ export const TargetReconDropzone: React.FC<TargetReconDropzoneProps> = ({
               rows={6}
               value={pastedText}
               onChange={(e) => setPastedText(e.target.value)}
-              placeholder="Paste raw Nmap, GNMAP, or Rustscan terminal text here..."
+              placeholder="Paste raw Nmap, Rustscan, LinPEAS, WinPEAS, sudo -l, SUID, or getcap terminal text here..."
               className="w-full bg-surface-card p-3 rounded-lg border border-subtle text-primary text-xs font-mono focus:outline-none focus:border-accent resize-y"
             />
             <div className="flex justify-end gap-2">
