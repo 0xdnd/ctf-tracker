@@ -60,7 +60,7 @@ describe('TargetReconDropzone component', () => {
     const toggleBtn = screen.getByRole('button', { name: /Paste Scan Output/i });
     fireEvent.click(toggleBtn);
 
-    expect(screen.getByPlaceholderText(/Paste raw Nmap, GNMAP, or Rustscan/i)).toBeInTheDocument();
+    expect(screen.getByPlaceholderText(/Paste raw Nmap, Rustscan, LinPEAS/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Switch to Dropzone/i })).toBeInTheDocument();
   });
 
@@ -232,7 +232,7 @@ describe('TargetReconDropzone component', () => {
     const pasteScan = (xml: string, onUpdate = vi.fn()) => {
       render(<TargetReconDropzone machine={mockMachine} onUpdateMachine={onUpdate} />);
       fireEvent.click(screen.getByRole('button', { name: /Paste Scan Output/i }));
-      fireEvent.change(screen.getByPlaceholderText(/Paste raw Nmap, GNMAP, or Rustscan/i), { target: { value: xml } });
+      fireEvent.change(screen.getByPlaceholderText(/Paste raw Nmap, Rustscan, LinPEAS/i), { target: { value: xml } });
       fireEvent.click(screen.getByRole('button', { name: /Parse & Apply Scan/i }));
       return onUpdate;
     };
