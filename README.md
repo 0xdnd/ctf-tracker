@@ -6,7 +6,7 @@
 
 ### Track every HTB, TryHackMe, Proving Grounds & VulnHub box, from recon to root, in one free, offline, keyboard-driven dashboard.
 
-**Use it free at [ctftracker.com](https://ctftracker.com/)**
+**Launch the [ZeroBox CTF Tracker at ctftracker.com](https://ctftracker.com/)**
 
 **No signup. No backend. No tracking in the app. Just open it and start hacking.**
 
@@ -43,7 +43,7 @@ Captured from the built-in demo data.
 
 ---
 
-**ZeroBox is a free, source-available CTF tracker** for [Hack The Box](https://www.hackthebox.com/), [TryHackMe](https://tryhackme.com/), OffSec Proving Grounds and VulnHub. Use it to track your capture the flag (CTF) progress, plan which HTB machines and THM rooms to do next, keep your pentest notes and loot in one place, and prepare for OSCP, CPTS, CRTO, OSEP, CRTP, PNPT and OSWE. It runs in your browser at **[ctftracker.com](https://ctftracker.com/)** or as a desktop app.
+**[ZeroBox CTF Tracker](https://ctftracker.com/)** is a free, source-available CTF tracker for [Hack The Box](https://www.hackthebox.com/), [TryHackMe](https://tryhackme.com/), OffSec Proving Grounds and VulnHub. Use it to track your capture the flag (CTF) progress, plan which HTB machines and THM rooms to do next, keep your pentest notes and loot in one place, and prepare for OSCP, CPTS, CRTO, OSEP, CRTP, PNPT and OSWE. It runs offline in your browser at **[ctftracker.com](https://ctftracker.com/)** or as a native desktop app.
 
 ---
 
