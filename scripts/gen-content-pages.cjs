@@ -1156,8 +1156,9 @@ const LEGACY_NOTES_HUB = '/cpts-notes/';
       description: `${model.notes.length} short pentest methodology notes with commands: recon, web exploitation, privilege escalation, Active Directory, Kerberos, pivoting and shells.`,
       h1: 'Pentest methodology notes',
       body: [
-        `<p class="lead">Short, general methodology notes with the commands you reach for while practicing on lab machines.</p>`,
+        `<p class="lead">Short, general methodology notes with the commands you reach for while practicing on lab machines. Use these alongside the <a href="/cheatsheet-library/">OSCP &amp; CTF cheatsheet library</a>, the <a href="/methodology-guide/">8-phase methodology checklist</a>, and the <a href="/techniques/">21 pentest technique hubs</a>.</p>`,
         `<div class="grid">${model.notes.map((n) => card(`${NOTES_HUB}${n.slug}/`, n.title, n.enSummary || n.summary)).join('')}</div>`,
+        `<h2>Command cheatsheets by topic</h2><div class="chips">${model.topics.map((t) => `<a href="/cheatsheets/${t.slug}/">${esc(t.name)}</a>`).join('')}<a href="/revshells/">Reverse shells</a></div>`,
         `<h2>Practice tracks and key techniques</h2><div class="chips"><a href="/tj-null-list/">TJ Null OSCP list</a><a href="/oscp-like-machines/">OSCP-like machines</a><a href="/cpts-like-machines/">CPTS-like machines</a><a href="/active-directory-machines/">Active Directory machines</a><a href="/techniques/active-directory/">Active Directory</a><a href="/techniques/sql-injection/">SQL Injection</a></div>`,
         ctaStrip({ text: 'Tick these steps off per machine in the checklist, or keep your own notes in a private vault in your browser.', href: '/methodology/', label: 'Open the interactive checklist', secondary: { href: '/notes/', label: 'Open your notes' } }),
       ].join('\n'),
@@ -1195,7 +1196,7 @@ const osCounts = (list) => {
   return Object.entries(c).sort((a, b) => b[1] - a[1]);
 };
 const nameCell = (m) => {
-  const link = m.hasPage
+  const link = m.hasPage && !isNoindexMachine(m)
     ? `<a href="${mUrl(m)}">${esc(m.name)}</a>`
     : SAFE_ROOM.test(m.roomUrl || '')
       ? `<a href="${esc(m.roomUrl)}" rel="${ROOM_REL}"${hubTitle(m)}>${esc(m.name)}</a>`
@@ -1457,8 +1458,8 @@ function techGlance(g) {
   }
   const top = [...counts.values()].filter((c) => c.n >= 2).sort((a, b) => b.n - a.n || a.e.label.localeCompare(b.e.label)).slice(0, 6);
   if (top.length) items.push(`<li>Tags that most often appear alongside it: ${top.map((c) => `${tagLink(c.e)} (${c.n})`).join(', ')}.</li>`);
-  const solvedList = orderMachines(g.machines.filter((m) => m.hasPage)).slice(0, 8);
-  if (solvedList.length) items.push(`<li>Solved by me, with a page here: ${solvedList.map((m) => `<a href="${mUrl(m)}">${esc(m.name)}</a> (${esc(m.os)} ${esc(m.difficulty)})`).join(', ')}.</li>`);
+  const solvedList = orderMachines(g.machines.filter((m) => m.hasPage && !isNoindexMachine(m))).slice(0, 8);
+  if (solvedList.length) items.push(`<li>Solved by me, with a writeup here: ${solvedList.map((m) => `<a href="${mUrl(m)}">${esc(m.name)}</a> (${esc(m.os)} ${esc(m.difficulty)})`).join(', ')}.</li>`);
   return `<h2>${esc(g.name)} at a glance</h2><ul>${items.join('')}</ul>`;
 }
 for (const g of techGroups) {
@@ -1486,7 +1487,7 @@ for (const g of techGroups) {
         items.map((i) => `<h3>${esc(i.title)}</h3><p>${esc(i.description)}</p>${code(i.commandTemplate)}`).join('')
       : '',
     topics.length || phase
-      ? `<h2>Keep going</h2><ul>${phase ? `<li>Methodology: <a href="/methodology/${phase.slug}/">${esc(phase.title)}</a></li>` : ''}${topics.map((t) => `<li>Cheatsheet: <a href="/cheatsheets/${t.slug}/">${esc(t.name)}</a></li>`).join('')}${g.slug === 'command-injection' || g.slug === 'file-upload' ? '<li>Shells: <a href="/revshells/">Reverse shell one-liners</a></li>' : ''}</ul>`
+      ? `<h2>Keep going</h2><ul>${phase ? `<li>Methodology: <a href="/methodology-guide/">Pentest methodology checklist (${esc(phase.title)})</a></li>` : ''}${topics.map((t) => `<li>Cheatsheet: <a href="/cheatsheets/${t.slug}/">${esc(t.name)}</a></li>`).join('')}${g.slug === 'command-injection' || g.slug === 'file-upload' ? '<li>Shells: <a href="/revshells/">Reverse shell one-liners</a></li>' : ''}</ul>`
       : '',
     `<h2>${esc(g.name)} machines (${g.machines.length})</h2>`,
     `<p class="note">${solved.length ? `${solved.length === 1 ? 'One of these is a machine' : `${solved.length} of these are machines`} I solved myself and ${solved.length === 1 ? 'is' : 'are'} listed first within each difficulty. ` : ''}${esc(osLine(g.machines))}.</p>`,

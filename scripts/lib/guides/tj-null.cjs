@@ -15,9 +15,11 @@ const V3 = new Set(V3_HTB.map(key));
 const DIFF = ['Very Easy', 'Easy', 'Medium', 'Hard', 'Insane'];
 const cmp = (a, b) => DIFF.indexOf(a.difficulty) - DIFF.indexOf(b.difficulty) || a.os.localeCompare(b.os) || a.name.localeCompare(b.name);
 
+const { isNoindexMachine } = require('../content-model.cjs');
+
 function build({ model, esc }) {
   const link = (m) => {
-    if (m.hasPage) return `<a href="/machines/${m.slug}/">${esc(m.name)}</a>`;
+    if (m.hasPage && !isNoindexMachine(m)) return `<a href="/machines/${m.slug}/">${esc(m.name)}</a>`;
     if (/^https:\/\/(www\.)?(app\.hackthebox\.com|tryhackme\.com)\//.test(m.roomUrl || ''))
       return `<a href="${esc(m.roomUrl)}" rel="nofollow noopener">${esc(m.name)}</a>`;
     return esc(m.name);
