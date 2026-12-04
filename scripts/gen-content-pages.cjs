@@ -598,6 +598,7 @@ for (const m of withPage) {
 }
 
 // Machines hub (HTB and THM tables, then the Proving Grounds and VulnHub catalog rows as plain lists without pages; only solved machines are linked)
+const pagedMachineUrls = [];
 {
   const byPlatform = {};
   for (const m of model.machines) (byPlatform[m.platform] = byPlatform[m.platform] || []).push(m);
@@ -759,8 +760,10 @@ for (const m of withPage) {
       parts.push(pagedTrackChips);
     }
     parts.push(closing);
+    if (n > 1) pagedMachineUrls.push(pageUrl(n));
     const html = renderPage({
       path: pageUrl(n),
+      noindex: n > 1,
       title: n === 1 ? listTitle : `Machines List, Page ${n} of ${pageCount} | ZeroBox`,
       description:
         n === 1
@@ -772,7 +775,7 @@ for (const m of withPage) {
       ogType: 'website',
       redirectListQuery: n === 1,
       backToTop: true,
-      ld: n === 1 ? [itemListLd('Solved Hack The Box and TryHackMe machines', '/machines/', solved)] : [],
+      ld: n === 1 ? [itemListLd('Hack The Box and TryHackMe writeups', '/machines/', solved.filter((m) => !isNoindexMachine(m)))] : [],
     });
     if (n === 1) console.log(`machines hub size: ${(Buffer.byteLength(html) / 1024).toFixed(0)} KB (page 1 of ${pageCount})`);
     emit('machines-hub', pageUrl(n), html, 0.8);
@@ -899,6 +902,7 @@ for (const ph of model.phases) {
     p,
     renderPage({
       path: p,
+      noindex: true,
       title: fitTitle(`${ph.title}: Pentest Methodology Checklist | ZeroBox`, `${ph.title} Checklist | ZeroBox`, `${ph.shortTitle} Methodology Checklist | ZeroBox`, ph.title),
       description: `${ph.shortTitle} checklist with ${ph.itemCount} items and copyable commands for CTF and OSCP-style labs. ${ph.subtitle}.`,
       h1: ph.title,
@@ -1117,6 +1121,7 @@ const LEGACY_NOTES_HUB = '/cpts-notes/';
       p,
       renderPage({
         path: p,
+        noindex: true,
         ctaUnderLead: true,
         title: fitTitle(
           `${name}: Pentest Methodology Notes | ZeroBox`,
@@ -1163,11 +1168,11 @@ const LEGACY_NOTES_HUB = '/cpts-notes/';
     maxDateOf(SRC.notes, TOPIC_REFS_FILE)
   );
 
-  // Old URLs keep working: GitHub Pages has no server redirects, so each gets a static stub.
+  // Old URLs keep working: GitHub Pages has no server redirects, so each gets a static stub pointing to the indexable hub.
   writeRedirectStub(LEGACY_NOTES_HUB, NOTES_HUB);
-  for (const n of model.notes) writeRedirectStub(`${LEGACY_NOTES_HUB}${n.slug}/`, `${NOTES_HUB}${n.slug}/`);
-  // The in-app notes route moved from /cpts-manual/ to /notes/ (the SPA also redirects /cpts-manual client-side).
-  writeRedirectStub('/cpts-manual/', '/notes/');
+  for (const n of model.notes) writeRedirectStub(`${LEGACY_NOTES_HUB}${n.slug}/`, NOTES_HUB);
+  // /cpts-manual/ redirects to the indexable /pentest-notes/ hub (not noindex /notes/) to match Cloudflare 301.
+  writeRedirectStub('/cpts-manual/', NOTES_HUB);
   // Hubs that no longer meet CERT_MIN / TECH_MIN would 404 once indexed; cert hubs point at /machines/, technique hubs at /techniques/.
   for (const cert of new Set([...Object.keys(certCountsAll), 'HTB-Starting-Point'])) { // Starting Point was indexed earlier, so always stub it
     if (certHubs.some((h) => h.cert === cert)) continue;
@@ -1240,7 +1245,7 @@ function itemListLd(name, url, ordered) {
     url: ORIGIN + url,
     numberOfItems: ordered.length,
     itemListElement: ordered.slice(0, 100).map((m, i) => {
-      const u = m.hasPage ? ORIGIN + mUrl(m) : SAFE_ROOM.test(m.roomUrl || '') ? m.roomUrl : undefined;
+      const u = m.hasPage && !isNoindexMachine(m) ? ORIGIN + mUrl(m) : SAFE_ROOM.test(m.roomUrl || '') ? m.roomUrl : undefined;
       return { '@type': 'ListItem', position: i + 1, name: m.name, ...(u ? { url: u } : {}) };
     }),
   };
@@ -1627,8 +1632,15 @@ const staticUrls = [
   ...routes.map((r) => ({ loc: r.path, lastmod: maxDateOf(...(ROUTE_LASTMOD_SRC[r.path] || ['src/seo/routeMeta.json', 'scripts/prerender.cjs'])) })),
 ];
 const { SITEMAP_EXCLUDE } = require('./lib/sitemap-policy.cjs');
-// Machine pages parked as noindex (no owner writeup yet, see isNoindexMachine) stay live but are not listed.
-const seen = new Set([...SITEMAP_EXCLUDE, '/machines/all/', ...withPage.filter(isNoindexMachine).map(mUrl)]);
+// Thin/paginated/app pages parked as noindex,follow stay live (HTTP 200) but stay out of sitemap.xml.
+const seen = new Set([
+  ...SITEMAP_EXCLUDE,
+  '/machines/all/',
+  ...pagedMachineUrls,
+  ...withPage.filter(isNoindexMachine).map(mUrl),
+  ...model.phases.map((ph) => `/methodology/${ph.slug}/`),
+  ...model.notes.map((n) => `${NOTES_HUB}${n.slug}/`),
+]);
 const all = [...staticUrls, ...pages.map((p) => ({ loc: p.loc, lastmod: p.lastmod || gitDate(GEN_FILE) }))].filter((u) => !seen.has(u.loc) && seen.add(u.loc));
 // Real indexable paths for the 404 page's "Did you mean" (public/404.js fetches it; small, fixed).
 fs.writeFileSync(path.join(distDir, '404-paths.json'), JSON.stringify(all.map((u) => u.loc).filter((l) => l !== '/')), 'utf8');

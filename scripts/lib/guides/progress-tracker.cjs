@@ -16,8 +16,8 @@ function build({ model, esc }) {
     .map(([a, b, c, d]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td><td>${esc(c)}</td><td>${esc(d)}</td></tr>`)
     .join('');
 
-  const directAnswer = `<h2>What is the best way to track OSCP and CTF lab progress offline?</h2>
-<p>ZeroBox is a free, offline-first OSCP study and CTF progress tracker that runs in your browser with no account. It ships with ${total} Hack The Box, TryHackMe, Proving Grounds and VulnHub machines (${htbThm} HTB and THM plus PG and VulnHub), imports Nmap scans, and stores notes, credentials and flags locally.</p>`;
+  const directAnswer = `<h2>How should you track HTB and OSCP study progress offline?</h2>
+<p>Platform profiles only count owned boxes, while spreadsheets break down once you add target IPs, scans and notes. The <a href="/">ZeroBox CTF tracker</a> is a free, offline-first study workspace that runs in your browser with no account, ships with ${total} Hack The Box, TryHackMe, Proving Grounds and VulnHub machines (${htbThm} HTB and THM plus PG and VulnHub), imports Nmap scans, and stores notes, credentials and flags locally.</p>`;
 
   const faq = [
     [
@@ -65,11 +65,11 @@ function build({ model, esc }) {
 
   return {
     path: PATH,
-    crumb: 'CTF and OSCP progress tracker',
-    title: 'OSCP & CTF Progress Tracker: HTB, THM, PG (Offline)',
+    crumb: 'HTB and OSCP study tracker',
+    title: 'HTB & OSCP Study Tracker vs Spreadsheets | ZeroBox',
     description:
-      `Free offline OSCP and CTF progress tracker for ${total} HTB, TryHackMe, Proving Grounds and VulnHub machines, with Nmap imports and local notes.`,
-    h1: 'A free, offline OSCP and CTF progress tracker for HTB, TryHackMe and Proving Grounds',
+      `Compare HTB and TryHackMe profiles, spreadsheets and ZeroBox for OSCP prep across ${total} boxes, with offline Nmap imports and local notes.`,
+    h1: 'HTB and OSCP progress tracking: platform profiles vs spreadsheets vs ZeroBox',
     lead: 'Platform profiles count what you have owned, not how you solved it or what you practiced. This guide compares a platform profile, a spreadsheet and ZeroBox, and walks through an offline study workflow with Nmap imports.',
     directAnswer,
     body,

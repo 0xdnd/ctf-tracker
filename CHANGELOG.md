@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.8.1] - 2026-12-04
+
+### Added
+- Included the full `/privesc` page, machine PrivEsc tab, modal/sidebar/methodology hooks, and context-anchored binary reference links in the lockstep Web + Desktop release.
+
+### Changed
+- **SEO & Index Quality Consolidation:** Kept interactive workspace shells (`/tracker/`, `/methodology/`), paginated catalog slices (`/machines/page/2/`..`/22/`), short phase/note stubs, and unwritten machine pages live (HTTP 200) with `noindex,follow`, streamlining `sitemap.xml` from 153 to 59 high-value indexable pages.
+- Differentiated the `/htb-progress-tracker/` guide (`HTB & OSCP Study Tracker vs Spreadsheets`) and homepage link anchor so `/` cleanly owns primary `"ctf tracker"` search intent.
+- Consolidated GitHub entity links (`README.md` Creator badge → `https://ctftracker.com/about/`, repo description synced to 2,188 machines).
+
+### Fixed
+- Scoped `ItemList` structured data across `/machines/`, certification hubs, and technique hubs to indexable writeup pages and official platform room URLs only, and removed obsolete `<meta name="keywords">` from `index.html`.
+- Aligned `TargetReconDropzone` paste-scan test matcher with the updated LinPEAS/WinPEAS/Nmap placeholder.
+
 ## [2.8.0] - 2026-12-01
 
 ### Added

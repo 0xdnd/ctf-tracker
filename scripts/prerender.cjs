@@ -231,7 +231,7 @@ function staticBlock(route) {
 // ---- Route pages ----
 // The first-run tour never starts on these (see isFirstRunTourExcludedPath), so they get no static welcome card.
 const WELCOME_SKIP_ROUTES = new Set(['/notes/', '/oscp-points-calculator/', '/exam/']);
-const NOINDEX_ROUTES = new Set(['/notes/', '/vault/', '/analytics/', '/writeup/', '/exam/', '/cheatsheets/', '/reverse-shell/']);
+const NOINDEX_ROUTES = new Set(['/tracker/', '/methodology/', '/notes/', '/vault/', '/analytics/', '/writeup/', '/exam/', '/cheatsheets/', '/reverse-shell/']);
 let written = 0;
 for (const route of routes) {
   const url = ORIGIN + route.path;
@@ -295,8 +295,8 @@ for (const route of routes) {
     );
   }
 
-  // App surfaces (user data UIs, and the thin /exam/ and /cheatsheets/ shells) stay out of the index; the content hubs are indexable.
-  if (NOINDEX_ROUTES.has(route.path)) html = html.replace('</head>', '    <meta name="robots" content="noindex">\n  </head>');
+  // App surfaces (interactive SPA workspaces) stay out of the index while keeping link discovery open; static content hubs are indexable.
+  if (NOINDEX_ROUTES.has(route.path)) html = html.replace('</head>', '    <meta name="robots" content="noindex,follow">\n  </head>');
 
   // First-visit welcome card painted from HTML (hidden unless the head gate finds a first visit). Not on routes the tour skips.
   if (!WELCOME_SKIP_ROUTES.has(route.path)) html = injectWelcome(html);
@@ -519,7 +519,7 @@ const GUIDE_CARD = {
   '/oscp-exam-scoring-and-time-budget/': ['OSCP exam scoring and time budget', 'Dec 1 scaled scoring (100-500, 400 to pass), 70/100 legacy rules and a 24h plan.'],
   '/tj-null-list/': ['TJ Null OSCP list tracker', 'What the list is, how to work it, and the HTB and Proving Grounds boxes from it you can track.'],
   '/oscp-report-template/': ['OSCP report template', 'A Markdown report skeleton with a finding template and a CVSS 3.1 example.'],
-  '/htb-progress-tracker/': ['CTF and OSCP progress tracker', 'What the platforms do not track across HTB, THM, PG and VulnHub, and an offline workflow that fills the gap.'],
+  '/htb-progress-tracker/': ['HTB & OSCP study tracker vs spreadsheets', 'What the platforms do not track across HTB, THM, PG and VulnHub, and an offline workflow that fills the gap.'],
   '/cpts-exam-guide/': ['HTB CPTS exam guide', 'Exam format, flags, passing requirement and a day-by-day pacing plan.'],
   '/htb-vs-tryhackme/': ['HTB vs TryHackMe comparison', 'Catalog numbers by OS, difficulty and OSCP tags to choose the right platform.'],
   '/htb-pro-labs-guide/': ['HTB Pro Labs comparison guide', 'Compare all official multi-host Pro Labs by hosts, flags, difficulty and exam fit.'],

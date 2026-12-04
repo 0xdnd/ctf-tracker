@@ -144,7 +144,7 @@ function getModel() {
     const hasIppsec = Boolean(!isAct && ippsecTrack && ippsecTrack.filterFn(safe));
     const ownerSolved = !isAct && (m.status === 'completed' || /0xdnd\.gitbook\.io/.test(m.writeupUrl || ''));
     const ownWriteup = (!isAct && /^https:\/\/0xdnd\.gitbook\.io\//.test(m.writeupUrl || '')) ? m.writeupUrl : '';
-    // ownWriteup still marks the page as an owner writeup (title, H1, indexing); the link itself is only emitted while the GitBook is online.
+    // ownWriteup links and writeup qualification are only active while the external GitBook is online (GITBOOK_LIVE).
     const ownWriteupHref = GITBOOK_LIVE ? ownWriteup : '';
     return { ...safe, certifications: [...certs], hasIppsec, slug, ownWriteup, ownWriteupHref, hasPage: ownerSolved };
   });
@@ -309,14 +309,13 @@ function getWriteups() {
 }
 
 /**
- * Machine pages that stay live but are noindex,follow and out of sitemap.xml / llms until the owner adds a real writeup.
- * Only slugs listed here are affected (GSC: "crawled - not indexed", no writeup). Add a slug to park another thin page.
- * A listed page becomes indexable automatically once hasOwnerWriteup(m) is true (site writeup, gitbook writeup, or notes >= 250 words).
+ * Machine pages stay live (HTTP 200) with noindex,follow and stay out of sitemap.xml / llms-full
+ * until the owner adds a real on-site writeup (content/writeups/<slug>.md, live gitbook writeup, or notes >= 250 words).
+ * A page becomes indexable automatically once hasOwnerWriteup(m) is true.
  */
-const NOINDEX_UNTIL_WRITEUP = ['htb-granny', 'htb-redeemer'];
 const OWNER_NOTES_MIN_WORDS = 250;
 const hasOwnerWriteup = (m) =>
-  Boolean(m.hasSiteWriteup || m.ownWriteup || String(m.myNotes || '').split(/\s+/).filter(Boolean).length >= OWNER_NOTES_MIN_WORDS);
-const isNoindexMachine = (m) => NOINDEX_UNTIL_WRITEUP.includes(m.slug) && !hasOwnerWriteup(m);
+  Boolean(m.hasSiteWriteup || (GITBOOK_LIVE && m.ownWriteup) || String(m.myNotes || '').split(/\s+/).filter(Boolean).length >= OWNER_NOTES_MIN_WORDS);
+const isNoindexMachine = (m) => !hasOwnerWriteup(m);
 
-module.exports = { TRACK_TO_CERT, NUM_WORDS, numberWord, listAnd, hasOwnerWriteup, isNoindexMachine, NOINDEX_UNTIL_WRITEUP, getModel, getGuides, getWriteups, getTechSlugs, checkWriteups, slugify, isRealSummary, isStartingPointHub, STARTING_POINT_HUB_URL };
+module.exports = { TRACK_TO_CERT, NUM_WORDS, numberWord, listAnd, hasOwnerWriteup, isNoindexMachine, getModel, getGuides, getWriteups, getTechSlugs, checkWriteups, slugify, isRealSummary, isStartingPointHub, STARTING_POINT_HUB_URL };

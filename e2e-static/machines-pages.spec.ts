@@ -30,7 +30,8 @@ test('the pages split every row of /machines/all/ into pages of 100, with a page
     expect(html, url).toContain('aria-label="Machine list pages"');
     expect(html, url).toContain(`<span aria-current="page">${n}</span>`);
     expect(html, url).toContain(`<link rel="canonical" href="https://ctftracker.com${url}" />`);
-    expect(html, url).not.toContain('noindex');
+    if (n === 1) expect(html, url).not.toContain('noindex');
+    else expect(html, url).toContain('<meta name="robots" content="noindex,follow" />');
     expect(html, url).not.toContain('table-filter.js');
     expect(html, url).toContain('action="/machines/all/"');
   }

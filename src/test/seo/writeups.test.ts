@@ -222,7 +222,12 @@ describe('SEO generator: on-site writeup in the machine page', () => {
     expect(out.with.html.match(/"author"/g)).toHaveLength(1);
   });
 
-  it('the page stays in the sitemap and llms-full', () => {
+  it('the page stays out of sitemap/llms with noindex,follow until an on-site writeup exists', () => {
+    expect(out.base.html).toContain('<meta name="robots" content="noindex,follow" />');
+    expect(out.base.sitemap).not.toContain(`/machines/${SLUG}/`);
+    expect(out.base.llms).not.toContain(`/machines/${SLUG}/`);
+    expect(out.base.sitemap).not.toContain('/machines/page/2/');
+    expect(out.with.html).not.toContain('name="robots"');
     expect(out.with.sitemap).toContain(`/machines/${SLUG}/`);
     expect(out.with.llms).toContain(`/machines/${SLUG}/`);
   });

@@ -31,12 +31,12 @@ OSCP, the Offensive Security Certified Professional, is OffSec's hands-on penetr
 
 | Machine | Platform | OS | Difficulty | IppSec Walkthrough | Tags | URL |
 |---|---|---|---|---|---|---|
-| Archetype | HTB | Windows | Very Easy | No | MSSQL, xp_cmdshell, JuicyPotato, PowerShell | https://ctftracker.com/machines/htb-archetype/ |
-| Bounty Hacker | THM | Linux | Easy | No | FTP-Anonymous, Hydra, Tar-SUID | https://ctftracker.com/machines/thm-bounty-hacker/ |
-| Kobold | HTB | Linux | Easy | Yes | SUID | https://ctftracker.com/machines/htb-kobold/ |
-| Pickle Rick | THM | Linux | Easy | No | Web-Enumeration, Command-Injection, Sudo | https://ctftracker.com/machines/thm-pickle-rick/ |
-| RootMe | THM | Linux | Easy | No | File Upload, SUID-Python | https://ctftracker.com/machines/thm-rootme/ |
-| Simple CTF | THM | Linux | Easy | No | CMS-Made-Simple, CVE-2019-9053, SQLi, Vim-Sudo | https://ctftracker.com/machines/thm-simple-ctf/ |
+| Archetype | HTB | Windows | Very Easy | No | MSSQL, xp_cmdshell, JuicyPotato, PowerShell | https://app.hackthebox.com/starting-point |
+| Bounty Hacker | THM | Linux | Easy | No | FTP-Anonymous, Hydra, Tar-SUID | https://tryhackme.com/room/cowboyhacker |
+| Kobold | HTB | Linux | Easy | Yes | SUID | https://app.hackthebox.com/machines/Kobold |
+| Pickle Rick | THM | Linux | Easy | No | Web-Enumeration, Command-Injection, Sudo | https://tryhackme.com/room/picklerick |
+| RootMe | THM | Linux | Easy | No | File Upload, SUID-Python | https://tryhackme.com/room/rrootme |
+| Simple CTF | THM | Linux | Easy | No | CMS-Made-Simple, CVE-2019-9053, SQLi, Vim-Sudo | https://tryhackme.com/room/easyctf |
 | Access | HTB | Windows | Easy | Yes |  | https://app.hackthebox.com/machines/access |
 | Active | HTB | Windows | Easy | Yes |  | https://app.hackthebox.com/machines/active |
 | Agent Sudo | THM | Linux | Easy | No | User-Agent-Spoofing, Steganography, Brute-Force, CVE-2019-14287 | https://tryhackme.com/room/agentsudoctf |
@@ -83,7 +83,7 @@ OSCP, the Offensive Security Certified Professional, is OffSec's hands-on penetr
 | Tomghost | THM | Linux | Easy | No | Ghostcat, CVE-2020-1938, Apache Tomcat, AJP, GPG Crack | https://tryhackme.com/room/tomghost |
 | Usage | HTB | Linux | Easy | Yes | Blind SQLi, 7-Zip Symlink | https://app.hackthebox.com/machines/usage |
 | Vulnversity | THM | Linux | Easy | No | File Upload, Burp Suite, SUID, systemctl | https://tryhackme.com/room/vulnversity |
-| Mr Robot CTF | THM | Linux | Medium | No | WordPress, Wp-login, Dictionary-Attack, Nmap-SUID | https://ctftracker.com/machines/thm-mr-robot-ctf/ |
+| Mr Robot CTF | THM | Linux | Medium | No | WordPress, Wp-login, Dictionary-Attack, Nmap-SUID | https://tryhackme.com/room/mrrobot |
 | Administrator | HTB | Windows | Medium | Yes | Active Directory, AD CS, Golden-Cert, Kerberoasting, BloodHound | https://app.hackthebox.com/machines/administrator |
 | Aero | HTB | Windows | Medium | Yes |  | https://app.hackthebox.com/machines/aero |
 | Atom | HTB | Windows | Medium | Yes |  | https://app.hackthebox.com/machines/atom |
@@ -234,16 +234,16 @@ CWEE, the Certified Web Exploitation Expert from Hack The Box, is an advanced we
 
 | Machine | Platform | OS | Difficulty | IppSec Walkthrough | Tags | URL |
 |---|---|---|---|---|---|---|
-| Appointment | HTB | Linux | Very Easy | No | SQLi, Authentication-Bypass | https://ctftracker.com/machines/htb-appointment/ |
-| Vaccine | HTB | Linux | Very Easy | No | FTP, SQLi, Sudo, Tar Wildcard | https://ctftracker.com/machines/htb-vaccine/ |
+| Appointment | HTB | Linux | Very Easy | No | SQLi, Authentication-Bypass | https://app.hackthebox.com/starting-point |
+| Vaccine | HTB | Linux | Very Easy | No | FTP, SQLi, Sudo, Tar Wildcard | https://app.hackthebox.com/starting-point |
 | Bike | HTB | Linux | Very Easy | No | NodeJS, SSTI, Handlebars | https://app.hackthebox.com/starting-point |
 | Markup | HTB | Windows | Very Easy | No | XXE, XML, SSH, Scheduled Task | https://app.hackthebox.com/starting-point |
-| Bashed | HTB | Linux | Easy | Yes |  | https://ctftracker.com/machines/htb-bashed/ |
-| Blocky | HTB | Linux | Easy | Yes | CVE-2017-6074, Decompiling-JAR-files | https://ctftracker.com/machines/htb-blocky/ |
-| MD2PDF | THM | Linux | Easy | No | XSS, SSRF, PDF-Conversion | https://ctftracker.com/machines/thm-md2pdf/ |
-| Nibbles | HTB | Linux | Easy | Yes | Exploiting-NOPASSWD | https://ctftracker.com/machines/htb-nibbles/ |
-| Shocker | HTB | Linux | Easy | Yes | Exploiting-NOPASSWD, Exploiting-shellshock | https://ctftracker.com/machines/htb-shocker/ |
-| Simple CTF | THM | Linux | Easy | No | CMS-Made-Simple, CVE-2019-9053, SQLi, Vim-Sudo | https://ctftracker.com/machines/thm-simple-ctf/ |
+| Bashed | HTB | Linux | Easy | Yes |  | https://app.hackthebox.com/machines/bashed |
+| Blocky | HTB | Linux | Easy | Yes | CVE-2017-6074, Decompiling-JAR-files | https://app.hackthebox.com/machines/blocky |
+| MD2PDF | THM | Linux | Easy | No | XSS, SSRF, PDF-Conversion | https://tryhackme.com/room/md2pdf |
+| Nibbles | HTB | Linux | Easy | Yes | Exploiting-NOPASSWD | https://app.hackthebox.com/machines/nibbles |
+| Shocker | HTB | Linux | Easy | Yes | Exploiting-NOPASSWD, Exploiting-shellshock | https://app.hackthebox.com/machines/shocker |
+| Simple CTF | THM | Linux | Easy | No | CMS-Made-Simple, CVE-2019-9053, SQLi, Vim-Sudo | https://tryhackme.com/room/easyctf |
 | Analytics | HTB | Linux | Easy | Yes |  | https://app.hackthebox.com/machines/analytics |
 | Bizness | HTB | Linux | Easy | Yes |  | https://app.hackthebox.com/machines/bizness |
 | BoardLight | HTB | Linux | Easy | No |  | https://app.hackthebox.com/machines/BoardLight |
@@ -324,7 +324,7 @@ CPTS, the Certified Penetration Testing Specialist from Hack The Box, is a pract
 |---|---|---|---|---|---|---|
 | Funnel | HTB | Linux | Very Easy | No | SSH, Port-Forwarding, PostgreSQL, Tunneling | https://app.hackthebox.com/starting-point |
 | Unified | HTB | Linux | Very Easy | No | Log4j, CVE-2021-44228, UniFi, MongoDB | https://app.hackthebox.com/starting-point |
-| Kobold | HTB | Linux | Easy | Yes | SUID | https://ctftracker.com/machines/htb-kobold/ |
+| Kobold | HTB | Linux | Easy | Yes | SUID | https://app.hackthebox.com/machines/Kobold |
 | Alert | HTB | Linux | Easy | Yes | Markdown XSS, LFI, Port-Forwarding | https://app.hackthebox.com/machines/alert |
 | Busqueda | HTB | Linux | Easy | Yes | RCE, Python, Searchor, Git, Docker | https://app.hackthebox.com/machines/busqueda |
 | Chemistry | HTB | Linux | Easy | Yes | CIF Parser, Python, Pivoting | https://app.hackthebox.com/machines/chemistry |
@@ -378,7 +378,7 @@ The Unofficial IppSec CPTS Preparation Track is the community-famous list of Hac
 
 | Machine | Platform | OS | Difficulty | IppSec Walkthrough | Tags | URL |
 |---|---|---|---|---|---|---|
-| Kobold | HTB | Linux | Easy | Yes | SUID | https://ctftracker.com/machines/htb-kobold/ |
+| Kobold | HTB | Linux | Easy | Yes | SUID | https://app.hackthebox.com/machines/Kobold |
 | Alert | HTB | Linux | Easy | Yes | Markdown XSS, LFI, Port-Forwarding | https://app.hackthebox.com/machines/alert |
 | Busqueda | HTB | Linux | Easy | Yes | RCE, Python, Searchor, Git, Docker | https://app.hackthebox.com/machines/busqueda |
 | Chemistry | HTB | Linux | Easy | Yes | CIF Parser, Python, Pivoting | https://app.hackthebox.com/machines/chemistry |
@@ -461,7 +461,7 @@ OSWE, the Offensive Security Web Expert (WEB-300), is a white-box and grey-box w
 
 | Machine | Platform | OS | Difficulty | IppSec Walkthrough | Tags | URL |
 |---|---|---|---|---|---|---|
-| Blocky | HTB | Linux | Easy | Yes | CVE-2017-6074, Decompiling-JAR-files | https://ctftracker.com/machines/htb-blocky/ |
+| Blocky | HTB | Linux | Easy | Yes | CVE-2017-6074, Decompiling-JAR-files | https://app.hackthebox.com/machines/blocky |
 | Help | HTB | Linux | Easy | Yes | GraphQL | https://app.hackthebox.com/machines/help |
 | Arkham | HTB | Windows | Medium | Yes | Java-Deserialization, UAC-Bypass | https://app.hackthebox.com/machines/arkham |
 | Celestial | HTB | Linux | Medium | Yes | NodeJS | https://app.hackthebox.com/machines/celestial |
@@ -490,20 +490,20 @@ HTB Starting Point is the guided beginner track on Hack The Box, organised into 
 
 | Machine | Platform | OS | Difficulty | IppSec Walkthrough | Tags | URL |
 |---|---|---|---|---|---|---|
-| Appointment | HTB | Linux | Very Easy | No | SQLi, Authentication-Bypass | https://ctftracker.com/machines/htb-appointment/ |
-| Archetype | HTB | Windows | Very Easy | No | MSSQL, xp_cmdshell, JuicyPotato, PowerShell | https://ctftracker.com/machines/htb-archetype/ |
-| Base | HTB | Linux | Very Easy | No | PHP, Type Juggling, File Upload | https://ctftracker.com/machines/htb-base/ |
-| Crocodile | HTB | Linux | Very Easy | No | FTP, Admin Panel, gobuster | https://ctftracker.com/machines/htb-crocodile/ |
-| Dancing | HTB | Windows | Very Easy | No | SMB, Share Enumeration, smbclient | https://ctftracker.com/machines/htb-dancing/ |
-| Explosion | HTB | Windows | Very Easy | No | RDP, Remote Desktop, Default Credentials | https://ctftracker.com/machines/htb-explosion/ |
-| Fawn | HTB | Linux | Very Easy | No | FTP, Anonymous Login | https://ctftracker.com/machines/htb-fawn/ |
-| Ignition | HTB | Linux | Very Easy | No | HTTP | https://ctftracker.com/machines/htb-ignition/ |
-| Meow | HTB | Linux | Very Easy | No | Telnet, Default Credentials | https://ctftracker.com/machines/htb-meow/ |
-| Pennyworth | HTB | Linux | Very Easy | No | Jenkins, Groovy, RCE, Default Credentials | https://ctftracker.com/machines/htb-pennyworth/ |
+| Appointment | HTB | Linux | Very Easy | No | SQLi, Authentication-Bypass | https://app.hackthebox.com/starting-point |
+| Archetype | HTB | Windows | Very Easy | No | MSSQL, xp_cmdshell, JuicyPotato, PowerShell | https://app.hackthebox.com/starting-point |
+| Base | HTB | Linux | Very Easy | No | PHP, Type Juggling, File Upload | https://app.hackthebox.com/starting-point |
+| Crocodile | HTB | Linux | Very Easy | No | FTP, Admin Panel, gobuster | https://app.hackthebox.com/starting-point |
+| Dancing | HTB | Windows | Very Easy | No | SMB, Share Enumeration, smbclient | https://app.hackthebox.com/starting-point |
+| Explosion | HTB | Windows | Very Easy | No | RDP, Remote Desktop, Default Credentials | https://app.hackthebox.com/starting-point |
+| Fawn | HTB | Linux | Very Easy | No | FTP, Anonymous Login | https://app.hackthebox.com/starting-point |
+| Ignition | HTB | Linux | Very Easy | No | HTTP | https://app.hackthebox.com/machines/Ignition |
+| Meow | HTB | Linux | Very Easy | No | Telnet, Default Credentials | https://app.hackthebox.com/starting-point |
+| Pennyworth | HTB | Linux | Very Easy | No | Jenkins, Groovy, RCE, Default Credentials | https://app.hackthebox.com/starting-point |
 | Redeemer | HTB | Linux | Very Easy | No | Redis | https://app.hackthebox.com/starting-point |
-| Sequel | HTB | Linux | Very Easy | No | MySQL, MariaDB, Default Credentials | https://ctftracker.com/machines/htb-sequel/ |
-| Tactics | HTB | Windows | Very Easy | No | SMB | https://ctftracker.com/machines/htb-tactics/ |
-| Vaccine | HTB | Linux | Very Easy | No | FTP, SQLi, Sudo, Tar Wildcard | https://ctftracker.com/machines/htb-vaccine/ |
+| Sequel | HTB | Linux | Very Easy | No | MySQL, MariaDB, Default Credentials | https://app.hackthebox.com/starting-point |
+| Tactics | HTB | Windows | Very Easy | No | SMB | https://app.hackthebox.com/machines/Tactics |
+| Vaccine | HTB | Linux | Very Easy | No | FTP, SQLi, Sudo, Tar Wildcard | https://app.hackthebox.com/starting-point |
 | Bike | HTB | Linux | Very Easy | No | NodeJS, SSTI, Handlebars | https://app.hackthebox.com/starting-point |
 | Funnel | HTB | Linux | Very Easy | No | SSH, Port-Forwarding, PostgreSQL, Tunneling | https://app.hackthebox.com/starting-point |
 | Guard | HTB | Linux | Very Easy | No | SSH, Password-Cracking, Sudo | https://app.hackthebox.com/starting-point |
@@ -552,7 +552,7 @@ CRTO, the Certified Red Team Operator from Zero-Point Security, tests red team t
 - **[OSCP Exam Scoring (100-500) & 24h Time Budget | 2026](https://ctftracker.com/oscp-exam-scoring-and-time-budget/)**: Dec 1, 2026 OSCP+ scaled scoring update (100-500 scale, 400 to pass), 70/100 legacy rules, 24h exam time budget, 90m rabbit-hole cap and OSCP+ renewal.
 - **[TJ Null OSCP List (2026): HTB & Proving Grounds Boxes](https://ctftracker.com/tj-null-list/)**: TJ Null OSCP list checked 2026-10-29: 54 Hack The Box and 88 Proving Grounds machines in ZeroBox, a study order, and a free offline tracker.
 - **[OSCP Report Template (Markdown) with CVSS Findings](https://ctftracker.com/oscp-report-template/)**: Copyable Markdown OSCP report skeleton, a finding template, a CVSS 3.1 worked example (9.8 Critical), proof screenshot rules and packaging steps.
-- **[OSCP & CTF Progress Tracker: HTB, THM, PG (Offline)](https://ctftracker.com/htb-progress-tracker/)**: Free offline OSCP and CTF progress tracker for 2,188 HTB, TryHackMe, Proving Grounds and VulnHub machines, with Nmap imports and local notes.
+- **[HTB & OSCP Study Tracker vs Spreadsheets | ZeroBox](https://ctftracker.com/htb-progress-tracker/)**: Compare HTB and TryHackMe profiles, spreadsheets and ZeroBox for OSCP prep across 2,188 boxes, with offline Nmap imports and local notes.
 - **[HTB CPTS Exam Guide: Flags, Passing Score, Pacing](https://ctftracker.com/cpts-exam-guide/)**: HTB CPTS exam format, the 10 day window, flags and passing requirement, the report, and a day-by-day pacing plan, with sources cited.
 - **[HTB vs TryHackMe: Which for OSCP, Beginners, AD?](https://ctftracker.com/htb-vs-tryhackme/)**: HTB vs TryHackMe compared with catalog data: 581 HTB and 559 THM machines by OS, difficulty and OSCP tags, and which to use. Free.
 - **[HTB Pro Labs Guide: Dante, Zephyr, Offshore Compared](https://ctftracker.com/htb-pro-labs-guide/)**: Compare all 10 Hack The Box Pro Labs (Genesis, Dante, Zephyr, Offshore, RastaLabs, Cybernetics) by hosts, flags, difficulty and CPTS, OSCP or CRTO fit.

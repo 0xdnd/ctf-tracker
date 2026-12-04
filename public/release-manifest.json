@@ -1,14 +1,15 @@
 {
-  "version": "2.8.0",
-  "releasedAt": "2026-12-01",
+  "version": "2.8.1",
+  "releasedAt": "2026-12-04",
   "catalogAsOf": "2026-11-30",
   "activePoolCount": 20,
   "highlights": [
-    "PrivEsc & PEAS Paste Triage across the whole app — dedicated /privesc page (Sidebar, Mobile Drawer, Session menu, Ctrl+K), a 5th PrivEsc & PEAS tab on every Machine Page (/target/:id), Machine Modal dropzone handoff, Methodology Phase 07 link, and Tactical Automation Hub — supporting offline LinPEAS (ANSI Red-on-Yellow 95% confidence + plain-text fallback), WinPEAS, sudo -l, SUID/SGID scans, getcap -r / capabilities, whoami /all token privileges, dangerous groups, internal listening ports, and exposed credential artifacts.",
-    "Full-Path Unix Binary Audit Reference (434 indexed Unix binaries) with versioned binary normalization (python3.11 → python3, vim.basic → vim), custom-path anomaly badges, POSIX/Windows path-safety checks, context-specific \"Why Full Path Matters\" explanations, verification commands, remediation guidance, and context-anchored external reference links.",
-    "Writeup Studio Guided Builder, Structured Finding Composer, Inline Timer Editor, and Kanban drag-and-drop stage moves with touch-safe handle separation.",
-    "Shortened home page / <title> (and matching OG/Twitter titles) to 58 characters while keeping CTF Tracker first to satisfy the Dec 1 SEO gate, and updated OSCP+ Dec 1 scaled-scoring copy to present tense.",
-    "Fixed public/sw.js offline landing fallback order and true Stale-While-Revalidate behavior, hardened scripts/postbuild.cjs against *.key/*.pem/.env.* leakage, and removed duplicate re-exports in src/types/index.ts."
+    "Included the full /privesc page, machine PrivEsc tab, modal/sidebar/methodology hooks, and context-anchored binary reference links in the lockstep Web + Desktop release.",
+    "SEO & Index Quality Consolidation: Kept interactive workspace shells (/tracker/, /methodology/), paginated catalog slices (/machines/page/2/../22/), short phase/note stubs, and unwritten machine pages live (HTTP 200) with noindex,follow, streamlining sitemap.xml from 153 to 59 high-value indexable pages.",
+    "Differentiated the /htb-progress-tracker/ guide (HTB & OSCP Study Tracker vs Spreadsheets) and homepage link anchor so / cleanly owns primary \"ctf tracker\" search intent.",
+    "Consolidated GitHub entity links (README.md Creator badge → https://ctftracker.com/about/, repo description synced to 2,188 machines).",
+    "Scoped ItemList structured data across /machines/, certification hubs, and technique hubs to indexable writeup pages and official platform room URLs only, and removed obsolete <meta name=\"keywords\"> from index.html.",
+    "Aligned TargetReconDropzone paste-scan test matcher with the updated LinPEAS/WinPEAS/Nmap placeholder."
   ],
   "machines": {
     "added": [
