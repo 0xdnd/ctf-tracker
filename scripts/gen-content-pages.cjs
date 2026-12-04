@@ -229,21 +229,24 @@ const tagsCell = (entries, max = 4) => (entries.length ? entries.slice(0, max).m
 const tagChipsSm = (entries, max = 4) => (entries.length ? `<span class="tags-sm">${entries.slice(0, max).map((e) => `<span class="tag">${esc(e.label)}</span>`).join('')}</span>` : '');
 
 function related(m) {
+  const indexableOnly = !isNoindexMachine(m);
+  const allowed = (o) => o !== m && (!indexableOnly || !isNoindexMachine(o));
+  const pool = indexableOnly ? withPage.filter((o) => !isNoindexMachine(o)) : withPage;
   const score = new Map();
   for (const { label } of shownTags(m)) {
     const list = tagIndex.get(tagKey(label));
     if (!list) continue;
-    for (const o of list) if (o !== m) score.set(o, (score.get(o) || 0) + 1 + (o.platform === m.platform ? 0.1 : 0) + (o.os === m.os ? 0.1 : 0));
+    for (const o of list) if (allowed(o)) score.set(o, (score.get(o) || 0) + 1 + (o.platform === m.platform ? 0.1 : 0) + (o.os === m.os ? 0.1 : 0));
   }
   const picked = [...score.entries()]
     .sort((a, b) => b[1] - a[1] || a[0].name.localeCompare(b[0].name))
     .slice(0, 6)
     .map((e) => e[0]);
-  // Few tag matches: top up to RELATED_MIN with other solved machines on the same practice list or technique hub (catalog facts only).
+  // Few tag matches: top up to RELATED_MIN with other eligible solved machines on the same practice list or technique hub (catalog facts only).
   if (picked.length < RELATED_MIN) {
     const myHubs = new Set(machineTech(m).map((e) => e.g.slug));
     const fill = new Map();
-    for (const o of withPage) {
+    for (const o of pool) {
       if (o === m || picked.includes(o)) continue;
       const lists = (o.certifications || []).filter((c) => (m.certifications || []).includes(c)).length;
       const hubs = machineTech(o).filter((e) => myHubs.has(e.g.slug)).length;
@@ -252,6 +255,12 @@ function related(m) {
     }
     picked.push(...[...fill.entries()].sort((a, b) => b[1] - a[1] || (fillUsed.get(a[0]) || 0) - (fillUsed.get(b[0]) || 0) || spread(m, a[0]) - spread(m, b[0]) || a[0].name.localeCompare(b[0].name)).slice(0, RELATED_MIN - picked.length).map((e) => e[0]));
     for (const o of picked) fillUsed.set(o, (fillUsed.get(o) || 0) + 1);
+  }
+  // Indexable writeups cross-link other indexable writeups even if tags/tracks differ, never noindex stubs.
+  if (indexableOnly && picked.length < RELATED_MIN) {
+    for (const o of pool) {
+      if (o !== m && !picked.includes(o) && picked.length < RELATED_MIN) picked.push(o);
+    }
   }
   return picked;
 }
@@ -265,7 +274,8 @@ function relatedWhy(m, r) {
   if (list) return `both are on the ${CERT_NAME[list] || list} list`;
   const myHubs = new Set(machineTech(m).map((e) => e.g.slug));
   const hub = machineTech(r).find((e) => myHubs.has(e.g.slug));
-  return hub ? `both map to ${hub.g.name}` : '';
+  if (hub) return `both map to ${hub.g.name}`;
+  return !isNoindexMachine(r) ? 'another full writeup on this site' : '';
 }
 
 const wordCounts = [];
@@ -616,7 +626,7 @@ const pagedMachineUrls = [];
       ? `<a class="ext" href="${esc(m.roomUrl)}" rel="nofollow noopener" aria-label="Open ${esc(m.name)} on VulnHub">${esc(m.name)}</a>`
       : esc(m.name);
   const hubNameCell = (m) =>
-    m.hasPage ? `<a href="${mUrl(m)}">${esc(m.name)}</a>` : SAFE_ROOM.test(m.roomUrl || '') ? `<a href="${esc(m.roomUrl)}" rel="nofollow noopener"${hubTitle(m)}>${esc(m.name)}</a>` : esc(m.name);
+    m.hasPage && !isNoindexMachine(m) ? `<a href="${mUrl(m)}">${esc(m.name)}</a>` : SAFE_ROOM.test(m.roomUrl || '') ? `<a href="${esc(m.roomUrl)}" rel="nofollow noopener"${hubTitle(m)}>${esc(m.name)}</a>` : esc(m.name);
   // One h3 + table per OS and difficulty, same markup for every platform. The rows are flattened in display order
   // (HTB, THM, then Proving Grounds and VulnHub; OS, difficulty, name) and cut into pages of MX_PER_PAGE rows:
   // /machines/ is page 1, /machines/page/<n>/ the rest. /machines/all/ keeps every row on one noindex page with the search and filters.
@@ -721,13 +731,14 @@ const pagedMachineUrls = [];
   };
   const platformChips = (hrefFor) =>
     `<div class="chips chips-plat">${sections.map((s) => `<a href="${hrefFor(s.p)}" data-plat="${esc(s.p.toLowerCase())}"><span>${esc(PLATFORM_NAME[s.p] || s.p)}</span><span class="chip-n">${nf(s.list.length)}</span></a>`).join('')}</div>`;
-  const hubChips = `<h2>Machine lists, techniques and guides</h2><div class="chips">${certHubs.map((c) => `<a href="/${c.slug}/">${esc(c.name)} machines (${c.machines.length})</a>`).join('')}<a href="/techniques/">All techniques (${techGroups.length})</a>${guideChips(['/htb-pro-labs-guide/', '/cpts-exam-guide/', '/oscp-exam-scoring-and-time-budget/', '/oscp-vs-cpts/', '/oscp-report-template/', '/htb-progress-tracker/', '/tj-null-list/', '/htb-vs-tryhackme/'])}<a href="/oscp-points-calculator/">OSCP points calculator</a></div>`;
-  const pagedTrackChips = `<h2>Practice tracks</h2><div class="chips"><a href="/tj-null-list/">TJ Null OSCP list</a>${certHubs.map((c) => `<a href="/${c.slug}/">${esc(c.name)} machines</a>`).join('')}<a href="/oscp-points-calculator/">OSCP points calculator</a><a href="/oscp-vs-cpts/">OSCP vs CPTS</a></div>`;
+  const hubChips = `<h2>Machine lists, techniques and guides</h2><div class="chips">${certHubs.map((c) => `<a href="/${c.slug}/">${esc(c.name)} machines (${c.machines.length})</a>`).join('')}<a href="/techniques/">All techniques (${techGroups.length})</a>${guideChips(['/htb-pro-labs-guide/', '/cpts-exam-guide/', '/oscp-exam-scoring-and-time-budget/', '/oscp-vs-cpts/', '/oscp-report-template/', '/htb-progress-tracker/', '/tj-null-list/', '/htb-vs-tryhackme/'])}<a href="/oscp-exam-simulator/">OSCP exam simulator</a><a href="/oscp-points-calculator/">OSCP points calculator</a></div>`;
+  const pagedTrackChips = `<h2>Practice tracks</h2><div class="chips"><a href="/tj-null-list/">TJ Null OSCP list</a>${certHubs.map((c) => `<a href="/${c.slug}/">${esc(c.name)} machines</a>`).join('')}<a href="/oscp-exam-simulator/">OSCP exam simulator</a><a href="/oscp-points-calculator/">OSCP points calculator</a><a href="/oscp-vs-cpts/">OSCP vs CPTS</a></div>`;
   const solved = [...withPage].sort((a, b) => a.name.localeCompare(b.name));
+  const indexableSolved = solved.filter((m) => !isNoindexMachine(m));
   const solvedTable =
-    `<h2 id="solved">Machines I solved (${solved.length})</h2><p>Each of these has its own attack path page.</p>` +
+    `<h2 id="solved">Machines with full writeups (${indexableSolved.length})</h2><p>These ${indexableSolved.length} retired boxes include full on-site writeups with recon commands, escalation paths and phase time breakdowns. All other machines link directly to their official platform page or open inside the offline tracker.</p>` +
     `<table class="list"><thead><tr><th>Machine</th><th>Platform</th><th>OS</th><th>Difficulty</th></tr></thead><tbody>` +
-    solved.map((m) => `<tr><td><a href="${mUrl(m)}">${esc(m.name)}</a></td><td>${platCell(m.platform)}</td><td>${esc(m.os)}</td><td>${diffCell(m.difficulty)}</td></tr>`).join('') +
+    indexableSolved.map((m) => `<tr><td><a href="${mUrl(m)}">${esc(m.name)}</a></td><td>${platCell(m.platform)}</td><td>${esc(m.os)}</td><td>${diffCell(m.difficulty)}</td></tr>`).join('') +
     `</tbody></table>`;
   const closing = ctaStrip({ title: 'Track every box offline.', text: 'ZeroBox gives you a Kanban board for all of these machines.', href: '/tracker/', label: 'Open the tracker' });
   const listTitle = fitTitle(`HTB, THM, PG & VulnHub Machines List: ${nf(total)} Boxes`, `Machines List: ${nf(total)} Boxes`);
@@ -754,7 +765,12 @@ const pagedMachineUrls = [];
     parts.push(...renderItems(run));
     parts.push(pager(n, 'end'));
     if (n === 1) {
-      parts.push(`<p>Preparing for an exam? Start with the <a href="/oscp-like-machines/">OSCP-like machines</a> list, or read the <a href="/cpts-exam-guide/">HTB CPTS exam guide</a> before you pick boxes.</p>`);
+      parts.push(
+        `<h2>How to pick and filter machines from this directory</h2>` +
+        `<p>This directory combines four lab catalogs so you can plan practice across platforms without maintaining separate spreadsheets. <strong>Hack The Box</strong> (${nf(byPlatform.HTB ? byPlatform.HTB.length : 0)} machines) emphasizes unguided black-box enumeration and multi-step privilege escalation; retired boxes carry technique tags and certification mappings, while active machines appear strictly as metadata and official room links in compliance with HTB rules. <strong>TryHackMe</strong> (${nf(byPlatform.THM ? byPlatform.THM.length : 0)} rooms) pairs task-guided walkthroughs with standalone challenge rooms, making it effective when learning a new service or protocol before testing yourself blind.</p>` +
+        `<p><strong>OffSec Proving Grounds</strong> (${nf(extraBy.PG ? extraBy.PG.length : 0)} boxes) closely mirrors PEN-200 exam style and maps directly onto the <a href="/tj-null-list/">TJ Null OSCP list</a>, while <strong>VulnHub</strong> (${nf(extraBy.VulnHub ? extraBy.VulnHub.length : 0)} downloadable VMs) gives you fully local practice targets when you want to test offline without VPN latency. Use the search box above to jump into the filterable full-catalog view by tag, operating system or difficulty, or import any box straight into the offline Kanban board.</p>` +
+        `<p>Preparing for an exam? Start with the <a href="/oscp-like-machines/">OSCP-like machines</a> list, the <a href="/tj-null-list/">TJ Null OSCP list</a>, or the <a href="/cpts-like-machines/">CPTS-like machines</a> hub, compare <a href="/oscp-vs-cpts/">OSCP vs CPTS</a> and <a href="/htb-vs-tryhackme/">HTB vs TryHackMe</a>, plan your 24-hour clock with the <a href="/oscp-exam-scoring-and-time-budget/">OSCP scoring and time budget guide</a>, and test your pacing inside the <a href="/oscp-exam-simulator/">OSCP exam simulator</a>.</p>`
+      );
       parts.push(hubChips);
     } else {
       parts.push(pagedTrackChips);
@@ -829,7 +845,7 @@ for (const t of model.topics) {
         `<h2 id="${esc(i.id)}">${esc(i.title)}</h2><p>${esc(i.description)}</p>${code(i.commandTemplate)}${(i.tags || []).length ? `<p>${i.tags.map((x) => `<span class="tag">${esc(x)}</span>`).join('')}</p>` : ''}`
     ),
     ctaStrip({ title: 'Use these commands with your values filled in.', text: 'ZeroBox interpolates target IP, domain and credentials into every command.', href: '/cheatsheets/', label: 'Open the interactive cheatsheet', secondary: { href: ref.trackerHref || '/tracker/', label: 'Open the tracker' } }),
-    (() => { const hs = techGroups.filter((g) => (g.cheatsheetTopics || []).includes(t.slug)); return hs.length ? `<h2>Practice by technique</h2><div class="chips">${hs.map((g) => `<a href="/techniques/${g.slug}/">${esc(g.name)} (${g.machines.length})</a>`).join('')}</div>` : ''; })(),
+    (() => { const hs = techGroups.filter((g) => (g.cheatsheetTopics || []).includes(t.slug)); return hs.length ? `<h2>Related techniques</h2><p class="note">Catalog techniques covered by this cheatsheet: ${hs.map((g) => `${esc(g.name)} (${g.machines.length})`).join(', ')}. Explore matching practice boxes and commands in the <a href="/techniques/">pentest techniques hub</a>.</p>` : ''; })(),
     renderTrackChips(ref.tracks, 'Practice on a track'),
     renderRefList(ref.citations, 'Primary references'),
     `<h2>More cheatsheets</h2><div class="chips">${model.topics.filter((o) => o !== t).map((o) => `<a href="/cheatsheets/${o.slug}/">${esc(o.name)}</a>`).join('')}<a href="/revshells/">Reverse shells</a></div>`,
@@ -863,7 +879,10 @@ emit(
     body: [
       `<p class="lead">Command cheatsheets for penetration testing labs and OSCP preparation, grouped by phase. Every command is a template you can adapt to your target.</p>`,
       `<div class="hub-grid">${model.topics.map((t) => topicCard(`/cheatsheets/${t.slug}/`, t.name, countLabel(t.items.length, 'command', 'commands'), t.items.map((i) => i.title), t.slug)).join('')}${topicCard('/revshells/', 'Reverse shells', countLabel(model.shellAvailableCount, 'one-liner', 'one-liners'), model.shellLangs.map((l) => l.language), 'revshells')}</div>`,
-      `<h2>Practice tracks</h2><div class="chips"><a href="/tj-null-list/">TJ Null OSCP list</a><a href="/oscp-like-machines/">OSCP-like machines</a><a href="/cpts-like-machines/">CPTS-like machines</a><a href="/active-directory-machines/">Active Directory machines</a><a href="/oscp-points-calculator/">OSCP points calculator</a></div>`,
+      `<h2>How to use these cheatsheets in labs and exams</h2>`,
+      `<p>Each topic page organizes tested syntax in the order you reach for it during an engagement: start with <a href="/cheatsheets/network/">network reconnaissance</a> to map exposed ports and services, pivot into <a href="/cheatsheets/web/">web application testing</a> or <a href="/cheatsheets/exploitation/">initial exploitation</a> when you identify an attack surface, and keep <a href="/cheatsheets/file-transfer/">file transfers</a> plus the <a href="/revshells/">reverse shell cheat sheet</a> ready the moment code execution lands. Once you hold a shell, move directly into <a href="/cheatsheets/linux-privesc/">Linux privilege escalation</a>, <a href="/cheatsheets/active-directory/">Windows &amp; Active Directory</a>, or <a href="/cheatsheets/pivoting/">tunneling and pivoting</a> for multi-subnet labs.</p>`,
+      `<p>All command blocks use consistent placeholders such as <code>{TARGET_IP}</code>, <code>{LHOST}</code>, <code>{LPORT}</code> and <code>{DOMAIN}</code>. On every static topic page you can type your values once into the top bar to substitute them across the page before copying, or open the interactive workspace so ZeroBox injects your active target IP and domain credentials automatically offline. Pair these commands with the <a href="/methodology-guide/">8-phase methodology checklist</a> so enumeration stays repeatable under time pressure, and rehearse full timed sessions using the <a href="/oscp-exam-simulator/">OSCP exam simulator</a> alongside the <a href="/oscp-exam-scoring-and-time-budget/">OSCP scoring and 24-hour time budget guide</a>.</p>`,
+      `<h2>Practice tracks and exam tools</h2><div class="chips"><a href="/tj-null-list/">TJ Null OSCP list</a><a href="/oscp-like-machines/">OSCP-like machines</a><a href="/cpts-like-machines/">CPTS-like machines</a><a href="/active-directory-machines/">Active Directory machines</a><a href="/oscp-exam-scoring-and-time-budget/">OSCP scoring &amp; 24h budget</a><a href="/oscp-exam-simulator/">OSCP exam simulator</a><a href="/oscp-points-calculator/">OSCP points calculator</a><a href="/oscp-vs-cpts/">OSCP vs CPTS</a></div>`,
       ctaStrip({ text: 'Prefer an interactive version?', href: '/cheatsheets/', label: 'Open the interactive cheatsheet', secondary: { href: '/tracker/?track=tjnull-oscp', label: 'Open the tracker' } }),
     ].join('\n'),
     crumbs: [['Home', '/'], ['Cheatsheets', '/cheatsheet-library/']],
@@ -933,7 +952,7 @@ emit(
     body: [
       `<p class="lead">A phase-by-phase attack lifecycle for CTFs and OSCP-style labs. Work through the phases in order, and branch by service when you find web, file sharing, database or remote access ports.</p>`,
       `<ol class="hub-path">${model.phases.map((ph, n) => phaseCard(`/methodology/${ph.slug}/`, n + 1, ph.shortTitle, ph.subtitle, countLabel(ph.itemCount, 'item', 'items'), ph.subcategories.flatMap((sc) => sc.items.map((i) => i.title)))).join('')}</ol>`,
-      `<h2>Practice tracks and key techniques</h2><div class="chips"><a href="/tj-null-list/">TJ Null OSCP list</a><a href="/oscp-like-machines/">OSCP-like machines</a><a href="/cpts-like-machines/">CPTS-like machines</a><a href="/active-directory-machines/">Active Directory machines</a><a href="/techniques/active-directory/">Active Directory</a><a href="/techniques/sql-injection/">SQL Injection</a><a href="/oscp-points-calculator/">OSCP points calculator</a></div>`,
+      `<h2>Practice tracks and exam tools</h2><div class="chips"><a href="/tj-null-list/">TJ Null OSCP list</a><a href="/oscp-like-machines/">OSCP-like machines</a><a href="/cpts-like-machines/">CPTS-like machines</a><a href="/active-directory-machines/">Active Directory machines</a><a href="/techniques/">Pentest techniques</a><a href="/oscp-exam-scoring-and-time-budget/">OSCP scoring &amp; 24h budget</a><a href="/oscp-exam-simulator/">OSCP exam simulator</a><a href="/oscp-points-calculator/">OSCP points calculator</a></div>`,
       renderRefList([['https://csrc.nist.gov/pubs/sp/800/115/final', 'NIST SP 800-115: Technical Guide to Information Security Testing'], ['https://owasp.org/www-project-web-security-testing-guide/', 'OWASP Web Security Testing Guide (WSTG)'], ['https://attack.mitre.org/tactics/TA0043/', 'MITRE ATT&CK Enterprise Tactics']], 'Primary references'),
       ctaStrip({ text: 'Track progress per machine.', href: '/methodology/', label: 'Open the interactive checklist', secondary: { href: '/tracker/?track=tjnull-oscp', label: 'Open the tracker' } }),
     ].join('\n'),
@@ -1159,7 +1178,7 @@ const LEGACY_NOTES_HUB = '/cpts-notes/';
         `<p class="lead">Short, general methodology notes with the commands you reach for while practicing on lab machines. Use these alongside the <a href="/cheatsheet-library/">OSCP &amp; CTF cheatsheet library</a>, the <a href="/methodology-guide/">8-phase methodology checklist</a>, and the <a href="/techniques/">21 pentest technique hubs</a>.</p>`,
         `<div class="grid">${model.notes.map((n) => card(`${NOTES_HUB}${n.slug}/`, n.title, n.enSummary || n.summary)).join('')}</div>`,
         `<h2>Command cheatsheets by topic</h2><div class="chips">${model.topics.map((t) => `<a href="/cheatsheets/${t.slug}/">${esc(t.name)}</a>`).join('')}<a href="/revshells/">Reverse shells</a></div>`,
-        `<h2>Practice tracks and key techniques</h2><div class="chips"><a href="/tj-null-list/">TJ Null OSCP list</a><a href="/oscp-like-machines/">OSCP-like machines</a><a href="/cpts-like-machines/">CPTS-like machines</a><a href="/active-directory-machines/">Active Directory machines</a><a href="/techniques/active-directory/">Active Directory</a><a href="/techniques/sql-injection/">SQL Injection</a></div>`,
+        `<h2>Practice tracks and exam tools</h2><div class="chips"><a href="/tj-null-list/">TJ Null OSCP list</a><a href="/oscp-like-machines/">OSCP-like machines</a><a href="/cpts-like-machines/">CPTS-like machines</a><a href="/active-directory-machines/">Active Directory machines</a><a href="/techniques/">Pentest techniques</a><a href="/oscp-exam-scoring-and-time-budget/">OSCP scoring &amp; 24h budget</a><a href="/oscp-exam-simulator/">OSCP exam simulator</a></div>`,
         ctaStrip({ text: 'Tick these steps off per machine in the checklist, or keep your own notes in a private vault in your browser.', href: '/methodology/', label: 'Open the interactive checklist', secondary: { href: '/notes/', label: 'Open your notes' } }),
       ].join('\n'),
       crumbs: [['Home', '/'], ['Pentest notes', NOTES_HUB]],
@@ -1265,38 +1284,56 @@ const CERT_INFO = {
   OSCP: {
     what: 'OSCP, the Offensive Security Certified Professional, is OffSec\'s hands-on penetration testing certification. The exam is a proctored practical of roughly 24 hours in which you compromise standalone machines and an Active Directory environment, followed by a written report.',
     why: 'Good preparation means practicing the same loop on many different targets: enumerate carefully, find a foothold, escalate, and document each step. Boxes with public exploits that need small edits, web footholds and classic Linux and Windows privilege escalation map closely to what the exam rewards.',
+    pacing: 'Alternate easy Linux, easy Windows, and medium domain boxes rather than finishing every standalone before touching Active Directory; cap dead ends at 90 minutes during timed rehearsals.',
+    pitfall: 'Avoid leaning on Metasploit automation or skipping proof screenshots while practicing, because exam day restricts Metasploit use and expects clean evidence for every flag.',
   },
   CRTO: {
     what: 'CRTO, the Certified Red Team Operator from Zero-Point Security, tests red team tradecraft rather than single box exploitation. The exam is practical and centres on operating a command and control framework against an Active Directory environment, including lateral movement and evasion.',
     why: 'The Windows and Active Directory boxes here let you rehearse the underlying skills the course builds on: domain enumeration, credential abuse, delegation, Kerberos attacks and moving between hosts. Treat them as a way to understand the attacks before running them through a C2 framework.',
+    pacing: 'Work through foundational domain boxes first to verify your Kerberos and ACL enumeration workflow, then chain multi-step delegation and trust scenarios without noisy port scans.',
+    pitfall: 'Do not stop once you dump a single hash—practice mapping every reusable token, group membership, and MSSQL or WinRM pivot path across hosts the way a C2 operator must.',
   },
   CPTS: {
     what: 'CPTS, the Certified Penetration Testing Specialist from Hack The Box, is a practical certification built around a multi-day exam in which you assess a realistic network and deliver a professional report. It covers enumeration, web attacks, Active Directory, pivoting and reporting.',
     why: 'The machines below cover the breadth that the exam expects: web application flaws, service enumeration, Windows and Linux escalation, Active Directory and tunnelling. Because CPTS rewards thorough notes and clean reporting, use each box to practice documenting evidence as you go.',
+    pacing: 'Mix web-heavy Linux boxes with Windows domain controllers and multi-hop pivoting labs so you can sustain deep enumeration across a 10-day engagement without losing track of findings.',
+    pitfall: 'Leaving documentation until after root is the fastest way to struggle on CPTS; log every misconfiguration, affected endpoint, and remediation note per host while the shell is open.',
   },
   'IppSec-CPTS': {
     what: 'The Unofficial IppSec CPTS Preparation Track is the community-famous list of Hack The Box machines that align with the Certified Penetration Testing Specialist syllabus and have a full IppSec video walkthrough. It bridges the gap between guided academy modules and unguided black-box network assessments.',
     why: 'Working through these boxes lets you attempt each target blind and then compare your enumeration, foothold and privilege escalation workflow directly against IppSec\'s methodology. Use the video walkthroughs after solving—or when genuinely stuck—to learn faster command-line habits and deeper post-exploitation checks.',
+    pacing: 'Attempt each target unaided for at least an hour and record every dead end before opening the corresponding video, then note which enumeration flag or tool surfaced the vector.',
+    pitfall: 'Watching walkthroughs before enumerating turns active recall into passive viewing; always reproduce the exact chain from scratch after reviewing a section you missed.',
   },
   OSEP: {
     what: 'OSEP, the Offensive Security Experienced Penetration Tester (PEN-300), is OffSec\'s advanced certification focused on bypassing network defences, antivirus and endpoint detection while compromising multi-layered enterprise environments and Active Directory trusts.',
     why: 'These harder Hack The Box machines train the multi-step chains that OSEP demands: custom payload delivery, Linux and Windows lateral movement, MSSQL and Active Directory delegation abuse, and pivoting across segmented networks where standard public exploits fail out of the box.',
+    pacing: 'Budget longer multi-hour sessions for Hard and Insane boxes so you can read decompiled binaries, adapt C# or PowerShell loaders, and build stable SOCKS or Ligolo-ng tunnels.',
+    pitfall: 'Relying on stock public binaries or single-command scripts breaks quickly in PEN-300 environments; verify every payload and tunnel route manually and keep reusable templates.',
   },
   OSWE: {
     what: 'OSWE, the Offensive Security Web Expert (WEB-300), is a white-box and grey-box web application security certification. The 48-hour practical exam requires reading source code to chain authentication bypasses, SQL injection, deserialization and server-side flaws into remote code execution.',
     why: 'The web-heavy Hack The Box targets listed here focus on multi-step application logic flaws, source code recovery, SSTI, deserialization, SSRF and polyglot file uploads. Practice scripting your exploit chain from unauthenticated request to shell so you are ready for OSWE exam requirements.',
+    pacing: 'Spend most of your session auditing routes, auth middleware, and database queries rather than brute-forcing directories, then consolidate every manual request into one Python script.',
+    pitfall: 'Stopping at a manual Burp Repeater proof-of-concept misses half of WEB-300 readiness; always verify your exploit runs end-to-end cleanly with a single non-interactive command.',
   },
   CWEE: {
     what: 'CWEE, the Certified Web Exploitation Expert from Hack The Box, is an advanced web security certification that tests deep exploitation of modern web stacks, APIs, authentication protocols and white-box source review under realistic enterprise constraints.',
     why: 'These machines emphasize complex web attack surfaces including OAuth and JWT abuse, GraphQL and REST API vulnerabilities, prototype pollution, server-side template injection and chained XSS-to-RCE paths. Use them to sharpen both black-box fuzzing and source-assisted vulnerability discovery.',
+    pacing: 'Progress from Medium web apps into Hard and Insane multi-service stacks, inspecting client-side bundles, API schemas, and session token handling before testing individual payloads.',
+    pitfall: 'Treating modern web targets like legacy single-parameter SQLi labs wastes hours; map cross-service trust boundaries, reverse proxies, and background workers before chaining flaws.',
   },
   'Active-Directory': {
     what: 'The HTB Active Directory Track groups Windows domain controllers and joined workstations on Hack The Box that train full domain compromise from external enumeration or a low-privilege foothold all the way to Domain Admin and forest trust abuse.',
     why: 'Mastering BloodHound collection, Kerberoasting, AS-REP roasting, ADCS certificate templates, RBCD, Constrained Delegation, GPO abuse and NTLM relay on standalone domain boxes builds the exact muscle memory required for OSCP, CPTS, CRTO and enterprise internal pentests.',
+    pacing: 'Clear Easy and Medium domain controllers first to lock in DNS, SMB, LDAP, and Kerberos basics, then step up to Hard boxes covering ADCS templates, delegation, and forest trusts.',
+    pitfall: 'Ignoring clock skew, /etc/hosts hostname resolution, or DNS naming causes silent Kerberos failures; validate Kerberos tickets and BloodHound edges systematically on every box.',
   },
   'HTB-Starting-Point': {
     what: 'HTB Starting Point is the guided beginner track on Hack The Box, organised into tiers that introduce core services, simple web flaws and first privilege escalations. It is not a certification, but it is the usual entry route before OSCP or CPTS style preparation.',
     why: 'These machines are short and forgiving, so they are ideal for building the habit of scanning, enumerating each service and writing down what you learn. Finish a tier, then repeat the box without the guide to check that the process has stuck.',
+    pacing: 'Move sequentially from Tier 0 through Tier 2, saving clean Nmap output and reusable notes for FTP, SMB, Redis, SQL, and basic web misconfigurations before entering Easy retired boxes.',
+    pitfall: 'Clicking straight through the official writeup without running commands yourself builds false confidence; re-run each finished box blind a few days later to verify retention.',
   },
 };
 // One sentence under the intro that links the long-form guides relevant to a certification (empty when none exist).
@@ -1306,14 +1343,14 @@ function guideNote(cert) {
   const list = links.length > 1 ? `${links.slice(0, -1).join(', ')} and ${links[links.length - 1]}` : links[0];
   return `<p>Read next: ${list}.</p>`;
 }
-// Technique hubs the machines on a certification list map to, with how many of the list's machines each covers.
+// Technique coverage on a certification list, linking to the indexable /techniques/ hub instead of noindexed subpages.
 function certTechniques(hub) {
   const rows = techGroups
     .map((g) => [g, hub.machines.filter((m) => TECH.matchesMachine(g, m)).length])
     .filter((e) => e[1] > 0)
     .sort((a, b) => b[1] - a[1] || a[0].name.localeCompare(b[0].name));
   if (!rows.length) return '';
-  return `<h2>Techniques on the ${esc(hub.name)} list</h2><p class="note">How many of the ${hub.machines.length} machines on this list match each technique hub, by their catalog tags. A machine can match several.</p><div class="chips">${rows.map(([g, n]) => `<a href="/techniques/${g.slug}/">${esc(g.name)} (${n})</a>`).join('')}</div>`;
+  return `<h2>Techniques on the ${esc(hub.name)} list</h2><p class="note">How many of the ${hub.machines.length} machines on this list match each technique, by their catalog tags (a machine can match several). Browse commands and drill by skill in the <a href="/techniques/">pentest techniques hub</a>.</p><p>${rows.map(([g, n]) => `<span class="tag">${esc(g.name)} (${n})</span>`).join(' ')}</p>`;
 }
 // One contextual sentence that links the exam hubs a certification list naturally leads to (empty when none applies).
 function certNext(cert) {
@@ -1340,27 +1377,30 @@ for (const hub of certHubs) {
   const info = CERT_INFO[cert] || {
     what: `${name} is a certification path covered by the machines listed on this page.`,
     why: 'Working through varied boxes builds the enumeration and exploitation habits that practical exams reward.',
+    pacing: 'Work from the easiest tier upward and time-box stuck attempts before checking hints.',
+    pitfall: 'Document each foothold and escalation step while active so your notes stay reusable.',
   };
   const trackId = Object.keys(TRACK_TO_CERT).find((t) => TRACK_TO_CERT[t] === cert);
   const isTrack = cert === 'HTB-Starting-Point' || cert === 'IppSec-CPTS' || cert === 'Active-Directory';
   const label = isTrack ? `${name} Machines` : `${name}-Like Machines`;
   const plats = platLabel(machines);
-  const solved = machines.filter((m) => m.hasPage).length;
+  const written = machines.filter((m) => m.hasPage && !isNoindexMachine(m));
   const ippsecCount = machines.filter((m) => m.hasIppsec).length;
   const { jump, tables, ordered } = machineSections(machines, undefined, true);
   const intro = [
     `<p class="lead">${esc(info.what)}</p>`,
     statRow(machineStats(machines), `${name} list at a glance`),
   ].join('\n');
+  const writtenNote = written.length
+    ? `${written.length === 1 ? 'One target here has' : `${written.length} targets here have`} a full on-site writeup (${written.map((m) => `<a href="${mUrl(m)}">${esc(m.name)}</a>`).join(' and ')}); every other row opens its official platform room.`
+    : 'Every row links directly to its official platform room so you can launch the box while logging notes offline.';
   const listNotes = [
     `<p>The ${machines.length} machines on this page are tagged ${esc(name)} in the ZeroBox catalog and come from ${esc(platLabelLong(machines))}${ippsecCount ? ` (${ippsecCount} with IppSec video walkthroughs)` : ''}. By operating system that is ${esc(osLine(machines))}.</p>`,
     `<details class="intro-more"><summary>How to work through this list</summary><ul>` +
       `<li>${esc(info.why)}</li>` +
-      `<li>Start at the easiest group and work upward, spending real time on enumeration before looking at any help.</li>` +
-      `<li>After each box, write down the foothold, the escalation and what you would do faster next time.</li>` +
-      `<li>${solved ? `${solved === 1 ? 'One of these is a target' : `${solved} of these are targets`} I solved myself, so ${solved === 1 ? 'it links' : 'they link'} to an attack path summary on this site; the others link to the official room.` : 'Each machine links to its official room.'}</li>` +
-      `<li>Once you are comfortable, rehearse under pressure in the <a href="/oscp-exam-simulator/">exam simulator</a>, and follow the phase-by-phase <a href="/methodology-guide/">pentest methodology checklist</a> so you do not skip steps.</li>` +
-      `<li>Browse the <a href="/techniques/">technique hubs</a> to drill one skill at a time.</li>` +
+      `<li>${esc(info.pacing)}</li>` +
+      `<li>${esc(info.pitfall)}</li>` +
+      `<li>${writtenNote}</li>` +
       `</ul></details>`,
   ].join('\n');
   const introWords = wc(intro + '\n' + listNotes);
@@ -1380,7 +1420,7 @@ for (const hub of certHubs) {
     certTechniques(hub),
     certOverlap(hub),
     renderRefList(certRef.citations, 'Official references'),
-    `<h2>More ZeroBox pages</h2><div class="chips"><a href="/tj-null-list/">TJ Null OSCP list</a><a href="/oscp-points-calculator/">OSCP points calculator</a><a href="/oscp-exam-simulator/">Exam simulator</a><a href="/oscp-vs-cpts/">OSCP vs CPTS</a><a href="/methodology-guide/">Methodology</a><a href="/techniques/">Techniques</a><a href="/machines/">All machines</a>${certHubs.filter((o) => o !== hub).map((o) => `<a href="/${o.slug}/">${esc(o.name)} machines</a>`).join('')}</div>`,
+    `<h2>More ZeroBox pages</h2><div class="chips"><a href="/tj-null-list/">TJ Null OSCP list</a><a href="/oscp-exam-scoring-and-time-budget/">OSCP scoring &amp; 24h budget</a><a href="/oscp-points-calculator/">OSCP points calculator</a><a href="/oscp-exam-simulator/">Exam simulator</a><a href="/oscp-vs-cpts/">OSCP vs CPTS</a><a href="/methodology-guide/">Methodology</a><a href="/techniques/">Techniques</a><a href="/machines/">All machines</a>${certHubs.filter((o) => o !== hub).map((o) => `<a href="/${o.slug}/">${esc(o.name)} machines</a>`).join('')}</div>`,
     `<p class="note">Machines belong to ${esc(plats.replace(/\bHTB\b/g, 'Hack The Box').replace(/\bTHM\b/g, 'TryHackMe'))}. ZeroBox is not affiliated with the platforms or certification bodies named here.</p>`,
   ].filter(Boolean).join('\n');
   hubWords.cert.push([cert, wc(body)]);
@@ -1508,6 +1548,7 @@ for (const g of techGroups) {
     p,
     renderPage({
       path: p,
+      noindex: true,
       ctaUnderLead: true,
       title: fitTitle(`${g.name}: ${g.machines.length} Practice Machines & Key Commands | ZeroBox`, `${g.name}: ${g.machines.length} Practice Machines | ZeroBox`, `${g.name}: Practice Machines | ZeroBox`, `${g.name} Practice Machines`),
       description: `${g.name} explained with key commands and ${g.machines.length} ${plats} practice machines by difficulty, for OSCP, CPTS and CTF prep.`,
@@ -1553,7 +1594,11 @@ for (const g of techGroups) {
       body: [
         `<p class="lead">Pick a technique to see what it is, the commands that matter and the Hack The Box and TryHackMe machines that practice it. Counts show how many catalog machines carry a matching tag.</p>`,
         ...groupedSections,
-        `<h2>Certification machine lists</h2><div class="chips"><a href="/tj-null-list/">TJ Null OSCP list</a>${certHubs.map((c) => `<a href="/${c.slug}/">${esc(c.name)} machines (${c.machines.length})</a>`).join('')}<a href="/oscp-points-calculator/">OSCP points calculator</a><a href="/oscp-vs-cpts/">OSCP vs CPTS</a><a href="/machines/">All machines</a></div>`,
+        `<h2>How to drill pentest techniques without burning out</h2>`,
+        `<p>Random box grinding hides weak spots until exam day. Grouping Hack The Box and TryHackMe machines by technique lets you isolate one recurring failure point—such as SMB enumeration, SQL injection, Kerberos delegation, Linux SUID/capabilities escalation, or multi-hop pivoting—and solve three to five targets in a row until the checks become automatic.</p>`,
+        `<p>Each technique page above pairs concise explanation and copy-ready commands with matching practice machines sorted from easiest to hardest. When a single technique starts costing too much time during a mock run, drop back to the <a href="/cheatsheet-library/">cheatsheet library</a> or the <a href="/methodology-guide/">8-phase methodology checklist</a> to tighten your enumeration order, then compare complete end-to-end walkthroughs like <a href="/machines/htb-blue/">HTB Blue</a> (Windows SMB exploitation) and <a href="/machines/htb-cap/">HTB Cap</a> (web IDOR to Linux capabilities escalation).</p>`,
+        `<p>Once individual skills feel predictable, combine them inside a certification machine track—start with the <a href="/tj-null-list/">TJ Null OSCP list</a>, <a href="/oscp-like-machines/">OSCP-like machines</a>, or <a href="/cpts-like-machines/">CPTS-like machines</a>—and rehearse pacing under a real clock with the <a href="/oscp-exam-simulator/">OSCP exam simulator</a> and <a href="/oscp-exam-scoring-and-time-budget/">OSCP scoring and 24-hour time budget guide</a>.</p>`,
+        `<h2>Certification machine lists</h2><div class="chips"><a href="/tj-null-list/">TJ Null OSCP list</a>${certHubs.map((c) => `<a href="/${c.slug}/">${esc(c.name)} machines (${c.machines.length})</a>`).join('')}<a href="/oscp-exam-scoring-and-time-budget/">OSCP scoring &amp; 24h budget</a><a href="/oscp-exam-simulator/">OSCP exam simulator</a><a href="/oscp-points-calculator/">OSCP points calculator</a><a href="/oscp-vs-cpts/">OSCP vs CPTS</a><a href="/machines/">All machines</a></div>`,
         ctaStrip({ text: 'Track your practice offline.', href: '/tracker/', label: 'Open the tracker' }),
       ].join('\n'),
       crumbs: [['Home', '/'], ['Techniques', '/techniques/']],
@@ -1641,6 +1686,7 @@ const seen = new Set([
   ...withPage.filter(isNoindexMachine).map(mUrl),
   ...model.phases.map((ph) => `/methodology/${ph.slug}/`),
   ...model.notes.map((n) => `${NOTES_HUB}${n.slug}/`),
+  ...techGroups.map((g) => `/techniques/${g.slug}/`),
 ]);
 const all = [...staticUrls, ...pages.map((p) => ({ loc: p.loc, lastmod: p.lastmod || gitDate(GEN_FILE) }))].filter((u) => !seen.has(u.loc) && seen.add(u.loc));
 // Real indexable paths for the 404 page's "Did you mean" (public/404.js fetches it; small, fixed).
@@ -1754,7 +1800,7 @@ const LLMS_UPDATED = maxDate(...pages.map((p) => p.lastmod), ...guides.map((g) =
   }
   lines.push('### Technique Hubs & Practice Box Counts (https://ctftracker.com/techniques/)');
   for (const g of techGroups) {
-    lines.push(`- **[${g.name}](https://ctftracker.com/techniques/${g.slug}/)** (${g.machines.length} machines): ${firstSentence(g.explainer)}`);
+    lines.push(`- **${g.name}** (${g.machines.length} machines — browse via [Techniques Hub](https://ctftracker.com/techniques/)): ${firstSentence(g.explainer)}`);
   }
   lines.push('');
   lines.push('### Cheatsheet Topics (https://ctftracker.com/cheatsheet-library/)');

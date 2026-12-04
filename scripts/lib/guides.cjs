@@ -5,7 +5,7 @@
 const { ORIGIN, esc, ctaStrip } = require('./layout.cjs');
 const { ogImageFor } = require('../og/pages.cjs');
 
-const LAST_REVIEWED = '2026-11-24';
+const LAST_REVIEWED = '2026-12-04';
 
 const BUILDERS = [
   require('./guides/oscp-scoring.cjs'),

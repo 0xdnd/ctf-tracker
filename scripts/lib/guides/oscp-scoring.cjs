@@ -41,7 +41,7 @@ function build({ esc }) {
   const faq = [
     [
       'Do I still need 70 points to pass the OSCP?',
-      'For exams starting before 1 December 2026 at 08:00 GMT, yes: the pass mark is 70 out of 100 raw points. Exams starting on or after that time are reported on a scaled score from 100 to 500, and you need 400 to pass. The raw points that equal 400 vary by exam set and OffSec does not publish them, so 70 is no longer a fixed target.',
+      'No longer as a fixed rule. Exams that started before 1 December 2026 at 08:00 GMT used a fixed pass mark of 70 out of 100 raw points. Exams starting on or after that cutoff are reported on a scaled score from 100 to 500, and you need 400 to pass. The raw points that equal 400 vary by exam set and OffSec does not publish them, so 70 is no longer a guaranteed line.',
     ],
     [
       'How long should I stay on one machine?',
@@ -53,7 +53,7 @@ function build({ esc }) {
     ],
     [
       'Does the ZeroBox simulator use the new scaled scoring?',
-      'No. The simulator counts raw points (Active Directory machines 10, 10 and 20, standalones 10 plus 10, no bonus points) against the fixed 70 point mark that applies to exams starting before 1 December 2026. The raw points that equal a scaled 400 vary by exam set and are not published, so use the simulator to practice pacing and evidence handling, not to predict a scaled result.',
+      'No. The simulator counts raw points (Active Directory machines 10, 10 and 20, standalones 10 plus 10, no bonus points) against the legacy 70-point benchmark that applied to exams starting before 1 December 2026. Because the raw points that equal a scaled 400 vary by exam set and are not published, use the simulator to rehearse pacing and evidence handling, not to predict a scaled score.',
     ],
     [
       'How many points is each part of the OSCP exam worth?',
@@ -65,7 +65,7 @@ function build({ esc }) {
 <p>The exam has four parts: one Active Directory set worth 40 points and three standalone machines worth 20 points each, for 100 in total. Active Directory points are credited per machine (10 for the first, 10 for the second and 20 for the third), so a partly compromised set still scores.</p>
 <p>Each standalone machine is split into 10 points for a local (low privilege) flag and 10 for the proof (root or SYSTEM) flag, with no bonus points. That is the structure described in ${externalLink('https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide', "OffSec's OSCP+ exam guide")}; confirm it on the live page, because OffSec edits it.</p>
 <h2>The 2026 scoring change</h2>
-<p>On 21 October 2026 OffSec published its ${externalLink('https://www.offsec.com/blog/oscp-grading-update/', 'OSCP+ scoring update')}. Exams starting before 1 December 2026 at 08:00 GMT keep the fixed rule: 70 out of 100 raw points to pass.</p>
+<p>On 21 October 2026 OffSec published its ${externalLink('https://www.offsec.com/blog/oscp-grading-update/', 'OSCP+ scoring update')}. Exams that started before 1 December 2026 at 08:00 GMT used the fixed rule: 70 out of 100 raw points to pass.</p>
 <p>For exams starting on or after 1 December 2026 at 08:00 GMT, OffSec uses equated scaled scoring: per its ${externalLink('https://help.offsec.com/hc/en-us/articles/54589877508884-OSCP-Equated-Scaled-Scoring-FAQ', 'scaled scoring FAQ')}, results are reported on a scale from 100 to 500 and you need 400 to pass. The raw points that equal 400 depend on your exam set and are not published.</p>
 <blockquote><p>&ldquo;Beginning December 1, 2026, OffSec is introducing scaled scoring for OSCP+ exams. This changes how final exam results are calculated, but the skills and competency required to earn OSCP+ remain the same.&rdquo;</p><p class="quote-cite">&mdash; <cite>${externalLink('https://www.offsec.com/blog/oscp-grading-update/', 'OffSec, OSCP+ Scoring Update')} (2026-10-21)</cite></p></blockquote>
 <p>OffSec says the change affects how the final result is calculated, not the exam content, format, duration, grading requirements or proctoring. Do not treat 70 or any other raw total as a guaranteed passing line: attempt every objective, submit every flag and finish the report whatever your running count says.</p>
@@ -78,8 +78,8 @@ function build({ esc }) {
 <li>Use the CPE program: 120 CPE credits over the three-year cycle, plus yearly coverage through either the Annual Membership Program (AMP, $299 a year) or the Annual Maintenance Fee (AMF).</li>
 </ul>
 <p>Source: ${externalLink('https://help.offsec.com/hc/en-us/articles/35366391096596-OffSec-CPE-Program-and-Annual-Maintenance-Handbook', 'OffSec CPE Program and Annual Maintenance Handbook')} and ${externalLink('https://help.offsec.com/hc/en-us/articles/31628469995412-OffSec-Recertification-Exam-FAQ', 'OffSec Recertification Exam FAQ')} (checked 12 November 2026).</p>
-<h2>Which combinations reach 70 (old fixed rule)</h2>
-<p>This table uses the fixed 70 point line for exams starting before 1 December 2026 at 08:00 GMT. For later exams treat it as an effort guide only, since the raw points that equal a scaled 400 depend on your set.</p>
+<h2>Which combinations reached 70 (legacy fixed rule)</h2>
+<p>This table shows the legacy fixed 70-point line that applied before 1 December 2026 at 08:00 GMT. Under current equated scaled scoring, treat it as an effort guide only, since the raw points that equal a scaled 400 depend on your exam set.</p>
 <table><thead><tr><th>Combination</th><th>Points</th><th>Reaches 70?</th></tr></thead><tbody>${rows}</tbody></table>
 <p>The Active Directory set is the swing: with all 40 points you need only 30 more. Without any of it, three perfect standalones stop at 60, though a single Active Directory foothold (10 points) takes them to 70.</p>
 <h2>An hour-by-hour plan for the 23 hour 45 minute exam</h2>
@@ -91,17 +91,14 @@ function build({ esc }) {
 <p>Per ${externalLink('https://help.offsec.com/hc/en-us/articles/360046787731-OSCP-Reporting-Requirements', "OffSec's reporting requirements")}, the report is due 24 hours after the exam ends, delivered as a PDF inside a .7z archive. Confirm the file naming and size rules on the live page.</p>
 <p>Do not plan to write from scratch: keep a running log during the exam and finish the report skeleton in the buffer hours. See the <a href="/oscp-report-template/">OSCP report template</a> for a structure you can paste.</p>
 <h2>Practice the pacing in ZeroBox</h2>
-<p>The ZeroBox exam simulator runs a timed OSCP session with the same four-part layout. It tracks live pacing against the 23 hour 45 minute clock, a burndown chart, break countdowns and a 90-minute rabbit-hole warning.</p>
+<p>The <a href="/oscp-exam-simulator/">ZeroBox exam simulator</a> runs a timed OSCP session with the same four-part layout. It tracks live pacing against the 23 hour 45 minute clock, a burndown chart, break countdowns and a 90-minute rabbit-hole warning.</p>
 <p>Rehearse on boxes from the <a href="/tj-null-list/">TJ Null list</a> or the <a href="/oscp-like-machines/">OSCP-like machine catalog</a>, then check where your time went.</p>
 <h2>Next steps</h2>
 <ul>
-<li><a href="/oscp-points-calculator/">OSCP points calculator</a>: tick your flags and see your total.</li>
-<li><a href="/oscp-exam-simulator/">Exam simulator</a>: rehearse the 24 hour clock with pacing and a burndown chart.</li>
-<li><a href="/tj-null-list/">TJ Null list</a>: the community list of practice machines.</li>
-<li><a href="/oscp-like-machines/">OSCP-like machines</a>: practice boxes grouped by difficulty.</li>
-<li><a href="/techniques/active-directory/">Active Directory techniques</a>: practice machines and key commands for the AD set.</li>
-<li><a href="/cpts-exam-guide/">HTB CPTS exam guide</a>: the 10 day alternative, with its own flag and report requirements.</li>
-<li><a href="/oscp-vs-cpts/">OSCP vs CPTS</a>: the two exams compared side by side.</li>
+<li><a href="/active-directory-machines/">Active Directory practice machines</a>: drill domain enumeration, Kerberos and pivoting for the 40-point AD set.</li>
+<li><a href="/oscp-vs-cpts/">OSCP vs CPTS</a>: compare the 24-hour OffSec sprint against Hack The Box's 10-day exam side by side.</li>
+<li><a href="/cpts-exam-guide/">HTB CPTS exam guide</a>: format, flags and day-by-day pacing if you plan to sit both exams.</li>
+<li><a href="/cheatsheet-library/">OSCP &amp; CTF cheatsheet library</a>: keep tested recon, privesc and Active Directory commands on hand offline.</li>
 </ul>`;
 
   function externalLink(href, label) {
@@ -117,7 +114,7 @@ function build({ esc }) {
     h1: 'OSCP exam scoring and a 24 hour time budget',
     lead: 'As of 1 December 2026 at 08:00 GMT, OffSec uses equated scaled scoring for OSCP+ exams (100 to 500, 400 to pass); earlier exams kept the fixed 70 of 100 raw-points mark across one Active Directory set and three standalones. This page covers both systems plus a 24-hour exam plan.',
     directAnswer: `<h2>How many points do you need to pass the OSCP?</h2>
-<p>For OSCP+ exams starting on or after 1 December 2026 at 08:00 GMT, OffSec reports an equated scaled score from 100 to 500 with 400 required to pass (raw points per set vary and are unpublished). Exams starting before that cutoff require 70 of 100 raw points across the 40-point Active Directory set (10, 10 and 20 per machine) and three 20-point standalones.</p>`,
+<p>For OSCP+ exams starting on or after 1 December 2026 at 08:00 GMT, OffSec reports an equated scaled score from 100 to 500 with 400 required to pass (raw points per set vary and are unpublished). Exams that started before that cutoff required 70 of 100 raw points across the 40-point Active Directory set (10, 10 and 20 per machine) and three 20-point standalones.</p>`,
     body,
     cta: {
       title: 'Rehearse the clock before the real one.',
@@ -133,6 +130,8 @@ function build({ esc }) {
       ['https://help.offsec.com/hc/en-us/articles/54589877508884-OSCP-Equated-Scaled-Scoring-FAQ', 'OffSec Help Center: OSCP+ Equated Scaled Scoring FAQ'],
       ['https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide', 'OffSec Help Center: OSCP+ Exam Guide'],
       ['https://help.offsec.com/hc/en-us/articles/360046787731-OSCP-Reporting-Requirements', 'OffSec Help Center: OSCP+ Reporting Requirements'],
+      ['https://help.offsec.com/hc/en-us/articles/35366391096596-OffSec-CPE-Program-and-Annual-Maintenance-Handbook', 'OffSec Help Center: CPE Program and Annual Maintenance Handbook'],
+      ['https://help.offsec.com/hc/en-us/articles/31628469995412-OffSec-Recertification-Exam-FAQ', 'OffSec Help Center: Recertification Exam FAQ'],
     ],
     affil: 'ZeroBox is an independent project and is not affiliated with OffSec or Hack The Box.',
   };

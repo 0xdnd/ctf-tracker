@@ -1,6 +1,6 @@
 [package]
 name = "zerobox"
-version = "2.8.1"
+version = "2.8.2"
 description = "ZeroBox: free, offline CTF tracker for Hack The Box, TryHackMe, Proving Grounds and VulnHub with loot, notes and OSCP/CPTS exam prep."
 authors = ["Daniel Dayan (0xdnd)"]
 license-file = "../LICENSE"

@@ -1,15 +1,14 @@
 {
-  "version": "2.8.1",
+  "version": "2.8.2",
   "releasedAt": "2026-12-04",
   "catalogAsOf": "2026-11-30",
   "activePoolCount": 20,
   "highlights": [
-    "Included the full /privesc page, machine PrivEsc tab, modal/sidebar/methodology hooks, and context-anchored binary reference links in the lockstep Web + Desktop release.",
-    "SEO & Index Quality Consolidation: Kept interactive workspace shells (/tracker/, /methodology/), paginated catalog slices (/machines/page/2/../22/), short phase/note stubs, and unwritten machine pages live (HTTP 200) with noindex,follow, streamlining sitemap.xml from 153 to 59 high-value indexable pages.",
-    "Differentiated the /htb-progress-tracker/ guide (HTB & OSCP Study Tracker vs Spreadsheets) and homepage link anchor so / cleanly owns primary \"ctf tracker\" search intent.",
-    "Consolidated GitHub entity links (README.md Creator badge → https://ctftracker.com/about/, repo description synced to 2,188 machines).",
-    "Scoped ItemList structured data across /machines/, certification hubs, and technique hubs to indexable writeup pages and official platform room URLs only, and removed obsolete <meta name=\"keywords\"> from index.html.",
-    "Aligned TargetReconDropzone paste-scan test matcher with the updated LinPEAS/WinPEAS/Nmap placeholder."
+    "SEO & Site-Quality Consolidation (Round 2): Marked the 21 zero-click /techniques/<slug>/ subpages noindex,follow (keeping HTTP 200 and full commands/tables intact) while keeping /techniques/ indexable, focusing sitemap.xml down to 38 core pages and updating llms-full.txt to point at /techniques/.",
+    "Replaced verbatim repeated bullets across all 9 certification hubs (*-machines/) with certification-specific pacing and pitfall guidance, consolidated cert-hub technique chips to the /techniques/ hub, and expanded indexable prose on /machines/, /cheatsheet-library/, and /techniques/.",
+    "Strengthened internal linking from /, site footer, cert hubs, and guides to /oscp-exam-scoring-and-time-budget/, /oscp-exam-simulator/, /oscp-points-calculator/, /oscp-vs-cpts/, /machines/htb-blue/, and /machines/htb-cap/ while keeping the homepage <title> and <h1> frozen.",
+    "Updated oscp-exam-scoring-and-time-budget to post-December 1, 2026 tense with deduplicated next steps and OffSec renewal citations, and featured the guide prominently in README.md.",
+    "Filtered /machines/ hubNameCell, #solved table, cert-hub writeup notes, and indexable machine related() recommendations so indexable pages no longer link out to the 53 noindex,follow machine stubs."
   ],
   "machines": {
     "added": [

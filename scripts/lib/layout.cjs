@@ -79,6 +79,7 @@ const FOOTER_LINKS = {
   Guides: [
     ['/machines/', 'Machines'],
     ['/tj-null-list/', 'TJ Null OSCP list'],
+    ['/oscp-exam-scoring-and-time-budget/', 'OSCP scoring & 24h budget'],
     ['/oscp-like-machines/', 'OSCP-like machines'],
     ['/cpts-like-machines/', 'CPTS-like machines'],
     ['/active-directory-machines/', 'Active Directory machines'],

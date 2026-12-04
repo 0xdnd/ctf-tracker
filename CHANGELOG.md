@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.8.2] - 2026-12-04
+
+### Changed
+- **SEO & Site-Quality Consolidation (Round 2):** Marked the 21 zero-click `/techniques/<slug>/` subpages `noindex,follow` (keeping HTTP 200 and full commands/tables intact) while keeping `/techniques/` indexable, focusing `sitemap.xml` down to 38 core pages and updating `llms-full.txt` to point at `/techniques/`.
+- Replaced verbatim repeated bullets across all 9 certification hubs (`*-machines/`) with certification-specific pacing and pitfall guidance, consolidated cert-hub technique chips to the `/techniques/` hub, and expanded indexable prose on `/machines/`, `/cheatsheet-library/`, and `/techniques/`.
+- Strengthened internal linking from `/`, site footer, cert hubs, and guides to `/oscp-exam-scoring-and-time-budget/`, `/oscp-exam-simulator/`, `/oscp-points-calculator/`, `/oscp-vs-cpts/`, `/machines/htb-blue/`, and `/machines/htb-cap/` while keeping the homepage `<title>` and `<h1>` frozen.
+- Updated `oscp-exam-scoring-and-time-budget` to post-December 1, 2026 tense with deduplicated next steps and OffSec renewal citations, and featured the guide prominently in `README.md`.
+
+### Fixed
+- Filtered `/machines/` `hubNameCell`, `#solved` table, cert-hub writeup notes, and indexable machine `related()` recommendations so indexable pages no longer link out to the 53 `noindex,follow` machine stubs.
+
 ## [2.8.1] - 2026-12-04
 
 ### Added

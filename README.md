@@ -2,7 +2,7 @@
 
 <img src="public/logo-zerobox.webp" alt="ZeroBox logo" width="120" />
 
-# ⚡ ZeroBox — Free OSCP & CTF Tracker for HTB, TryHackMe, Proving Grounds & VulnHub
+# ⚡ ZeroBox — Offline CTF & OSCP Study Workspace for HTB, TryHackMe, Proving Grounds & VulnHub
 
 ### Track every HTB, TryHackMe, Proving Grounds & VulnHub box, from recon to root, in one free, offline, keyboard-driven dashboard.
 
@@ -26,9 +26,11 @@
 
 <a href="https://ctftracker.com/"><img src=".github/assets/screenshot.png" alt="ZeroBox Kanban board tracking HTB and THM machines" width="900" /></a>
 
-**[🚀 Try it live](https://ctftracker.com/)** · **[💻 Desktop App (Releases)](https://github.com/0xdnd/ctf-tracker/releases/latest)** · **[🧭 Practice Tracks](#-direct-links-practice-tracks-tools--guides)** · **[✨ Features](#-core-modules)** · **[🛠️ Run locally](#️-local-development--build)**
+**[🚀 Try it live](https://ctftracker.com/)** · **[📊 OSCP+ Scoring & 24h Time Budget](https://ctftracker.com/oscp-exam-scoring-and-time-budget/)** · **[💻 Desktop App (Releases)](https://github.com/0xdnd/ctf-tracker/releases/latest)** · **[🧭 Practice Tracks](#-direct-links-practice-tracks-tools--guides)** · **[✨ Features](#-core-modules)** · **[🛠️ Run locally](#️-local-development--build)**
 
 </div>
+
+> 📘 **Featured OSCP+ Resource:** Planning your 24-hour exam? Read the **[OSCP+ Scoring (100–500) & 24h Time Budget Guide](https://ctftracker.com/oscp-exam-scoring-and-time-budget/)**, check your flags in the **[OSCP Points Calculator](https://ctftracker.com/oscp-points-calculator/)**, rehearse pacing in the **[7-Track Exam Simulator](https://ctftracker.com/oscp-exam-simulator/)**, or compare **[OSCP vs CPTS](https://ctftracker.com/oscp-vs-cpts/)**.
 
 ## Screenshots
 
@@ -71,7 +73,7 @@ Grinding for **OSCP, CPTS, CRTO, OSEP, CRTP, PNPT or OSWE**? Your progress is pr
 | :--- | :--- |
 | **Practice Tracks** | [TJ Null OSCP List](https://ctftracker.com/tj-null-list/) · [OSCP-Like](https://ctftracker.com/oscp-like-machines/) · [CPTS-Like](https://ctftracker.com/cpts-like-machines/) · [IppSec CPTS](https://ctftracker.com/ippsec-cpts-machines/) · [Active Directory](https://ctftracker.com/active-directory-machines/) · [CRTO-Like](https://ctftracker.com/crto-like-machines/) · [OSEP-Like](https://ctftracker.com/osep-like-machines/) · [OSWE-Like](https://ctftracker.com/oswe-like-machines/) · [CWEE-Like](https://ctftracker.com/cwee-like-machines/) · [HTB Starting Point](https://ctftracker.com/htb-starting-point-machines/) · [HTB Pro Labs](https://ctftracker.com/htb-pro-labs-guide/) |
 | **Interactive Tools** | [Machine Catalog](https://ctftracker.com/machines/) · [OSCP Points Calculator](https://ctftracker.com/oscp-points-calculator/) · [OSCP Exam Simulator](https://ctftracker.com/oscp-exam-simulator/) · [Reverse Shell Cheat Sheet](https://ctftracker.com/revshells/) · [Pentest Methodology](https://ctftracker.com/methodology-guide/) · [Cheatsheet Library](https://ctftracker.com/cheatsheet-library/) |
-| **Exam Guides & Skills** | [OSCP+ Scoring & 24h Time Budget](https://ctftracker.com/oscp-exam-scoring-and-time-budget/) · [OSCP vs CPTS](https://ctftracker.com/oscp-vs-cpts/) · [HTB CPTS Exam Guide](https://ctftracker.com/cpts-exam-guide/) · [HTB vs TryHackMe](https://ctftracker.com/htb-vs-tryhackme/) · [OSCP Report Template](https://ctftracker.com/oscp-report-template/) · [Active Directory Techniques](https://ctftracker.com/techniques/active-directory/) · [SQL Injection Techniques](https://ctftracker.com/techniques/sql-injection/) |
+| **Exam Guides & Skills** | [OSCP+ Scoring & 24h Time Budget](https://ctftracker.com/oscp-exam-scoring-and-time-budget/) · [OSCP vs CPTS](https://ctftracker.com/oscp-vs-cpts/) · [HTB CPTS Exam Guide](https://ctftracker.com/cpts-exam-guide/) · [HTB vs TryHackMe](https://ctftracker.com/htb-vs-tryhackme/) · [OSCP Report Template](https://ctftracker.com/oscp-report-template/) · [Pentest Techniques Hub](https://ctftracker.com/techniques/) · [HTB Blue Writeup](https://ctftracker.com/machines/htb-blue/) · [HTB Cap Writeup](https://ctftracker.com/machines/htb-cap/) |
 
 ---
 

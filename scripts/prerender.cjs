@@ -176,7 +176,7 @@ function calcStaticSection() {
   ).join('');
   return (
     `<h2 style="font-size:20px;margin-top:24px">How OSCP+ scoring works (70/100 and 100-500 scaled)</h2>` +
-    `<p style="color:#d4d4d8">Exams starting before 1 December 2026 at 08:00 GMT require 70 of 100 raw points (40 for Active Directory in 10/10/20 steps plus three 20-point standalones). Exams starting on or after 1 December 2026 use an equated 100 to 500 scaled score with 400 required to pass.</p>` +
+    `<p style="color:#d4d4d8">Exams that started before 1 December 2026 at 08:00 GMT required 70 of 100 raw points (40 for Active Directory in 10/10/20 steps plus three 20-point standalones). Exams starting on or after 1 December 2026 use an equated 100 to 500 scaled score with 400 required to pass.</p>` +
     `<h2 style="font-size:20px;margin-top:24px">Frequently asked questions</h2>${faqHtml}` +
     `<p style="color:#a1a1aa;margin-top:16px">Read the <a href="/oscp-exam-scoring-and-time-budget/" style="color:#0ea5e9">OSCP scoring and 24h time budget guide</a>, compare <a href="/oscp-vs-cpts/" style="color:#0ea5e9">OSCP vs CPTS</a>, or practice on the <a href="/tj-null-list/" style="color:#0ea5e9">TJ Null OSCP list</a> and <a href="/oscp-like-machines/" style="color:#0ea5e9">OSCP-like machines</a>.</p>`
   );
@@ -195,9 +195,10 @@ function exploreBlock(route) {
     ['/oscp-like-machines/', 'OSCP-like machines'],
     ['/cpts-like-machines/', 'CPTS-like machines'],
     ['/active-directory-machines/', 'Active Directory machines'],
+    ['/oscp-exam-scoring-and-time-budget/', 'OSCP scoring & 24h time budget'],
+    ['/oscp-exam-simulator/', 'OSCP exam simulator'],
     ['/oscp-vs-cpts/', 'OSCP vs CPTS'],
-    ['/techniques/active-directory/', 'Active Directory'],
-    ['/techniques/sql-injection/', 'SQL Injection'],
+    ['/techniques/', 'Pentest techniques'],
   ];
   let extra = '';
   if (route.path === '/methodology/') extra = `<p style="color:#a1a1aa">Want to read the phases without the app? See the <a href="/methodology-guide/" style="color:#0ea5e9">pentest methodology guide</a>.</p><h2 style="font-size:20px">Methodology phases</h2>${linkList(model.phases.map((p) => [`/methodology/${p.slug}/`, p.title]))}`;
@@ -505,6 +506,7 @@ const TECH_HUB_COUNT = getTechSlugs().size;
 // [href, title, description, count]; count is optional (mono figure after the title, with its unit).
 const GUIDES = [
   ['/machines/', 'HTB, TryHackMe, PG & VulnHub machine catalog', `${model.machines.filter((m) => m.hasPage).length} solved attack paths, plus a directory of HTB, THM, PG and VulnHub boxes.`, `${nf.format(CTF_MACHINES)} boxes`],
+  ['/oscp-exam-simulator/', 'OSCP exam simulator', 'Timed 7-track exam rulesets, live burndown pacing, rabbit-hole alerts and evidence capture.', `${model.examTrackCount} tracks`],
   ['/revshells/', 'Reverse shell cheat sheet', 'One-liners for Bash, Python, PHP, PowerShell and more.', `${nf.format(model.shellAvailableCount)} shells`],
   ['/methodology-guide/', 'Pentest methodology', 'From host discovery to post-exploitation.', `${model.phases.length} phases`],
   ['/cheatsheet-library/', 'OSCP and CTF cheatsheets', 'Recon, web, privesc, Active Directory, pivoting.', `${model.topics.length} topics`],
@@ -550,7 +552,7 @@ const hasGuide = (p) => guidePages.some((g) => g.path === p);
 // One line in the exam section pointing at the scoring and report guides (empty when they are absent).
 const examGuides =
   hasGuide('/oscp-exam-scoring-and-time-budget/') && hasGuide('/oscp-report-template/')
-    ? '        <p>Planning your 24 hours? Read the <a href="/oscp-exam-scoring-and-time-budget/">OSCP scoring and time budget guide</a> and start your write-up from the <a href="/oscp-report-template/">OSCP report template</a>.' + (hasGuide('/cpts-exam-guide/') ? ' Working toward CPTS? See the <a href="/cpts-exam-guide/">HTB CPTS exam guide</a>.' : '') + '</p>'
+    ? '        <p>Planning your 24 hours? Read the <a href="/oscp-exam-scoring-and-time-budget/">OSCP scoring and time budget guide</a>, review the <a href="/oscp-exam-simulator/">exam simulator rulesets</a>, score flags with the <a href="/oscp-points-calculator/">OSCP points calculator</a>, and start your write-up from the <a href="/oscp-report-template/">OSCP report template</a>.' + (hasGuide('/cpts-exam-guide/') ? ' Working toward CPTS? See the <a href="/cpts-exam-guide/">HTB CPTS exam guide</a> or compare <a href="/oscp-vs-cpts/">OSCP vs CPTS</a>.' : '') + '</p>'
     : '';
 const guideList = GUIDES.map(
   ([h, t, d, n]) =>

@@ -118,7 +118,7 @@ ${pgTable(SOURCE.names.pgPractice)}
 <li>Hard boxes last, once the first three feel routine: ${esc(names(hard, 3))}.</li>
 </ol>
 <p>Then run a timed rehearsal in the <a href="/oscp-exam-simulator/">exam simulator</a>, score your flags in the <a href="/oscp-points-calculator/">OSCP points calculator</a>, and check your pacing against the <a href="/oscp-exam-scoring-and-time-budget/">OSCP scoring and time budget</a> guide. Keep notes in the shape of the <a href="/oscp-report-template/">OSCP report template</a> from the first box so the write-up is already structured when the exam ends.</p>
-<p>Also weighing Hack The Box's exam or drilling domain skills? Compare <a href="/oscp-vs-cpts/">OSCP vs CPTS</a>, browse <a href="/cpts-like-machines/">CPTS-like machines</a> and <a href="/active-directory-machines/">Active Directory machines</a>, or use the <a href="/techniques/active-directory/">Active Directory</a> hub.</p>`;
+<p>Also weighing Hack The Box's exam or drilling domain skills? Compare <a href="/oscp-vs-cpts/">OSCP vs CPTS</a>, browse <a href="/cpts-like-machines/">CPTS-like machines</a> and <a href="/active-directory-machines/">Active Directory machines</a>, explore the <a href="/techniques/">pentest techniques hub</a>, or read full worked examples like <a href="/machines/htb-blue/">HTB Blue</a> and <a href="/machines/htb-cap/">HTB Cap</a>.</p>`;
 
   return {
     path: PATH,

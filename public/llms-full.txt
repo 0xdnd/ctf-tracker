@@ -623,27 +623,27 @@ Retrieve user and root flags, dump master password databases for credential reus
 - **Document Full Kill-Chain in Writeup Studio**: Ensure all vulnerabilities, PoCs, and remediation suggestions are thoroughly preserved. Export checklist to Markdown and sync with Obsidian vault.
 
 ### Technique Hubs & Practice Box Counts (https://ctftracker.com/techniques/)
-- **[Active Directory](https://ctftracker.com/techniques/active-directory/)** (21 machines): Active Directory is the identity backbone of most Windows networks, and attacking it is the core of many labs and exams.
-- **[Kerberos Attacks](https://ctftracker.com/techniques/kerberos/)** (10 machines): Kerberos is the default authentication protocol in Active Directory, and several of its design details are abusable.
-- **[SMB Enumeration and Exploitation](https://ctftracker.com/techniques/smb/)** (17 machines): SMB exposes file shares, named pipes and RPC, so it is often the first place to look on Windows and Samba hosts.
-- **[SQL Injection](https://ctftracker.com/techniques/sql-injection/)** (27 machines): SQL injection happens when user input is concatenated into a query, letting you change its logic.
-- **[LFI and Path Traversal](https://ctftracker.com/techniques/lfi-path-traversal/)** (25 machines): Local file inclusion and path traversal let you read, and sometimes execute, files the web server can access.
-- **[Command Injection and RCE](https://ctftracker.com/techniques/command-injection/)** (58 machines): Command injection occurs when an application passes input to a system shell.
-- **[Insecure Deserialization](https://ctftracker.com/techniques/deserialization/)** (15 machines): Insecure deserialization lets an attacker supply a crafted serialized object that triggers dangerous code during parsing.
-- **[File Upload Vulnerabilities](https://ctftracker.com/techniques/file-upload/)** (9 machines): Upload features become a foothold when the server stores attacker-controlled content where it can be executed.
-- **[Linux SUID Privilege Escalation](https://ctftracker.com/techniques/linux-suid/)** (31 machines): A SUID binary runs with the file owner privileges, often root, so any way to make it execute your commands is a privilege escalation.
-- **[Sudo Misconfiguration](https://ctftracker.com/techniques/sudo-misconfig/)** (23 machines): Running sudo -l is one of the first checks after landing a shell, because allowed commands may be a direct path to root.
-- **[Cron Job and Scheduled Task Abuse](https://ctftracker.com/techniques/cron-jobs/)** (8 machines): Scheduled jobs run unattended and frequently as root, so a writable script, a relative path or a wildcard in the command line can hand you privileges.
-- **[Windows Privilege Escalation](https://ctftracker.com/techniques/windows-privesc/)** (14 machines): Windows privilege escalation starts with understanding who you are and what the account can do.
-- **[Windows Lateral Movement](https://ctftracker.com/techniques/windows-lateral-movement/)** (8 machines): Lateral movement means using credentials or hashes from one host to reach another.
-- **[Password Cracking and Brute Force](https://ctftracker.com/techniques/password-cracking/)** (37 machines): Many boxes fall to a password that is weak, default or reused.
-- **[Pivoting and Tunneling](https://ctftracker.com/techniques/pivoting-tunneling/)** (22 machines): Pivoting uses a compromised host as a relay into networks you cannot reach directly.
-- **[Buffer Overflow and Binary Exploitation](https://ctftracker.com/techniques/buffer-overflow/)** (10 machines): A classic stack buffer overflow overwrites the saved return address so execution jumps to code you control.
-- **[Docker and Container Escape](https://ctftracker.com/techniques/docker-escape/)** (7 machines): Containers share the host kernel, so a misconfiguration can turn a shell inside one into root on the host.
-- **[CMS Exploitation (WordPress, Joomla)](https://ctftracker.com/techniques/cms-exploitation/)** (30 machines): Content management systems and common platforms are popular targets because they are widely deployed and often outdated.
-- **[API and Web Application Logic Abuse](https://ctftracker.com/techniques/api-abuse/)** (18 machines): APIs expose application logic directly, so flaws are usually about authorisation rather than memory safety.
-- **[Source Code Review](https://ctftracker.com/techniques/source-code-review/)** (15 machines): Reading the application source is often faster than blind testing.
-- **[Network Service Enumeration](https://ctftracker.com/techniques/network-services/)** (49 machines): Good enumeration of network services decides most boxes before any exploit is run.
+- **Active Directory** (21 machines — browse via [Techniques Hub](https://ctftracker.com/techniques/)): Active Directory is the identity backbone of most Windows networks, and attacking it is the core of many labs and exams.
+- **Kerberos Attacks** (10 machines — browse via [Techniques Hub](https://ctftracker.com/techniques/)): Kerberos is the default authentication protocol in Active Directory, and several of its design details are abusable.
+- **SMB Enumeration and Exploitation** (17 machines — browse via [Techniques Hub](https://ctftracker.com/techniques/)): SMB exposes file shares, named pipes and RPC, so it is often the first place to look on Windows and Samba hosts.
+- **SQL Injection** (27 machines — browse via [Techniques Hub](https://ctftracker.com/techniques/)): SQL injection happens when user input is concatenated into a query, letting you change its logic.
+- **LFI and Path Traversal** (25 machines — browse via [Techniques Hub](https://ctftracker.com/techniques/)): Local file inclusion and path traversal let you read, and sometimes execute, files the web server can access.
+- **Command Injection and RCE** (58 machines — browse via [Techniques Hub](https://ctftracker.com/techniques/)): Command injection occurs when an application passes input to a system shell.
+- **Insecure Deserialization** (15 machines — browse via [Techniques Hub](https://ctftracker.com/techniques/)): Insecure deserialization lets an attacker supply a crafted serialized object that triggers dangerous code during parsing.
+- **File Upload Vulnerabilities** (9 machines — browse via [Techniques Hub](https://ctftracker.com/techniques/)): Upload features become a foothold when the server stores attacker-controlled content where it can be executed.
+- **Linux SUID Privilege Escalation** (31 machines — browse via [Techniques Hub](https://ctftracker.com/techniques/)): A SUID binary runs with the file owner privileges, often root, so any way to make it execute your commands is a privilege escalation.
+- **Sudo Misconfiguration** (23 machines — browse via [Techniques Hub](https://ctftracker.com/techniques/)): Running sudo -l is one of the first checks after landing a shell, because allowed commands may be a direct path to root.
+- **Cron Job and Scheduled Task Abuse** (8 machines — browse via [Techniques Hub](https://ctftracker.com/techniques/)): Scheduled jobs run unattended and frequently as root, so a writable script, a relative path or a wildcard in the command line can hand you privileges.
+- **Windows Privilege Escalation** (14 machines — browse via [Techniques Hub](https://ctftracker.com/techniques/)): Windows privilege escalation starts with understanding who you are and what the account can do.
+- **Windows Lateral Movement** (8 machines — browse via [Techniques Hub](https://ctftracker.com/techniques/)): Lateral movement means using credentials or hashes from one host to reach another.
+- **Password Cracking and Brute Force** (37 machines — browse via [Techniques Hub](https://ctftracker.com/techniques/)): Many boxes fall to a password that is weak, default or reused.
+- **Pivoting and Tunneling** (22 machines — browse via [Techniques Hub](https://ctftracker.com/techniques/)): Pivoting uses a compromised host as a relay into networks you cannot reach directly.
+- **Buffer Overflow and Binary Exploitation** (10 machines — browse via [Techniques Hub](https://ctftracker.com/techniques/)): A classic stack buffer overflow overwrites the saved return address so execution jumps to code you control.
+- **Docker and Container Escape** (7 machines — browse via [Techniques Hub](https://ctftracker.com/techniques/)): Containers share the host kernel, so a misconfiguration can turn a shell inside one into root on the host.
+- **CMS Exploitation (WordPress, Joomla)** (30 machines — browse via [Techniques Hub](https://ctftracker.com/techniques/)): Content management systems and common platforms are popular targets because they are widely deployed and often outdated.
+- **API and Web Application Logic Abuse** (18 machines — browse via [Techniques Hub](https://ctftracker.com/techniques/)): APIs expose application logic directly, so flaws are usually about authorisation rather than memory safety.
+- **Source Code Review** (15 machines — browse via [Techniques Hub](https://ctftracker.com/techniques/)): Reading the application source is often faster than blind testing.
+- **Network Service Enumeration** (49 machines — browse via [Techniques Hub](https://ctftracker.com/techniques/)): Good enumeration of network services decides most boxes before any exploit is run.
 
 ### Cheatsheet Topics (https://ctftracker.com/cheatsheet-library/)
 - **[Recon & Port Scanning](https://ctftracker.com/cheatsheets/network/)**: 11 command templates (Fast SYN Scan (Top 1000 Ports), All-Port TCP Exhaustive Scan, Top UDP Service Discovery Scan, Nmap NSE Vulnerability Audit Scripts)
