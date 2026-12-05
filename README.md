@@ -2,7 +2,7 @@
 
 <img src="public/logo-zerobox.webp" alt="ZeroBox logo" width="120" />
 
-# ⚡ ZeroBox — Offline CTF & OSCP Study Workspace for HTB, TryHackMe, Proving Grounds & VulnHub
+# ⚡ ZeroBox — Free OSCP & CTF Tracker for HTB, TryHackMe, Proving Grounds & VulnHub
 
 ### Track every HTB, TryHackMe, Proving Grounds & VulnHub box, from recon to root, in one free, offline, keyboard-driven dashboard.
 
