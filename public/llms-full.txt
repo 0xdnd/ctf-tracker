@@ -17,13 +17,10 @@ Last updated: 2026-12-04
 ### Summary of Certification & Track Lists
 - **[OSCP](https://ctftracker.com/oscp-like-machines/)**: 105 machines (57 Windows, 48 Linux), 71 with IppSec video walkthroughs
 - **[HTB Active Directory](https://ctftracker.com/active-directory-machines/)**: 86 machines (86 Windows), 58 with IppSec video walkthroughs
-- **[CWEE](https://ctftracker.com/cwee-like-machines/)**: 82 machines (70 Linux, 10 Windows, 2 BSD), 70 with IppSec video walkthroughs
 - **[CPTS](https://ctftracker.com/cpts-like-machines/)**: 50 machines (38 Linux, 12 Windows), 44 with IppSec video walkthroughs
 - **[Unofficial IppSec CPTS](https://ctftracker.com/ippsec-cpts-machines/)**: 44 machines (33 Linux, 11 Windows), 44 with IppSec video walkthroughs
 - **[OSEP](https://ctftracker.com/osep-like-machines/)**: 27 machines (23 Windows, 4 Linux), 26 with IppSec video walkthroughs
-- **[OSWE](https://ctftracker.com/oswe-like-machines/)**: 23 machines (18 Linux, 4 Windows, 1 BSD), 23 with IppSec video walkthroughs
 - **[HTB Starting Point](https://ctftracker.com/htb-starting-point-machines/)**: 22 machines (17 Linux, 5 Windows)
-- **[CRTO](https://ctftracker.com/crto-like-machines/)**: 10 machines (10 Windows), 8 with IppSec video walkthroughs
 - **[HTB Pro Labs Guide](https://ctftracker.com/htb-pro-labs-guide/)**: 10 multi-host Active Directory and enterprise simulation labs
 
 ### OSCP Machine List (https://ctftracker.com/oscp-like-machines/)
@@ -229,94 +226,6 @@ The HTB Active Directory Track groups Windows domain controllers and joined work
 | Sizzle | HTB | Windows | Insane | Yes | DCSync, Kerberoasting, Passwordless-login, Stealing-hashes | https://app.hackthebox.com/machines/sizzle |
 | University | HTB | Windows | Insane | Yes |  | https://app.hackthebox.com/machines/University |
 
-### CWEE Machine List (https://ctftracker.com/cwee-like-machines/)
-CWEE, the Certified Web Exploitation Expert from Hack The Box, is an advanced web security certification that tests deep exploitation of modern web stacks, APIs, authentication protocols and white-box source review under realistic enterprise constraints. These machines emphasize complex web attack surfaces including OAuth and JWT abuse, GraphQL and REST API vulnerabilities, prototype pollution, server-side template injection and chained XSS-to-RCE paths. Use them to sharpen both black-box fuzzing and source-assisted vulnerability discovery.
-
-| Machine | Platform | OS | Difficulty | IppSec Walkthrough | Tags | URL |
-|---|---|---|---|---|---|---|
-| Appointment | HTB | Linux | Very Easy | No | SQLi, Authentication-Bypass | https://app.hackthebox.com/starting-point |
-| Vaccine | HTB | Linux | Very Easy | No | FTP, SQLi, Sudo, Tar Wildcard | https://app.hackthebox.com/starting-point |
-| Bike | HTB | Linux | Very Easy | No | NodeJS, SSTI, Handlebars | https://app.hackthebox.com/starting-point |
-| Markup | HTB | Windows | Very Easy | No | XXE, XML, SSH, Scheduled Task | https://app.hackthebox.com/starting-point |
-| Bashed | HTB | Linux | Easy | Yes |  | https://app.hackthebox.com/machines/bashed |
-| Blocky | HTB | Linux | Easy | Yes | CVE-2017-6074, Decompiling-JAR-files | https://app.hackthebox.com/machines/blocky |
-| MD2PDF | THM | Linux | Easy | No | XSS, SSRF, PDF-Conversion | https://tryhackme.com/room/md2pdf |
-| Nibbles | HTB | Linux | Easy | Yes | Exploiting-NOPASSWD | https://app.hackthebox.com/machines/nibbles |
-| Shocker | HTB | Linux | Easy | Yes | Exploiting-NOPASSWD, Exploiting-shellshock | https://app.hackthebox.com/machines/shocker |
-| Simple CTF | THM | Linux | Easy | No | CMS-Made-Simple, CVE-2019-9053, SQLi, Vim-Sudo | https://tryhackme.com/room/easyctf |
-| Analytics | HTB | Linux | Easy | Yes |  | https://app.hackthebox.com/machines/analytics |
-| Bizness | HTB | Linux | Easy | Yes |  | https://app.hackthebox.com/machines/bizness |
-| BoardLight | HTB | Linux | Easy | No |  | https://app.hackthebox.com/machines/BoardLight |
-| Codify | HTB | Linux | Easy | Yes |  | https://app.hackthebox.com/machines/codify |
-| CozyHosting | HTB | Linux | Easy | Yes |  | https://app.hackthebox.com/machines/cozyhosting |
-| Delivery | HTB | Linux | Easy | Yes | Email-impersonation | https://app.hackthebox.com/machines/delivery |
-| Devvortex | HTB | Linux | Easy | Yes |  | https://app.hackthebox.com/machines/devvortex |
-| Editor | HTB | Linux | Easy | Yes |  | https://app.hackthebox.com/machines/Editor |
-| FriendZone | HTB | Linux | Easy | Yes | Module-hijacking | https://app.hackthebox.com/machines/friendzone |
-| GreenHorn | HTB | Linux | Easy | Yes |  | https://app.hackthebox.com/machines/GreenHorn |
-| Headless | HTB | Linux | Easy | Yes |  | https://app.hackthebox.com/machines/Headless |
-| Help | HTB | Linux | Easy | Yes | GraphQL | https://app.hackthebox.com/machines/help |
-| Horizontall | HTB | Linux | Easy | Yes | CVE-2019-18818, CVE-2019-19609, CVE-2021-3129, Port-Forwarding, Source-Code-Review | https://app.hackthebox.com/machines/horizontall |
-| Mailing | HTB | Windows | Easy | Yes | Directory-Traversal, LibreOffice | https://app.hackthebox.com/machines/mailing |
-| MetaTwo | HTB | Linux | Easy | Yes |  | https://app.hackthebox.com/machines/metatwo |
-| MonitorsTwo | HTB | Linux | Easy | Yes | Cacti, Docker-Escape, CVE-2022-46169, OverlayFS | https://app.hackthebox.com/machines/monitorstwo |
-| OpenAdmin | HTB | Linux | Easy | Yes |  | https://app.hackthebox.com/machines/openadmin |
-| Perfection | HTB | Linux | Easy | Yes | SSTI, Ruby, ERB, Hashcat | https://app.hackthebox.com/machines/perfection |
-| PermX | HTB | Linux | Easy | Yes |  | https://app.hackthebox.com/machines/PermX |
-| Pilgrimage | HTB | Linux | Easy | Yes |  | https://app.hackthebox.com/machines/pilgrimage |
-| Previse | HTB | Linux | Easy | Yes | Path-Hijacking | https://app.hackthebox.com/machines/previse |
-| Sau | HTB | Linux | Easy | Yes |  | https://app.hackthebox.com/machines/sau |
-| Sightless | HTB | Linux | Easy | Yes | SQLPad, Chrome DevTools, Pivoting | https://app.hackthebox.com/machines/sightless |
-| Stocker | HTB | Linux | Easy | Yes | NoSQL-Injection, Server-Side XSS, NodeJS, SSRF | https://app.hackthebox.com/machines/stocker |
-| SwagShop | HTB | Linux | Easy | Yes | CVE-2015-1397, Exploit-modification, GTFOBins | https://app.hackthebox.com/machines/swagshop |
-| Tabby | HTB | Linux | Easy | Yes | LXD-Abuse, ZIP-Cracking | https://app.hackthebox.com/machines/tabby |
-| Usage | HTB | Linux | Easy | Yes | Blind SQLi, 7-Zip Symlink | https://app.hackthebox.com/machines/usage |
-| Valentine | HTB | Linux | Easy | Yes | Heartbleed | https://app.hackthebox.com/machines/valentine |
-| Arkham | HTB | Windows | Medium | Yes | Java-Deserialization, UAC-Bypass | https://app.hackthebox.com/machines/arkham |
-| Builder | HTB | Linux | Medium | Yes |  | https://app.hackthebox.com/machines/Builder |
-| Celestial | HTB | Linux | Medium | Yes | NodeJS | https://app.hackthebox.com/machines/celestial |
-| Clicker | HTB | Linux | Medium | Yes | NFS, Mass Assignment, SQLi, Cron | https://app.hackthebox.com/machines/clicker |
-| Craft | HTB | Linux | Medium | Yes | Python-eval-injection, Vault-SSH, pymysql-API | https://app.hackthebox.com/machines/craft |
-| Cronos | HTB | Linux | Medium | Yes | Command-Injection, Exploiting-cron-jobs, SQLi | https://app.hackthebox.com/machines/cronos |
-| Game Zone | THM | Linux | Medium | No | SQLi, SSH-Tunneling, Webmin | https://tryhackme.com/room/gamezone |
-| Haircut | HTB | Linux | Medium | Yes | HTTP | https://app.hackthebox.com/machines/haircut |
-| Hospital | HTB | Windows | Medium | Yes | Roundcube, Webmail, CVE-2023-43770, SeImpersonatePrivilege | https://app.hackthebox.com/machines/Hospital |
-| Json | HTB | Windows | Medium | Yes | dnSpy | https://app.hackthebox.com/machines/json |
-| Magic | HTB | Linux | Medium | Yes | SQLi, Path-Hijacking, SUID | https://app.hackthebox.com/machines/magic |
-| Mango | HTB | Linux | Medium | Yes | GTFOBins, NoSQL-Injection | https://app.hackthebox.com/machines/mango |
-| Monitored | HTB | Linux | Medium | Yes | Nagios-XI-CVE-2023-40931, Cacti, SQLi, SUID | https://app.hackthebox.com/machines/monitored |
-| Poison | HTB | BSD | Medium | Yes | Log-Poisoning, SSH-Tunneling | https://app.hackthebox.com/machines/poison |
-| Popcorn | HTB | Linux | Medium | Yes | Modifying-HTTP-requests | https://app.hackthebox.com/machines/popcorn |
-| Runner | HTB | Linux | Medium | Yes | TeamCity, CVE-2024-27198, Portainer, Docker | https://app.hackthebox.com/machines/runner |
-| Sandworm | HTB | Linux | Medium | Yes | SSTI, Sandbox Escape, Firejail, Rust, Pivoting | https://app.hackthebox.com/machines/sandworm |
-| Schooled | HTB | BSD | Medium | Yes | CVE-2020-14321, CVE-2020-25627 | https://app.hackthebox.com/machines/schooled |
-| Scrambled | HTB | Windows | Medium | Yes | Active Directory, Deserialization, Kerberoasting, Kerberos, MSSQL | https://app.hackthebox.com/machines/Scrambled |
-| Surveillance | HTB | Linux | Medium | Yes | Craft CMS, ZoneMinder, Pivoting, CVE-2023-41892 | https://app.hackthebox.com/machines/surveillance |
-| Unattended | HTB | Linux | Medium | Yes | Analyzing-kernel-image, LFI-to-RCE | https://app.hackthebox.com/machines/unattended |
-| Vault | HTB | Linux | Medium | Yes | Port-Forwarding, configuration-files | https://app.hackthebox.com/machines/vault |
-| Visual | HTB | Windows | Medium | Yes | Visual Studio, MSBuild, SeImpersonatePrivilege | https://app.hackthebox.com/machines/visual |
-| Zipping | HTB | Linux | Medium | No | Zip-Symlink, LFI, SQLi, Shared-Library-Hijack | https://app.hackthebox.com/machines/zipping |
-| Caption | HTB | Linux | Hard | Yes |  | https://app.hackthebox.com/machines/Caption |
-| Cereal | HTB | Windows | Hard | Yes |  | https://app.hackthebox.com/machines/cereal |
-| Daily Bugle | THM | Linux | Hard | No | Joomla, SQLi, CVE-2019-8942, Yum Sudoers, GTFOBins | https://tryhackme.com/room/dailybugle |
-| Enterprise | THM | Windows | Hard | No | Active Directory, ZeroLogon, SQLi, Kerberos, BloodHound | https://tryhackme.com/room/enterprise |
-| Falafel | HTB | Linux | Hard | Yes |  | https://app.hackthebox.com/machines/falafel |
-| Feline | HTB | Linux | Hard | Yes | CVE-2020-11651, CVE-2020-11652, CVE-2020-9484, Deserialization, Session-Persistence | https://app.hackthebox.com/machines/feline |
-| Holiday | HTB | Linux | Hard | Yes | Bypassing-XSS-filtering, Exploiting-NPM-CLI | https://app.hackthebox.com/machines/holiday |
-| Intuition | HTB | Linux | Hard | Yes | Flask, SSTI, Suricata-Bypass, OpenSearch-CVE-2023-23613, Ansible | https://app.hackthebox.com/machines/intuition |
-| Monitors | HTB | Linux | Hard | Yes | CVE-2020-9496, Exploit-modification, Java-Deserialization, LFI | https://app.hackthebox.com/machines/monitors |
-| Travel | HTB | Linux | Hard | Yes | Editing-LDAP-Attributes, Memcached, PHP-Deserialization, SSRF | https://app.hackthebox.com/machines/travel |
-| Unobtainium | HTB | Linux | Hard | Yes | Prototype-pollution | https://app.hackthebox.com/machines/unobtainium |
-| Year of the Dog | THM | Linux | Hard | No | SQLi, Gitea, Command-Injection | https://tryhackme.com/room/yearofthedog |
-| Zipper | HTB | Linux | Hard | Yes | Zabbix-API | https://app.hackthebox.com/machines/zipper |
-| CrossFit | HTB | Linux | Insane | Yes | Blind-XSS, CVE-2019-10774 | https://app.hackthebox.com/machines/crossfit |
-| Fatty | HTB | Linux | Insane | Yes | Deserialization, Directory-Traversal, SQLi, Thick-Client-Pentesting | https://app.hackthebox.com/machines/fatty |
-| Fingerprint | HTB | Linux | Insane | Yes | JWT-forgery, HQL-Injection | https://app.hackthebox.com/machines/fingerprint |
-| Fulcrum | HTB | Linux | Insane | Yes | network-rules | https://app.hackthebox.com/machines/fulcrum |
-| Hackback | HTB | Windows | Insane | Yes | ASPX-tunneling, Named-pipe-impersonation | https://app.hackthebox.com/machines/hackback |
-| Sink | HTB | Linux | Insane | Yes | HTTP-Desync | https://app.hackthebox.com/machines/sink |
-| Stacked | HTB | Linux | Insane | Yes | CVE-2021-32090 | https://app.hackthebox.com/machines/stacked |
-
 ### CPTS Machine List (https://ctftracker.com/cpts-like-machines/)
 CPTS, the Certified Penetration Testing Specialist from Hack The Box, is a practical certification built around a multi-day exam in which you assess a realistic network and deliver a professional report. It covers enumeration, web attacks, Active Directory, pivoting and reporting. The machines below cover the breadth that the exam expects: web application flaws, service enumeration, Windows and Linux escalation, Active Directory and tunnelling. Because CPTS rewards thorough notes and clean reporting, use each box to practice documenting evidence as you go.
 
@@ -456,35 +365,6 @@ OSEP, the Offensive Security Experienced Penetration Tester (PEN-300), is OffSec
 | Sekhmet | HTB | Windows | Insane | Yes |  | https://app.hackthebox.com/machines/sekhmet |
 | Sizzle | HTB | Windows | Insane | Yes | DCSync, Kerberoasting, Passwordless-login, Stealing-hashes | https://app.hackthebox.com/machines/sizzle |
 
-### OSWE Machine List (https://ctftracker.com/oswe-like-machines/)
-OSWE, the Offensive Security Web Expert (WEB-300), is a white-box and grey-box web application security certification. The 48-hour practical exam requires reading source code to chain authentication bypasses, SQL injection, deserialization and server-side flaws into remote code execution. The web-heavy Hack The Box targets listed here focus on multi-step application logic flaws, source code recovery, SSTI, deserialization, SSRF and polyglot file uploads. Practice scripting your exploit chain from unauthenticated request to shell so you are ready for OSWE exam requirements.
-
-| Machine | Platform | OS | Difficulty | IppSec Walkthrough | Tags | URL |
-|---|---|---|---|---|---|---|
-| Blocky | HTB | Linux | Easy | Yes | CVE-2017-6074, Decompiling-JAR-files | https://app.hackthebox.com/machines/blocky |
-| Help | HTB | Linux | Easy | Yes | GraphQL | https://app.hackthebox.com/machines/help |
-| Arkham | HTB | Windows | Medium | Yes | Java-Deserialization, UAC-Bypass | https://app.hackthebox.com/machines/arkham |
-| Celestial | HTB | Linux | Medium | Yes | NodeJS | https://app.hackthebox.com/machines/celestial |
-| Json | HTB | Windows | Medium | Yes | dnSpy | https://app.hackthebox.com/machines/json |
-| Magic | HTB | Linux | Medium | Yes | SQLi, Path-Hijacking, SUID | https://app.hackthebox.com/machines/magic |
-| Mango | HTB | Linux | Medium | Yes | GTFOBins, NoSQL-Injection | https://app.hackthebox.com/machines/mango |
-| Popcorn | HTB | Linux | Medium | Yes | Modifying-HTTP-requests | https://app.hackthebox.com/machines/popcorn |
-| Schooled | HTB | BSD | Medium | Yes | CVE-2020-14321, CVE-2020-25627 | https://app.hackthebox.com/machines/schooled |
-| Unattended | HTB | Linux | Medium | Yes | Analyzing-kernel-image, LFI-to-RCE | https://app.hackthebox.com/machines/unattended |
-| Vault | HTB | Linux | Medium | Yes | Port-Forwarding, configuration-files | https://app.hackthebox.com/machines/vault |
-| Cereal | HTB | Windows | Hard | Yes |  | https://app.hackthebox.com/machines/cereal |
-| Falafel | HTB | Linux | Hard | Yes |  | https://app.hackthebox.com/machines/falafel |
-| Holiday | HTB | Linux | Hard | Yes | Bypassing-XSS-filtering, Exploiting-NPM-CLI | https://app.hackthebox.com/machines/holiday |
-| Monitors | HTB | Linux | Hard | Yes | CVE-2020-9496, Exploit-modification, Java-Deserialization, LFI | https://app.hackthebox.com/machines/monitors |
-| Unobtainium | HTB | Linux | Hard | Yes | Prototype-pollution | https://app.hackthebox.com/machines/unobtainium |
-| Zipper | HTB | Linux | Hard | Yes | Zabbix-API | https://app.hackthebox.com/machines/zipper |
-| CrossFit | HTB | Linux | Insane | Yes | Blind-XSS, CVE-2019-10774 | https://app.hackthebox.com/machines/crossfit |
-| Fingerprint | HTB | Linux | Insane | Yes | JWT-forgery, HQL-Injection | https://app.hackthebox.com/machines/fingerprint |
-| Fulcrum | HTB | Linux | Insane | Yes | network-rules | https://app.hackthebox.com/machines/fulcrum |
-| Hackback | HTB | Windows | Insane | Yes | ASPX-tunneling, Named-pipe-impersonation | https://app.hackthebox.com/machines/hackback |
-| Sink | HTB | Linux | Insane | Yes | HTTP-Desync | https://app.hackthebox.com/machines/sink |
-| Stacked | HTB | Linux | Insane | Yes | CVE-2021-32090 | https://app.hackthebox.com/machines/stacked |
-
 ### HTB Starting Point Machine List (https://ctftracker.com/htb-starting-point-machines/)
 HTB Starting Point is the guided beginner track on Hack The Box, organised into tiers that introduce core services, simple web flaws and first privilege escalations. It is not a certification, but it is the usual entry route before OSCP or CPTS style preparation. These machines are short and forgiving, so they are ideal for building the habit of scanning, enumerating each service and writing down what you learn. Finish a tier, then repeat the box without the guide to check that the process has stuck.
 
@@ -512,22 +392,6 @@ HTB Starting Point is the guided beginner track on Hack The Box, organised into 
 | Oopsie | HTB | Linux | Very Easy | No | IDOR, SUID | https://app.hackthebox.com/starting-point |
 | Three | HTB | Linux | Very Easy | No | AWS, S3, Subdomain | https://app.hackthebox.com/starting-point |
 | Unified | HTB | Linux | Very Easy | No | Log4j, CVE-2021-44228, UniFi, MongoDB | https://app.hackthebox.com/starting-point |
-
-### CRTO Machine List (https://ctftracker.com/crto-like-machines/)
-CRTO, the Certified Red Team Operator from Zero-Point Security, tests red team tradecraft rather than single box exploitation. The exam is practical and centres on operating a command and control framework against an Active Directory environment, including lateral movement and evasion. The Windows and Active Directory boxes here let you rehearse the underlying skills the course builds on: domain enumeration, credential abuse, delegation, Kerberos attacks and moving between hosts. Treat them as a way to understand the attacks before running them through a C2 framework.
-
-| Machine | Platform | OS | Difficulty | IppSec Walkthrough | Tags | URL |
-|---|---|---|---|---|---|---|
-| Forest | HTB | Windows | Easy | Yes | AS-REP Roasting, Active Directory, BloodHound, DCSync, Exchange | https://app.hackthebox.com/machines/Forest |
-| Sauna | HTB | Windows | Easy | Yes | AS-REP Roasting, Active Directory, BloodHound, DCSync, Mimikatz | https://app.hackthebox.com/machines/Sauna |
-| Cascade | HTB | Windows | Medium | Yes | AD Recycle Bin, AES-Encryption, Active Directory, LDAP, SQLite | https://app.hackthebox.com/machines/Cascade |
-| Intelligence | HTB | Windows | Medium | Yes | AD CS, ADIDNS-abuse, Active Directory, BloodHound, Certipy | https://app.hackthebox.com/machines/Intelligence |
-| Monteverde | HTB | Windows | Medium | Yes | Active Directory, Azure AD Connect, BloodHound, MSOL, Password-Spraying | https://app.hackthebox.com/machines/Monteverde |
-| Resolute | HTB | Windows | Medium | Yes | Active Directory, DLL Injection, DNSAdmins, Password-Spraying, RPC | https://app.hackthebox.com/machines/Resolute |
-| Scrambled | HTB | Windows | Medium | Yes | Active Directory, Deserialization, Kerberoasting, Kerberos, MSSQL | https://app.hackthebox.com/machines/Scrambled |
-| VulnNet: Active (Retired) | THM | Windows | Medium | No | Active Directory, Redis, GPP-Passwords, Kerberoasting, BloodHound | https://tryhackme.com/room/vulnnetactive |
-| Blackfield | HTB | Windows | Hard | Yes | AS-REP Roasting, Active Directory, Anonymous-/-Guest, BloodHound, RPC | https://app.hackthebox.com/machines/Blackfield |
-| Enterprise | THM | Windows | Hard | No | Active Directory, ZeroLogon, SQLi, Kerberos, BloodHound | https://tryhackme.com/room/enterprise |
 
 ### Official Hack The Box Pro Labs (https://ctftracker.com/htb-pro-labs-guide/)
 

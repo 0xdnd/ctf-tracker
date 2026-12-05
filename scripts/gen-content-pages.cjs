@@ -8,7 +8,8 @@ const { TRACK_TO_CERT, getModel, getGuides, getWriteups, isNoindexMachine, slugi
 const TECH = require('./lib/techniques.cjs');
 const { normTag, tagKey, HEAD_GENERIC_TAGS, createTagCleaner } = require('./lib/tags.cjs');
 const { injectBeacon } = require('./lib/site.cjs');
-const { ORIGIN, esc, renderPage, render404Page, STATIC_CSS, ICON, ctaBox, ctaStrip, statRow, coffeeNote, fitTitle, truncate, techArticleLd, stampArticle, stampUpdated } = require('./lib/layout.cjs');
+const { ORIGIN, esc, renderPage, render404Page, STATIC_CSS, ICON, ctaBox, ctaStrip, statRow, coffeeNote, fitTitle, truncate, techArticleLd, stampArticle } = require('./lib/layout.cjs');
+const { SITEMAP_EXCLUDE, NOINDEX_HUBS } = require('./lib/sitemap-policy.cjs');
 const {
   CHEATSHEET_REFS,
   PHASE_REFS,
@@ -90,12 +91,9 @@ const seenMeta = { title: new Map(), description: new Map() };
 
 // priority stays in the signature for the callers but is no longer written anywhere (Google ignores it).
 // srcs: the page's source files, for datePublished (defaults to the type's source). lastmod is the page's dateModified and sitemap lastmod.
-// List and hub pages without a TechArticle still show when their data last changed (the same date as their sitemap lastmod).
-const DATED_HUB_TYPES = new Set(['about', 'exam-simulator', 'machines-hub', 'cert-hub', 'technique', 'technique-hub', 'cheatsheet', 'cheatsheet-hub', 'methodology-hub', 'pentest-hub']);
 function emit(type, urlPath, html, priority, lastmodOverride, srcs) {
   const lastmod = lastmodOverride !== undefined ? lastmodOverride : gitDate(SRC[TYPE_SRC[type]]);
-  html = stampArticle(html, { modified: lastmod, published: minFirstDate(...(srcs || [SRC[TYPE_SRC[type]]]).filter(Boolean)) });
-  if (DATED_HUB_TYPES.has(type)) html = stampUpdated(html, lastmod);
+  html = stampArticle(html, { byline: type === 'guide' || type === 'machine-detail', modified: lastmod, published: minFirstDate(...(srcs || [SRC[TYPE_SRC[type]]]).filter(Boolean)) });
   const dir = path.join(distDir, urlPath.replace(/^\/|\/$/g, ''));
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), injectBeacon(html), 'utf8');
@@ -303,6 +301,9 @@ const certHubs = Object.entries(certCountsAll)
     slug: CERT_SLUG[cert] || (slugify(cert) + '-like-machines'),
     machines: model.machines.filter((m) => (m.certifications || []).includes(cert)),
   }));
+// Low-traffic lists stay live (HTTP 200) but are noindex,follow, out of the sitemap, llms files and every link list.
+for (const h of certHubs) h.noindex = NOINDEX_HUBS.includes(`/${h.slug}/`);
+const linkHubs = certHubs.filter((h) => !h.noindex);
 const techGroups = TECH.GROUPS.map((g) => ({ ...g, machines: model.machines.filter((m) => TECH.matchesMachine(g, m)) })).filter((g) => g.machines.length >= TECH_MIN);
 const PLATFORM_NAME = { HTB: 'Hack The Box', THM: 'TryHackMe', PG: 'Proving Grounds', VulnHub: 'VulnHub' };
 // Platform cell: full name on wide screens; under 480px the short form (HTB, THM, ...) keeps the row to one line and the full name stays in the DOM for screen readers (30-content.css .pl-f / .pl-s).
@@ -415,7 +416,7 @@ const machineHubs = (m) => machineTech(m).slice(0, HUBS_SHOWN);
 // "Related" block on a machine page: its certification hubs and the technique hubs its tags match.
 function relatedHubs(m) {
   const certLinks = (m.certifications || [])
-    .map((c) => certHubs.find((h) => h.cert === c))
+    .map((c) => linkHubs.find((h) => h.cert === c))
     .filter(Boolean)
     .map((h) => `<li>${h.cert === 'HTB-Starting-Point' ? 'Track' : 'Certification'}: <a href="/${h.slug}/">${esc(h.name)} machines (${h.machines.length})</a></li>`);
   const techLinks = machineHubs(m)
@@ -473,7 +474,7 @@ function machinePlace(m, plat) {
   const same = model.machines.filter((o) => o.platform === m.platform && o.difficulty === m.difficulty);
   const sameOs = same.filter((o) => o.os === m.os);
   const items = (m.certifications || [])
-    .map((c) => certHubs.find((h) => h.cert === c))
+    .map((c) => linkHubs.find((h) => h.cert === c))
     .filter(Boolean)
     .map((h) => {
       const sameDiff = h.machines.filter((o) => o.difficulty === m.difficulty);
@@ -731,8 +732,8 @@ const pagedMachineUrls = [];
   };
   const platformChips = (hrefFor) =>
     `<div class="chips chips-plat">${sections.map((s) => `<a href="${hrefFor(s.p)}" data-plat="${esc(s.p.toLowerCase())}"><span>${esc(PLATFORM_NAME[s.p] || s.p)}</span><span class="chip-n">${nf(s.list.length)}</span></a>`).join('')}</div>`;
-  const hubChips = `<h2>Machine lists, techniques and guides</h2><div class="chips">${certHubs.map((c) => `<a href="/${c.slug}/">${esc(c.name)} machines (${c.machines.length})</a>`).join('')}<a href="/techniques/">All techniques (${techGroups.length})</a>${guideChips(['/htb-pro-labs-guide/', '/cpts-exam-guide/', '/oscp-exam-scoring-and-time-budget/', '/oscp-vs-cpts/', '/oscp-report-template/', '/htb-progress-tracker/', '/tj-null-list/', '/htb-vs-tryhackme/'])}<a href="/oscp-exam-simulator/">OSCP exam simulator</a><a href="/oscp-points-calculator/">OSCP points calculator</a></div>`;
-  const pagedTrackChips = `<h2>Practice tracks</h2><div class="chips"><a href="/tj-null-list/">TJ Null OSCP list</a>${certHubs.map((c) => `<a href="/${c.slug}/">${esc(c.name)} machines</a>`).join('')}<a href="/oscp-exam-simulator/">OSCP exam simulator</a><a href="/oscp-points-calculator/">OSCP points calculator</a><a href="/oscp-vs-cpts/">OSCP vs CPTS</a></div>`;
+  const hubChips = `<h2>Machine lists, techniques and guides</h2><div class="chips">${linkHubs.map((c) => `<a href="/${c.slug}/">${esc(c.name)} machines (${c.machines.length})</a>`).join('')}<a href="/techniques/">All techniques (${techGroups.length})</a>${guideChips(['/htb-pro-labs-guide/', '/cpts-exam-guide/', '/oscp-exam-scoring-and-time-budget/', '/oscp-vs-cpts/', '/oscp-report-template/', '/htb-progress-tracker/', '/tj-null-list/', '/htb-vs-tryhackme/'])}<a href="/oscp-exam-simulator/">OSCP exam simulator</a><a href="/oscp-points-calculator/">OSCP points calculator</a></div>`;
+  const pagedTrackChips = `<h2>Practice tracks</h2><div class="chips"><a href="/tj-null-list/">TJ Null OSCP list</a>${linkHubs.map((c) => `<a href="/${c.slug}/">${esc(c.name)} machines</a>`).join('')}<a href="/oscp-exam-simulator/">OSCP exam simulator</a><a href="/oscp-points-calculator/">OSCP points calculator</a><a href="/oscp-vs-cpts/">OSCP vs CPTS</a></div>`;
   const solved = [...withPage].sort((a, b) => a.name.localeCompare(b.name));
   const indexableSolved = solved.filter((m) => !isNoindexMachine(m));
   const solvedTable =
@@ -1247,9 +1248,9 @@ function machineSections(list, g, filterable = false) {
       const rows = ordered.filter((m) => m.difficulty === d);
       return (
         `<h3 id="${diffId(d)}">${diffDot(d)}${esc(d)} (${rows.length})</h3>` +
-        `<table class="list"><thead><tr><th>Machine</th><th>Platform</th><th>OS</th><th class="hide-sm">Tags</th></tr></thead><tbody>` +
+        `<table class="list"><thead><tr><th>Machine</th><th>Platform</th><th>OS</th><th${filterable ? '' : ' class="hide-sm"'}>Tags</th></tr></thead><tbody>` +
         rows
-          .map((m) => `<tr${filterable ? rowData(m) : ''}><td>${nameCell(m)}${tagChipsSm(chipTags(m, g))}</td><td>${esc(m.platform)}</td><td>${esc(m.os)}</td><td class="hide-sm">${rowTags(m, g)}</td></tr>`)
+          .map((m) => `<tr${filterable ? rowData(m) : ''}><td>${nameCell(m)}${filterable ? '' : tagChipsSm(chipTags(m, g))}</td><td>${esc(m.platform)}</td><td>${esc(m.os)}</td><td${filterable ? '' : ' class="hide-sm"'}>${rowTags(m, g)}</td></tr>`)
           .join('') +
         `</tbody></table>`
       );
@@ -1420,7 +1421,6 @@ for (const hub of certHubs) {
     certTechniques(hub),
     certOverlap(hub),
     renderRefList(certRef.citations, 'Official references'),
-    `<h2>More ZeroBox pages</h2><div class="chips"><a href="/tj-null-list/">TJ Null OSCP list</a><a href="/oscp-exam-scoring-and-time-budget/">OSCP scoring &amp; 24h budget</a><a href="/oscp-points-calculator/">OSCP points calculator</a><a href="/oscp-exam-simulator/">Exam simulator</a><a href="/oscp-vs-cpts/">OSCP vs CPTS</a><a href="/methodology-guide/">Methodology</a><a href="/techniques/">Techniques</a><a href="/machines/">All machines</a>${certHubs.filter((o) => o !== hub).map((o) => `<a href="/${o.slug}/">${esc(o.name)} machines</a>`).join('')}</div>`,
     `<p class="note">Machines belong to ${esc(plats.replace(/\bHTB\b/g, 'Hack The Box').replace(/\bTHM\b/g, 'TryHackMe'))}. ZeroBox is not affiliated with the platforms or certification bodies named here.</p>`,
   ].filter(Boolean).join('\n');
   hubWords.cert.push([cert, wc(body)]);
@@ -1432,6 +1432,7 @@ for (const hub of certHubs) {
     renderPage({
       path: p,
       ctaUnderLead: true,
+      noindex: hub.noindex,
       title: hub.title,
       description: cert === 'OSCP' ? `Free list of ${machines.length} OSCP-like ${plats.replace('Hack The Box', 'HTB').replace('TryHackMe', 'THM')} machines, sorted ${ordered[0].difficulty} to ${ordered[ordered.length - 1].difficulty} with OS, platform and technique tags. Filter it, then track progress offline.` : `${machines.length} ${plats} machines ${isTrack ? `on the ${name} track` : `for ${name} preparation`}, ${ordered[0].difficulty === ordered[ordered.length - 1].difficulty ? `all ${ordered[0].difficulty}` : `grouped from ${ordered[0].difficulty} to ${ordered[ordered.length - 1].difficulty}`} with OS, platform and technique tags. Free list with links.`,
       h1: `${label}: ${machines.length} boxes by difficulty`,
@@ -1598,7 +1599,7 @@ for (const g of techGroups) {
         `<p>Random box grinding hides weak spots until exam day. Grouping Hack The Box and TryHackMe machines by technique lets you isolate one recurring failure point—such as SMB enumeration, SQL injection, Kerberos delegation, Linux SUID/capabilities escalation, or multi-hop pivoting—and solve three to five targets in a row until the checks become automatic.</p>`,
         `<p>Each technique page above pairs concise explanation and copy-ready commands with matching practice machines sorted from easiest to hardest. When a single technique starts costing too much time during a mock run, drop back to the <a href="/cheatsheet-library/">cheatsheet library</a> or the <a href="/methodology-guide/">8-phase methodology checklist</a> to tighten your enumeration order, then compare complete end-to-end walkthroughs like <a href="/machines/htb-blue/">HTB Blue</a> (Windows SMB exploitation) and <a href="/machines/htb-cap/">HTB Cap</a> (web IDOR to Linux capabilities escalation).</p>`,
         `<p>Once individual skills feel predictable, combine them inside a certification machine track—start with the <a href="/tj-null-list/">TJ Null OSCP list</a>, <a href="/oscp-like-machines/">OSCP-like machines</a>, or <a href="/cpts-like-machines/">CPTS-like machines</a>—and rehearse pacing under a real clock with the <a href="/oscp-exam-simulator/">OSCP exam simulator</a> and <a href="/oscp-exam-scoring-and-time-budget/">OSCP scoring and 24-hour time budget guide</a>.</p>`,
-        `<h2>Certification machine lists</h2><div class="chips"><a href="/tj-null-list/">TJ Null OSCP list</a>${certHubs.map((c) => `<a href="/${c.slug}/">${esc(c.name)} machines (${c.machines.length})</a>`).join('')}<a href="/oscp-exam-scoring-and-time-budget/">OSCP scoring &amp; 24h budget</a><a href="/oscp-exam-simulator/">OSCP exam simulator</a><a href="/oscp-points-calculator/">OSCP points calculator</a><a href="/oscp-vs-cpts/">OSCP vs CPTS</a><a href="/machines/">All machines</a></div>`,
+        `<h2>Certification machine lists</h2><div class="chips"><a href="/tj-null-list/">TJ Null OSCP list</a>${linkHubs.map((c) => `<a href="/${c.slug}/">${esc(c.name)} machines (${c.machines.length})</a>`).join('')}<a href="/oscp-exam-scoring-and-time-budget/">OSCP scoring &amp; 24h budget</a><a href="/oscp-exam-simulator/">OSCP exam simulator</a><a href="/oscp-points-calculator/">OSCP points calculator</a><a href="/oscp-vs-cpts/">OSCP vs CPTS</a><a href="/machines/">All machines</a></div>`,
         ctaStrip({ text: 'Track your practice offline.', href: '/tracker/', label: 'Open the tracker' }),
       ].join('\n'),
       crumbs: [['Home', '/'], ['Techniques', '/techniques/']],
@@ -1657,7 +1658,7 @@ for (const g of guides) {
 // ===================== About (scripts/lib/about.cjs) =====================
 {
   const { buildAboutPages, ABOUT_SRC } = require('./lib/about.cjs');
-  const stats = { machines: model.catalogCounts.ctf, guidedLabs: model.catalogCounts.guided, solved: withPage.length, writeups: withPage.filter((m) => m.ownWriteupHref || m.hasSiteWriteup).length, techniqueHubs: techGroups.length };
+  const stats = { machines: model.catalogCounts.ctf, guidedLabs: model.catalogCounts.guided, solved: withPage.filter((m) => !isNoindexMachine(m)).length, writeups: withPage.filter((m) => !isNoindexMachine(m) && (m.ownWriteupHref || m.hasSiteWriteup)).length, techniqueHubs: techGroups.length };
   for (const p of buildAboutPages({ renderPage, stats })) emit('about', p.path, p.html, 0.5, gitDate(ABOUT_SRC));
 }
 
@@ -1677,7 +1678,6 @@ const staticUrls = [
   { loc: '/', lastmod: maxDate(gitDate('scripts/templates/landing.html'), gitDate('scripts/prerender.cjs')) },
   ...routes.map((r) => ({ loc: r.path, lastmod: maxDateOf(...(ROUTE_LASTMOD_SRC[r.path] || ['src/seo/routeMeta.json', 'scripts/prerender.cjs'])) })),
 ];
-const { SITEMAP_EXCLUDE } = require('./lib/sitemap-policy.cjs');
 // Thin/paginated/app pages parked as noindex,follow stay live (HTTP 200) but stay out of sitemap.xml.
 const seen = new Set([
   ...SITEMAP_EXCLUDE,
@@ -1687,6 +1687,7 @@ const seen = new Set([
   ...model.phases.map((ph) => `/methodology/${ph.slug}/`),
   ...model.notes.map((n) => `${NOTES_HUB}${n.slug}/`),
   ...techGroups.map((g) => `/techniques/${g.slug}/`),
+  ...certHubs.filter((h) => h.noindex).map((h) => `/${h.slug}/`),
 ]);
 const all = [...staticUrls, ...pages.map((p) => ({ loc: p.loc, lastmod: p.lastmod || gitDate(GEN_FILE) }))].filter((u) => !seen.has(u.loc) && seen.add(u.loc));
 // Real indexable paths for the 404 page's "Did you mean" (public/404.js fetches it; small, fixed).
@@ -1744,14 +1745,14 @@ const LLMS_UPDATED = maxDate(...pages.map((p) => p.lastmod), ...guides.map((g) =
     '## Axis 1: Which Machines to Practice for Which Certification?',
     '',
     '### Summary of Certification & Track Lists',
-    ...certHubs.map((h) => {
+    ...linkHubs.map((h) => {
       const ipp = h.machines.filter((m) => m.hasIppsec).length;
       return `- **[${h.name}](https://ctftracker.com/${h.slug}/)**: ${h.machines.length} machines (${osLine(h.machines)})${ipp ? `, ${ipp} with IppSec video walkthroughs` : ''}`;
     }),
     `- **[HTB Pro Labs Guide](https://ctftracker.com/htb-pro-labs-guide/)**: ${(model.proLabs || []).length} multi-host Active Directory and enterprise simulation labs`,
     '',
   ];
-  for (const h of certHubs) {
+  for (const h of linkHubs) {
     const ordered = orderMachines(h.machines);
     const info = CERT_INFO[h.cert];
     lines.push(`### ${h.name} Machine List (https://ctftracker.com/${h.slug}/)`);
@@ -1845,7 +1846,7 @@ const LLMS_UPDATED = maxDate(...pages.map((p) => p.lastmod), ...guides.map((g) =
     [/\/techniques\/\): (\d+) pentest technique hubs/, techGroups.length],
     [/\/cheatsheet-library\/\): (\d+) topic pages/, model.topics.length],
     [/\/pentest-notes\/\): (\d+) field notes/, model.notes.length],
-    ...certHubs.map((h) => [new RegExp(`\\]\\(https://ctftracker\\.com/${h.slug}/\\): (\\d+) `), h.machines.length]),
+    ...linkHubs.map((h) => [new RegExp(`\\]\\(https://ctftracker\\.com/${h.slug}/\\): (\\d+) `), h.machines.length]),
   ];
   // Counts move with the weekly catalog sync, so stale numbers are rewritten automatically (with a warning).
   for (const [re, want] of expect) {
@@ -1877,7 +1878,7 @@ const LLMS_UPDATED = maxDate(...pages.map((p) => p.lastmod), ...guides.map((g) =
     txt = txt.replace(re, replacement);
   }
   txt = txt.replace(/\n/g, eol);
-  fs.writeFileSync(path.join(distDir, 'llms.txt'), txt, 'utf8');
+  fs.writeFileSync(path.join(distDir, 'llms.txt'), txt.split(eol).filter((l) => !NOINDEX_HUBS.some((u) => l.includes(u))).join(eol), 'utf8');
   if (!distOverride) fs.writeFileSync(llmsSrc, txt, 'utf8');
 }
 

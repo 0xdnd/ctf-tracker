@@ -4,6 +4,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { beaconTag, analyticsNote } = require('./site.cjs');
 const { ogImageFor } = require('../og/pages.cjs');
+const { scrubNoindexHubLinks } = require('./sitemap-policy.cjs');
 const ORIGIN = 'https://ctftracker.com';
 // Describes public/og.png (kept identical to the alt text in index.html and scripts/templates/landing.html).
 // Same icon set as index.html and scripts/templates/landing.html.
@@ -407,10 +408,10 @@ const unesc = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quo
 /**
  * Single place that dates and credits an article page. For a rendered page with a TechArticle JSON-LD block it sets
  * dateModified (the same value the sitemap uses as lastmod), datePublished, the Person author, mainEntityOfPage and a description
- * (the page's meta description when the block has none), image (the page's absolute og:image URL when the block has none), and puts a visible "By <name> · Updated <date>" line under the H1.
+ * (the page's meta description when the block has none), image (the page's absolute og:image URL when the block has none), and puts a visible "By <name> · Updated <date>" line (author linked to /about/) under the H1 when byline is true (only long-form guides and machine writeups pass it).
  * Pages without a TechArticle block are returned unchanged. published is clamped so it never follows modified.
  */
-function stampArticle(html, { modified, published }) {
+function stampArticle(html, { modified, published, byline = true }) {
   let stamped = false;
   const metaDesc = (/<meta name="description" content="([^"]*)"/.exec(html) || [])[1];
   const ogImage = unesc((/<meta property="og:image" content="(https?:\/\/[^"]*)"/.exec(html) || [])[1] || '');
@@ -431,7 +432,7 @@ function stampArticle(html, { modified, published }) {
     return `<script type="application/ld+json">${jsonLd(next)}</script>`;
   });
   if (!stamped) return html;
-  return addByline(out, modified);
+  return byline ? addByline(out, modified) : out;
 }
 const bylineHtml = (modified) => `<p class="note">By <a href="${ABOUT_PATH}">${esc(personLd().name)}</a> · Updated <time datetime="${modified}">${modified}</time></p>`;
 const addByline = (html, modified) => html.replace('</h1>', () => `</h1>\n      ${bylineHtml(modified)}`);
@@ -569,7 +570,7 @@ ${siteHeader({ current: opts.path })}
     <nav class="crumbs" aria-label="Breadcrumb">${crumbHtml}</nav>
     <main id="main" tabindex="-1">
       <h1>${esc(opts.h1)}</h1>
-${a11yScrollRegions(a11yPres(opts.ctaUnderLead ? ctaUnderLead(shortenLead(opts.body)) : shortenLead(opts.body)))}
+${(opts.noindex ? (h) => h : scrubNoindexHubLinks)(a11yScrollRegions(a11yPres(opts.ctaUnderLead ? ctaUnderLead(shortenLead(opts.body)) : shortenLead(opts.body))))}
     </main>
   </div>
 ${siteFooter({ analyticsNote: analyticsNote() })}

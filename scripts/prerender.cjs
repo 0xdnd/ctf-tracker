@@ -534,10 +534,7 @@ const TRACK_CHIPS = [
   ['/cpts-like-machines/', `CPTS-like (${certCount('CPTS')})`],
   ['/ippsec-cpts-machines/', `IppSec CPTS (${certCount('IppSec-CPTS')})`],
   ['/active-directory-machines/', `Active Directory (${certCount('Active-Directory')})`],
-  ['/cwee-like-machines/', `CWEE-like (${certCount('CWEE')})`],
   ['/osep-like-machines/', `OSEP-like (${certCount('OSEP')})`],
-  ['/oswe-like-machines/', `OSWE-like (${certCount('OSWE')})`],
-  ['/crto-like-machines/', `CRTO-like (${certCount('CRTO')})`],
   ['/htb-starting-point-machines/', `HTB Starting Point (${certCount('HTB-Starting-Point')})`],
   ['/htb-pro-labs-guide/', `HTB Pro Labs (${(model.proLabs || []).length})`],
 ]
