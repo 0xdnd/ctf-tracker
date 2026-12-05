@@ -8,6 +8,8 @@ All notable changes to this project are documented here. The format follows [Kee
 - **SEO & Site-Quality Consolidation (Round 2):** Marked the 21 zero-click `/techniques/<slug>/` subpages `noindex,follow` (keeping HTTP 200 and full commands/tables intact) while keeping `/techniques/` indexable, focusing `sitemap.xml` down to 38 core pages and updating `llms-full.txt` to point at `/techniques/`.
 - Replaced verbatim repeated bullets across all 9 certification hubs (`*-machines/`) with certification-specific pacing and pitfall guidance, consolidated cert-hub technique chips to the `/techniques/` hub, and expanded indexable prose on `/machines/`, `/cheatsheet-library/`, and `/techniques/`.
 - Strengthened internal linking from `/`, site footer, cert hubs, and guides to `/oscp-exam-scoring-and-time-budget/`, `/oscp-exam-simulator/`, `/oscp-points-calculator/`, `/oscp-vs-cpts/`, `/machines/htb-blue/`, and `/machines/htb-cap/` while keeping the homepage `<title>` and `<h1>` frozen.
+- **Cert-hub de-templating:** Marked the low-traffic `/crto-like-machines/`, `/cwee-like-machines/`, and `/oswe-like-machines/` lists `noindex,follow` (still live at HTTP 200), removed them from `sitemap.xml` (38 to 35 pages), `llms.txt`, and links on indexable pages, dropped the identical "More ZeroBox pages" block from every cert hub, and rendered each machine's tags once.
+- Limited the visible "By ... Updated" byline to long-form guides and machine writeups, and the About page now counts only published machine writeups.
 - Updated `oscp-exam-scoring-and-time-budget` to post-December 1, 2026 tense with deduplicated next steps and OffSec renewal citations, and featured the guide prominently in `README.md`.
 
 ### Fixed
