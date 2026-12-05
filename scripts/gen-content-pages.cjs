@@ -4,12 +4,12 @@
 // Old URLs that moved get small noindex redirect stubs (meta refresh + canonical); they stay out of the sitemap.
 const fs = require('fs');
 const path = require('path');
-const { TRACK_TO_CERT, getModel, getGuides, getWriteups, isNoindexMachine, slugify, isRealSummary, isStartingPointHub } = require('./lib/content-model.cjs');
+const { TRACK_TO_CERT, getModel, getGuides, getWriteups, isNoindexMachine, hasOwnerWriteup, slugify, isRealSummary, isStartingPointHub } = require('./lib/content-model.cjs');
 const TECH = require('./lib/techniques.cjs');
 const { normTag, tagKey, HEAD_GENERIC_TAGS, createTagCleaner } = require('./lib/tags.cjs');
 const { injectBeacon } = require('./lib/site.cjs');
 const { ORIGIN, esc, renderPage, render404Page, STATIC_CSS, ICON, ctaBox, ctaStrip, statRow, coffeeNote, fitTitle, truncate, techArticleLd, stampArticle } = require('./lib/layout.cjs');
-const { SITEMAP_EXCLUDE, NOINDEX_HUBS } = require('./lib/sitemap-policy.cjs');
+const { SITEMAP_EXCLUDE, NOINDEX_HUBS, KEEP_INDEXED_NOTES } = require('./lib/sitemap-policy.cjs');
 const {
   CHEATSHEET_REFS,
   PHASE_REFS,
@@ -1141,7 +1141,7 @@ const LEGACY_NOTES_HUB = '/cpts-notes/';
       p,
       renderPage({
         path: p,
-        noindex: true,
+        noindex: !KEEP_INDEXED_NOTES.has(n.slug),
         ctaUnderLead: true,
         title: fitTitle(
           `${name}: Pentest Methodology Notes | ZeroBox`,
@@ -1658,7 +1658,7 @@ for (const g of guides) {
 // ===================== About (scripts/lib/about.cjs) =====================
 {
   const { buildAboutPages, ABOUT_SRC } = require('./lib/about.cjs');
-  const stats = { machines: model.catalogCounts.ctf, guidedLabs: model.catalogCounts.guided, solved: withPage.filter((m) => !isNoindexMachine(m)).length, writeups: withPage.filter((m) => !isNoindexMachine(m) && (m.ownWriteupHref || m.hasSiteWriteup)).length, techniqueHubs: techGroups.length };
+  const stats = { machines: model.catalogCounts.ctf, guidedLabs: model.catalogCounts.guided, solved: withPage.filter(hasOwnerWriteup).length, writeups: withPage.filter((m) => hasOwnerWriteup(m) && (m.ownWriteupHref || m.hasSiteWriteup)).length, techniqueHubs: techGroups.length };
   for (const p of buildAboutPages({ renderPage, stats })) emit('about', p.path, p.html, 0.5, gitDate(ABOUT_SRC));
 }
 
@@ -1685,7 +1685,7 @@ const seen = new Set([
   ...pagedMachineUrls,
   ...withPage.filter(isNoindexMachine).map(mUrl),
   ...model.phases.map((ph) => `/methodology/${ph.slug}/`),
-  ...model.notes.map((n) => `${NOTES_HUB}${n.slug}/`),
+  ...model.notes.filter((n) => !KEEP_INDEXED_NOTES.has(n.slug)).map((n) => `${NOTES_HUB}${n.slug}/`),
   ...techGroups.map((g) => `/techniques/${g.slug}/`),
   ...certHubs.filter((h) => h.noindex).map((h) => `/${h.slug}/`),
 ]);

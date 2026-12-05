@@ -20,7 +20,9 @@ Last updated: 2026-12-05
 - **[CPTS](https://ctftracker.com/cpts-like-machines/)**: 50 machines (38 Linux, 12 Windows), 44 with IppSec video walkthroughs
 - **[Unofficial IppSec CPTS](https://ctftracker.com/ippsec-cpts-machines/)**: 44 machines (33 Linux, 11 Windows), 44 with IppSec video walkthroughs
 - **[OSEP](https://ctftracker.com/osep-like-machines/)**: 27 machines (23 Windows, 4 Linux), 26 with IppSec video walkthroughs
+- **[OSWE](https://ctftracker.com/oswe-like-machines/)**: 23 machines (18 Linux, 4 Windows, 1 BSD), 23 with IppSec video walkthroughs
 - **[HTB Starting Point](https://ctftracker.com/htb-starting-point-machines/)**: 22 machines (17 Linux, 5 Windows)
+- **[CRTO](https://ctftracker.com/crto-like-machines/)**: 10 machines (10 Windows), 8 with IppSec video walkthroughs
 - **[HTB Pro Labs Guide](https://ctftracker.com/htb-pro-labs-guide/)**: 10 multi-host Active Directory and enterprise simulation labs
 
 ### OSCP Machine List (https://ctftracker.com/oscp-like-machines/)
@@ -365,6 +367,35 @@ OSEP, the Offensive Security Experienced Penetration Tester (PEN-300), is OffSec
 | Sekhmet | HTB | Windows | Insane | Yes |  | https://app.hackthebox.com/machines/sekhmet |
 | Sizzle | HTB | Windows | Insane | Yes | DCSync, Kerberoasting, Passwordless-login, Stealing-hashes | https://app.hackthebox.com/machines/sizzle |
 
+### OSWE Machine List (https://ctftracker.com/oswe-like-machines/)
+OSWE, the Offensive Security Web Expert (WEB-300), is a white-box and grey-box web application security certification. The 48-hour practical exam requires reading source code to chain authentication bypasses, SQL injection, deserialization and server-side flaws into remote code execution. The web-heavy Hack The Box targets listed here focus on multi-step application logic flaws, source code recovery, SSTI, deserialization, SSRF and polyglot file uploads. Practice scripting your exploit chain from unauthenticated request to shell so you are ready for OSWE exam requirements.
+
+| Machine | Platform | OS | Difficulty | IppSec Walkthrough | Tags | URL |
+|---|---|---|---|---|---|---|
+| Blocky | HTB | Linux | Easy | Yes | CVE-2017-6074, Decompiling-JAR-files | https://app.hackthebox.com/machines/blocky |
+| Help | HTB | Linux | Easy | Yes | GraphQL | https://app.hackthebox.com/machines/help |
+| Arkham | HTB | Windows | Medium | Yes | Java-Deserialization, UAC-Bypass | https://app.hackthebox.com/machines/arkham |
+| Celestial | HTB | Linux | Medium | Yes | NodeJS | https://app.hackthebox.com/machines/celestial |
+| Json | HTB | Windows | Medium | Yes | dnSpy | https://app.hackthebox.com/machines/json |
+| Magic | HTB | Linux | Medium | Yes | SQLi, Path-Hijacking, SUID | https://app.hackthebox.com/machines/magic |
+| Mango | HTB | Linux | Medium | Yes | GTFOBins, NoSQL-Injection | https://app.hackthebox.com/machines/mango |
+| Popcorn | HTB | Linux | Medium | Yes | Modifying-HTTP-requests | https://app.hackthebox.com/machines/popcorn |
+| Schooled | HTB | BSD | Medium | Yes | CVE-2020-14321, CVE-2020-25627 | https://app.hackthebox.com/machines/schooled |
+| Unattended | HTB | Linux | Medium | Yes | Analyzing-kernel-image, LFI-to-RCE | https://app.hackthebox.com/machines/unattended |
+| Vault | HTB | Linux | Medium | Yes | Port-Forwarding, configuration-files | https://app.hackthebox.com/machines/vault |
+| Cereal | HTB | Windows | Hard | Yes |  | https://app.hackthebox.com/machines/cereal |
+| Falafel | HTB | Linux | Hard | Yes |  | https://app.hackthebox.com/machines/falafel |
+| Holiday | HTB | Linux | Hard | Yes | Bypassing-XSS-filtering, Exploiting-NPM-CLI | https://app.hackthebox.com/machines/holiday |
+| Monitors | HTB | Linux | Hard | Yes | CVE-2020-9496, Exploit-modification, Java-Deserialization, LFI | https://app.hackthebox.com/machines/monitors |
+| Unobtainium | HTB | Linux | Hard | Yes | Prototype-pollution | https://app.hackthebox.com/machines/unobtainium |
+| Zipper | HTB | Linux | Hard | Yes | Zabbix-API | https://app.hackthebox.com/machines/zipper |
+| CrossFit | HTB | Linux | Insane | Yes | Blind-XSS, CVE-2019-10774 | https://app.hackthebox.com/machines/crossfit |
+| Fingerprint | HTB | Linux | Insane | Yes | JWT-forgery, HQL-Injection | https://app.hackthebox.com/machines/fingerprint |
+| Fulcrum | HTB | Linux | Insane | Yes | network-rules | https://app.hackthebox.com/machines/fulcrum |
+| Hackback | HTB | Windows | Insane | Yes | ASPX-tunneling, Named-pipe-impersonation | https://app.hackthebox.com/machines/hackback |
+| Sink | HTB | Linux | Insane | Yes | HTTP-Desync | https://app.hackthebox.com/machines/sink |
+| Stacked | HTB | Linux | Insane | Yes | CVE-2021-32090 | https://app.hackthebox.com/machines/stacked |
+
 ### HTB Starting Point Machine List (https://ctftracker.com/htb-starting-point-machines/)
 HTB Starting Point is the guided beginner track on Hack The Box, organised into tiers that introduce core services, simple web flaws and first privilege escalations. It is not a certification, but it is the usual entry route before OSCP or CPTS style preparation. These machines are short and forgiving, so they are ideal for building the habit of scanning, enumerating each service and writing down what you learn. Finish a tier, then repeat the box without the guide to check that the process has stuck.
 
@@ -372,18 +403,18 @@ HTB Starting Point is the guided beginner track on Hack The Box, organised into 
 |---|---|---|---|---|---|---|
 | Appointment | HTB | Linux | Very Easy | No | SQLi, Authentication-Bypass | https://app.hackthebox.com/starting-point |
 | Archetype | HTB | Windows | Very Easy | No | MSSQL, xp_cmdshell, JuicyPotato, PowerShell | https://app.hackthebox.com/starting-point |
-| Base | HTB | Linux | Very Easy | No | PHP, Type Juggling, File Upload | https://app.hackthebox.com/starting-point |
+| Base | HTB | Linux | Very Easy | No | PHP, Type Juggling, File Upload | https://ctftracker.com/machines/htb-base/ |
 | Crocodile | HTB | Linux | Very Easy | No | FTP, Admin Panel, gobuster | https://app.hackthebox.com/starting-point |
 | Dancing | HTB | Windows | Very Easy | No | SMB, Share Enumeration, smbclient | https://app.hackthebox.com/starting-point |
 | Explosion | HTB | Windows | Very Easy | No | RDP, Remote Desktop, Default Credentials | https://app.hackthebox.com/starting-point |
 | Fawn | HTB | Linux | Very Easy | No | FTP, Anonymous Login | https://app.hackthebox.com/starting-point |
 | Ignition | HTB | Linux | Very Easy | No | HTTP | https://app.hackthebox.com/machines/Ignition |
-| Meow | HTB | Linux | Very Easy | No | Telnet, Default Credentials | https://app.hackthebox.com/starting-point |
-| Pennyworth | HTB | Linux | Very Easy | No | Jenkins, Groovy, RCE, Default Credentials | https://app.hackthebox.com/starting-point |
+| Meow | HTB | Linux | Very Easy | No | Telnet, Default Credentials | https://ctftracker.com/machines/htb-meow/ |
+| Pennyworth | HTB | Linux | Very Easy | No | Jenkins, Groovy, RCE, Default Credentials | https://ctftracker.com/machines/htb-pennyworth/ |
 | Redeemer | HTB | Linux | Very Easy | No | Redis | https://app.hackthebox.com/starting-point |
 | Sequel | HTB | Linux | Very Easy | No | MySQL, MariaDB, Default Credentials | https://app.hackthebox.com/starting-point |
 | Tactics | HTB | Windows | Very Easy | No | SMB | https://app.hackthebox.com/machines/Tactics |
-| Vaccine | HTB | Linux | Very Easy | No | FTP, SQLi, Sudo, Tar Wildcard | https://app.hackthebox.com/starting-point |
+| Vaccine | HTB | Linux | Very Easy | No | FTP, SQLi, Sudo, Tar Wildcard | https://ctftracker.com/machines/htb-vaccine/ |
 | Bike | HTB | Linux | Very Easy | No | NodeJS, SSTI, Handlebars | https://app.hackthebox.com/starting-point |
 | Funnel | HTB | Linux | Very Easy | No | SSH, Port-Forwarding, PostgreSQL, Tunneling | https://app.hackthebox.com/starting-point |
 | Guard | HTB | Linux | Very Easy | No | SSH, Password-Cracking, Sudo | https://app.hackthebox.com/starting-point |
@@ -392,6 +423,22 @@ HTB Starting Point is the guided beginner track on Hack The Box, organised into 
 | Oopsie | HTB | Linux | Very Easy | No | IDOR, SUID | https://app.hackthebox.com/starting-point |
 | Three | HTB | Linux | Very Easy | No | AWS, S3, Subdomain | https://app.hackthebox.com/starting-point |
 | Unified | HTB | Linux | Very Easy | No | Log4j, CVE-2021-44228, UniFi, MongoDB | https://app.hackthebox.com/starting-point |
+
+### CRTO Machine List (https://ctftracker.com/crto-like-machines/)
+CRTO, the Certified Red Team Operator from Zero-Point Security, tests red team tradecraft rather than single box exploitation. The exam is practical and centres on operating a command and control framework against an Active Directory environment, including lateral movement and evasion. The Windows and Active Directory boxes here let you rehearse the underlying skills the course builds on: domain enumeration, credential abuse, delegation, Kerberos attacks and moving between hosts. Treat them as a way to understand the attacks before running them through a C2 framework.
+
+| Machine | Platform | OS | Difficulty | IppSec Walkthrough | Tags | URL |
+|---|---|---|---|---|---|---|
+| Forest | HTB | Windows | Easy | Yes | AS-REP Roasting, Active Directory, BloodHound, DCSync, Exchange | https://app.hackthebox.com/machines/Forest |
+| Sauna | HTB | Windows | Easy | Yes | AS-REP Roasting, Active Directory, BloodHound, DCSync, Mimikatz | https://app.hackthebox.com/machines/Sauna |
+| Cascade | HTB | Windows | Medium | Yes | AD Recycle Bin, AES-Encryption, Active Directory, LDAP, SQLite | https://app.hackthebox.com/machines/Cascade |
+| Intelligence | HTB | Windows | Medium | Yes | AD CS, ADIDNS-abuse, Active Directory, BloodHound, Certipy | https://app.hackthebox.com/machines/Intelligence |
+| Monteverde | HTB | Windows | Medium | Yes | Active Directory, Azure AD Connect, BloodHound, MSOL, Password-Spraying | https://app.hackthebox.com/machines/Monteverde |
+| Resolute | HTB | Windows | Medium | Yes | Active Directory, DLL Injection, DNSAdmins, Password-Spraying, RPC | https://app.hackthebox.com/machines/Resolute |
+| Scrambled | HTB | Windows | Medium | Yes | Active Directory, Deserialization, Kerberoasting, Kerberos, MSSQL | https://app.hackthebox.com/machines/Scrambled |
+| VulnNet: Active (Retired) | THM | Windows | Medium | No | Active Directory, Redis, GPP-Passwords, Kerberoasting, BloodHound | https://tryhackme.com/room/vulnnetactive |
+| Blackfield | HTB | Windows | Hard | Yes | AS-REP Roasting, Active Directory, Anonymous-/-Guest, BloodHound, RPC | https://app.hackthebox.com/machines/Blackfield |
+| Enterprise | THM | Windows | Hard | No | Active Directory, ZeroLogon, SQLi, Kerberos, BloodHound | https://tryhackme.com/room/enterprise |
 
 ### Official Hack The Box Pro Labs (https://ctftracker.com/htb-pro-labs-guide/)
 

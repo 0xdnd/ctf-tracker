@@ -316,6 +316,7 @@ function getWriteups() {
 const OWNER_NOTES_MIN_WORDS = 250;
 const hasOwnerWriteup = (m) =>
   Boolean(m.hasSiteWriteup || (GITBOOK_LIVE && m.ownWriteup) || String(m.myNotes || '').split(/\s+/).filter(Boolean).length >= OWNER_NOTES_MIN_WORDS);
-const isNoindexMachine = (m) => !hasOwnerWriteup(m);
+const { KEEP_INDEXED_MACHINES } = require('./sitemap-policy.cjs');
+const isNoindexMachine = (m) => !hasOwnerWriteup(m) && !KEEP_INDEXED_MACHINES.has(m.slug);
 
 module.exports = { TRACK_TO_CERT, NUM_WORDS, numberWord, listAnd, hasOwnerWriteup, isNoindexMachine, getModel, getGuides, getWriteups, getTechSlugs, checkWriteups, slugify, isRealSummary, isStartingPointHub, STARTING_POINT_HUB_URL };

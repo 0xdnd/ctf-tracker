@@ -13,6 +13,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Updated `oscp-exam-scoring-and-time-budget` to post-December 1, 2026 tense with deduplicated next steps and OffSec renewal citations, and featured the guide prominently in `README.md`.
 
 ### Fixed
+- Brought back to Google the pages that earned search clicks (GSC, last 3 months): `/oswe-like-machines/`, `/crto-like-machines/`, eight machine pages (Vaccine, Neighbour, Epoch, Base, Agent T, Pennyworth, Meow, Knife) and `/pentest-notes/05-windows-privesc-lolbas/`; `sitemap.xml` now lists 46 pages.
 - Restored the home page title to "CTF Tracker + OSCP Exam Simulator for HTB, THM, PG & VulnHub | ZeroBox", the version that held the top result for "ctf tracker" until December 2, 2026, and pinned it in `check-seo`.
 - Restored the `README.md` heading to "Free OSCP & CTF Tracker" so the GitHub repository keeps matching "ctf tracker" searches.
 - Filtered `/machines/` `hubNameCell`, `#solved` table, cert-hub writeup notes, and indexable machine `related()` recommendations so indexable pages no longer link out to the 53 `noindex,follow` machine stubs.
