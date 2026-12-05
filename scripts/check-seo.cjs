@@ -22,6 +22,9 @@ const di = argv.indexOf('--dist');
 const DIST = path.resolve(__dirname, '..', di >= 0 ? argv[di + 1] : 'dist');
 const VERBOSE = argv.includes('--verbose');
 const MAX_TITLE = 60;
+// Owner decision 2026-12-06: the home page keeps the exact title that held position 1 for "ctf tracker" until 2026-12-02;
+// shortening it for the length rule coincided with the brand drop, so only this exact title is exempt.
+const PINNED_HOME_TITLE = 'CTF Tracker + OSCP Exam Simulator for HTB, THM, PG & VulnHub | ZeroBox';
 const MAX_DESC = 155;
 
 const decode = (s) =>
@@ -78,7 +81,7 @@ for (const file of walk(DIST)) {
   const bad = (what) => offenders.push(`${name}  ${what}`);
 
   if (!title.trim()) bad('title empty');
-  else if (title.length > MAX_TITLE) bad(`title ${title.length} > ${MAX_TITLE}: ${title}`);
+  else if (title.length > MAX_TITLE && !(name === '/' && title === PINNED_HOME_TITLE)) bad(`title ${title.length} > ${MAX_TITLE}: ${title}`);
   const noindex = /<meta name="robots" content="[^"]*noindex/.test(html);
   if (desc === null || !desc.trim()) {
     if (!noindex) bad('description missing'); // redirect stubs marked noindex need none
