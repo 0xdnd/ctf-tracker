@@ -106,7 +106,7 @@ const CHEATSHEET_GUIDES = {
       {
         heading: 'Payloads and command execution',
         prose: [
-          'msfvenom builds a reverse shell for the target’s operating system and architecture; check both before generating one, because a payload for the wrong architecture fails silently. A staged payload needs a matching handler to send the second stage, so a plain netcat listener will not catch it.',
+          'msfvenom builds a reverse shell for the target’s operating system and architecture; check both before generating one, because a payload built for the wrong architecture will not run on the target. A staged payload needs a matching handler to send the second stage, so a plain netcat listener will not catch it.',
           'A one-line PHP web shell is useful when you can upload or write a file into the web root, and a command injection filter bypass helps when the application strips spaces from your input. In both cases, move to a proper reverse shell as soon as you can, since a web shell runs each command in isolation.',
         ],
         items: ['msfvenom-elf-rev', 'msfvenom-windows-exe', 'php-mini-webshell', 'cmd-injection-space-bypass'],
@@ -114,7 +114,7 @@ const CHEATSHEET_GUIDES = {
       {
         heading: 'Cracking hashes',
         prose: [
-          'Hashcat needs the correct mode number for the hash type, and the wrong mode simply finds nothing. NTLM hashes are fast to crack, while sha512crypt from /etc/shadow is deliberately slow, so a long wordlist that finishes in seconds for NTLM can take hours there. The Kerberos modes crack tickets collected with the roasting commands on the Active Directory cheatsheet.',
+          'Hashcat needs the correct mode number for the hash type. With the wrong mode it usually refuses to load the hash, and when two formats look alike, such as NTLM and MD5, it runs but cracks nothing. NTLM hashes are fast to crack, while sha512crypt from /etc/shadow is deliberately slow, so a long wordlist that finishes in seconds for NTLM can take hours there. The Kerberos modes crack tickets collected with the roasting commands on the Active Directory cheatsheet.',
           'An NTLM hash can often be used directly without cracking it, through pass-the-hash. Cracking is still worth trying, because the plaintext may be reused on other services or accounts.',
         ],
         items: ['hashcat-ntlm', 'hashcat-sha512', 'hashcat-kerberoast', 'hashcat-asrep'],
