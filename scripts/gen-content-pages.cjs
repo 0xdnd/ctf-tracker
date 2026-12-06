@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const { TRACK_TO_CERT, getModel, getGuides, getWriteups, isNoindexMachine, hasOwnerWriteup, slugify, isRealSummary, isStartingPointHub } = require('./lib/content-model.cjs');
 const TECH = require('./lib/techniques.cjs');
+const { CHEATSHEET_GUIDES } = require('./lib/cheatsheet-guides.cjs');
 const { normTag, tagKey, HEAD_GENERIC_TAGS, createTagCleaner } = require('./lib/tags.cjs');
 const { injectBeacon } = require('./lib/site.cjs');
 const { ORIGIN, esc, renderPage, render404Page, STATIC_CSS, ICON, ctaBox, ctaStrip, statRow, coffeeNote, fitTitle, truncate, techArticleLd, stampArticle } = require('./lib/layout.cjs');
@@ -835,16 +836,43 @@ const leadTopicName = (name) =>
   name.replace(/Active Directory|\b(?:Linux|Windows|PrivEsc|TTY)\b|\b[A-Z][a-z]+\b/g, (w) =>
     /^(?:Active Directory|Linux|Windows|PrivEsc|TTY)$/.test(w) ? w : w.toLowerCase()
   );
-const cheatLastmod = maxDateOf(SRC.cheatsheet, TOPIC_REFS_FILE);
+const CHEATSHEET_GUIDES_FILE = 'scripts/lib/cheatsheet-guides.cjs';
+const cheatLastmod = maxDateOf(SRC.cheatsheet, TOPIC_REFS_FILE, CHEATSHEET_GUIDES_FILE);
 for (const t of model.topics) {
   const p = `/cheatsheets/${t.slug}/`;
   const ref = CHEATSHEET_REFS[t.slug] || {};
+  const guide = CHEATSHEET_GUIDES[t.slug];
+  if (!guide) throw new Error(`cheatsheet guide missing for topic "${t.slug}"`);
+  const itemById = new Map(t.items.map((i) => [i.id, i]));
+  const seenIds = new Set();
+  for (const g of guide.groups) {
+    for (const id of g.items) {
+      if (!itemById.has(id)) throw new Error(`cheatsheet guide "${t.slug}": group "${g.heading}" lists unknown item id "${id}"`);
+      if (seenIds.has(id)) throw new Error(`cheatsheet guide "${t.slug}": item id "${id}" appears in more than one group`);
+      seenIds.add(id);
+    }
+  }
+  for (const i of t.items) {
+    if (!seenIds.has(i.id)) throw new Error(`cheatsheet guide "${t.slug}": item id "${i.id}" is in no group`);
+  }
+  const usedGroupIds = new Set(itemById.keys());
+  const groupId = (heading) => {
+    const base = 'group-' + (String(heading).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'section');
+    let id = base;
+    for (let n = 2; usedGroupIds.has(id); n++) id = `${base}-${n}`;
+    usedGroupIds.add(id);
+    return id;
+  };
+  const renderItem = (i) =>
+    `<h3 id="${esc(i.id)}">${esc(i.title)}</h3><p>${esc(i.description)}</p>${code(i.commandTemplate)}${(i.tags || []).length ? `<p>${i.tags.map((x) => `<span class="tag">${esc(x)}</span>`).join('')}</p>` : ''}`;
   const body = [
     `<p class="lead">${t.items.length} copy-paste commands for ${esc(leadTopicName(t.name))} in CTFs and OSCP-style labs. Placeholders in braces, such as <code>{TARGET_IP}</code>, are values you fill in for your target.</p>`,
-    ...t.items.map(
-      (i) =>
-        `<h2 id="${esc(i.id)}">${esc(i.title)}</h2><p>${esc(i.description)}</p>${code(i.commandTemplate)}${(i.tags || []).length ? `<p>${i.tags.map((x) => `<span class="tag">${esc(x)}</span>`).join('')}</p>` : ''}`
-    ),
+    ...guide.intro.map((s) => `<p>${esc(s)}</p>`),
+    ...guide.groups.flatMap((g) => [
+      `<h2 id="${groupId(g.heading)}">${esc(g.heading)}</h2>`,
+      ...g.prose.map((s) => `<p>${esc(s)}</p>`),
+      ...g.items.map((id) => renderItem(itemById.get(id))),
+    ]),
     ctaStrip({ title: 'Use these commands with your values filled in.', text: 'ZeroBox interpolates target IP, domain and credentials into every command.', href: '/cheatsheets/', label: 'Open the interactive cheatsheet', secondary: { href: ref.trackerHref || '/tracker/', label: 'Open the tracker' } }),
     (() => { const hs = techGroups.filter((g) => (g.cheatsheetTopics || []).includes(t.slug)); return hs.length ? `<h2>Related techniques</h2><p class="note">Catalog techniques covered by this cheatsheet: ${hs.map((g) => `${esc(g.name)} (${g.machines.length})`).join(', ')}. Explore matching practice boxes and commands in the <a href="/techniques/">pentest techniques hub</a>.</p>` : ''; })(),
     renderTrackChips(ref.tracks, 'Practice on a track'),

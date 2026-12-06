@@ -10,6 +10,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Strengthened internal linking from `/`, site footer, cert hubs, and guides to `/oscp-exam-scoring-and-time-budget/`, `/oscp-exam-simulator/`, `/oscp-points-calculator/`, `/oscp-vs-cpts/`, `/machines/htb-blue/`, and `/machines/htb-cap/` while keeping the homepage `<title>` and `<h1>` frozen.
 - **Cert-hub de-templating:** Marked the low-traffic `/crto-like-machines/`, `/cwee-like-machines/`, and `/oswe-like-machines/` lists `noindex,follow` (still live at HTTP 200), removed them from `sitemap.xml` (38 to 35 pages), `llms.txt`, and links on indexable pages, dropped the identical "More ZeroBox pages" block from every cert hub, and rendered each machine's tags once.
 - Limited the visible "By ... Updated" byline to long-form guides and machine writeups, and the About page now counts only published machine writeups.
+- The 7 cheatsheet pages (`/cheatsheets/<topic>/`) now group their commands by purpose and explain when and why to use each group (for example, content discovery vs. virtual hosts on the web cheatsheet, or SSH forwarding vs. Chisel and Ligolo-ng on the pivoting cheatsheet). Command anchors, titles and descriptions are unchanged.
 - Updated `oscp-exam-scoring-and-time-budget` to post-December 1, 2026 tense with deduplicated next steps and OffSec renewal citations, and featured the guide prominently in `README.md`.
 
 ### Fixed
