@@ -7,7 +7,7 @@
     "os": "Fedora",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 3757,
+    "solves": 3798,
     "release_date": "2023-03-28",
     "description": "Employ enumeration and web enumeration methods to uncover system weaknesses. Apply privilege escalation techniques and capitalize on abusing crontabs for elevated access. This lab enhances your ability to identify and exploit misconfigurations effectively.",
     "groups": [
@@ -27,7 +27,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 1839,
+    "solves": 1844,
     "release_date": "2020-09-16",
     "description": "Utilize enumeration and web enumeration techniques to identify vulnerabilities. Engage in PHP assertions and implement privilege escalation strategies. Additionally, harness the abuse of SUID binaries to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -47,7 +47,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 4908,
+    "solves": 4920,
     "release_date": "2021-02-08",
     "description": "Utilize enumeration and web enumeration techniques to identify vulnerabilities. Engage in exploiting CuteNews, along with implementing privilege escalation strategies. Additionally, harness the abuse of SUID binaries to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -67,7 +67,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 3804,
+    "solves": 3823,
     "release_date": "2022-08-25",
     "description": "Utilize enumeration and web enumeration techniques to uncover vulnerabilities. Engage in privilege escalation by abusing sudo permissions to gain elevated access. This lab is designed to harness your skills in identifying and exploiting system weaknesses.",
     "groups": [
@@ -87,7 +87,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 2474,
+    "solves": 2486,
     "release_date": "2020-07-20",
     "description": "Utilize enumeration, web enumeration, and WordPress enumeration techniques to identify vulnerabilities. Engage in privilege escalation strategies and apply password cracking methods to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -107,7 +107,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 1892,
+    "solves": 1929,
     "release_date": "2023-01-11",
     "description": "Adopt enumeration and web enumeration strategies to reveal potential weaknesses. Engage in brute force attacks to gain unauthorized access. Leverage privilege escalation by abusing sudo permissions for elevated control. This lab is designed to apply your ability to exploit system vulnerabilities effectively.",
     "groups": [
@@ -127,7 +127,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 282,
+    "solves": 292,
     "release_date": "2026-10-22",
     "description": "php2shell challenges learners to exploit CVE-2026-109618 in PHP 8.4.26 running under Apache, progressing from unauthenticated HTTP access to remote code execution. The lab develops skills in PHP vulnerability analysis, heap memory exploitation, information disclosure, ASLR bypass, use-after-free exploitation, exploit adaptation, and remote command execution through crafted HTTP requests.\n\nhttps://www.offsec.com/blog/php2shell-critical-vulnerabilities-in-php-core/",
     "groups": [
@@ -146,7 +146,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 5791,
+    "solves": 5802,
     "release_date": "2020-10-06",
     "description": "Utilize enumeration and web enumeration techniques to identify vulnerabilities. Engage in privilege escalation strategies and leverage kernel exploitation methods to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -166,7 +166,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 4734,
+    "solves": 4742,
     "release_date": "2020-07-20",
     "description": "Employ enumeration, web enumeration, and SMB enumeration techniques to identify vulnerabilities. Engage in privilege escalation strategies and harness the abuse of SUID binaries to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -186,7 +186,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 4807,
+    "solves": 4819,
     "release_date": "2022-04-04",
     "description": "Employ enumeration, web enumeration, and Joomla enumeration techniques to identify vulnerabilities. Engage in privilege escalation strategies and harness the abuse of SUID binaries to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -206,7 +206,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 3339,
+    "solves": 3352,
     "release_date": "2022-04-04",
     "description": "Engage in enumeration and web enumeration techniques to identify vulnerabilities. Implement privilege escalation strategies and harness the abuse of sudo permissions to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -226,7 +226,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 2147,
+    "solves": 2156,
     "release_date": "2022-04-04",
     "description": "Utilize enumeration and web enumeration techniques to identify vulnerabilities. Engage in brute-force attacks and harness the abuse of sudo permissions to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -246,7 +246,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 2144,
+    "solves": 2155,
     "release_date": "2022-06-30",
     "description": "Employ enumeration and web enumeration techniques to identify vulnerabilities. Engage in exploiting SQL injections and LFI, alongside implementing password cracking and brute-force attacks. Additionally, harness privilege escalation strategies and the abuse of sudo permissions to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -266,7 +266,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 1101,
+    "solves": 1107,
     "release_date": "2020-10-11",
     "description": "Utilize enumeration and web enumeration techniques to identify vulnerabilities. Engage in exploiting Server-Side Template Injection (SSTI) and implement privilege escalation strategies to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -286,7 +286,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 5,
-    "solves": 3734,
+    "solves": 3757,
     "release_date": "2022-08-25",
     "description": "Deploy enumeration and web enumeration methods to identify vulnerabilities. Engage in password cracking techniques to gain unauthorized access. Capitalize on privilege escalation strategies to further elevate access. This lab is designed to apply your skills in system exploitation.",
     "groups": [
@@ -306,7 +306,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 4125,
+    "solves": 4150,
     "release_date": "2022-06-30",
     "description": "Leverage enumeration and web enumeration techniques to uncover system weaknesses. Apply privilege escalation strategies to gain elevated access. This lab is designed to harness your skills in vulnerability discovery and exploitation.",
     "groups": [
@@ -326,7 +326,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 2846,
+    "solves": 2859,
     "release_date": "2022-06-30",
     "description": "Utilize enumeration and web enumeration techniques to identify vulnerabilities. Engage in exploiting weak file permissions to access sensitive information and escalate privileges. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -346,7 +346,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 2948,
+    "solves": 2955,
     "release_date": "2020-09-02",
     "description": "Employ enumeration, FTP enumeration, and web enumeration techniques to identify vulnerabilities. Engage in brute force attacks and implement privilege escalation strategies. Additionally, utilize process monitoring to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -366,7 +366,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 5269,
+    "solves": 5279,
     "release_date": "2020-11-16",
     "description": "Utilize enumeration and web enumeration techniques to identify vulnerabilities. Engage in exploiting SQL injection and file upload vulnerabilities, along with implementing privilege escalation strategies. Additionally, harness the abuse of sudo permissions to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -386,7 +386,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 5064,
+    "solves": 5079,
     "release_date": "2021-03-11",
     "description": "Employ enumeration and web enumeration techniques to identify vulnerabilities. Engage in bypassing file uploads, along with implementing privilege escalation strategies. Additionally, harness the abuse of sudo permissions to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -406,7 +406,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 5690,
+    "solves": 5697,
     "release_date": "2020-11-02",
     "description": "Utilize enumeration, web enumeration, and FTP enumeration techniques to identify vulnerabilities. Engage in brute force attacks and implement privilege escalation strategies. Additionally, harness methods for escaping restricted shells and the abuse of sudo permissions to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -426,7 +426,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 6291,
+    "solves": 6320,
     "release_date": "2021-05-04",
     "description": "Employ enumeration and web enumeration techniques to identify vulnerabilities. Engage in brute-force attacks and implement privilege escalation strategies. Additionally, harness the abuse of SUID binaries to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -446,7 +446,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 2620,
+    "solves": 2627,
     "release_date": "2020-09-01",
     "description": "Utilize enumeration and web enumeration techniques to identify vulnerabilities. Engage in brute force attacks and implement privilege escalation strategies to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -465,7 +465,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 556,
+    "solves": 561,
     "release_date": "2020-09-01",
     "description": "Utilize enumeration, web enumeration, and Git enumeration techniques to identify vulnerabilities. Engage in privilege escalation strategies and apply brute force attacks. Additionally, harness the abuse of sudo permissions to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -485,7 +485,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 1676,
+    "solves": 1688,
     "release_date": "2020-09-01",
     "description": "Engage in enumeration, web enumeration, and Joomla enumeration techniques to identify vulnerabilities. Utilize methods for bypassing file uploads and implement database enumeration strategies. Additionally, apply privilege escalation techniques and harness process monitoring to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -505,7 +505,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 1976,
+    "solves": 1979,
     "release_date": "2020-09-01",
     "description": "Employ enumeration and web enumeration techniques to identify vulnerabilities. Engage in log poisoning and implement privilege escalation strategies. Additionally, harness the abuse of sudo permissions to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -525,7 +525,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 1882,
+    "solves": 1901,
     "release_date": "2022-08-25",
     "description": "Apply enumeration and web enumeration techniques to discover potential vulnerabilities. Implement privilege escalation by abusing sudo permissions for enhanced access. This lab is designed to leverage your ability to exploit system flaws effectively.",
     "groups": [
@@ -545,7 +545,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 3999,
+    "solves": 4009,
     "release_date": "2020-07-20",
     "description": "Engage in enumeration and web enumeration techniques to identify vulnerabilities. Utilize the exploitation of LFI vulnerabilities and implement privilege escalation strategies. Additionally, harness the abuse of SUID binaries to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -565,7 +565,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 6569,
+    "solves": 6583,
     "release_date": "2020-09-04",
     "description": "Employ enumeration techniques to identify vulnerabilities. Engage in privilege escalation strategies and harness the abuse of SUID binaries to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -585,7 +585,7 @@
     "os": "CentOS",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 1443,
+    "solves": 1454,
     "release_date": "2021-01-20",
     "description": "Engage in enumeration, web enumeration, and exploiting SQL injection techniques to identify vulnerabilities. Utilize password cracking methods and implement privilege escalation strategies to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -605,7 +605,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 4166,
+    "solves": 4177,
     "release_date": "2020-09-01",
     "description": "Employ enumeration and web enumeration techniques to identify vulnerabilities. Engage in bypassing file uploads and implement privilege escalation strategies. Additionally, harness the abuse of file capabilities to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -625,7 +625,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 3333,
+    "solves": 3338,
     "release_date": "2020-07-20",
     "description": "Employ enumeration, web enumeration, and Drupal enumeration techniques to identify vulnerabilities. Engage in privilege escalation strategies and leverage kernel exploitation methods to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -645,7 +645,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 3480,
+    "solves": 3500,
     "release_date": "2020-12-10",
     "description": "Employ enumeration, web enumeration, and WordPress enumeration techniques to identify vulnerabilities. Engage in exploiting file upload vulnerabilities and implement privilege escalation strategies. Additionally, utilize kernel exploits to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -665,7 +665,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 4326,
+    "solves": 4345,
     "release_date": "2022-11-02",
     "description": "Utilize enumeration and web enumeration to uncover system vulnerabilities. Employ brute force attacks to compromise credentials. Implement privilege escalation by abusing sudo permissions for elevated access. This lab is designed to leverage your skills in system exploitation and privilege escalation.",
     "groups": [
@@ -685,7 +685,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 5,
-    "solves": 5016,
+    "solves": 5037,
     "release_date": "2021-04-01",
     "description": "Engage in exploiting a vulnerability in monitoring software that enables remote code execution. Utilize this exploit to gain access with elevated privileges, as the software operates with high-level permissions. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -705,7 +705,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 2045,
+    "solves": 2051,
     "release_date": "2020-08-25",
     "description": "Utilize enumeration, web enumeration, and database enumeration techniques to identify vulnerabilities. Engage in exploiting CMS MS and implement privilege escalation strategies. Additionally, harness the abuse of sudo permissions to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -725,7 +725,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 2634,
+    "solves": 2644,
     "release_date": "2020-07-20",
     "description": "Utilize enumeration and web enumeration techniques to identify vulnerabilities. Engage in steganography and implement privilege escalation strategies. Additionally, harness the abuse of sudo permissions to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -745,7 +745,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 4944,
+    "solves": 4957,
     "release_date": "2021-02-23",
     "description": "This lab challenges learners to exploit an exposed FTP service to uncover a hidden SSH private key, allowing initial system access. Privilege escalation is achieved by abusing a misconfigured SUID binary to execute arbitrary commands as root. This exercise reinforces service enumeration, SUID exploitation, and privilege escalation techniques. ",
     "groups": [
@@ -765,7 +765,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 3787,
+    "solves": 3790,
     "release_date": "2020-09-02",
     "description": "Engage in enumeration, web enumeration, and SMB enumeration techniques to identify vulnerabilities. Utilize privilege escalation strategies and harness the abuse of SUID binaries to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -785,7 +785,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 6240,
+    "solves": 6269,
     "release_date": "2020-10-19",
     "description": "Employ enumeration and web enumeration techniques to identify vulnerabilities. Engage in PHP type juggling for authentication bypass and implement methods for exploiting LFI. Additionally, utilize password cracking and harness privilege escalation strategies along with the abuse of sudo permissions to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -805,7 +805,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 3031,
+    "solves": 3042,
     "release_date": "2020-09-16",
     "description": "Utilize enumeration, web enumeration, and FTP enumeration techniques to identify vulnerabilities. Engage in privilege escalation strategies and harness the abuse of sudo permissions to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -824,7 +824,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 3430,
+    "solves": 3436,
     "release_date": "2020-12-03",
     "description": "Employ enumeration, web enumeration, and database enumeration techniques to identify vulnerabilities. Engage in privilege escalation strategies and harness the abuse of sudo permissions to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -844,7 +844,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 4840,
+    "solves": 4866,
     "release_date": "2020-07-20",
     "description": "Utilize enumeration and web enumeration techniques to identify vulnerabilities. Engage in exploiting sar2HTML and implement privilege escalation strategies. Additionally, harness the abuse of crontabs to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -864,7 +864,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 4358,
+    "solves": 4371,
     "release_date": "2020-09-01",
     "description": "Engage in enumeration and web enumeration techniques to identify vulnerabilities. Utilize privilege escalation strategies and implement methods for escaping restricted shells. Additionally, harness the abuse of sudo permissions to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -884,7 +884,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 3375,
+    "solves": 3379,
     "release_date": "2020-09-03",
     "description": "Utilize enumeration techniques to identify vulnerabilities. Engage in privilege escalation strategies and harness the abuse of SUID binaries to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -904,7 +904,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 2460,
+    "solves": 2464,
     "release_date": "2020-08-25",
     "description": "Employ enumeration and web enumeration techniques to identify vulnerabilities. Engage in exploiting LFI vulnerabilities and implement privilege escalation strategies to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -924,7 +924,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 4201,
+    "solves": 4215,
     "release_date": "2020-09-02",
     "description": "Engage in enumeration, web enumeration, and WordPress enumeration techniques to identify vulnerabilities. Utilize privilege escalation strategies and harness the abuse of sudo permissions to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -944,7 +944,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 3552,
+    "solves": 3566,
     "release_date": "2021-06-17",
     "description": "Utilize enumeration, web enumeration, and WordPress enumeration techniques to identify vulnerabilities. Engage in database enumeration and implement privilege escalation strategies. Additionally, harness the abuse of sudo permissions to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -964,7 +964,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 3454,
+    "solves": 3464,
     "release_date": "2020-09-01",
     "description": "Employ enumeration and web enumeration techniques to identify vulnerabilities. Engage in exploiting Shellshock and implement privilege escalation strategies. Additionally, harness kernel exploits to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -984,7 +984,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 2902,
+    "solves": 2906,
     "release_date": "2020-09-16",
     "description": "Employ enumeration and web enumeration techniques to identify vulnerabilities. Engage in password cracking and implement privilege escalation strategies. Additionally, utilize process monitoring to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -1004,7 +1004,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 2561,
+    "solves": 2572,
     "release_date": "2020-09-04",
     "description": "Utilize enumeration, web enumeration, and database enumeration techniques to identify vulnerabilities. Engage in privilege escalation strategies and harness the abuse of insecure file permissions to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -1024,7 +1024,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 4433,
+    "solves": 4442,
     "release_date": "2020-12-21",
     "description": "Utilize enumeration and IRC enumeration techniques to identify vulnerabilities. Engage in privilege escalation strategies to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -1044,7 +1044,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 2565,
+    "solves": 2574,
     "release_date": "2020-09-01",
     "description": "Utilize enumeration and web enumeration techniques to identify vulnerabilities. Engage in privilege escalation strategies and harness the abuse of sudo permissions to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -1064,7 +1064,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 4300,
+    "solves": 4314,
     "release_date": "2020-08-25",
     "description": "Utilize enumeration and web enumeration techniques to identify vulnerabilities. Engage in understanding Morse code and implement privilege escalation strategies to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -1084,7 +1084,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 2938,
+    "solves": 2947,
     "release_date": "2020-12-17",
     "description": "Utilize enumeration, web enumeration, and WordPress enumeration techniques to identify vulnerabilities. Engage in privilege escalation strategies and harness the abuse of sudo permissions to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -1104,7 +1104,7 @@
     "os": "Windows Server",
     "os_family": "Windows",
     "xp": 20,
-    "solves": 6687,
+    "solves": 6728,
     "release_date": "2022-05-18",
     "description": "A foothold in the lab will be gained by leveraging a file upload function in a web application to upload a PHP web shell. Privileges will then be escalated to svc_mysql, abusing SeManageVolumePrivilege to achieve system access. This lab focuses on exploiting file upload vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -1123,7 +1123,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 152,
+    "solves": 155,
     "release_date": "2025-09-04",
     "description": "In this lab, you’ll uncover a web application running on port 3000 that includes a vulnerable admin interface. By leveraging a misconfigured endpoint that allows opening arbitrary URLs, you’ll exploit a CSRF vulnerability to trigger command injection via a localhost-restricted API. Further weaknesses in the static file handling allow reading application code and extracting command output from crafted files.",
     "groups": [
@@ -1142,7 +1142,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 358,
+    "solves": 359,
     "release_date": "2024-08-29",
     "description": "Enumeration techniques are leveraged to identify potential vulnerabilities. The lab involves exploiting CVE-2022-46169 and practicing privilege escalation to gain unauthorized access. This lab focuses on understanding and exploiting vulnerabilities to enhance security awareness.",
     "groups": [
@@ -1161,7 +1161,7 @@
     "os": "Windows",
     "os_family": "Windows",
     "xp": 5,
-    "solves": 14995,
+    "solves": 15050,
     "release_date": "2020-08-03",
     "description": "In this lab, we will exploit a remote code execution vulnerability in build 6985 of the SmarterMail application. This exercise enhances your skills in identifying and exploiting vulnerabilities for gaining access to systems.",
     "groups": [
@@ -1180,7 +1180,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 2989,
+    "solves": 3004,
     "release_date": "2021-06-02",
     "description": "In this lab, you will exploit the target by leveraging a path traversal vulnerability. This lab teach you how to exploit path traversal vulnerabilities and the risks associated with improperly configured file shares as well as the importance of securing sensitive data.",
     "groups": [
@@ -1200,7 +1200,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 80,
+    "solves": 81,
     "release_date": "2022-04-04",
     "description": "The lab will be compromised by abusing a whois service and a web server, resulting in a root user shell. This lab focuses on exploiting service vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -1221,7 +1221,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 1538,
+    "solves": 1540,
     "release_date": "2022-09-01",
     "description": "The git hooks functionality enabled on Gogs will be exploited to establish an initial foothold. Once on the system, a command injection vulnerability in a cron job running as root will be leveraged to obtain root access. This lab focuses on exploiting application features and privilege escalation methods.",
     "groups": [
@@ -1241,7 +1241,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 5,
-    "solves": 8454,
+    "solves": 8486,
     "release_date": "2023-04-06",
     "description": "An Unauthenticated Arbitrary YAML Write/Update vulnerability in Grav CMS will be exploited to gain an initial foothold, leading to remote code execution (RCE). Privilege escalation will be achieved by identifying a vulnerable PHP SUID binary. This lab focuses on exploiting vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -1261,7 +1261,7 @@
     "os": "Windows Server",
     "os_family": "Windows",
     "xp": 20,
-    "solves": 10323,
+    "solves": 10357,
     "release_date": "2020-08-03",
     "description": "Exploit the target through Anonymous FTP, deducing the admin credentials to gain access and escalate privileges. This exercise enhances your skills in FTP exploitation and privilege escalation techniques.",
     "groups": [
@@ -1281,7 +1281,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 410,
+    "solves": 412,
     "release_date": "2024-07-11",
     "description": "You are required to leverage enumeration techniques, including web enumeration, to identify potential vulnerabilities. The lab involves exploiting local file inclusion and abusing crontabs for unauthorized access. This lab focuses on understanding and exploiting vulnerabilities to enhance security awareness.",
     "groups": [
@@ -1320,7 +1320,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 3744,
+    "solves": 3747,
     "release_date": "2020-08-03",
     "description": "You will uncover weak credentials in an FTP service, allowing you to upload a web shell to a misconfigured web server. Following this, you will develop a custom function to execute commands as root on a poorly configured MySQL database. This exercise enhances your skills in credential exploitation and database misconfiguration attacks.",
     "groups": [
@@ -1340,7 +1340,7 @@
     "os": "Windows",
     "os_family": "Windows",
     "xp": 20,
-    "solves": 5929,
+    "solves": 5960,
     "release_date": "2020-08-03",
     "description": "To compromise this lab, you will gain a foothold through basic password guessing. You will then exploit a remote code execution vulnerability in the Sonatype Nexus application. Finally, you will leverage the SMBGhost vulnerability to escalate your privileges, enhancing your skills in authentication bypass and privilege escalation techniques.",
     "groups": [
@@ -1360,7 +1360,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 118,
+    "solves": 120,
     "release_date": "2025-03-07",
     "description": "This lab challenges you to exploit CVE-2025-24964, a vulnerability in Vitest that allows remote code execution via Cross-Site WebSocket Hijacking (CSWSH). By leveraging this flaw, you gain a foothold on the target machine as the viter user. ",
     "groups": [
@@ -1379,7 +1379,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 1981,
+    "solves": 2005,
     "release_date": "2025-01-17",
     "description": "This lab challenges learners to exploit a web application's misconfigurations, retrieve sensitive data, and escalate privileges to gain root access. Using tools to explore exposed .git directories, compromise the SOPlanning application (CVE-2022-37386), and abuse misconfigured permissions, you will develop your skills in enumeration, exploitation, and privilege escalation.",
     "groups": [
@@ -1399,7 +1399,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 4716,
+    "solves": 4734,
     "release_date": "2022-05-18",
     "description": "Initial access to the target will be obtained through a Redis service. Privilege escalation will then be achieved by exploiting a binary on the target using Return Oriented Programming (ROP). This lab focuses on exploiting service vulnerabilities and advanced exploitation techniques.",
     "groups": [
@@ -1419,7 +1419,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 3390,
+    "solves": 3400,
     "release_date": "2022-11-02",
     "description": "This lab focuses on various enumeration techniques to identify potential vulnerabilities in the target system, employing specific web enumeration methods to uncover sensitive information and misconfigurations. Additionally, it demonstrates privilege escalation methods to elevate access to restricted areas or functionalities of the system.",
     "groups": [
@@ -1458,7 +1458,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 86,
+    "solves": 88,
     "release_date": "2025-10-09",
     "description": "A simulated AWS S3 service hides a critical XML External Entity (XXE) injection flaw (CVE-2025-25036), allowing file disclosure and credential theft. After gaining user access, the Kedro framework (CVE-2024-12215) enables privilege escalation via unsafe package handling, culminating in full root access. This lab emphasizes chained exploitation of web and Python packaging vulnerabilities.",
     "groups": [
@@ -1515,7 +1515,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 33,
+    "solves": 35,
     "release_date": "2023-03-28",
     "description": "A local file inclusion vulnerability and a deserialization vulnerability will be exploited to establish an initial foothold. Privileges will then be escalated by exploiting a hijacking vulnerability in a binary on the target lab. This lab focuses on exploiting inclusion and deserialization vulnerabilities as well as privilege escalation methods.",
     "groups": [
@@ -1535,7 +1535,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 5,
-    "solves": 9160,
+    "solves": 9177,
     "release_date": "2020-08-03",
     "description": "Engage with an OpenSMTPD 6.6.2 vulnerability to exploit the target in this lab. By leveraging this vulnerability, you will enhance your skills in vulnerability detection and system access techniques.",
     "groups": [
@@ -1594,7 +1594,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 2701,
+    "solves": 2712,
     "release_date": "2023-08-31",
     "description": "This lab focuses on various enumeration techniques, including network enumeration, web application enumeration, and Git enumeration. Learners will learn how to gather valuable information about the target system, uncovering potential vulnerabilities and sensitive data. This hands-on experience enhances skills in reconnaissance and vulnerability assessment.",
     "groups": [
@@ -1614,7 +1614,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 186,
+    "solves": 187,
     "release_date": "2021-07-14",
     "description": "In this lab, we'll leverage an MD5 length extension vulnerability in a web application to compromise this target, enabling us to abuse sudo privileges on safe-backup by encrypting our own SSH key backup and decrypting it in place of the /root SSH directory.",
     "groups": [
@@ -1634,7 +1634,7 @@
     "os": "Windows Server",
     "os_family": "Windows",
     "xp": 15,
-    "solves": 1311,
+    "solves": 1313,
     "release_date": "2020-08-03",
     "description": "To compromise this lab, you will exploit a series of SQL injections to gain unauthorized access to a web application. Leveraging this access, you will overwrite a file to execute code that provides a reverse shell. This exercise enhances your skills in SQL injection techniques and code execution exploitation.",
     "groups": [
@@ -1654,7 +1654,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 58,
+    "solves": 59,
     "release_date": "2025-02-28",
     "description": "This lab challenges you to exploit a critical vulnerability in Cacti 1.2.28, a network monitoring tool. A flaw in the graph creation functionality allows authenticated users to execute arbitrary PHP code, leading to remote code execution (RCE). By leveraging this exploit, you will gain initial access, extract database credentials, escalate privileges, and achieve root access to the target machine.",
     "groups": [
@@ -1673,7 +1673,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 189,
+    "solves": 190,
     "release_date": "2024-12-06",
     "description": "This lab challenges learners to identify and exploit an SQL injection vulnerability in a web application to gain initial access.",
     "groups": [
@@ -1692,7 +1692,7 @@
     "os": "CentOS",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 1006,
+    "solves": 1007,
     "release_date": "2020-12-17",
     "description": "To exploit this lab, you will gain remote code execution through a Java Deserialization attack. You’ll then escalate privileges using a misconfiguration in sudoedit, improving your skills in exploiting deserialization vulnerabilities and privilege escalation techniques.",
     "groups": [
@@ -1712,7 +1712,7 @@
     "os": "CentOS",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 1005,
+    "solves": 1006,
     "release_date": "2021-04-22",
     "description": "This lab demonstrates exploiting a Gatsby web application running in development mode to access the GraphQL interface. Learners will extract sensitive data from the database, including user credentials, for a brute-force SSH attack. Privilege escalation involves decrypting the root password, encoded with a custom base64 encryption tool using a reused key. The lab emphasizes web application enumeration. ",
     "groups": [
@@ -1732,7 +1732,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 165,
+    "solves": 166,
     "release_date": "2022-03-23",
     "description": "In this lab, a target running vulnerable versions of Prerender.io and Embedded JavaScript will be exploited. Prototype pollution will be used to achieve remote code execution and spawn a reverse shell. The shell will then be elevated with sudo permissions to gain root-level access. This lab focuses on exploiting application vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -1752,7 +1752,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 183,
+    "solves": 186,
     "release_date": "2024-10-15",
     "description": "This lab presents multiple vulnerabilities in a custom chat application. Attackers can exploit weak password reset mechanisms, brute-force a 2FA code, and inject malicious commands via web hooks to gain unauthorized access. Privilege escalation is achieved by modifying a CRON job that executes database hooks as root, leading to full system control.",
     "groups": [
@@ -1771,7 +1771,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 602,
+    "solves": 603,
     "release_date": "2021-09-16",
     "description": "Your objective in this lab is to identify and exploit vulnerabilities related to CVE-2021-22911 in an exposed LLM. Use enumeration techniques to uncover details about the service and its potential weaknesses. You will gain hands-on experience in vulnerability assessment, and enhance your understanding of NoSQL injection vulnerabilities and their implications for web application security.",
     "groups": [
@@ -1791,7 +1791,7 @@
     "os": "Linux",
     "os_family": "Linux",
     "xp": 5,
-    "solves": 12285,
+    "solves": 12328,
     "release_date": "2020-08-03",
     "description": "Engage in exploiting a remote command execution vulnerability in Sendmail with clamav-milter, a ClamAV filter. This exercise enhances your skills in vulnerability detection and remote exploitation techniques.",
     "groups": [
@@ -1811,7 +1811,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 130,
+    "solves": 132,
     "release_date": "2025-01-31",
     "description": "An outdated ClipBucket v5 instance is vulnerable to CVE-2025-21624, allowing arbitrary file upload via the \"Manage Playlist\" feature. \n",
     "groups": [
@@ -1830,7 +1830,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 221,
+    "solves": 226,
     "release_date": "2025-05-14",
     "description": "This lab simulates exploitation of a command injection vulnerability (CVE-2024-25153) in the CloneVoice application. Learners investigate an exposed voice cloning web service to discover how improper input sanitization in the file upload process allows for arbitrary command execution, leading to remote code execution and full system compromise.",
     "groups": [
@@ -1849,7 +1849,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 4316,
+    "solves": 4341,
     "release_date": "2023-01-10",
     "description": "A Command Execution vulnerability in Freeswitch Event Socket will be exploited to gain an initial foothold. Privileges will then be escalated by locating a vulnerable SUID binary, which will be used to access an SSH private key for obtaining root access. This lab focuses on exploiting command execution vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -1869,7 +1869,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 314,
+    "solves": 315,
     "release_date": "2022-07-26",
     "description": "In this lab, a remote code execution (RCE) vulnerability in ZoneMinder v1.34.23 will be exploited to gain initial access. Privileges will then be escalated through Docker abuse to obtain root access. This lab focuses on exploiting application vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -1909,7 +1909,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 6728,
+    "solves": 6765,
     "release_date": "2023-04-06",
     "description": "In this lab, we will manually exploit a SQL injection to obtain credentials and leverage write access to a user's filesystem for SSH access. We will then analyze an interesting ELF binary to discover a wildcard bug that facilitates privilege escalation to root access. This lab focuses on SQL injection exploitation and privilege escalation through binary vulnerabilities.",
     "groups": [
@@ -1929,7 +1929,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 5,
-    "solves": 6664,
+    "solves": 6679,
     "release_date": "2023-06-16",
     "description": "In this lab, we will perform web enumeration to discover potential vulnerabilities, focusing on malicious file upload techniques. After identifying the vulnerabilities, we will exploit a file upload functionality to gain initial access to the system. This lab teaches skills in vulnerability discovery and the exploitation of file upload flaws to compromise a system.",
     "groups": [
@@ -1949,7 +1949,7 @@
     "os": "Windows Server",
     "os_family": "Windows",
     "xp": 15,
-    "solves": 1674,
+    "solves": 1682,
     "release_date": "2021-07-26",
     "description": "In this lab, we'll leverage exposed credentials in an SMB share to compromise this target, enabling us to escalate our privileges to Administrator by employing an obfuscated PowerShell command for password exposure.",
     "groups": [
@@ -1970,7 +1970,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 258,
+    "solves": 259,
     "release_date": "2024-08-29",
     "description": "Enumeration techniques are leveraged to identify potential vulnerabilities. The lab involves exploiting CVE-2022-46169 and practicing privilege escalation to gain unauthorized access. This lab focuses on understanding and exploiting vulnerabilities to enhance security awareness.",
     "groups": [
@@ -1989,7 +1989,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 27,
+    "solves": 29,
     "release_date": "2023-04-27",
     "description": "This lab focuses on exploiting vulnerabilities and privilege escalation methods. An XXE injection will be exploited to reveal a private key for initial access. Privilege escalation will be achieved by exploiting a vulnerable Selenium server to obtain root access.",
     "groups": [
@@ -2009,7 +2009,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 328,
+    "solves": 330,
     "release_date": "2020-11-12",
     "description": "To exploit this lab, you will leverage server-side template injection (SSTI) accessed via server-side request forgery (SSRF). Finally, you will escalate privileges by exploiting sudo permissions and the setuid capability, improving your ability to exploit code analysis and privilege escalation techniques.",
     "groups": [
@@ -2029,7 +2029,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 862,
+    "solves": 864,
     "release_date": "2020-07-20",
     "description": "Utilize enumeration and web enumeration techniques to identify vulnerabilities. Engage in password cracking and apply privilege escalation strategies. Additionally, implement source code analysis and leverage buffer overflow and binary exploitation techniques to enhance your skills. This lab is designed to capitalize on your abilities in vulnerability exploitation.",
     "groups": [
@@ -2048,7 +2048,7 @@
     "os": "Windows Server",
     "os_family": "Windows",
     "xp": 20,
-    "solves": 5655,
+    "solves": 5692,
     "release_date": "2021-11-02",
     "description": "In this lab, we will employ macros in ODT files uploaded to a resume web form to gain a foothold. We will then migrate to the apache user and abuse the SeImpersonatePrivilege permission to elevate our privileges. This lab focuses on exploiting document vulnerabilities and privilege escalation techniques.",
     "groups": [
@@ -2068,7 +2068,7 @@
     "os": "Windows Server",
     "os_family": "Windows",
     "xp": 25,
-    "solves": 1329,
+    "solves": 1333,
     "release_date": "2022-04-28",
     "description": "A foothold on the lab system will be gained by leveraging a file upload function in a web application to capture the NTLM hash of a user. Privileges will then be elevated by abusing a misconfigured MySQL database. This lab focuses on exploiting file upload vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -2088,7 +2088,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 4606,
+    "solves": 4622,
     "release_date": "2023-08-31",
     "description": "In this lab, we will perform enumeration to identify potential vulnerabilities. We will conduct web enumeration and exploit CVE-2022-23940 to gain an initial foothold. Privilege escalation will be achieved by abusing sudo permissions. This lab teaches techniques for vulnerability exploitation and privilege escalation.",
     "groups": [
@@ -2108,7 +2108,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 716,
+    "solves": 717,
     "release_date": "2023-12-15",
     "description": "The lab will leverage enumeration techniques, including web enumeration, to identify potential vulnerabilities. You will also exploit CVE-2023-33831, demonstrating its impact on system security. This lab focuses on understanding and exploiting vulnerabilities to enhance security awareness.",
     "groups": [
@@ -2148,7 +2148,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 5,
-    "solves": 1267,
+    "solves": 1274,
     "release_date": "2024-09-26",
     "description": "Techniques for identifying potential vulnerabilities are employed in this lab. The focus is on exploiting CVE-2023-46818 to demonstrate its impact on system security. This lab emphasizes understanding and exploiting vulnerabilities to enhance security awareness.",
     "groups": [
@@ -2167,7 +2167,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 1389,
+    "solves": 1399,
     "release_date": "2023-12-15",
     "description": "The lab will leverage enumeration techniques, including web enumeration, to identify potential vulnerabilities. You will also exploit CVE-2023-6019, showcasing its impact on system security. This lab focuses on understanding and exploiting vulnerabilities to enhance security awareness.",
     "groups": [
@@ -2187,7 +2187,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 70,
+    "solves": 71,
     "release_date": "2025-04-10",
     "description": "An attacker exploits a remote code execution vulnerability (CVE-2024-12029) in InvokeAI ≤5.3.1 by abusing the /api/v2/models/install endpoint. By crafting a malicious model file with a pickle payload, they trigger arbitrary command execution when the application deserializes the model. This allows them to gain a reverse shell and execute commands as root. The lab showcases deserialization exploits, remote execution, and privilege escalation techniques.",
     "groups": [
@@ -2199,6 +2199,25 @@
     "tier": "Practice"
   },
   {
+    "name": "CVE-2024-24565",
+    "difficulty": "Intermediate",
+    "difficulty_level": 2,
+    "level": "200",
+    "os": "Ubuntu",
+    "os_family": "Linux",
+    "xp": 0,
+    "solves": null,
+    "release_date": "2025-03-28",
+    "description": "In this lab you will explore CVE-2024-24565, which pertains to a vulnerability in CrateDB that allows authenticated attackers to exploit a function to import arbitrary file content into database. This task enhances your skills in identifying and assessing vulnerabilities within database systems.",
+    "groups": [
+      "Practice"
+    ],
+    "content_code": "PGID401",
+    "content_id": "212257",
+    "source": "OffSec Proving Grounds",
+    "tier": "Practice"
+  },
+  {
     "name": "CVE-2024-25180",
     "difficulty": "Intermediate",
     "difficulty_level": 2,
@@ -2206,7 +2225,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 275,
+    "solves": 277,
     "release_date": "2024-11-07",
     "description": "In this CVE lab, learners will explore the remote code execution vulnerability identified as CVE-2024-25180. This involves examining how crafted POST requests to the /pdf endpoint can potentially lead to arbitrary code execution. This activity enhances skills in understanding the implications of intentionally exposed endpoints and the importance of securing them against unauthorized access.",
     "groups": [
@@ -2225,7 +2244,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 198,
+    "solves": 199,
     "release_date": "2024-07-19",
     "description": "The lab focuses on identifying the unauthorized access vulnerability in Docassemble, associated with CVE-2024-27292. By exploring this vulnerability, Learners will learn how URL manipulation can be exploited to gain sensitive information. This experience enhances skills in vulnerability identification and reinforces the importance of implementing security measures in web applications.",
     "groups": [
@@ -2244,7 +2263,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 47,
+    "solves": 49,
     "release_date": "2026-04-08",
     "description": "This lab explores a Server-Side Template Injection (SSTI) vulnerability in PyLoad 0.5.0.0, which allows authenticated attackers to execute arbitrary code. By modifying the download folder configuration and uploading a crafted template file, an attacker can inject malicious Jinja2 expressions to gain remote code execution. This vulnerability can be exploited to achieve full system compromise.",
     "groups": [
@@ -2284,7 +2303,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 63,
+    "solves": 67,
     "release_date": "2026-03-11",
     "description": "A vulnerable GeoServer instance running version 2.25.0 allows unauthenticated remote code execution via crafted XML payloads. CVE-2024-36401 exploits improper input validation in the WFS interface, enabling attackers to execute arbitrary commands and gain shell access through a reverse connection.",
     "groups": [
@@ -2303,7 +2322,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 42,
+    "solves": 44,
     "release_date": "2026-02-12",
     "description": "Explore a WordPress-based web application vulnerable to an unauthenticated Local File Inclusion via the Web Directory Free plugin (CVE-2024-3673). Gain insights into internal server configuration, uncover sensitive backend code, and exploit a Python deserialization flaw to obtain remote shell access. Further escalate privileges by leveraging a command injection vulnerability in an internal admin panel exposed through insecure session management. This lab tests your ability to enumerate web services, exploit file inclusion vulnerabilities, analyze Python source code, perform unsafe deserialization attacks, and escalate privileges through command injection and insecure role-based access controls.",
     "groups": [
@@ -2322,7 +2341,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 59,
+    "solves": 60,
     "release_date": "2025-06-26",
     "description": "This lab centers on exploiting a command injection vulnerability (CVE-2024-39914) in Fogproject v1.5.10, a popular open-source computer cloning and management solution. Learners will discover how improper input sanitization can lead to unauthenticated remote code execution via web requests. The challenge encourages practical use of custom payloads, interacting with a vulnerable interface, and accessing sensitive files within the target's web root.",
     "groups": [
@@ -2341,7 +2360,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 287,
+    "solves": 289,
     "release_date": "2024-09-26",
     "description": "Strategies for uncovering potential vulnerabilities are utilized in this lab. The focus is on exploiting CVE-2024-40453 to illustrate its effects on system security. This lab emphasizes understanding and exploiting vulnerabilities to enhance security awareness.",
     "groups": [
@@ -2353,6 +2372,25 @@
     "tier": "Practice"
   },
   {
+    "name": "CVE-2024-40641",
+    "difficulty": "Intermediate",
+    "difficulty_level": 2,
+    "level": "200",
+    "os": "Ubuntu",
+    "os_family": "Linux",
+    "xp": 0,
+    "solves": null,
+    "release_date": "2025-03-28",
+    "description": "In this lab you will analyze CVE-2024-28397, which pertains to a vulnerability in the js2py.disable_pyimport() component of the js2py library. This issue can potentially allow attackers to execute arbitrary code through a specially crafted API call. Learners will enhance their skills in identifying and understanding vulnerabilities within software systems by examining this case.",
+    "groups": [
+      "Practice"
+    ],
+    "content_code": "PGID400",
+    "content_id": "212255",
+    "source": "OffSec Proving Grounds",
+    "tier": "Practice"
+  },
+  {
     "name": "CVE-2024-46507_Attack",
     "difficulty": "Intermediate",
     "difficulty_level": 2,
@@ -2360,7 +2398,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 84,
+    "solves": 86,
     "release_date": "2025-11-26",
     "description": "This lab targets a Server-Side Template Injection vulnerability in Yeti 2.1.11's export feature. By injecting malicious Jinja2 expressions into a custom export template, attackers gain remote code execution. The exploit enables enumeration of sensitive files and SSH key injection, leading to persistent root access on the host.",
     "groups": [
@@ -2379,7 +2417,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 65,
+    "solves": 66,
     "release_date": "2025-11-14",
     "description": "This lab targets CVE-2024-46986 in CamaleonCMS v2.8.0, where default credentials and an insecure file upload mechanism allow command injection via Ruby scripts. Attackers can upload malicious scripts into application initializers, enabling either remote shell access or direct command execution, culminating in full system compromise as root.",
     "groups": [
@@ -2417,7 +2455,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 43,
+    "solves": 45,
     "release_date": "2025-10-16",
     "description": "This lab explores CVE-2024-48573 in AquilaCMS, where a NoSQL injection vulnerability in the password reset API enables account takeover. Combined with a plugin upload feature, attackers escalate to remote code execution by deploying and deactivating a crafted Node.js plugin. The exploit chain results in a reverse shell as root.",
     "groups": [
@@ -2436,7 +2474,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 107,
+    "solves": 110,
     "release_date": "2026-01-22",
     "description": "A Vendure e-commerce platform exposes an unauthenticated file read vulnerability through improper path validation in its asset server. Identified as CVE-2024-48914, this flaw allows attackers to access sensitive system files, such as private SSH keys, ultimately leading to root access via SSH login on affected systems.",
     "groups": [
@@ -2455,7 +2493,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 135,
+    "solves": 136,
     "release_date": "2024-12-13",
     "description": "In this lab, we will exploit the CVE-2024-51482 vulnerability in ZoneMinder to gain unauthorized access to the system. By leveraging a SQL injection vulnerability, we can dump the `Users` table from the database, crack the password hash for the root user, and gain root access via SSH. This lab focuses on exploiting SQL injection vulnerabilities and password cracking techniques.",
     "groups": [
@@ -2474,7 +2512,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 114,
+    "solves": 117,
     "release_date": "2026-04-30",
     "description": "This challenge targets a vulnerable AI service exposing arbitrary file read vulnerabilities (CVE-2024-40422 and CVE-2024-5334). Learners exploit these flaws to retrieve sensitive files, including SSH keys, leading to root access. Mastering enumeration, crafting precise payloads, and understanding service misconfigurations are essential to achieving full system compromise.",
     "groups": [
@@ -2493,7 +2531,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 67,
+    "solves": 68,
     "release_date": "2025-08-14",
     "description": "A vulnerable Laravel application running Voyager v1.7.0 is exposed to an authenticated arbitrary file read vulnerability (CVE-2024-55415). Attackers who access the admin panel with default credentials can manipulate download queries to retrieve sensitive files such as private SSH keys. Successful exploitation leads to full root access via SSH login, highlighting the dangers of misconfigured access controls.",
     "groups": [
@@ -2512,7 +2550,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 72,
+    "solves": 73,
     "release_date": "2025-06-04",
     "description": "This lab demonstrates an unauthenticated Remote Code Execution vulnerability (CVE-2024-55963) in Appsmith versions before v1.52. By exploiting PostgreSQL’s COPY FROM PROGRAM feature, attackers can execute arbitrary shell commands on the host system. Learners will compromise the backend database through Appsmith’s misconfigured plugin integrations and exfiltrate sensitive files directly from the server.",
     "groups": [
@@ -2531,7 +2569,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 125,
+    "solves": 127,
     "release_date": "2025-02-07",
     "description": "This challenge focuses on exploiting a remote code execution (RCE) vulnerability in Craft CMS (CVE-2024-56145). By leveraging an exposed vector in certain PHP configurations, attackers can execute arbitrary commands on the server.",
     "groups": [
@@ -2550,7 +2588,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 135,
+    "solves": 138,
     "release_date": "2026-06-11",
     "description": "This lab showcases an arbitrary file read vulnerability in ml-logger, where improper validation of the key argument in the stream_handler function enables attackers to traverse directories and exfiltrate sensitive files. By chaining the /glob and /stream endpoints, an attacker can enumerate and extract critical files like private SSH keys, leading to unauthorized remote access and full system compromise as root.",
     "groups": [
@@ -2570,7 +2608,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 69,
+    "solves": 70,
     "release_date": "2025-04-01",
     "description": "This lab challenges participants to exploit an authenticated file upload vulnerability (CVE-2025-21624) in ClipBucket V5.5.1’s Manage Playlist feature to achieve remote code execution. By uploading a PHP web shell, attackers gain system access and escalate privileges to root using unrestricted sudo access.",
     "groups": [
@@ -2589,7 +2627,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 75,
+    "solves": 77,
     "release_date": "2026-03-05",
     "description": "This lab challenges you to exploit an XML External Entity (XXE) vulnerability in Local-S3, a self-hosted S3-compatible storage service. By leveraging this flaw, you can extract sensitive files from the system, including SSH private keys, and gain unauthorized access via SSH. This scenario tests your ability to perform enumeration, exploit misconfigured XML parsers, and establish remote access through stolen credentials.",
     "groups": [
@@ -2608,7 +2646,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 112,
+    "solves": 113,
     "release_date": "2025-06-12",
     "description": "A critical insecure deserialization vulnerability in BentoML 1.4.2 (CVE-2025-27520) enables unauthenticated attackers to achieve Remote Code Execution. Exploiting the vulnerable serde.py module, an attacker crafts a malicious pickle payload to execute arbitrary commands, leading to complete system compromise. This lab emphasizes the risks of insecure serialization in machine learning frameworks and the importance of safe deserialization practices.",
     "groups": [
@@ -2627,7 +2665,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 114,
+    "solves": 115,
     "release_date": "2025-07-29",
     "description": "Target a web application powered by Apache Camel v4.10 vulnerable to CVE-2025-27636—a header filter bypass flaw. Manipulate HTTP headers to inject commands into a misconfigured endpoint that executes system commands as root. Chain the vulnerability with remote file retrieval and achieve a reverse shell without requiring privilege escalation steps.",
     "groups": [
@@ -2646,7 +2684,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 43,
+    "solves": 44,
     "release_date": "2026-08-06",
     "description": "This lab explores CVE-2025-2945, an authenticated remote code execution vulnerability in pgAdmin 4. Attackers begin by enumerating exposed services, brute-forcing database credentials, and discovering valid web UI accounts. After gaining authenticated access, the vulnerable query tool is abused to execute arbitrary commands on the server, leading to shell access and system compromise.",
     "groups": [
@@ -2659,6 +2697,26 @@
     "tier": "Practice"
   },
   {
+    "name": "CVE-2025-29891",
+    "difficulty": "Intermediate",
+    "difficulty_level": 2,
+    "level": "200",
+    "os": "Ubuntu",
+    "os_family": "Linux",
+    "xp": 15,
+    "solves": 3,
+    "release_date": "2025-08-07",
+    "description": "This lab demonstrates exploitation of CVE-2025-2989 in Apache Camel, where insecure handling of HTTP headers enables remote code execution. Learners will identify exposed services, reconstruct source code from leaked .git data, and exploit vulnerable Camel routes to gain shell access. Privilege escalation is achieved through mvn misuse, culminating in full system compromise.",
+    "groups": [
+      "Practice",
+      "Rotating Labs"
+    ],
+    "content_code": "f92329b7538d548c9c11054055d4fff8",
+    "content_id": "211374",
+    "source": "OffSec Proving Grounds",
+    "tier": "Practice"
+  },
+  {
     "name": "CVE-2025-30208",
     "difficulty": "Intermediate",
     "difficulty_level": 2,
@@ -2666,7 +2724,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 79,
+    "solves": 80,
     "release_date": "2025-06-12",
     "description": "A misconfigured Vite server exposes a critical file read vulnerability (CVE-2025-30208), enabling attackers to bypass path restrictions via crafted query parameters. By exploiting this flaw, an attacker can access sensitive files like SSH keys and escalate to root access. This challenge highlights the risks of improper input validation and insecure default settings in web development frameworks.",
     "groups": [
@@ -2685,7 +2743,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 67,
+    "solves": 68,
     "release_date": "2025-06-19",
     "description": "A Path Traversal vulnerability in YesWiki (CVE-2025-31131) allows unauthenticated attackers to access sensitive server files by exploiting the squelette parameter. Improper input validation enables directory traversal sequences, exposing critical data such as private SSH keys. This vulnerability can lead to full system compromise when leveraged effectively.",
     "groups": [
@@ -2723,7 +2781,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 79,
+    "solves": 80,
     "release_date": "2025-10-02",
     "description": "This challenge centers on CVE-2025-32375, a critical RCE vulnerability in BentoML versions prior to 1.4.8 caused by insecure deserialization. Learners must exploit the runner server's mishandling of serialized data to execute arbitrary commands and gain root access via a crafted pickle payload in a malicious POST request.",
     "groups": [
@@ -2742,7 +2800,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 12,
+    "solves": 13,
     "release_date": "2026-10-29",
     "description": "This lab explores local privilege escalation by exploiting a vulnerability in Sudo (CVE-2025-32463). Learners begin with access to a restricted shell and leverage a flawed chroot mechanism that mishandles nsswitch.conf loading. By crafting a malicious shared library and manipulating Sudo’s root directory, attackers can escalate privileges to root and access protected data.",
     "groups": [
@@ -2761,7 +2819,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 58,
+    "solves": 60,
     "release_date": "2026-04-16",
     "description": "This lab explores multiple web application flaws leading to full system compromise. Learners begin with a path traversal vulnerability to extract sensitive files, escalate to authenticated access via Flask session tampering, and exploit a LaTeX injection to gain a reverse shell. The final privilege escalation leverages CVE-2025-50817, an import flaw in the Python future module, to hijack root-level cron execution.",
     "groups": [
@@ -2780,7 +2838,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 67,
+    "solves": 70,
     "release_date": "2026-03-31",
     "description": "Target a misconfigured OliveTin instance (version 2025.4.22) exposed on a non-standard port and exploit a command injection vulnerability in its theme installation feature. By injecting OS commands through the “Theme’s Git Repository” field, gain remote code execution and escalate directly to a root shell via a crafted reverse shell payload. This challenge reinforces techniques in identifying service versions, exploiting web-based command injection, crafting reverse shell payloads, and leveraging misconfigurations in web interfaces for privilege escalation.",
     "groups": [
@@ -2799,7 +2857,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 125,
+    "solves": 129,
     "release_date": "2026-04-23",
     "description": "A misconfigured instance of the Whistle Web Debugging Proxy exposes a vulnerable endpoint, allowing unauthenticated attackers to exploit CVE-2025-5880. Through path traversal, sensitive system files are retrievable, including private SSH keys. This ultimately leads to full system compromise with root access via SSH.",
     "groups": [
@@ -2818,7 +2876,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 30,
+    "solves": 31,
     "release_date": "2026-09-24",
     "description": "This lab explores CVE-2026-22200, a PDF file-read vulnerability affecting osTicket 1.18.2 and earlier through the mPDF library. Learners will enumerate the target, identify the vulnerable application, exploit malicious PDF rendering to disclose sensitive server files, recover SSH credentials, and leverage the exposed private key to obtain root access.",
     "groups": [
@@ -2837,7 +2895,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 30,
-    "solves": 281,
+    "solves": 283,
     "release_date": "2020-07-20",
     "description": "Utilize enumeration and web enumeration techniques to identify vulnerabilities. Engage in binary exploitation and buffer overflow techniques to enhance your skills. This lab is designed to capitalize on your abilities in vulnerability exploitation.",
     "groups": [
@@ -2856,7 +2914,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 266,
+    "solves": 267,
     "release_date": "2020-07-20",
     "description": "Employ enumeration and FTP enumeration techniques to identify vulnerabilities. Engage in binary exploitation and buffer overflow methods to enhance your skills. This lab is designed to capitalize on your abilities in vulnerability exploitation.",
     "groups": [
@@ -2875,7 +2933,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 406,
+    "solves": 408,
     "release_date": "2020-07-20",
     "description": "Utilize enumeration and web enumeration techniques to identify vulnerabilities. Leverage exploitation of the LFI vulnerability and engage in log poisoning. Implement privilege escalation strategies and harness the exploitation of GNU Screen. Additionally, abuse sudo permissions to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -2894,7 +2952,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 854,
+    "solves": 855,
     "release_date": "2020-07-20",
     "description": "Engage in enumeration, web enumeration, and WordPress enumeration techniques to identify vulnerabilities. Implement privilege escalation strategies and harness the abuse of sudo permissions to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -2913,7 +2971,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 232,
+    "solves": 235,
     "release_date": "2021-09-06",
     "description": "In this lab, we'll leverage PHP deserialization and local file inclusion vulnerabilities to compromise this target by executing a reverse shell uploaded via FTP. We'll then employ Docker to build a new image to exfiltrate the root SSH key for elevated access.",
     "groups": [
@@ -2933,7 +2991,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 1479,
+    "solves": 1481,
     "release_date": "2022-01-11",
     "description": "By abusing GraphQL and a Python messaging service, access will be gained to the target system, allowing for escalation to root privileges. This lab focuses on exploiting API vulnerabilities and privilege escalation techniques.",
     "groups": [
@@ -2953,7 +3011,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 306,
+    "solves": 309,
     "release_date": "2020-07-20",
     "description": "Employ enumeration and web enumeration techniques to identify vulnerabilities. Engage in privilege escalation strategies and harness the abuse of sudo permissions to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -2972,7 +3030,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 5,
-    "solves": 1761,
+    "solves": 1768,
     "release_date": "2024-08-29",
     "description": "You will leverage enumeration techniques to uncover potential vulnerabilities. The lab involves exploiting CVE-2024-32651 to demonstrate its impact on system security. This lab focuses on understanding and exploiting vulnerabilities to enhance security awareness.",
     "groups": [
@@ -2991,7 +3049,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 131,
+    "solves": 132,
     "release_date": "2025-02-21",
     "description": "This challenge involves enumerating an Apache Solr instance to extract credentials, leveraging them for MySQL database access, and cracking password hashes to gain an initial foothold. Once inside, privilege escalation is achieved by exploiting a SUID binary that dynamically loads a shared library, allowing for root shell execution.\n",
     "groups": [
@@ -3010,7 +3068,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 90,
+    "solves": 96,
     "release_date": "2026-06-04",
     "description": "DevArmor presents a multi‑stage compromise of an internal environment. Attackers enumerate a vault subdomain running FortiLock, abuse a hidden registration API, and exploit an IDOR flaw to harvest other users’ credentials. Gaining access to an internal Gogs instance reveals command execution through a known exploit, leading to host access. Privilege escalation is achieved by abusing a misconfigured backup manager and the vulnerable unzip‑stream package (CVE‑2024‑42471) to overwrite sensitive files and gain root control.",
     "groups": [
@@ -3068,7 +3126,7 @@
     "os": "Fedora",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 2689,
+    "solves": 2690,
     "release_date": "2020-11-09",
     "description": "To breach this lab, you'll start by discovering an application running NodeJS and gain a foothold by registering a user. You'll then elevate your privileges by altering a cookie value. This lab teaches you about user registration, privilege escalation through cookie manipulation, code injection, and leveraging SUID for root access.",
     "groups": [
@@ -3088,7 +3146,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 41,
+    "solves": 42,
     "release_date": "2025-06-26",
     "description": "This lab focuses on exploiting CVE-2025-0868, a critical command injection flaw in DocsGPT. The vulnerability allows unauthenticated attackers to execute arbitrary Python code through the /api/remote endpoint due to unsafe use of eval() on JSON data. Learners must identify the vulnerability, craft an exploit, gain root access, and retrieve the proof.",
     "groups": [
@@ -3107,7 +3165,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 30,
+    "solves": 32,
     "release_date": "2026-10-29",
     "description": "A Linux host running SSH and a web server with a content management system powering a surf club site, plus a custom staff console binary for local privilege escalation.",
     "groups": [
@@ -3126,7 +3184,7 @@
     "os": "Windows",
     "os_family": "Windows",
     "xp": 20,
-    "solves": 6722,
+    "solves": 6748,
     "release_date": "2022-02-16",
     "description": "A foothold on the target system will be established by exploiting a directory traversal vulnerability in the DVR software to access an SSH key. Privileges will then be elevated by decoding the Administrator password found in a configuration file. This lab focuses on exploiting vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -3146,7 +3204,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 886,
+    "solves": 887,
     "release_date": "2023-04-06",
     "description": "Enumeration techniques are leveraged to identify potential vulnerabilities, including web enumeration. The lab focuses on exploiting SQL vulnerabilities, practicing privilege escalation, and performing buffer overflow or binary exploitation. This lab emphasizes understanding and exploiting vulnerabilities to enhance security awareness.",
     "groups": [
@@ -3166,7 +3224,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 138,
+    "solves": 139,
     "release_date": "2022-09-01",
     "description": "Source code analysis of a PHP website vulnerable to insecure deserialization will be performed to establish an initial foothold. Privileges will then be escalated by exploiting a Zip Path Traversal vulnerability in PclZip, allowing a PHP reverse shell to be uploaded for root access. This lab focuses on exploiting application vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -3186,7 +3244,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 149,
+    "solves": 150,
     "release_date": "2022-10-11",
     "description": "A blind SQL injection will be leveraged to discover an ERP system vulnerable to arbitrary file upload, establishing an initial foothold. Privileges will then be escalated by accessing a system not available to external users to obtain root access. This lab focuses on exploiting database vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -3206,7 +3264,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 538,
+    "solves": 539,
     "release_date": "2020-11-16",
     "description": "To compromise this lab, you will leverage a file upload vulnerability in a WordPress application to gain an initial foothold. You'll then escalate by escaping a Docker container and exploiting a misconfiguration in the capabilities of the OpenSSL binary, enhancing your skills in container escapes and misconfigured binary exploitation.",
     "groups": [
@@ -3225,7 +3283,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 8968,
+    "solves": 8998,
     "release_date": "2021-09-06",
     "description": "In this lab, we will exploit the target through an authenticated file upload bypass vulnerability in Subrion CMS that leads to remote code execution. We will then exploit a root cron job via a script running exiftool every minute.",
     "groups": [
@@ -3245,7 +3303,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 2262,
+    "solves": 2264,
     "release_date": "2022-03-23",
     "description": "In this lab, FTP will be brute-forced using default credentials, and a pcap file will be analyzed, leading to remote code execution in the exif tool. Privilege escalation will then be achieved by exploiting a vulnerable version of the policykit-1 package. This lab focuses on brute-force techniques and privilege escalation methods.",
     "groups": [
@@ -3265,7 +3323,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 6041,
+    "solves": 6062,
     "release_date": "2023-04-06",
     "description": "This lab demonstrates exploiting a file upload vulnerability in eXtplorer to achieve remote code execution by uploading a PHP web shell. After initial compromise as www-data, learners escalate privileges by exploiting the disk group membership of user dora, using debugfs to access sensitive system files (/etc/passwd, /etc/shadow), cracking the root password hash with john, and obtaining root access.",
     "groups": [
@@ -3285,7 +3343,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 4364,
+    "solves": 4369,
     "release_date": "2021-01-28",
     "description": "To compromise this lab, you will exploit an open rsync share then escalate privileges by exploiting misconfigured service and file permissions in the fail2ban security software. This lab enhances your understanding of file-sharing vulnerabilities and privilege escalation through service misconfigurations.",
     "groups": [
@@ -3305,7 +3363,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 4218,
+    "solves": 4228,
     "release_date": "2022-03-09",
     "description": "This lab will be exploited by leveraging vulnerabilities identified in Grafana v8.3.0. Publicly available exploits will be used to obtain a secret key, which will then be decrypted to retrieve the system admin password, allowing for root-level access to the system. This lab focuses on exploiting application vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -3325,7 +3383,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 311,
+    "solves": 317,
     "release_date": "2023-04-27",
     "description": "A vulnerability in Weblate 4.11 will be exploited to establish an initial foothold. Privilege escalation will be performed by thoroughly enumerating the lab to discover a set of credentials and exploiting an argument injection in Git v1.10.2. This lab focuses on exploiting vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -3345,7 +3403,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 341,
+    "solves": 354,
     "release_date": "2025-08-21",
     "description": "Gain access through a misconfigured FileBrowser instance exposed on port 8080, where default credentials grant admin privileges. The lab challenges you to manipulate user settings to execute system commands, escalate privileges via SSH key injection, and exploit a SUID binary (aa-exec) to achieve root access.",
     "groups": [
@@ -3364,7 +3422,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 3151,
+    "solves": 3161,
     "release_date": "2024-07-26",
     "description": "In this lab, you will leverage enumeration techniques to identify potential vulnerabilities. The lab involves exploiting CVE-2023-32315 and practicing privilege escalation to gain unauthorized access. This lab focuses on understanding and exploiting vulnerabilities to enhance security awareness.",
     "groups": [
@@ -3383,7 +3441,7 @@
     "os": "Windows",
     "os_family": "Windows",
     "xp": 20,
-    "solves": 2520,
+    "solves": 2560,
     "release_date": "2021-10-12",
     "description": "In this lab, we will leverage a directory traversal vulnerability in Oracle GlassFish and exploit a credential disclosure in SynaMan to gain a foothold on the target system. We will then elevate our access by abusing the installed antivirus, TotalAV. This lab focuses on exploiting web application vulnerabilities and privilege escalation techniques.",
     "groups": [
@@ -3403,7 +3461,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 313,
+    "solves": 315,
     "release_date": "2020-07-20",
     "description": "Employ enumeration and WordPress enumeration techniques to identify vulnerabilities. Utilize brute force attacks and engage in privilege escalation. Additionally, harness sudo permission abuse to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -3422,7 +3480,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 508,
+    "solves": 509,
     "release_date": "2021-04-29",
     "description": "In this lab, you will exploit the target by obtaining and modifying the JWT cookie for a Flask web application, successfully bypassing the app's authentication controls. You will then retrieve and crack an encrypted Cisco password for a user found in a config file, enabling you to SSH into the target.",
     "groups": [
@@ -3442,7 +3500,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 3387,
+    "solves": 3392,
     "release_date": "2022-08-30",
     "description": "This lab demonstrates exploiting a Remote Code Execution (RCE) vulnerability in Apache APISIX 2.8 (CVE-2022-24112) to bypass IP restrictions and achieve a reverse shell as the franklin user. Privilege escalation is performed by leveraging a writable apt configuration directory to inject a reverse shell payload into the cron-executed apt-get update command. This lab emphasizes API exploitation, cronjob abuse, and misconfigured package management for root access.",
     "groups": [
@@ -3462,7 +3520,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 177,
+    "solves": 186,
     "release_date": "2025-12-03",
     "description": "This lab explores how an exposed Apache Flink dashboard can be abused to achieve remote code execution by uploading a malicious JAR file. Once initial access is gained, learners pivot to root by exploiting sudo privileges allowing execution of the Flink binary. This misconfiguration enables escalation via another crafted JAR payload, demonstrating the risks of unsecured interfaces and mismanaged permissions.",
     "groups": [
@@ -3521,7 +3579,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 4431,
+    "solves": 4449,
     "release_date": "2023-12-15",
     "description": "You are required to leverage enumeration techniques, including web enumeration, to uncover potential vulnerabilities. The lab involves exploiting CVE-2022-26134 and abusing cronjobs to gain unauthorized access. This lab focuses on understanding and exploiting vulnerabilities to enhance security awareness.",
     "groups": [
@@ -3541,7 +3599,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 354,
+    "solves": 355,
     "release_date": "2021-08-19",
     "description": "We'll decrypt a password found in an SMB share to access a user's home directory. After gaining access, we'll place a malicious file and trigger it by sending an email to the user to obtain a shell. Finally, we'll exploit the SUID permissions on dosbox to overwrite the passwd file, granting us root access.",
     "groups": [
@@ -3561,7 +3619,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 852,
+    "solves": 855,
     "release_date": "2020-07-20",
     "description": "Utilize enumeration and web enumeration techniques to identify vulnerabilities. Engage in password cracking and apply mail server enumeration methods. Additionally, implement privilege escalation strategies and leverage kernel exploitation techniques to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -3600,7 +3658,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 228,
+    "solves": 229,
     "release_date": "2025-03-17",
     "description": "Fuxa, a SCADA/HMI dashboard software, is vulnerable to remote code execution through its script execution feature. Attackers can create and execute JavaScript payloads directly on the server, allowing them to gain a reverse shell and escalate to root access.",
     "groups": [
@@ -3639,7 +3697,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 21,
+    "solves": 24,
     "release_date": "2026-11-05",
     "description": "GetSetGo is a Linux machine hosting a Java web application server. Work from web enumeration to a foothold, recover credentials, deploy a payload, then escalate to root.",
     "groups": [
@@ -3658,7 +3716,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 215,
+    "solves": 216,
     "release_date": "2022-09-01",
     "description": "An XML External Entity attack will be exploited in a web application, followed by source code analysis of a PHP file to discover command execution in the preg_replace() function. To escalate privileges, a Man-in-the-Middle attack against an MQTT server will be performed to discover credentials that grant root access. This lab focuses on exploiting injection vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -3678,7 +3736,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 893,
+    "solves": 896,
     "release_date": "2023-03-21",
     "description": "CVE-2022-35914 will be exploited to target GLPI 10.0.2 for initial access. Once on the box, a vulnerable Jetty Server will be exploited to gain root access. This lab focuses on exploiting known vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -3717,7 +3775,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 57,
+    "solves": 59,
     "release_date": "2023-04-27",
     "description": "A serialization vulnerability in Apache OFBiz will be exploited to establish an initial foothold. Privileges will be escalated by exploiting a command injection vulnerability in a Gradle task to gain root access. This lab focuses on exploiting serialization vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -3737,7 +3795,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 394,
+    "solves": 395,
     "release_date": "2022-06-08",
     "description": "In this lab, an exposed GraphQL instance will be exploited using SQL injection to retrieve a password and gain a foothold. Subsequently, a newline injection vulnerability in a custom program will be exploited to achieve root access. This lab focuses on exploiting application vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -3776,7 +3834,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 14,
+    "solves": 16,
     "release_date": "2025-04-10",
     "description": "An attacker exploits an improperly secured GRPC service to read internal files and uncover an exposed remote command execution function. By calling an undocumented GRPC method with a hardcoded authentication key, they execute arbitrary commands, establish a reverse shell, and escalate privileges by abusing a misconfigured Kapacitor instance. This lab highlights GRPC security flaws, unauthorized API access, command execution, and privilege escalation techniques.",
     "groups": [
@@ -3815,7 +3873,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 34,
+    "solves": 36,
     "release_date": "2025-03-14",
     "description": "This lab challenges you to enumerate and exploit a Hasura-based web application. By registering a user and escalating privileges, you gain admin access, uncover a PostgreSQL injection vulnerability, and extract plaintext credentials. Leveraging database command execution, you escalate to the postgres user and ultimately gain full system control as root.\n\n**The blind SQLi may take longer than 5-10mins to fully exploit**",
     "groups": [
@@ -3834,7 +3892,7 @@
     "os": "Arch Linux",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 3701,
+    "solves": 3712,
     "release_date": "2021-06-08",
     "description": "In this lab, you will discover the source code for an application, and by analyzing it, you will identify an SQL injection vulnerability that can be exploited to gain remote code execution on the machine, ultimately leading to a root shell, employing techniques to recognize and exploit SQL injection vulnerabilities to escalate privileges effectively.",
     "groups": [
@@ -3854,7 +3912,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 1420,
+    "solves": 1428,
     "release_date": "2020-07-20",
     "description": "In this lab, the machine is exploited through a vulnerability in a web application, leading to unauthorized actions. Initial escalation is achieved by exploiting misconfigured permissions on a binary, which allows the attacker to modify system files and introduce a new root user.",
     "groups": [
@@ -3873,7 +3931,7 @@
     "os": "Windows Server",
     "os_family": "Windows",
     "xp": 25,
-    "solves": 5489,
+    "solves": 5507,
     "release_date": "2021-09-22",
     "description": "In this lab, we will leverage a server-side request forgery (SSRF) vulnerability to retrieve an NTLMv2 handshake via responder. We will then exploit the privileges of two users to gain write permissions on the C:Windowssystem32utilman.exe binary and trigger system-integrity execution through RDP (Remote Desktop Protocol). This lab focuses on privilege escalation techniques and bypassing system integrity protections.",
     "groups": [
@@ -3893,7 +3951,7 @@
     "os": "Windows",
     "os_family": "Windows",
     "xp": 20,
-    "solves": 2504,
+    "solves": 2520,
     "release_date": "2021-05-26",
     "description": "In this lab, you will exploit the target by uncovering important information in emails accessed through leaked credentials. You will utilize this information to send a spreadsheet containing a malicious macro, granting you a low-privileged shell. Finally, you will escalate your privileges by exploiting a misconfigured service.",
     "groups": [
@@ -3913,7 +3971,7 @@
     "os": "CentOS",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 5006,
+    "solves": 5029,
     "release_date": "2020-12-10",
     "description": "To exploit this lab, you will target a custom API endpoint and a dangerous Python module, followed by privilege escalation through write permissions on a service file. This lab enhances your skills in API exploitation and misconfiguration abuse for privilege escalation.",
     "groups": [
@@ -3933,7 +3991,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 5,
-    "solves": 6228,
+    "solves": 6251,
     "release_date": "2023-06-16",
     "description": "This lab focuses on enumeration techniques, particularly web enumeration, to identify potential vulnerabilities. It also covers exploiting a malicious file upload vulnerability to gain initial access. Learners will learn the practical implications of these methods in real-world scenarios.",
     "groups": [
@@ -3953,7 +4011,7 @@
     "os": "Arch Linux",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 3099,
+    "solves": 3108,
     "release_date": "2021-02-01",
     "description": "To exploit this lab, you will enumerate a web application to discover an API endpoint that leaks user information, providing SSH access as a low-privileged user. Finally, you'll escalate your privileges by cloning the repository to your attack lab and injecting a malicious payload using the git account. This lab will improve your skills in information gathering, SSH access exploitation, and privilege escalation through version control systems.",
     "groups": [
@@ -3973,7 +4031,7 @@
     "os": "Windows Server",
     "os_family": "Windows",
     "xp": 20,
-    "solves": 9727,
+    "solves": 9762,
     "release_date": "2021-03-01",
     "description": "To exploit this lab, you will enumerate LDAP and utilize the IIS web server with WebDAV enabled to gain code execution then escalate privileges by leveraging Microsoft LAPS, ultimately discovering the random password for the Administrator user through LDAP. This lab will enhance your skills in exploiting LDAP vulnerabilities, utilizing WebDAV for file uploads, and understanding Microsoft LAPS for privilege escalation.",
     "groups": [
@@ -4013,7 +4071,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 3670,
+    "solves": 3685,
     "release_date": "2023-08-31",
     "description": "The lab focuses on various enumeration techniques, including web enumeration, to identify vulnerabilities in applications. It teaches Learners to exploit an ImageMagick vulnerability for initial access. Finally, the lab covers how to abuse SUID binaries for privilege escalation.",
     "groups": [
@@ -4033,7 +4091,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 86,
+    "solves": 89,
     "release_date": "2025-07-10",
     "description": "This lab challenges you to exploit prototype pollution vulnerabilities in a Node.js web application. By manipulating deeply merged user input, you’ll escalate privileges to admin and enable hidden features such as the file explorer. Ultimately, this leads to remote access via stolen SSH keys from exposed server directories.",
     "groups": [
@@ -4052,7 +4110,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 230,
+    "solves": 232,
     "release_date": "2021-12-06",
     "description": "A foothold on the target system will be established by exploiting a local file inclusion vulnerability in conjunction with a PHP deserialization vulnerability. We will then elevate access to root by leveraging curl with SUID. This lab focuses on exploiting file inclusion and deserialization vulnerabilities, as well as privilege escalation techniques.",
     "groups": [
@@ -4072,7 +4130,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 1276,
+    "solves": 1277,
     "release_date": "2020-10-19",
     "description": "To breach this lab, you'll brute-force user credentials in a NodeJS web application to gain an initial foothold. Subsequently, you'll exploit an OS command injection vulnerability in the application to obtain a root shell. This lab enhances your skills in credential brute-forcing and exploiting command injection vulnerabilities for privilege escalation.",
     "groups": [
@@ -4092,7 +4150,7 @@
     "os": "Windows Server",
     "os_family": "Windows",
     "xp": 5,
-    "solves": 11872,
+    "solves": 11918,
     "release_date": "2020-08-03",
     "description": "In this lab, exploit a vulnerability in an outdated version of the Microsoft Windows SMB server (CVE-2009-3103), discovered through a fingerprinting scan of network services. This exercise enhances your skills in vulnerability detection and exploiting network service weaknesses.",
     "groups": [
@@ -4112,7 +4170,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 83,
+    "solves": 86,
     "release_date": "2025-05-07",
     "description": "An attacker exploits a remote code execution vulnerability (CVE-2024-12029) in InvokeAI by abusing the /api/v2/models/install endpoint. By crafting a malicious pickle payload, they inject a public SSH key into the root user's authorized keys, enabling SSH access. This lab demonstrates deserialization attacks, remote execution, and persistence techniques via key injection.",
     "groups": [
@@ -4131,7 +4189,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 46,
+    "solves": 51,
     "release_date": "2026-11-05",
     "description": "IronSpire is a hard Linux machine hosting a web application and SSH. Chain web enumeration into a foothold, then work through layered privilege escalation to root.",
     "groups": [
@@ -4150,7 +4208,7 @@
     "os": "Windows",
     "os_family": "Windows",
     "xp": 20,
-    "solves": 9155,
+    "solves": 9187,
     "release_date": "2020-08-03",
     "description": "To compromise this lab, you will discover a misconfigured H2 database with default credentials. You will exploit this misconfiguration to gain command execution. Finally, you will escalate privileges by leveraging a DLL hijacking vulnerability in Fujitsu's Paperstream IP program, enhancing your skills in vulnerability detection and privilege escalation techniques.",
     "groups": [
@@ -4170,7 +4228,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 1242,
+    "solves": 1245,
     "release_date": "2020-07-20",
     "description": "Employ enumeration and web enumeration techniques to identify vulnerabilities. Leverage the exploitation of file upload vulnerabilities and engage in log poisoning. Additionally, implement privilege escalation strategies to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -4189,7 +4247,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 2046,
+    "solves": 2056,
     "release_date": "2024-10-11",
     "description": "Approaches for identifying potential vulnerabilities are utilized in this lab. The focus is on exploiting CVE-2023-26469, practicing privilege escalation, and abusing SUDO permissions for unauthorized access. This lab emphasizes understanding and exploiting vulnerabilities to enhance security awareness.",
     "groups": [
@@ -4208,7 +4266,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 38,
+    "solves": 40,
     "release_date": "2024-10-16",
     "description": "Enumeration techniques are leveraged to identify potential vulnerabilities in Kubernetes. The lab involves enumerating Kubernetes components to uncover security weaknesses. This lab focuses on understanding and exploiting vulnerabilities to enhance security awareness.",
     "groups": [
@@ -4227,7 +4285,7 @@
     "os": "Windows",
     "os_family": "Windows",
     "xp": 5,
-    "solves": 12500,
+    "solves": 12541,
     "release_date": "2020-08-03",
     "description": "Engage in leveraging default credentials and a public exploit against HP Power Manager. This process will include successfully exploiting the application using a public Metasploit module. This activity enhances your skills in exploiting vulnerabilities and utilizing available tools for effective system access.",
     "groups": [
@@ -4247,7 +4305,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 305,
+    "solves": 307,
     "release_date": "2022-06-28",
     "description": "This lab demonstrates exploiting a PHP HMAC bypass vulnerability to retrieve sensitive credentials and gain initial access via SSH. Learners will escalate privileges by reverse engineering a PyInstaller-packed binary, extracting a base64-encoded root password, and using it to achieve full system access. The lab highlights web application vulnerabilities, binary analysis, and privilege escalation through custom script exploitation.",
     "groups": [
@@ -4267,7 +4325,7 @@
     "os": "Windows Server",
     "os_family": "Windows",
     "xp": 25,
-    "solves": 341,
+    "solves": 342,
     "release_date": "2023-08-31",
     "description": "This lab covers various enumeration techniques, including SMB enumeration, to identify potential vulnerabilities within the target system. Learners will engage in binary exploitation, specifically focusing on buffer overflow attacks, to gain initial access. Additionally, exploiting Group Policy Objects (GPOs) will provide further opportunities for privilege escalation. This lab teaches the significance of thorough enumeration and exploitation methods in penetration testing.",
     "groups": [
@@ -4287,7 +4345,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 3541,
+    "solves": 3553,
     "release_date": "2023-12-15",
     "description": "The lab will leverage enumeration techniques, including web enumeration, to uncover potential vulnerabilities. You will also exploit CVE-2021-3129 and demonstrate how to abuse SUDO permissions for unauthorized access. This lab focuses on understanding and exploiting vulnerabilities to enhance security awareness.",
     "groups": [
@@ -4307,7 +4365,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 4344,
+    "solves": 4365,
     "release_date": "2023-08-31",
     "description": "The lab emphasizes enumeration techniques, including web enumeration, to uncover vulnerabilities in applications. Learners will exploit CVE-2022-35914 to gain initial access. Additionally, the lab teaches how to abuse cronjobs for privilege escalation.",
     "groups": [
@@ -4327,7 +4385,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 1306,
+    "solves": 1310,
     "release_date": "2020-07-20",
     "description": "Employ enumeration and web enumeration techniques to identify vulnerabilities. Engage in privilege escalation strategies to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -4346,7 +4404,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 25,
+    "solves": 29,
     "release_date": "2025-08-07",
     "description": "A minimal HTTP service exposes endpoints with varied access restrictions, one of which filters based on an unknown API key. By exploiting a server-side URL fetching feature and bypassing Same-Origin Policy via XS-Leaks, an attacker can brute-force the numeric API key and gain unauthorized access to sensitive functionality restricted to localhost.",
     "groups": [
@@ -4365,7 +4423,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 6960,
+    "solves": 6988,
     "release_date": "2023-06-16",
     "description": "In this lab, we will conduct web enumeration to identify vulnerabilities, specifically focusing on exploiting CVE-2021-32849 and CVE-2021-43857. Following the exploitation, we will escalate privileges to gain higher access on the system. This lab teaches techniques for identifying and exploiting specific vulnerabilities, as well as methods for privilege escalation.",
     "groups": [
@@ -4385,7 +4443,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 103,
+    "solves": 107,
     "release_date": "2024-10-25",
     "description": "The Leyla lab explores the exploitation of a vulnerable web application featuring Server-Side Template Injection (SSTI) and a WordPress plugin flaw (CVE-2024-8352). ",
     "groups": [
@@ -4404,7 +4462,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 437,
+    "solves": 439,
     "release_date": "2022-08-01",
     "description": "In this lab, source code analysis will be performed on a PHP application to exploit an authentication bypass, followed by gaining remote code execution (RCE) through a log poisoning attack. Finally, a misconfigured NFS share will be exploited to obtain root access. This lab focuses on application vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -4463,7 +4521,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 1076,
+    "solves": 1086,
     "release_date": "2022-06-09",
     "description": "In this lab, an Arbitrary File Read vulnerability will be exploited to obtain MySQL credentials and crack the admin user's hash for web dashboard access, leading to a reverse shell. Privileges will then be escalated using pspy. This lab focuses on file read vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -4483,7 +4541,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 447,
+    "solves": 449,
     "release_date": "2021-09-27",
     "description": "In this lab, we will gain access to the target by exploiting out-of-date WordPress plugins. We will then elevate our privileges by abusing a vulnerable backup solution. This lab focuses on privilege escalation techniques and exploiting outdated software vulnerabilities.",
     "groups": [
@@ -4503,7 +4561,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 202,
+    "solves": 203,
     "release_date": "2023-12-15",
     "description": "In this lab, Learners will leverage enumeration techniques, including web enumeration, to identify system vulnerabilities. They will also exploit markdown-pdf to demonstrate potential security risks. Additionally, the lab covers port forwarding methods and practices privilege escalation to gain higher access levels. This lab focuses on understanding and exploiting security weaknesses in systems.",
     "groups": [
@@ -4524,7 +4582,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 1762,
+    "solves": 1770,
     "release_date": "2022-09-01",
     "description": "An authenticated RCE vulnerability in LimeSurvey 5.3.13 will be exploited to gain an initial foothold. Privileges will then be escalated by using mlocate to leak credentials that grant root access. This lab focuses on exploiting application vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -4544,7 +4602,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 33,
+    "solves": 35,
     "release_date": "2023-01-19",
     "description": "A monitoring app vulnerable to YAML deserialization will be exploited for initial access. Privileges will then be escalated using a custom binary with a format string vulnerability to obtain a root shell. This lab focuses on exploiting deserialization vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -4584,7 +4642,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 45,
+    "solves": 46,
     "release_date": "2025-04-01",
     "description": "This lab walks participants through exploiting CVE-2024-47053, an authorization vulnerability in Mautic, to gain administrative access and execute system commands. By leveraging the asset upload feature, attackers obtain a web shell, escalate privileges by cracking a user’s password hash, and ultimately achieve full root access via a misconfigured p7zip sudo permission.",
     "groups": [
@@ -4603,7 +4661,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 88,
+    "solves": 90,
     "release_date": "2025-10-23",
     "description": "This lab explores multiple vulnerabilities in the MediTrack web application, starting with an SQL injection in the appointment booking feature. By extracting credentials from the database, an attacker gains access to Gitea, revealing hardcoded secrets and an insecure admin-only deserialization function. This leads to remote code execution (RCE) through a crafted pickle file. Finally, privilege escalation is achieved by exploiting a vulnerable SUID binary to read the root SSH private key, allowing full system compromise.",
     "groups": [
@@ -4622,7 +4680,7 @@
     "os": "Windows",
     "os_family": "Windows",
     "xp": 20,
-    "solves": 7894,
+    "solves": 7929,
     "release_date": "2021-02-15",
     "description": "To compromise this lab, you will exploit an SQL injection vulnerability in a Ruby on Rails web application then escalate your privileges by exploiting insecure folder permissions in the BarracudaDrive v6.5 application, which runs as SYSTEM. This lab will enhance your skills in SQL injection exploitation and privilege escalation through misconfigured application permissions.",
     "groups": [
@@ -4663,7 +4721,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 143,
+    "solves": 144,
     "release_date": "2025-05-01",
     "description": "This lab explores CVE-2025-29927, a vulnerability in Next.js where middleware-based authorization can be bypassed using specially crafted HTTP headers. Learners identify the flaw, exploit it to access protected admin routes, extract sensitive credentials, and gain remote access to the system through SSH.",
     "groups": [
@@ -4682,7 +4740,7 @@
     "os": "Windows",
     "os_family": "Windows",
     "xp": 20,
-    "solves": 19,
+    "solves": 21,
     "release_date": "2023-12-15",
     "description": "You are required to leverage enumeration techniques, including web enumeration and SMB enumeration, to identify potential vulnerabilities. The lab involves reverse engineering and buffer overflow techniques for binary exploitation. Additionally, Learners will explore privilege escalation through unquoted service paths. This lab focuses on understanding and exploiting vulnerabilities to enhance security awareness.",
     "groups": [
@@ -4702,7 +4760,7 @@
     "os": "Windows",
     "os_family": "Windows",
     "xp": 20,
-    "solves": 2660,
+    "solves": 2684,
     "release_date": "2022-03-07",
     "description": "A foothold on the target system will be gained by leveraging a weak password to access the CMS Admin panel. From there, the CMS backup system will be accessed, revealing crackable password hashes that lead to low-privilege access. Privileges will then be elevated to the Administrator account by manipulating writable XAMPP configuration files. This lab focuses on exploiting weak authentication and privilege escalation methods.",
     "groups": [
@@ -4722,7 +4780,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 2596,
+    "solves": 2603,
     "release_date": "2021-08-31",
     "description": "In this lab, we'll exploit an XXE (XML External Entity Expansion) vulnerability to access credentials for a WebDAV service. By using WebDAV, we'll upload a reverse shell to establish a foothold on the target. Finally, we'll leverage a cron job PATH to elevate our access to root.",
     "groups": [
@@ -4781,7 +4839,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 2385,
+    "solves": 2396,
     "release_date": "2023-12-15",
     "description": "In this lab, Learners will employ techniques for enumeration, including web enumeration to identify vulnerabilities. They will explore file upload bypass methods and practice privilege escalation to gain unauthorized access. Finally, the lab covers abusing SUID binaries to exploit privilege flaws. This lab focuses on exploiting security vulnerabilities to understand system weaknesses.",
     "groups": [
@@ -4801,7 +4859,7 @@
     "os": "Windows Server",
     "os_family": "Windows",
     "xp": 30,
-    "solves": 2950,
+    "solves": 2978,
     "release_date": "2023-06-16",
     "description": "The lab focuses on exploiting enumeration techniques such as SMB enumeration, Kerberoasting, and MSSQL enumeration. You'll also learn password cracking methods and ticket generation processes. This lab emphasizes practical skills in privilege escalation and credential harvesting.",
     "groups": [
@@ -4821,7 +4879,7 @@
     "os": "Arch Linux",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 1105,
+    "solves": 1106,
     "release_date": "2020-11-25",
     "description": "To exploit this lab, you'll then exploit a commented HTML form code to perform command injection. Finally, you'll decode a base32-encoded password to escalate directly to root, enhancing your skills in identifying and exploiting information disclosure",
     "groups": [
@@ -4841,7 +4899,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 89,
+    "solves": 91,
     "release_date": "2025-10-30",
     "description": "This lab challenges the learner to breach a healthcare-themed web application using a series of advanced web exploitation techniques. It begins with exploiting an XSS vulnerability by uploading a crafted SVG file to a feedback form. Leveraging the stolen session cookies, the attacker bypasses a 403 Forbidden response using custom HTTP headers. The journey continues with uncovering and exploiting an XSLT injection vulnerability, ultimately leading to remote code execution through crafted XSL files. This scenario tests both creativity and precision in navigating and manipulating backend processes.",
     "groups": [
@@ -4860,7 +4918,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 8803,
+    "solves": 8842,
     "release_date": "2020-08-03",
     "description": "Leverage a misconfigured PostgreSQL database server that is listening on all interfaces with default credentials to gain code execution in this lab. Next, exploit misconfigured SUID permissions on the /usr/bin/find binary for privilege escalation. This approach enhances your skills in identifying misconfigurations and escalating privileges effectively.",
     "groups": [
@@ -4880,7 +4938,7 @@
     "os": "Windows",
     "os_family": "Windows",
     "xp": 20,
-    "solves": 8840,
+    "solves": 8872,
     "release_date": "2020-10-28",
     "description": "To exploit this lab, you'll leverage credential disclosure on a web application endpoint to gain an initial foothold. This lab helps you understand how to exploit credential disclosures, crack passwords, and bypass firewall protections for privilege escalation.",
     "groups": [
@@ -4900,7 +4958,7 @@
     "os": "Arch Linux",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 5291,
+    "solves": 5313,
     "release_date": "2020-10-28",
     "description": "To exploit this lab, you'll gain remote code execution (RCE) through a vulnerable plugin in the WordPress installation. This lab teaches you to exploit vulnerabilities in web applications and navigate GUI-based privilege escalation methods.",
     "groups": [
@@ -4920,7 +4978,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 435,
+    "solves": 436,
     "release_date": "2020-07-20",
     "description": "Apply enumeration and web enumeration techniques to identify vulnerabilities. Engage in exploiting SQL Injection vulnerabilities and implement privilege escalation strategies. Additionally, harness the abuse of SUID binaries to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -4939,7 +4997,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 3208,
+    "solves": 3223,
     "release_date": "2023-12-15",
     "description": "The lab focuses on various enumeration techniques, starting with the exploitation of Maltrail to identify vulnerabilities within the target system. Once initial access is achieved, Learners will escalate privileges through strategic methods. Abusing SUID binaries will be a key aspect of privilege escalation to gain higher access levels. This lab teaches the importance of effective enumeration and exploitation techniques in a penetration testing environment.",
     "groups": [
@@ -4978,7 +5036,7 @@
     "os": "Windows Server",
     "os_family": "Windows",
     "xp": 25,
-    "solves": 203,
+    "solves": 206,
     "release_date": "2023-06-16",
     "description": "The lab covers techniques for effective enumeration, including FTP enumeration and buffer overflow attacks. You'll learn how to exploit the SeDebug and SeLoadDriver privileges to gain elevated access. This lab emphasizes the practical application of these skills in privilege escalation scenarios.",
     "groups": [
@@ -4998,7 +5056,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 705,
+    "solves": 724,
     "release_date": "2022-10-28",
     "description": "An mPDF vulnerability in version 6.0 will be exploited to obtain an initial foothold. Privileges will then be escalated by exploiting a vulnerability in an outdated version of Webmin 1.996. This lab focuses on exploiting application vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -5018,7 +5076,7 @@
     "os": "Windows Server",
     "os_family": "Windows",
     "xp": 25,
-    "solves": 153,
+    "solves": 154,
     "release_date": "2021-06-24",
     "description": "In this lab, we'll leverage a buffer overflow vulnerability in a custom web server to compromise this target, allowing us to escalate our privileges by modifying a writable batch script executed by an elevated Scheduled Task.",
     "groups": [
@@ -5038,7 +5096,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 468,
+    "solves": 480,
     "release_date": "2024-10-30",
     "description": "The Passport lab highlights the exploitation of weak credentials, private SSH keys, and misconfigured sudo permissions. Starting with FTP access, learners uncover an SSH private key protected by a passphrase.",
     "groups": [
@@ -5057,7 +5115,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 183,
+    "solves": 187,
     "release_date": "2025-04-16",
     "description": "This lab explores an arbitrary file read vulnerability in the url-to-png module (CVE-2024-37169), allowing attackers to access sensitive files such as .env, which contains AWS credentials. Using these credentials, an attacker can retrieve user data from an S3 bucket and gain SSH access. Privilege escalation is achieved through LD_PRELOAD shared object hijacking, granting full root control.",
     "groups": [
@@ -5076,7 +5134,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 8702,
+    "solves": 8740,
     "release_date": "2020-08-03",
     "description": "In this lab, you will exploit a Local File Inclusion (LFI) vulnerability in an outdated version of CS Cart installed on the PayDay lab. This lab enhances your skills in vulnerability detection, exploitation, and system access techniques.",
     "groups": [
@@ -5096,7 +5154,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 4902,
+    "solves": 4920,
     "release_date": "2023-08-31",
     "description": "This lab emphasizes Nmap enumeration techniques for network scanning and vulnerability assessment. Learners will explore the use of Python pickle for exploitation, gaining insights into the risks associated with deserialization vulnerabilities. The lab provides practical experience in identifying and exploiting weaknesses within a system.",
     "groups": [
@@ -5116,7 +5174,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 4327,
+    "solves": 4345,
     "release_date": "2020-08-03",
     "description": "To compromise this lab, you will exploit an SQL injection vulnerability to gain access to the database. Next, you will leverage a database privilege misconfiguration to launch a root shell. This exercise enhances your skills in exploiting SQL injection and privilege escalation techniques.",
     "groups": [
@@ -5136,7 +5194,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 11552,
+    "solves": 11601,
     "release_date": "2020-10-11",
     "description": "To exploit this lab, you'll achieve an initial foothold through an unauthenticated command injection vulnerability. Following that, you'll gain root access by leveraging sudo to disclose a password. This lab enhances your skills in identifying and exploiting command injection vulnerabilities and understanding privilege escalation techniques.",
     "groups": [
@@ -5156,7 +5214,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 4807,
+    "solves": 4827,
     "release_date": "2020-08-03",
     "description": "To compromise this lab, we will gain access by exploiting a username exposed via the ident service along with a weak password. We will then escalate our privileges to a root shell by leveraging a vulnerability in a Docker container. This exercise enhances your skills in identifying weak credentials and exploiting container vulnerabilities for privilege escalation.",
     "groups": [
@@ -5176,7 +5234,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 343,
+    "solves": 344,
     "release_date": "2021-02-23",
     "description": "This lab offers an in-depth exploration of controlling a web application by analyzing its source code. Learners will employ a white-box testing approach to identify and exploit vulnerabilities across three different software platforms. The exercise culminates in escalating access to root privileges by uncovering and cracking a password hash extracted from the local MongoDB database server. Throughout this experience, learners will refine their proficiency in white-box testing, vulnerability assessment, and privilege escalation through password recovery techniques, equipping them with practical skills essential for comprehensive security analysis.",
     "groups": [
@@ -5196,7 +5254,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 255,
+    "solves": 256,
     "release_date": "2025-01-24",
     "description": "In this lab, learners will exploit a known vulnerability, CVE-2024-1651, in TorrentPier 2.4.1. By leveraging insecure deserialization, participants will achieve remote code execution and use it to gain shell access. Through privilege escalation techniques, learners will secure root access on the Ubuntu system. This lab emphasizes enumeration, exploitation, and post-exploitation techniques in a real-world setting.",
     "groups": [
@@ -5215,7 +5273,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 510,
+    "solves": 511,
     "release_date": "2024-06-15",
     "description": "You are required to leverage enumeration techniques, including web enumeration and WordPress enumeration, to identify potential vulnerabilities. The lab involves password cracking and abusing SUDO permissions for unauthorized access. This lab focuses on understanding and exploiting vulnerabilities to enhance security awareness.",
     "groups": [
@@ -5234,7 +5292,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 1675,
+    "solves": 1677,
     "release_date": "2022-06-28",
     "description": "An initial foothold will be gained by exploiting an exposed PHP-FPM FastCGI implementation. Privileges will then be escalated by exploiting a misconfiguration in a SUID binary to read the root password hash, which will be cracked to obtain a root shell. This lab focuses on exploiting web application vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -5254,7 +5312,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 3654,
+    "solves": 3670,
     "release_date": "2023-08-31",
     "description": "This lab emphasizes different enumeration methods, particularly web enumeration, to uncover vulnerabilities. Learners will exploit CVE-2022-25018 for initial access. The lab also teaches privilege escalation techniques to gain higher-level access within the system.",
     "groups": [
@@ -5274,7 +5332,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 2714,
+    "solves": 2722,
     "release_date": "2021-04-05",
     "description": "In this lab, you will exploit the target through phishing for user credentials. You will enumerate potential targets by guessing user credentials for a department mailbox and reading their messages. Following this, you will escalate your privileges by abusing Postfix disclaimer functionality and misconfigured sudo permissions on the /usr/bin/mail binary.",
     "groups": [
@@ -5294,7 +5352,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 261,
+    "solves": 263,
     "release_date": "2020-09-01",
     "description": "Employ enumeration and web enumeration techniques to identify vulnerabilities. Engage in brute force attacks and utilize methods for exploiting Roundcube. Additionally, implement privilege escalation strategies and harness the abuse of sudo permissions to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -5313,7 +5371,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 30,
-    "solves": 18,
+    "solves": 21,
     "release_date": "2025-07-03",
     "description": "This lab challenges learners to exploit a RISC-V binary with format string and buffer overflow vulnerabilities. After uncovering and analyzing a custom menu-driven service, the attacker leverages a format string bug for an infoleak to bypass ASLR, then overflows the buffer to execute a hidden system(\"/bin/sh\") function, ultimately gaining root access.",
     "groups": [
@@ -5332,7 +5390,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 4072,
+    "solves": 4081,
     "release_date": "2023-08-31",
     "description": "This lab involves comprehensive enumeration techniques, including network and web application enumeration, to gather insights about the target system. Learners will exploit CVE-2022-40048 to gain initial access and then focus on privilege escalation methods. By abusing sudo permissions, users will learn effective strategies for gaining elevated access on compromised systems. This lab emphasizes the importance of enumeration and vulnerability exploitation in penetration testing.",
     "groups": [
@@ -5351,7 +5409,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 770,
+    "solves": 773,
     "release_date": "2023-03-28",
     "description": "A command injection vulnerability will be exploited to establish an initial foothold. Privileges will be escalated by discovering a SUID binary on the lab that is also vulnerable to command injection, leading to root access. This lab focuses on exploiting command injection vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -5371,7 +5429,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 707,
+    "solves": 709,
     "release_date": "2020-07-20",
     "description": "Utilize enumeration and web enumeration techniques to identify vulnerabilities. Leverage database enumeration and apply exploitation of the LFI vulnerability. Engage in exploiting file upload vulnerabilities and implement privilege escalation. Additionally, harness path hijacking techniques to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -5390,7 +5448,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 3936,
+    "solves": 3948,
     "release_date": "2023-08-31",
     "description": "This lab covers essential enumeration techniques, including web enumeration, to identify vulnerabilities in the system. Learners will explore Python Pyloader as a method for exploitation. The lab also focuses on exploiting CVE-2023-0297, demonstrating how to gain initial access to the system.",
     "groups": [
@@ -5410,7 +5468,7 @@
     "os": "CentOS",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 4579,
+    "solves": 4591,
     "release_date": "2020-08-03",
     "description": "In this lab, you will exploit rConfig to gain remote code execution. You will then elevate your privileges through a dangerous SUID find utility and extend your access using simple C code to launch a reverse shell. This exercise enhances your skills in exploiting vulnerabilities and privilege escalation techniques.",
     "groups": [
@@ -5430,7 +5488,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 50,
+    "solves": 51,
     "release_date": "2023-01-11",
     "description": "A thorough enumeration of a GitHub repository will be conducted to discover a set of credentials for initial access. Once on the lab, a vulnerable SUID binary will be located and exploited using a command injection vulnerability to gain root access. This lab focuses on exploiting credential discovery and privilege escalation methods.",
     "groups": [
@@ -5450,7 +5508,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 2688,
+    "solves": 2704,
     "release_date": "2021-11-18",
     "description": "Utilizing a WordPress plugin LFI vulnerability, access will be gained to a Redis service, which will then be combined with the LFI and Redis access to obtain a foothold on the system. Following this, a cron backup script and wildcard injection will be abused to elevate to root access. This lab focuses on exploiting file inclusion vulnerabilities and privilege escalation techniques.",
     "groups": [
@@ -5490,7 +5548,7 @@
     "os": "Windows Server",
     "os_family": "Windows",
     "xp": 25,
-    "solves": 5954,
+    "solves": 5982,
     "release_date": "2022-02-15",
     "description": "Domain controller enumeration will reveal remnants of a password audit that will lead to shell access. Following this, a Resource-Based Constrained Delegation exploitation vector will be leveraged to elevate access to system privileges. This lab focuses on enumeration techniques and privilege escalation methods.",
     "groups": [
@@ -5511,7 +5569,7 @@
     "os": "Windows",
     "os_family": "Windows",
     "xp": 15,
-    "solves": 1079,
+    "solves": 1083,
     "release_date": "2022-05-16",
     "description": "Access will be gained by bypassing a 403 Forbidden restriction and the login page using the X-Forwarded-For and Location headers. Finally, we will log in as Administrator via SSH using the discovered credentials. This lab focuses on exploiting web application vulnerabilities and credential enumeration techniques.",
     "groups": [
@@ -5552,7 +5610,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 2859,
+    "solves": 2866,
     "release_date": "2020-08-03",
     "description": "Leverage an authenticated remote code execution vulnerability in Gitea 1.7.5 to gain access in this lab. Then, exploit directory permissions on /usr/local/bin/ to escalate privileges and hijack the PATH search order in cron. This process enhances your skills in vulnerability exploitation and privilege escalation techniques.",
     "groups": [
@@ -5572,7 +5630,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 35,
+    "solves": 36,
     "release_date": "2023-01-10",
     "description": "An exposed RMI registry will be discovered and enumerated with Remote Method Guesser to detect bindings. Method signatures will be brute-forced to find one that accepts an object, using YsoSerial to test for common gadget chains and gain a foothold. Afterward, a SUID binary for managing the RPC server will be identified, suffering from a BSS-segment-based overflow with a function pointer, allowing for root access. This lab focuses on exploiting remote method invocation vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -5592,7 +5650,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 4941,
+    "solves": 4958,
     "release_date": "2023-06-16",
     "description": "In this lab, we will perform web enumeration to identify potential attack vectors. We will then exploit discovered vulnerabilities to gain initial access. Privilege escalation will be achieved by abusing sudo permissions, allowing us to gain elevated access on the system. This lab focuses on web enumeration techniques and methods for privilege escalation through misconfigured sudo settings.",
     "groups": [
@@ -5612,7 +5670,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 196,
+    "solves": 197,
     "release_date": "2024-11-22",
     "description": "This lab demonstrates how multiple minor vulnerabilities can be exploited in sequence to achieve full system compromise. Beginning with an SSRF vulnerability, learners will enumerate internal services, exploit path traversal to uncover sensitive files, and extract credentials. The challenge culminates with privilege escalation by abusing a custom binary's functionality to manipulate critical system files. This scenario highlights the cumulative impact of seemingly low-severity flaws.",
     "groups": [
@@ -5631,7 +5689,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 153,
+    "solves": 154,
     "release_date": "2020-07-20",
     "description": "Leverage enumeration and web enumeration techniques to identify vulnerabilities. Apply exploitation of the XXE vulnerability and engage in privilege escalation. Additionally, implement process monitoring, use password cracking methods, and harness crontab abuse to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -5670,7 +5728,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 2618,
+    "solves": 2631,
     "release_date": "2024-07-06",
     "description": "This lab focuses on exploiting TeamCity 2023.05.4 using CVE-2024-27198 for Remote Code Execution (RCE), extracting SSH keys from Git repositories, and leveraging systemctl misconfigurations for privilege escalation.",
     "groups": [
@@ -5689,7 +5747,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 1090,
+    "solves": 1099,
     "release_date": "2025-07-23",
     "description": "This lab focuses on exploiting a vulnerable SeaCMS installation through both a Local File Inclusion (LFI) and a SQL injection vulnerability (CVE-2025-25520). Learners use FTP logs to uncover sensitive paths, retrieve credentials, and gain SSH access. Privilege escalation is achieved by exploiting a cron-executed script and replacing a system binary to trigger a root shell via SUID manipulation.",
     "groups": [
@@ -5708,7 +5766,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 45,
+    "solves": 47,
     "release_date": "2024-07-31",
     "description": "In this lab, you will employ enumeration techniques to identify potential vulnerabilities in Drupal. The lab involves exploiting these vulnerabilities to demonstrate their impact on system security. This lab focuses on understanding and exploiting weaknesses in web applications to enhance security awareness.",
     "groups": [
@@ -5727,7 +5785,7 @@
     "os": "Windows",
     "os_family": "Windows",
     "xp": 20,
-    "solves": 7908,
+    "solves": 7939,
     "release_date": "2020-08-03",
     "description": "You will discover exposed credentials on an open SMB file share, enabling you to upload a PHP reverse shell to this lab for initial access. Following this, you will exploit an insecure registry configuration to install .msi packages with elevated privileges. This exercise enhances your skills in credential exploitation and privilege escalation through misconfigurations.",
     "groups": [
@@ -5806,7 +5864,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 1771,
+    "solves": 1772,
     "release_date": "2020-08-03",
     "description": "To compromise this lab, you will exploit the Timelion visualizer in the Kibana app to gain a foothold. Upon discovery that the target is Dockerized, you will escape the container by mounting the GlusterFS filesystem and setting up a cron job to establish a privileged shell. Additionally, you will explore an alternate escape method by chrooting the mounted filesystem. This exercise enhances your skills in container exploitation and privilege escalation techniques.",
     "groups": [
@@ -5826,7 +5884,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 142,
+    "solves": 148,
     "release_date": "2025-06-19",
     "description": "Explore a multi-layered environment beginning with a misconfigured FTP server and culminating in full system compromise via container escape and privilege escalation. Uncover sensitive credentials, exploit an RCE in pgAdmin, pivot through a Docker container using Ligolo-ng, and ultimately leverage CVE-2024-12905—a vulnerability in the tar-fs Node.js module—to overwrite an SSH key and achieve root access.",
     "groups": [
@@ -5845,7 +5903,7 @@
     "os": "Windows",
     "os_family": "Windows",
     "xp": 20,
-    "solves": 10410,
+    "solves": 10446,
     "release_date": "2020-08-03",
     "description": "In this lab, you will exploit a remote file inclusion vulnerability in a web application. You will then escalate privileges by leveraging misconfigured permissions on an executable that operates under the system job scheduler. This exercise enhances your skills in vulnerability exploitation and privilege escalation techniques.",
     "groups": [
@@ -5865,7 +5923,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 5,
+    "solves": 15,
     "release_date": "2026-11-26",
     "description": "This Linux lab hosts SSH and a PHP web application offering user registration, login, a dashboard, and file-related pages.",
     "groups": [
@@ -5884,7 +5942,7 @@
     "os": "CentOS",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 7457,
+    "solves": 7488,
     "release_date": "2020-08-03",
     "description": "To compromise this lab, you will exploit an RFI vulnerability in the Simple PHP Photo Gallery web application to gain access to a low-level user account. This exercise enhances your skills in vulnerability exploitation and privilege escalation techniques.",
     "groups": [
@@ -5904,7 +5962,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 981,
+    "solves": 984,
     "release_date": "2021-08-19",
     "description": "In this lab, we'll leverage a question-answer guessing technique in Nexus Backup Manager to compromise this target by exposing a password for the Nexus Repository Manager Java EL Injection CVE. We'll then employ a Python Library Hijacking attack to escalate our privileges, taking advantage of open permissions on a script that runs as root every minute.",
     "groups": [
@@ -5924,7 +5982,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 5594,
+    "solves": 5615,
     "release_date": "2020-11-02",
     "description": "To exploit this lab, you'll leverage various web server leaks to gain an initial foothold. This lab teaches you about information gathering through web server leaks, exploiting user scripts for shell access, and understanding SUID misconfigurations for privilege escalation.",
     "groups": [
@@ -5984,7 +6042,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 1745,
+    "solves": 1760,
     "release_date": "2025-04-23",
     "description": "This lab challenges learners to uncover and exploit misconfigurations within a seemingly secure network environment. By identifying exposed internal services and leveraging weak credentials, learners gain initial access before pivoting through the system to escalate privileges. The scenario emphasizes enumeration, abuse of common tools, and lateral movement, testing real-world penetration skills in a layered, realistic setup.",
     "groups": [
@@ -6023,7 +6081,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 160,
+    "solves": 162,
     "release_date": "2025-11-06",
     "description": "Gain a foothold through an exposed WordPress site and misconfigured FTP server, then pivot to exploit a Spring Boot application vulnerable to CVE-2024-38821. This path traversal flaw allows access to sensitive configuration files revealing SSH credentials. After initial access, escalate privileges by hijacking a writable cron script to gain root access.",
     "groups": [
@@ -6042,7 +6100,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 2148,
+    "solves": 2164,
     "release_date": "2024-10-11",
     "description": "Approaches for identifying potential vulnerabilities are utilized in this lab. The focus is on exploiting CVE-2024-42007, practicing privilege escalation, and abusing SUDO permissions for unauthorized access. This lab emphasizes understanding and exploiting vulnerabilities to enhance security awareness.",
     "groups": [
@@ -6061,7 +6119,7 @@
     "os": "Windows Server",
     "os_family": "Windows",
     "xp": 20,
-    "solves": 7273,
+    "solves": 7306,
     "release_date": "2022-05-18",
     "description": "In this lab, we will enumerate ports behind a Squid proxy to gain an initial foothold through phpMyAdmin. Privileges will then be elevated by creating scheduled tasks to enable restricted privileges. This lab focuses on exploiting proxy configurations and privilege escalation methods.",
     "groups": [
@@ -6081,7 +6139,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 95,
+    "solves": 97,
     "release_date": "2025-09-18",
     "description": "This lab explores a web application running on Node.js vulnerable to time-based SQL injection, allowing extraction of user credentials and password hashes. The challenge deepens with a character-by-character brute force attack on a master password validation endpoint, enabling SSH key injection and local access. From there, privilege escalation is achieved through a vulnerable root cronjob script executing unsanitized input via eval, ultimately leading to full system compromise. The scenario emphasizes stealthy enumeration, web app exploitation, and command injection through poorly validated configurations.",
     "groups": [
@@ -6100,7 +6158,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 226,
+    "solves": 232,
     "release_date": "2026-08-06",
     "description": "SugarVale demonstrates a full-stack web-to-root attack starting with leaked secrets in .env, used to forge a valid admin JWT. The admin interface contains a server-side template injection (SSTI) that enables remote code execution. Attackers escalate privileges by appending a SUID shell payload to a group-writable script run by root via cron, achieving full root compromise.",
     "groups": [
@@ -6159,7 +6217,7 @@
     "os": "CentOS",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 4101,
+    "solves": 4111,
     "release_date": "2020-10-06",
     "description": "To compromise this lab, you'll gain remote code execution by utilizing the Redis MODULE LOAD command alongside an anonymous FTP service to upload a malicious module. Subsequently, you'll exploit a root-run cron job by leveraging a malicious shared object file in a writable directory within the cron LD_LIBRARY_PATH.",
     "groups": [
@@ -6179,7 +6237,7 @@
     "os": "Windows Server",
     "os_family": "Windows",
     "xp": 20,
-    "solves": 879,
+    "solves": 882,
     "release_date": "2022-04-28",
     "description": "In this lab, a Local File Inclusion vulnerability in a web server will be exploited. Access will then be elevated by leveraging an automated backup task and Windows symbolic links. This lab focuses on exploiting web application vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -6199,7 +6257,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 230,
+    "solves": 231,
     "release_date": "2021-06-23",
     "description": "In this lab, we will exploit a Server Side Includes (SSI) injection vulnerability in a web application, which allows us to crack a GPG-encrypted text file containing user credentials for SSH access. We will leverage a Python script running with elevated privileges to perform a socket command injection attack, granting us arbitrary command execution as root.",
     "groups": [
@@ -6219,7 +6277,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 245,
+    "solves": 246,
     "release_date": "2020-07-20",
     "description": "Leverage enumeration and web enumeration techniques to identify vulnerabilities. Utilize brute force attacks and engage in privilege escalation. Additionally, harness sudo permission abuse to enhance your access. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -6238,7 +6296,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 337,
+    "solves": 338,
     "release_date": "2022-06-28",
     "description": "Access to the lab will be gained by exploiting a command injection vulnerability in OpenLiteSpeed WebServer. Privileges will then be escalated by using Metasploit to exploit a remote code execution (RCE) vulnerability in a vulnerable Webmin service. This lab focuses on exploiting command injection and privilege escalation methods.",
     "groups": [
@@ -6258,7 +6316,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 899,
+    "solves": 901,
     "release_date": "2021-05-11",
     "description": "In this lab, you will exploit the target by obtaining and cracking a MongoDB authentication handshake exchange found within a PCAP file on an anonymous FTP server. After acquiring the MongoDB admin user's password, you will exploit a vulnerable NodeBB plugin, enabling you to write arbitrary files to the file system. This NodeBB application runs with the highest privileges, allowing the exploit to overwrite the root user's authorized_keys file, granting you SSH access.",
     "groups": [
@@ -6278,7 +6336,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 177,
+    "solves": 191,
     "release_date": "2026-07-16",
     "description": "This lab explores a multi-stage exploitation chain starting from a file upload bypass via double extensions in Apache, leading to remote code execution. Learners will pivot into an isolated Docker container, bypass command filters for shell access, and exploit a world-writable script for credential extraction. The final stage involves abusing a custom SUID archiving tool vulnerable to wildcard injection to gain root privileges. Skills tested include web application exploitation, container breakout, pivoting, privilege escalation, and binary analysis.",
     "groups": [
@@ -6298,7 +6356,7 @@
     "os": "CentOS",
     "os_family": "Linux",
     "xp": 5,
-    "solves": 10370,
+    "solves": 10410,
     "release_date": "2020-08-03",
     "description": "In this lab, we will gain access by exploiting a pre-auth remote code execution vulnerability on a SaltStack master. This will allow us to execute commands on the master by creating a runner of salt.cmd using the cmd.exec_code function. This exercise enhances your skills in exploiting vulnerabilities for command execution and system access.",
     "groups": [
@@ -6318,7 +6376,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 1113,
+    "solves": 1115,
     "release_date": "2020-11-09",
     "description": "To exploit this lab, you'll leverage OS command injection in a web application to gain an initial foothold and then employ a password disclosure along with a sudo misconfiguration to escalate your privileges, enhancing your skills in exploiting command injection vulnerabilities and understanding privilege escalation techniques through misconfigurations.",
     "groups": [
@@ -6338,7 +6396,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 146,
+    "solves": 148,
     "release_date": "2023-01-19",
     "description": "Source code analysis will reveal an arbitrary file upload vulnerability, allowing the upload of a JSP webshell for initial access. Privileges will then be escalated by abusing a cron job running a custom binary that suffers from command injection. This lab focuses on exploiting file upload vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -6358,7 +6416,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 62,
+    "solves": 63,
     "release_date": "2020-07-20",
     "description": "Engage in enumeration and web enumeration techniques to identify vulnerabilities. Utilize de-obfuscating JavaScript code methods and leverage the exploitation of LFI vulnerabilities. Apply password cracking techniques and harness SQL injection exploitation to enhance your skills. This lab is designed to capitalize on your abilities in vulnerability exploitation.",
     "groups": [
@@ -6377,7 +6435,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 92,
+    "solves": 93,
     "release_date": "2023-03-28",
     "description": "An Expression Language (EL) injection found in a public repository will be exploited to establish an initial foothold. Privileges will be escalated by exploiting a SUID binary with a malicious RubyGems library to gain root access. This lab focuses on exploiting EL injection vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -6397,7 +6455,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 918,
+    "solves": 919,
     "release_date": "2022-11-02",
     "description": "A command injection vulnerability will be exploited to obtain an initial foothold. Privileges will then be escalated by taking advantage of a wildcard injection in a cron job to gain root access. This lab focuses on exploiting command injection vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -6417,7 +6475,7 @@
     "os": "Windows Server",
     "os_family": "Windows",
     "xp": 25,
-    "solves": 6558,
+    "solves": 6587,
     "release_date": "2021-11-24",
     "description": "A foothold on the target will be gained by using a writable SMB share to execute a URI file attack. Following this, SYSTEM privilege will be elevated by abusing write access on a Group Policy Object. This lab focuses on exploiting SMB vulnerabilities and privilege escalation techniques.",
     "groups": [
@@ -6438,7 +6496,7 @@
     "os": "Windows Server",
     "os_family": "Windows",
     "xp": 25,
-    "solves": 1154,
+    "solves": 1156,
     "release_date": "2021-01-20",
     "description": "To breach this lab, you will perform a padding oracle attack against a web application using an unauthenticated AES-CBC encryption scheme. This lab focuses on exploiting cryptographic vulnerabilities and password recovery techniques.",
     "groups": [
@@ -6458,7 +6516,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 10,
-    "solves": 3,
+    "solves": 5,
     "release_date": "2026-11-12",
     "description": "A network service hosting a custom binary challenge built for a non-native CPU architecture, centered on reverse engineering, anti-debugging bypass, and constraint-based input solving.",
     "groups": [
@@ -6477,7 +6535,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 2280,
+    "solves": 2294,
     "release_date": "2024-09-26",
     "description": "Methods for uncovering potential vulnerabilities are employed in this lab. It focuses on web enumeration, web exploitation, and MySQL enumeration, along with practicing privilege escalation for unauthorized access. This lab emphasizes understanding and exploiting vulnerabilities to enhance security awareness.",
     "groups": [
@@ -6496,7 +6554,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 692,
+    "solves": 693,
     "release_date": "2021-07-27",
     "description": "In this lab, we'll leverage weak web application credentials to compromise this target by exploiting a SIP digest leak vulnerability in a VoIP server. We'll then employ this access to retrieve and decode a raw RTP stream containing the SSH password for a local user, whose username is also leaked from the web app. With unrestricted sudo permissions, we will gain root access.",
     "groups": [
@@ -6516,7 +6574,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 6106,
+    "solves": 6123,
     "release_date": "2021-03-15",
     "description": "To gain control of this lab, you will exploit the enabled web console in a RaspAP web application by using default authentication credentials. You will then escalate privileges by exploiting the Python module import order in a script that can be executed with sudo privileges. This lab will enhance your understanding of web application vulnerabilities and privilege escalation techniques in Python.",
     "groups": [
@@ -6536,7 +6594,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 903,
+    "solves": 909,
     "release_date": "2025-02-14",
     "description": "This lab demonstrates the exploitation of an unrestricted file upload vulnerability in a wallpaper sharing platform. Learners will perform local file inclusion to extract sensitive files, retrieve a database with hashed credentials, and crack them for SSH access. Privilege escalation is achieved by exploiting a vulnerable happy-dom package (CVE-2024-51757) in a web scraping tool, ultimately gaining root access through a crafted HTML payload.",
     "groups": [
@@ -6555,7 +6613,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 2125,
+    "solves": 2127,
     "release_date": "2022-06-09",
     "description": "In this lab, an XPATH injection will be used to gain an initial foothold, followed by reverse-engineering a binary to read the contents of /etc/shadow and crack the root hash for root access. This lab focuses on exploiting injection vulnerabilities and privilege escalation methods.",
     "groups": [
@@ -6575,7 +6633,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 5,
-    "solves": 7301,
+    "solves": 7318,
     "release_date": "2020-08-03",
     "description": "Leverage a remote code execution vulnerability in a Redis data store to gain root access in this lab. This exercise enhances your skills in identifying and exploiting vulnerabilities for privilege escalation.",
     "groups": [
@@ -6595,7 +6653,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 1613,
+    "solves": 1633,
     "release_date": "2025-06-12",
     "description": "This lab explores an unauthenticated SQL injection vulnerability in the WP-Advanced-Search plugin (CVE-2024-9796). By exploiting this flaw, an attacker can enumerate WordPress users, extract password hashes, and crack them to gain FTP access. Further, the attacker retrieves database credentials from wp-config.php, leading to SSH access. Privilege escalation is achieved via an SUID binary vulnerable to shared object injection, granting full root control.",
     "groups": [
@@ -6615,7 +6673,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 3442,
+    "solves": 3450,
     "release_date": "2021-03-24",
     "description": "In this lab, you will exploit an API functionality in a web application then escalate your privileges by taking advantage of misconfigured SUID permissions on the wget binary. This lab will enhance your understanding of API exploitation and privilege escalation through SUID misconfigurations.",
     "groups": [
@@ -6635,7 +6693,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 600,
+    "solves": 601,
     "release_date": "2021-04-22",
     "description": "Utilize enumeration and web enumeration techniques to identify vulnerabilities. Engage in exploiting host header vulnerabilities and file upload vulnerabilities, alongside implementing privilege escalation strategies. This lab is designed to capitalize on your skills in vulnerability exploitation.",
     "groups": [
@@ -6654,7 +6712,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 15,
-    "solves": 829,
+    "solves": 839,
     "release_date": "2025-03-24",
     "description": "## Summary\n\nThis lab challenges you to exploit misconfigurations in Mage AI and Zabbix to escalate privileges to root. Gaining initial access through Mage AI, you'll extract database credentials and leverage port forwarding to access the restricted Zabbix UI. By abusing Zabbix’s script execution feature, you'll execute arbitrary commands, elevate privileges to zabbix, and ultimately escalate to root using rsync misconfigurations.",
     "groups": [
@@ -6673,7 +6731,7 @@
     "os": "Linux offsecsrv",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 6579,
+    "solves": 6601,
     "release_date": "2020-08-03",
     "description": "Employ a remote code execution vulnerability in the Zenphoto web application to compromise the target in this lab. After gaining access, escalate privileges through a local kernel exploit, enhancing your skills in vulnerability detection and system access techniques.",
     "groups": [
@@ -6693,7 +6751,7 @@
     "os": "Debian",
     "os_family": "Linux",
     "xp": 20,
-    "solves": 4965,
+    "solves": 4969,
     "release_date": "2020-08-03",
     "description": "In this lab, we will exploit the Booked Scheduler web application using credentials obtained from an open Samba share. We will then upload a PHP reverse shell for initial access. Following that, we will escalate privileges by modifying a scheduled script to execute a reverse shell, ultimately gaining root access. This exercise enhances your skills in exploiting web applications and privilege escalation techniques.",
     "groups": [
@@ -6714,7 +6772,7 @@
     "os": "Ubuntu",
     "os_family": "Linux",
     "xp": 25,
-    "solves": 3142,
+    "solves": 3157,
     "release_date": "2022-10-11",
     "description": "A file upload capability and Local File Inclusion (LFI) will be chained to upload a malicious zip file and gain an initial foothold. Privileges will then be escalated by discovering a cron job that includes a *.zip wildcard, which is vulnerable to an arbitrary error that allows reading a file to obtain root access. This lab focuses on exploiting file upload vulnerabilities and privilege escalation methods.",
     "groups": [

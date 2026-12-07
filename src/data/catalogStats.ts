@@ -1,7 +1,7 @@
 import type { Machine } from '../types';
 
 /** HTB + THM + Proving Grounds + VulnHub rows. Auto-synced by scripts/update-catalog-counts.mjs & checked in catalogCounts.test.ts. */
-export const CATALOG_TOTAL = 2188;
+export const CATALOG_TOTAL = 2192;
 export const PHASE_COUNT = 8;
 export const PHASE_COUNT_WORD = 'Eight';
 export const EXAM_TRACK_COUNT = 7;
