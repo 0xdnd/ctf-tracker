@@ -329,6 +329,51 @@ export function listAllUnixBinaryProfiles(): BinaryAuditProfile[] {
   return Array.from(BINARY_MAP.values()).sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/**
+ * Filters (by context) and ranks binary profiles for a search query.
+ * Tiers (stable within a tier): 0 exact name, 1 resolved alias/full path,
+ * 2 name prefix, 3 name substring, 4 archetype/riskSummary text only.
+ */
+export function rankBinaryProfiles(
+  profiles: BinaryAuditProfile[],
+  query: string,
+  contextFilter: BinaryContext | 'all' = 'all'
+): BinaryAuditProfile[] {
+  const q = query.trim().toLowerCase();
+  const pool =
+    contextFilter === 'all' ? profiles : profiles.filter((p) => p.contexts.includes(contextFilter));
+  if (!q) return pool;
+
+  const resolvedName = resolveUnixBinary(q)?.name;
+  const tiered: { profile: BinaryAuditProfile; tier: number }[] = [];
+  for (const profile of pool) {
+    const name = profile.name.toLowerCase();
+    let tier = -1;
+    if (name === q) tier = 0;
+    else if (resolvedName && profile.name === resolvedName) tier = 1;
+    else if (name.startsWith(q)) tier = 2;
+    else if (name.includes(q)) tier = 3;
+    else if (profile.archetype.toLowerCase().includes(q) || profile.riskSummary.toLowerCase().includes(q)) tier = 4;
+    if (tier >= 0) tiered.push({ profile, tier });
+  }
+  // Array.prototype.sort is stable, so original order is kept within a tier.
+  return tiered.sort((a, b) => a.tier - b.tier).map((t) => t.profile);
+}
+
+/** Returns the profile that exactly matches the query by name or resolved alias/full path, if any. */
+export function findExactBinaryMatch(
+  ranked: BinaryAuditProfile[],
+  query: string
+): BinaryAuditProfile | null {
+  const q = query.trim().toLowerCase();
+  if (!q) return null;
+  const resolvedName = resolveUnixBinary(q)?.name;
+  return (
+    ranked.find((p) => p.name.toLowerCase() === q) ??
+    (resolvedName ? ranked.find((p) => p.name === resolvedName) ?? null : null)
+  );
+}
+
 /** Extracts the basename from a POSIX path or bare binary name. */
 export function extractBinaryBasename(rawPathOrName: string): string {
   const trimmed = rawPathOrName.trim();

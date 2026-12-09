@@ -14,8 +14,10 @@ import {
   TOTAL_INDEXED_UNIX_BINARIES,
   buildBinaryReferenceUrl,
   buildFullPathAuditCommands,
+  findExactBinaryMatch,
   isNonStandardBinaryPath,
   listAllUnixBinaryProfiles,
+  rankBinaryProfiles,
   resolveUnixBinary,
 } from '../../data/privescBinaries';
 import { playCyberSound, safeCopyToClipboard } from '../../utils/helpers';
@@ -54,6 +56,8 @@ export const PrivEscBinaryReferenceView: React.FC<PrivEscBinaryReferenceViewProp
   const [query, setQuery] = useState('');
   const [contextFilter, setContextFilter] = useState<BinaryContext | 'all'>('all');
   const [selectedBinary, setSelectedBinary] = useState<BinaryAuditProfile>(() => allProfiles[0]);
+  // True once the user clicks a list row after the last query change; stops exact-match auto-select.
+  const [userPicked, setUserPicked] = useState(false);
   const [customFullPath, setCustomFullPath] = useState('');
   const [targetFile, setTargetFile] = useState('/etc/shadow');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -65,31 +69,26 @@ export const PrivEscBinaryReferenceView: React.FC<PrivEscBinaryReferenceViewProp
     return resolveUnixBinary(trimmed);
   }, [query]);
 
-  const filteredProfiles = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const resolvedName = resolvedQueryProfile?.name;
-
-    return allProfiles.filter((item) => {
-      if (contextFilter !== 'all' && !item.contexts.includes(contextFilter)) return false;
-      if (!q) return true;
-      return (
-        item.name.includes(q) ||
-        item.archetype.includes(q) ||
-        item.riskSummary.toLowerCase().includes(q) ||
-        (resolvedName ? item.name === resolvedName : false)
-      );
-    });
-  }, [allProfiles, query, contextFilter, resolvedQueryProfile]);
+  const filteredProfiles = useMemo(
+    () => rankBinaryProfiles(allProfiles, query, contextFilter),
+    [allProfiles, query, contextFilter]
+  );
 
   const activeProfile = useMemo(() => {
-    if (resolvedQueryProfile && query.trim().includes('/')) {
-      return resolvedQueryProfile;
+    if (!userPicked) {
+      const exact = findExactBinaryMatch(filteredProfiles, query);
+      if (exact) {
+        // Keep alias metadata (normalizedFrom) when the query resolved via a path/alias.
+        return resolvedQueryProfile && resolvedQueryProfile.name === exact.name
+          ? resolvedQueryProfile
+          : exact;
+      }
     }
     if (filteredProfiles.some((p) => p.name === selectedBinary?.name)) {
       return selectedBinary;
     }
     return filteredProfiles[0] ?? selectedBinary;
-  }, [resolvedQueryProfile, query, filteredProfiles, selectedBinary]);
+  }, [userPicked, resolvedQueryProfile, query, filteredProfiles, selectedBinary]);
 
   const effectiveFullPath = useMemo(() => {
     if (customFullPath.trim()) return customFullPath.trim();
@@ -146,7 +145,10 @@ export const PrivEscBinaryReferenceView: React.FC<PrivEscBinaryReferenceViewProp
             <input
               type="text"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setUserPicked(false);
+              }}
               placeholder="Search binary or paste /full/path..."
               aria-label="Search Unix binary or paste full path"
               className="w-full pl-8 pr-2.5 py-1.5 rounded-lg bg-surface-card border border-subtle text-xs text-primary placeholder:text-muted focus:outline-none focus:border-accent"
@@ -208,6 +210,7 @@ export const PrivEscBinaryReferenceView: React.FC<PrivEscBinaryReferenceViewProp
                   type="button"
                   onClick={() => {
                     setSelectedBinary(item);
+                    setUserPicked(true);
                     setCustomFullPath('');
                   }}
                   className={`w-full text-left px-3 py-2 transition-colors flex items-center justify-between gap-2 ${
