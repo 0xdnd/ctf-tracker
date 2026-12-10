@@ -39,6 +39,7 @@ import {
   onRestoreLockReleased,
 } from './preMigrationBackup';
 import { syncChannel } from '../utils/crossTabChannel';
+import { refreshBuiltInCheatsheets } from '../utils/cheatsheetRefresh';
 import { useToastStore } from './useToastStore';
 import { toLeanMachines, mergeMachinesWithCatalog } from './ctfCatalog';
 import { isoMs, mergeIncomingMachines, mergeIncomingNotes } from './ctfCrossTabMerge';
@@ -250,7 +251,7 @@ async function restoreFromResilientCopy(profileId: string, check: 'missing' | nu
     activeTimerSeconds: timerSecondsFor(machines, activeTargetId),
     userSolvesReset,
     globalVars: copy.globalVars || s.globalVars,
-    cheatsheets: Array.isArray(copy.cheatsheets) ? copy.cheatsheets : s.cheatsheets,
+    cheatsheets: Array.isArray(copy.cheatsheets) ? refreshBuiltInCheatsheets(copy.cheatsheets) : s.cheatsheets,
     activitySessions: Array.isArray(copy.activitySessions) ? copy.activitySessions : s.activitySessions,
     customNotes: Array.isArray(copy.customNotes) ? copy.customNotes : s.customNotes,
     deletedNoteIds: Array.isArray(copy.deletedNoteIds) ? copy.deletedNoteIds : s.deletedNoteIds,
@@ -576,7 +577,7 @@ if (typeof window !== 'undefined') {
               activeTargetId,
               ...timer,
               globalVars: data.globalVars || s.globalVars,
-              cheatsheets: data.cheatsheets || s.cheatsheets,
+              cheatsheets: data.cheatsheets ? refreshBuiltInCheatsheets(data.cheatsheets) : s.cheatsheets,
               activitySessions: Array.isArray(data.activitySessions) ? data.activitySessions : s.activitySessions,
               customNotes: notes.customNotes,
               deletedNoteIds: notes.deletedNoteIds,
@@ -671,7 +672,9 @@ if (typeof window !== 'undefined') {
         useCtfStore.setState({
           machines: mergeMachinesWithCatalog(profileData.machines, profileData.userSolvesReset),
           globalVars: profileData.globalVars || useCtfStore.getState().globalVars,
-          cheatsheets: profileData.cheatsheets || useCtfStore.getState().cheatsheets,
+          cheatsheets: profileData.cheatsheets
+            ? refreshBuiltInCheatsheets(profileData.cheatsheets)
+            : useCtfStore.getState().cheatsheets,
         });
       }
     }

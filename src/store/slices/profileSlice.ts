@@ -20,6 +20,7 @@ import {
 } from '../lootPersistence';
 import { STARTER_MACHINES } from '../../data/starterMachines';
 import { INITIAL_CHEATSHEET } from '../../data/cheatsheetsData';
+import { refreshBuiltInCheatsheets } from '../../utils/cheatsheetRefresh';
 import { loadMachinesCatalog } from '../../data/loadMachinesCatalog';
 import { clearVaultFromIndexedDb } from '../../utils/indexedDbVault';
 import {
@@ -102,7 +103,9 @@ export interface ProfileSliceState {
 export const createProfileSlice = (boot: CtfBootData): StateCreator<CtfStoreState, [['zustand/persist', unknown]], [], ProfileSliceState> => (set, get) => ({
   globalVars: boot.initialProfileData?.globalVars || DEFAULT_GLOBAL_VARS,
 
-  cheatsheets: boot.initialProfileData?.cheatsheets || INITIAL_CHEATSHEET,
+  cheatsheets: boot.initialProfileData?.cheatsheets
+    ? refreshBuiltInCheatsheets(boot.initialProfileData.cheatsheets)
+    : INITIAL_CHEATSHEET,
 
   activitySessions: boot.initialProfileData?.activitySessions || [],
 
@@ -162,7 +165,7 @@ export const createProfileSlice = (boot: CtfBootData): StateCreator<CtfStoreStat
       set((state) => ({
         machines: data.machines ? mergeMachinesWithCatalog(data.machines, data.userSolvesReset) : state.machines,
         globalVars: data.globalVars ? { ...state.globalVars, ...data.globalVars } : state.globalVars,
-        cheatsheets: data.cheatsheets ? [...data.cheatsheets] : state.cheatsheets,
+        cheatsheets: data.cheatsheets ? refreshBuiltInCheatsheets([...data.cheatsheets]) : state.cheatsheets,
         activitySessions: data.activitySessions ? [...data.activitySessions] : state.activitySessions,
         customNotes: data.customNotes ? [...data.customNotes] : state.customNotes,
         userNotes: data.userNotes ? [...data.userNotes] : state.userNotes,
@@ -400,7 +403,7 @@ export const createProfileSlice = (boot: CtfBootData): StateCreator<CtfStoreStat
           ),
           ...(nextThemePreset ? { themePreset: nextThemePreset } : {}),
           globalVars: (data.globalVars as GlobalVariables) || state.globalVars,
-          cheatsheets: Array.isArray(data.cheatsheets) ? data.cheatsheets : state.cheatsheets,
+          cheatsheets: Array.isArray(data.cheatsheets) ? refreshBuiltInCheatsheets(data.cheatsheets) : state.cheatsheets,
           activitySessions: Array.isArray(data.activitySessions) ? data.activitySessions : state.activitySessions,
           customNotes: Array.isArray(data.customNotes) ? data.customNotes : state.customNotes,
           userNotes: Array.isArray(data.userNotes) ? data.userNotes : state.userNotes,
@@ -479,7 +482,7 @@ export const createProfileSlice = (boot: CtfBootData): StateCreator<CtfStoreStat
           timerLastTick: null,
           activeTimerSeconds: timerSecondsFor(loadedMachines, loadedTargetId),
           globalVars: data.globalVars || DEFAULT_GLOBAL_VARS,
-          cheatsheets: data.cheatsheets || INITIAL_CHEATSHEET,
+          cheatsheets: data.cheatsheets ? refreshBuiltInCheatsheets(data.cheatsheets) : INITIAL_CHEATSHEET,
           activitySessions: Array.isArray(data.activitySessions) ? data.activitySessions : [],
           customNotes: Array.isArray(data.customNotes) ? data.customNotes : [],
           deletedNoteIds: Array.isArray(data.deletedNoteIds) ? data.deletedNoteIds : [],

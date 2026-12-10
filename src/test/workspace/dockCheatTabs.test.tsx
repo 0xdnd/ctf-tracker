@@ -186,7 +186,7 @@ describe('snippet tab in the dock', () => {
     const content = screen.getByTestId(`dock-tab-content-${cheatTabId(NMAP.id)}`);
     expect(within(content).getByRole('heading', { name: NMAP.title })).toBeInTheDocument();
     expect(within(content).getByText('01. Recon & Port Scanning')).toBeInTheDocument();
-    expect(content.textContent).toContain('nmap -sC -sV -Pn --min-rate 2000 -oN nmap_quick.txt 10.10.10.99');
+    expect(content.textContent).toContain('sudo nmap -sS -sC -sV -Pn --min-rate 2000 -oN nmap_quick.txt 10.10.10.99');
     expect(within(content).getByRole('button', { name: /copy command/i })).toBeInTheDocument();
     expect(document.querySelector('[data-tab-kind="cheat"]')).not.toBeNull();
   });
