@@ -7,15 +7,15 @@ const target = (os: string) => ({ id: 't', name: 't', os }) as unknown as Machin
 const count = (p: { subcategories: { items: unknown[] }[] }) => p.subcategories.reduce((n, s) => n + s.items.length, 0);
 
 describe('hidden checklist items', () => {
-  it('framework totals 54 items in the expected phase split', () => {
-    expect(MASTER_METHODOLOGY_FRAMEWORK.map(count)).toEqual([4, 18, 4, 5, 4, 4, 11, 4]);
+  it('framework totals 63 items in the expected phase split', () => {
+    expect(MASTER_METHODOLOGY_FRAMEWORK.map(count)).toEqual([4, 19, 4, 5, 4, 5, 18, 4]);
   });
 
-  it('a Linux target with no open ports sees 49 and the OS is the only cause', () => {
+  it('a Linux target with no open ports sees 54 and the OS is the only cause', () => {
     const phases = generateApplicablePhases(target('Linux'), []);
-    expect(summarizeHiddenItems(phases)).toEqual({ total: 54, shown: 49, hidden: 5, osOnly: true });
+    expect(summarizeHiddenItems(phases)).toEqual({ total: 63, shown: 54, hidden: 9, osOnly: true });
     expect(hiddenItemsMessage(phases, 'Linux')).toBe(
-      "Showing 49 of 54 items. 5 items are hidden because they don't apply to a Linux target."
+      "Showing 54 of 63 items. 9 items are hidden because they don't apply to a Linux target."
     );
   });
 

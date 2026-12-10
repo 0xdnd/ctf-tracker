@@ -17,10 +17,17 @@ const countItems = (phases: MethodologyPhase[]) =>
 /** Compares a target's applicable phases with the full framework. */
 export function summarizeHiddenItems(applicable: MethodologyPhase[]): HiddenItemsSummary {
   const shownIds = new Set(applicable.flatMap((p) => p.subcategories.map((s) => s.id)));
+  const shownItemIds = new Set(applicable.flatMap((p) => p.subcategories.flatMap((s) => s.items.map((i) => i.id))));
   let osOnly = true;
   for (const phase of MASTER_METHODOLOGY_FRAMEWORK) {
     for (const s of phase.subcategories) {
       if (!shownIds.has(s.id) && !OS_BRANCHES.has(s.serviceBranch ?? '')) osOnly = false;
+      // Items that carry their own branch inside a shown subcategory can be hidden by open ports too.
+      if (shownIds.has(s.id)) {
+        for (const item of s.items) {
+          if (!shownItemIds.has(item.id) && !OS_BRANCHES.has(item.serviceBranch ?? '')) osOnly = false;
+        }
+      }
     }
   }
   const total = countItems(MASTER_METHODOLOGY_FRAMEWORK);

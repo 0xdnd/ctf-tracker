@@ -1,12 +1,14 @@
 import { Machine } from '../types';
 import { ChecklistItemStatus } from '../types/checklist';
 import { generateApplicablePhases } from '../data/methodologyFramework';
+import { isSkippedUnchecked, skippedUncheckedIdsFor } from './checklistProgress';
 
 export function exportChecklistToMarkdown(machine: Machine): string {
   const openPorts = machine.openPorts || [];
   const checklist = machine.checklist;
   const itemsState = checklist?.itemsState || {};
   const applicablePhases = generateApplicablePhases(machine, openPorts);
+  const skipUnchecked = skippedUncheckedIdsFor(machine);
 
   // Compute total statistics
   let totalApplicableItems = 0;
@@ -18,6 +20,7 @@ export function exportChecklistToMarkdown(machine: Machine): string {
     phase.subcategories.forEach((subcat) => {
       subcat.items.forEach((item) => {
         const state = itemsState[item.id]?.status || 'todo';
+        if (isSkippedUnchecked(skipUnchecked, item.id, state)) return;
         if (state === 'done') completedItems++;
         else if (state === 'in_progress') inProgressItems++;
         else if (state === 'na') naItems++;
@@ -56,6 +59,7 @@ date_exported: "${today}"
     phase.subcategories.forEach((sub) => {
       sub.items.forEach((it) => {
         const st = itemsState[it.id]?.status || 'todo';
+        if (isSkippedUnchecked(skipUnchecked, it.id, st)) return;
         if (st !== 'na') phaseTotal++;
         if (st === 'done') phaseDone++;
       });
@@ -89,8 +93,8 @@ date_exported: "${today}"
 
         md += `- ${box} ${prefix}${item.title}${suffix}\n`;
 
-        if (item.commandSnippet) {
-          md += `  \`\`\`bash\n  ${item.commandSnippet}\n  \`\`\`\n`;
+        for (const snippet of item.commandSnippets) {
+          md += `  \`\`\`bash\n${snippet.replace(/^/gm, '  ')}\n  \`\`\`\n`;
         }
 
         if (itemRecord?.notes) {

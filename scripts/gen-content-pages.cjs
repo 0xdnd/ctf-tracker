@@ -935,7 +935,7 @@ for (const ph of model.phases) {
         s.items
           .map(
             (i) =>
-              `<h3>${esc(i.title)}</h3>${i.description ? `<p>${esc(i.description)}</p>` : ''}${i.commandSnippet ? code(i.commandSnippet) : ''}`
+              `<h3>${esc(i.title)}</h3>${i.description ? `<p>${esc(i.description)}</p>` : ''}${(i.commandSnippets || []).map((snippet) => code(snippet)).join('')}`
           )
           .join('')
     ),
@@ -1822,7 +1822,8 @@ const LLMS_UPDATED = maxDate(...pages.map((p) => p.lastmod), ...guides.map((g) =
     lines.push(ph.description);
     const items = (ph.subcategories || []).flatMap((sub) => sub.items || []).slice(0, 6);
     for (const st of items) {
-      const cmd = st.commandSnippet ? st.commandSnippet.split(/\r?\n/)[0].trim() : '';
+      const firstSnippet = (st.commandSnippets || [])[0];
+      const cmd = firstSnippet ? firstSnippet.split(/\r?\n/)[0].trim() : '';
       lines.push(`- **${st.title}**: ${st.description}${cmd ? ` (e.g. \`${cmd}\`)` : ''}`);
     }
     lines.push('');

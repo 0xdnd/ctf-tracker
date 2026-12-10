@@ -3,7 +3,7 @@ export type ChecklistItemStatus = 'todo' | 'in_progress' | 'done' | 'na';
 export interface ChecklistItem {
   id: string;
   title: string;
-  commandSnippet?: string;
+  commandSnippets: string[];
   description?: string;
   serviceBranch?: ServiceBranchType;
 }

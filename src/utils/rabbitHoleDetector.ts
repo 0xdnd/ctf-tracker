@@ -1,6 +1,7 @@
 import { Machine } from '../types';
 import { ChecklistItem } from '../types/checklist';
 import { generateApplicablePhases } from '../data/methodologyFramework';
+import { isSkippedUnchecked, skippedUncheckedIdsFor } from './checklistProgress';
 import { RABBIT_HOLE_THRESHOLDS } from './rabbitHoleConfig';
 
 export interface RabbitHoleWarning {
@@ -24,6 +25,7 @@ export function evaluateRabbitHoleStatus(
   const itemsState = checklist?.itemsState || {};
   const openPorts = machine.openPorts || [];
   const applicablePhases = generateApplicablePhases(machine, openPorts);
+  const skip = skippedUncheckedIdsFor(machine);
 
   // Find the active item object
   let activeItem: ChecklistItem | undefined;
@@ -59,7 +61,7 @@ export function evaluateRabbitHoleStatus(
       for (const item of subcat.items) {
         if (item.id !== activeItemId) {
           const status = itemsState[item.id]?.status || 'todo';
-          if (status === 'todo') {
+          if (status === 'todo' && !isSkippedUnchecked(skip, item.id, status)) {
             fallbackItem = item;
             fallbackPhaseTitle = phase.title;
             break;

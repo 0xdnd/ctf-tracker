@@ -6,16 +6,18 @@ interface NextUpItem {
   id: string;
   title: string;
   description?: string;
-  commandSnippet?: string;
+  commandSnippets: string[];
 }
 
 export interface NextUpCardProps {
   phaseNumber: number | null;
   phaseTitle: string | null;
   item: NextUpItem | null;
-  interpolatedCommand?: string;
-  isCopied: boolean;
-  onCopy: (commandSnippet: string, itemId: string) => void;
+  /** Substituted text of each snippet, in the same order as `item.commandSnippets`. */
+  interpolatedCommands?: string[];
+  /** Key of the snippet that was just copied (`<itemId>#<index>`), if any. */
+  copiedKey: string | null;
+  onCopy: (commandSnippet: string, copyKey: string) => void;
   onMarkDone: (itemId: string) => void;
   onStart: (itemId: string) => void;
 }
@@ -25,8 +27,8 @@ export const NextUpCard: React.FC<NextUpCardProps> = ({
   phaseNumber,
   phaseTitle,
   item,
-  interpolatedCommand,
-  isCopied,
+  interpolatedCommands,
+  copiedKey,
   onCopy,
   onMarkDone,
   onStart,
@@ -59,12 +61,16 @@ export const NextUpCard: React.FC<NextUpCardProps> = ({
         {item.description && <div className="mt-0.5 text-xs text-muted">{item.description}</div>}
       </div>
 
-      {interpolatedCommand && (
-        <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-surface-card border border-subtle text-[11px] font-mono">
-          <span className="truncate text-primary select-text">{interpolatedCommand}</span>
+      {item.commandSnippets.map((snippet, index) => {
+        const copyKey = `${item.id}#${index}`;
+        const isCopied = copiedKey === copyKey;
+        const text = interpolatedCommands?.[index] ?? snippet;
+        return (
+        <div key={copyKey} className="flex items-center justify-between gap-2 p-2 rounded-lg bg-surface-card border border-subtle text-[11px] font-mono">
+          <span className={`text-primary select-text ${text.includes('\n') ? 'whitespace-pre-wrap break-all' : 'truncate'}`}>{text}</span>
           <button
             type="button"
-            onClick={() => item.commandSnippet && onCopy(item.commandSnippet, item.id)}
+            onClick={() => onCopy(snippet, copyKey)}
             className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-card hover:bg-surface-elevated border border-subtle text-muted hover:text-primary flex-shrink-0 transition-[transform,box-shadow,background-color,border-color,color] active:scale-[0.98]"
             title="Copy interpolated command"
           >
@@ -81,7 +87,8 @@ export const NextUpCard: React.FC<NextUpCardProps> = ({
             )}
           </button>
         </div>
-      )}
+        );
+      })}
 
       <div className="flex items-center gap-2 pt-1">
         <CyberButton

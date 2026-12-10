@@ -29,7 +29,7 @@ import { generateApplicablePhases } from '../../data/methodologyFramework';
 import { hiddenItemsMessage } from '../../utils/hiddenItems';
 import { detectAndParseScan } from '../../utils/scanParserUtils';
 import { Modal } from '../common/Modal';
-import { computeChecklistProgress } from '../../utils/checklistProgress';
+import { computeChecklistProgress, isSkippedUnchecked, skippedUncheckedIdsFor } from '../../utils/checklistProgress';
 import { exportChecklistToMarkdown } from '../../utils/checklistMarkdownExporter';
 import { evaluateRabbitHoleStatus } from '../../utils/rabbitHoleDetector';
 import { interpolateCommand, playCyberSound, triggerRootCelebration, safeCopyToClipboard } from '../../utils/helpers';
@@ -109,10 +109,13 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
     return evaluateRabbitHoleStatus(machine, 30);
   }, [machine]);
 
+  // Items added after a machine was finished stay out of its totals and "next up" (see checklistProgress).
+  const skipUnchecked = useMemo(() => skippedUncheckedIdsFor({ status: machine.status }), [machine.status]);
+
   // Compute overall statistics
   const stats = useMemo(
-    () => computeChecklistProgress(applicablePhases, itemsState),
-    [applicablePhases, itemsState]
+    () => computeChecklistProgress(applicablePhases, itemsState, skipUnchecked),
+    [applicablePhases, itemsState, skipUnchecked]
   );
 
   // Determine current active objective breadcrumb
@@ -142,7 +145,7 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
 
     const isActionable = (itemId: string) => {
       const status = itemsState[itemId]?.status || 'todo';
-      return status !== 'done' && status !== 'na';
+      return status !== 'done' && status !== 'na' && !isSkippedUnchecked(skipUnchecked, itemId, status);
     };
 
     if (activeItemId && isActionable(activeItemId)) {
@@ -163,7 +166,7 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
     }
 
     return { phase: null, item: null };
-  }, [variant, machine.isActive, activeItemId, applicablePhases, itemsState]);
+  }, [variant, machine.isActive, activeItemId, applicablePhases, itemsState, skipUnchecked]);
 
   // Port management handlers
   const handleTogglePort = (port: number) => {
@@ -214,11 +217,11 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
     }
   };
 
-  const handleCopySnippet = (rawSnippet: string, itemId: string) => {
+  const handleCopySnippet = (rawSnippet: string, copyKey: string) => {
     const interpolated = interpolateCommand(rawSnippet, effectiveVars);
     void safeCopyToClipboard(interpolated);
     toast.success('Command copied to clipboard');
-    setCopiedItemId(itemId);
+    setCopiedItemId(copyKey);
     if (soundEnabled) playCyberSound('copy');
     setTimeout(() => setCopiedItemId(null), 2000);
   };
@@ -377,12 +380,8 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
           phaseNumber={nextUpInfo.phase?.phaseNumber ?? null}
           phaseTitle={nextUpInfo.phase?.title ?? null}
           item={nextUpInfo.item}
-          interpolatedCommand={
-            nextUpInfo.item?.commandSnippet
-              ? interpolateCommand(nextUpInfo.item.commandSnippet, effectiveVars)
-              : undefined
-          }
-          isCopied={Boolean(nextUpInfo.item) && copiedItemId === nextUpInfo.item?.id}
+          interpolatedCommands={nextUpInfo.item?.commandSnippets.map((s) => interpolateCommand(s, effectiveVars))}
+          copiedKey={copiedItemId}
           onCopy={handleCopySnippet}
           onMarkDone={(itemId) => handleStatusClick(itemId, 'done')}
           onStart={(itemId) => handleStatusClick(itemId, 'in_progress')}
@@ -546,6 +545,7 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
           phase.subcategories.forEach((sub) => {
             sub.items.forEach((it) => {
               const s = itemsState[it.id]?.status || 'todo';
+              if (isSkippedUnchecked(skipUnchecked, it.id, s)) return;
               if (s !== 'na') phaseItemsCount++;
               if (s === 'done') phaseDoneCount++;
             });
@@ -785,17 +785,20 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
                                 </div>
 
                                 {/* Command Snippet Preview */}
-                                {item.commandSnippet && (
-                                  <div className="mt-2 flex items-center justify-between gap-2 p-2 rounded-lg bg-surface-card border border-subtle text-[11px] font-mono">
-                                    <span className="truncate text-primary select-text">
-                                      {interpolateCommand(item.commandSnippet, effectiveVars)}
+                                {item.commandSnippets.map((snippet, snippetIndex) => {
+                                  const copyKey = `${item.id}#${snippetIndex}`;
+                                  const interpolatedSnippet = interpolateCommand(snippet, effectiveVars);
+                                  return (
+                                  <div key={copyKey} className="mt-2 flex items-center justify-between gap-2 p-2 rounded-lg bg-surface-card border border-subtle text-[11px] font-mono">
+                                    <span className={`text-primary select-text ${interpolatedSnippet.includes('\n') ? 'whitespace-pre-wrap break-all' : 'truncate'}`}>
+                                      {interpolatedSnippet}
                                     </span>
                                     <button
-                                      onClick={() => handleCopySnippet(item.commandSnippet!, item.id)}
+                                      onClick={() => handleCopySnippet(snippet, copyKey)}
                                       className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-card hover:bg-surface-elevated border border-subtle text-muted hover:text-primary flex-shrink-0 transition-[transform,box-shadow,background-color,border-color,color] active:scale-[0.98]"
                                       title="Copy interpolated command"
                                     >
-                                      {copiedItemId === item.id ? (
+                                      {copiedItemId === copyKey ? (
                                         <>
                                           <Check className="w-3 h-3 text-callout-success-fg" />
                                           <span className="text-callout-success-fg font-semibold">Copied</span>
@@ -808,7 +811,8 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
                                       )}
                                     </button>
                                   </div>
-                                )}
+                                  );
+                                })}
 
                                 {/* Inline Field Notes Drawer */}
                                 {isNotesOpen && (

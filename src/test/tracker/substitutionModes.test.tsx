@@ -117,14 +117,14 @@ describe('legacy vs non-legacy {ip} resolution', () => {
   });
 
   describe('MethodologyPage', () => {
-    const original = new Map<object, string | undefined>();
+    const original = new Map<object, string[]>();
 
     beforeEach(() => {
       for (const phase of MASTER_METHODOLOGY_FRAMEWORK) {
         for (const sub of phase.subcategories) {
           for (const item of sub.items) {
-            original.set(item, item.commandSnippet);
-            item.commandSnippet = TEMPLATE;
+            original.set(item, item.commandSnippets);
+            item.commandSnippets = [TEMPLATE];
           }
         }
       }
@@ -132,7 +132,7 @@ describe('legacy vs non-legacy {ip} resolution', () => {
 
     afterEach(() => {
       original.forEach((snippet, item) => {
-        (item as { commandSnippet?: string }).commandSnippet = snippet;
+        (item as { commandSnippets: string[] }).commandSnippets = snippet;
       });
       original.clear();
     });

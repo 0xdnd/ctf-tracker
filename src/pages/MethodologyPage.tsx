@@ -57,7 +57,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { TACTICAL_SPRING } from '../utils/motionTokens';
 import { SyntaxHighlightedCommand } from '../components/common/SyntaxHighlightedCommand';
 import { splitBranchTitle, shortenBranchLabel } from '../utils/methodologyDisplay';
-import { computeChecklistProgress } from '../utils/checklistProgress';
+import { computeChecklistProgress, skippedUncheckedIdsFor } from '../utils/checklistProgress';
 
 const SHORT_PHASE_RAIL_LABELS: Record<string, string> = {
   'phase-01-surface-mapping': 'Recon & Port Sweep',
@@ -169,9 +169,10 @@ export const MethodologyPage: React.FC = () => {
 
   const checklistProgressByPhaseId = useMemo(() => {
     const itemsState = activeTargetMachine?.checklist?.itemsState;
+    const skip = activeTargetMachine ? skippedUncheckedIdsFor(activeTargetMachine) : undefined;
     const map: Record<string, { done: number; total: number }> = {};
     checklistApplicablePhases.forEach((phase) => {
-      const { completed, activeTotal } = computeChecklistProgress([phase], itemsState);
+      const { completed, activeTotal } = computeChecklistProgress([phase], itemsState, skip);
       map[phase.id] = { done: completed, total: activeTotal };
     });
     return map;
@@ -234,7 +235,7 @@ export const MethodologyPage: React.FC = () => {
               return (
                 item.title.toLowerCase().includes(q) ||
                 Boolean(item.description && item.description.toLowerCase().includes(q)) ||
-                Boolean(item.commandSnippet && item.commandSnippet.toLowerCase().includes(q))
+                item.commandSnippets.some((snippet) => snippet.toLowerCase().includes(q))
               );
             });
 
@@ -299,10 +300,10 @@ export const MethodologyPage: React.FC = () => {
         subcat.items.forEach(item => {
           md += `- [ ] **${item.title}**\n`;
           md += `  - *Description:* ${item.description}\n`;
-          if (item.commandSnippet) {
-            const interpolated = formatMethodologyCommand(item.commandSnippet);
-            md += `  - *Execution:* \`${interpolated}\`\n`;
-          }
+          item.commandSnippets.forEach((snippet) => {
+            const interpolated = formatMethodologyCommand(snippet);
+            md += `  \`\`\`bash\n${interpolated.replace(/^/gm, '  ')}\n  \`\`\`\n`;
+          });
           md += `\n`;
         });
       });
@@ -791,8 +792,6 @@ export const MethodologyPage: React.FC = () => {
 
                               <div className="divide-y divide-cyber-border">
                                 {subcat.items.map((item) => {
-                                  const isCopied = copiedId === item.id;
-
                                   return (
                                     <div key={item.id} className="space-y-2 py-3">
                                       <div>
@@ -802,16 +801,19 @@ export const MethodologyPage: React.FC = () => {
                                         </div>
                                       </div>
 
-                                      {item.commandSnippet && (
-                                        <div className="overflow-hidden rounded-lg border border-inverse bg-surface-inverse text-[12px]">
+                                      {item.commandSnippets.map((snippet, snippetIndex) => {
+                                        const snippetKey = `${item.id}#${snippetIndex}`;
+                                        const isCopied = copiedId === snippetKey;
+                                        return (
+                                        <div key={snippetKey} className="overflow-hidden rounded-lg border border-inverse bg-surface-inverse text-[12px]">
                                           <div className="flex items-center justify-end gap-1 border-b border-inverse/70 bg-surface-inverse-elevated/60 px-2 py-1">
                                             <button
                                               type="button"
-                                              onClick={() => handleCopyPsEncoded(item.commandSnippet!, item.id)}
+                                              onClick={() => handleCopyPsEncoded(snippet, snippetKey)}
                                               className="inline-flex min-h-6 flex-shrink-0 items-center gap-1 rounded-md px-2 text-xs font-medium text-on-inverse-muted transition-[transform,background-color,color] hover:bg-surface-inverse-elevated hover:text-accent active:scale-[0.97] cursor-pointer [@media(pointer:coarse)]:min-h-11"
                                               title="Copy as PowerShell UTF-16LE Base64 -EncodedCommand"
                                             >
-                                              {copiedPsId === item.id ? (
+                                              {copiedPsId === snippetKey ? (
                                                 <>
                                                   <Check className="h-3.5 w-3.5 text-syntax-string" />
                                                   <span className="text-syntax-string">Copied PS</span>
@@ -826,7 +828,7 @@ export const MethodologyPage: React.FC = () => {
 
                                             <button
                                               type="button"
-                                              onClick={() => handleCopy(item.commandSnippet!, item.id)}
+                                              onClick={() => handleCopy(snippet, snippetKey)}
                                               className="inline-flex min-h-6 flex-shrink-0 items-center gap-1 rounded-md px-2 text-xs font-medium text-on-inverse-muted transition-[transform,background-color,color] hover:bg-surface-inverse-elevated hover:text-on-inverse active:scale-[0.97] cursor-pointer [@media(pointer:coarse)]:min-h-11"
                                               title="Copy command to clipboard"
                                             >
@@ -848,15 +850,16 @@ export const MethodologyPage: React.FC = () => {
                                             tabIndex={0}
                                             role="region"
                                             aria-label={`Command for ${item.title}`}
-                                            className="min-w-0 select-text overflow-x-auto px-3 py-2 whitespace-nowrap scrollbar-thin focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
+                                            className="min-w-0 select-text overflow-x-auto px-3 py-2 whitespace-pre scrollbar-thin focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
                                           >
                                             <SyntaxHighlightedCommand
-                                              command={formatMethodologyCommand(item.commandSnippet)}
+                                              command={formatMethodologyCommand(snippet)}
                                               className="text-[12px]"
                                             />
                                           </div>
                                         </div>
-                                      )}
+                                        );
+                                      })}
                                     </div>
                                   );
                                 })}

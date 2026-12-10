@@ -238,8 +238,8 @@ tags:
       sub.items.forEach((item) => {
         pDoc += `### ${item.title}\n`;
         if (item.description) pDoc += `${item.description}\n\n`;
-        if (item.commandSnippet) {
-          pDoc += `\`\`\`bash\n${item.commandSnippet}\n\`\`\`\n\n`;
+        for (const snippet of item.commandSnippets) {
+          pDoc += `\`\`\`bash\n${snippet}\n\`\`\`\n\n`;
         }
       });
     });

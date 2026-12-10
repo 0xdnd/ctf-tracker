@@ -28,34 +28,9 @@ import type { AttackGraphEdge, GlobalVariables } from '../../types';
 type CheckName = 'leftover' | 'joined' | 'fallback';
 
 export const KNOWN_FAILURES: Record<CheckName, string[]> = {
-  leftover: [
-    'methodology:p02-banner-grab#0',
-    'methodology:p02-nse-scripts#0',
-    'methodology:p02-web-vhosts#0',
-    'methodology:p03-cve-search#0',
-    'methodology:p08-dump-hashes#0',
-  ],
-  joined: [
-    'methodology:p02-banner-grab#0',
-    'methodology:p02-smb-shares#0',
-    'methodology:p02-ssh-banner#0',
-    'methodology:p02-rdp-winrm-status#0',
-    'methodology:p02-db-default-accounts#0',
-    'methodology:p02-redis-unauth#0',
-    'methodology:p04-web-injection#0',
-    'methodology:p04-db-oob-exec#0',
-    'methodology:p04-cred-access-remote#0',
-    'methodology:p05-network-routing#0',
-    'methodology:p06-automated-script#0',
-    'methodology:p06-internal-ports#0',
-    'methodology:p06-scheduled-tasks#0',
-    'methodology:p06-credential-scavenge#0',
-    'methodology:p07-win-stored-creds#0',
-    'methodology:p08-extract-flags#0',
-    'methodology:p08-dump-hashes#0',
-  ],
-  fallback: [
-  ],
+  leftover: [],
+  joined: [],
+  fallback: [],
 };
 
 // ---------------------------------------------------------------------------
@@ -115,8 +90,9 @@ for (const entry of INITIAL_CHEATSHEET) {
 for (const phase of MASTER_METHODOLOGY_FRAMEWORK) {
   for (const sub of phase.subcategories) {
     for (const item of sub.items) {
-      if (!item.commandSnippet) continue;
-      add('methodology', `methodology:${item.id}#0`, interpolateCommand(item.commandSnippet, VARS));
+      item.commandSnippets.forEach((snippet, n) => {
+        add('methodology', `methodology:${item.id}#${n}`, interpolateCommand(snippet, VARS));
+      });
     }
   }
 }
