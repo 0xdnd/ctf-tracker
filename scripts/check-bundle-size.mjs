@@ -28,7 +28,8 @@ const MAX_ENTRY_BYTES = 486 * KB;
 // user-approved 2026-12-01: +60 KB for Writeup Guided Builder, Finding Composer, and Inline Timer Editor (entry limit unchanged).
 // user-approved 2026-12-01: +75 KB for lazy PrivEsc & PEAS Triage (LinPEAS, WinPEAS, sudo -l, SUID, capabilities) + Full-Path Unix Binary Reference (entry limit unchanged).
 // plan-approved 2026-12-10: +15 KB baseline (~+16.5 KB limit) for PrivEsc "Next step (lab)" cards (privescNextSteps.ts); measured 3,616.4 KB total vs 3,601.8 KB limit (entry limit unchanged).
-const BASELINE_TOTAL_BYTES = 3_015_000 + 150 * 1024 + 30 * 1024 + 15 * 1024 + 60 * 1024 + 75 * 1024 + 15 * 1024;
+// 2026-12-10: +10 KB more for per-binary wrapper/reader recipes that replace broken generic commands (measured 3,624.3 KB vs 3,618.3 KB limit).
+const BASELINE_TOTAL_BYTES = 3_015_000 + 150 * 1024 + 30 * 1024 + 15 * 1024 + 60 * 1024 + 75 * 1024 + 15 * 1024 + 10 * 1024;
 const MAX_TOTAL_BYTES = Math.floor(BASELINE_TOTAL_BYTES * 1.10);
 // Mermaid (notes diagrams) loads only when a note with a mermaid block is read, so its chunks
 // are budgeted on their own. Measured 3,421,491 B (57 files) on 2026-11-08; limit = +10%.

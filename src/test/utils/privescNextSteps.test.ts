@@ -131,3 +131,54 @@ describe('privesc next steps', () => {
     });
   });
 });
+
+describe('privesc next steps: command audit fixes', () => {
+  const profile = (name: string) => resolveUnixBinary(name)!;
+  const first = (name: string, ctx: Parameters<typeof buildEscalationSteps>[2], opts = {}) =>
+    buildEscalationSteps(profile(name), profile(name).defaultPath, ctx, opts)[0].command;
+
+  it('never writes over /bin/sh with script or logsave', () => {
+    expect(first('script', 'sudo')).toMatch(/script -q \/dev\/null$/);
+    expect(first('logsave', 'sudo')).toMatch(/logsave \/dev\/null \/bin\/sh -i$/);
+  });
+
+  it('gives wrappers the arguments they need', () => {
+    expect(first('timeout', 'sudo')).toMatch(/timeout 7d \/bin\/sh$/);
+    expect(first('chroot', 'suid')).toMatch(/chroot \/ \/bin\/sh -p$/);
+    expect(first('xargs', 'sudo')).toMatch(/xargs -a \/dev\/null sh$/);
+    expect(first('su', 'sudo')).toMatch(/^sudo \S*su$/);
+  });
+
+  it('falls back to the reference card instead of a broken generic command', () => {
+    for (const name of ['cowsay', 'crontab', 'split', 'top', 'tex']) {
+      expect(first(name, 'sudo'), name).toMatch(/^https:\/\/gtfobins/);
+    }
+    expect(first('wc', 'file-read')).toMatch(/^https:\/\/gtfobins/);
+    expect(first('nroff', 'sudo')).toMatch(/^https:\/\/gtfobins/);
+  });
+
+  it('uses working file-read forms for grep, sed, jq and date', () => {
+    expect(first('grep', 'file-read')).toMatch(/grep '' \/etc\/shadow$/);
+    expect(first('sed', 'file-read')).toMatch(/sed '' \/etc\/shadow$/);
+    expect(first('jq', 'file-read')).toMatch(/jq -Rr \. \/etc\/shadow$/);
+    expect(first('date', 'file-read')).toMatch(/date -f \/etc\/shadow$/);
+  });
+
+  it('reads files (no setuid) for DAC capabilities', () => {
+    const perl = first('perl', 'cap', { capability: 'cap_dac_read_search+ep' });
+    expect(perl).toMatch(/perl\S* -ne print \/etc\/shadow$/);
+    expect(perl).not.toContain('setuid');
+  });
+
+  it('builds the unrestricted-sudo card from the rule', () => {
+    expect(buildSpecialEscalation('sudo-all', { runAs: 'ALL : ALL', allowedCommand: 'ALL' })[0].command).toBe('sudo -i');
+    expect(buildSpecialEscalation('sudo-all', { runAs: 'bob', allowedCommand: 'ALL' })[0].command).toBe('sudo -u bob /bin/bash');
+    expect(buildSpecialEscalation('sudo-all', { runAs: 'ALL, !root', allowedCommand: '/bin/bash' })[0].command).toBe('sudo -u#-1 /bin/bash');
+    expect(buildSpecialEscalation('sudo-all', { runAs: 'root', allowedCommand: '/bin/sh' })[0].command).toBe('sudo /bin/sh');
+  });
+
+  it('uses an offline apt hook and the portable lua read', () => {
+    expect(first('apt-get', 'sudo')).toContain('APT::Update::Pre-Invoke::=/bin/sh');
+    expect(first('lua', 'file-read')).toContain('read("*a")');
+  });
+});

@@ -404,7 +404,7 @@ function parseSudoLine(cleanLine: string, ansi: AnsiConfidence | undefined, find
       remediation: 'Replace `ALL` in `/etc/sudoers` with explicit, non-interactive full-path commands and remove `NOPASSWD`.',
       technique: 'Sudo Unrestricted Privilege Grant (T1548.003)',
       commands: [
-        ...buildSpecialEscalation('sudo-all'),
+        ...buildSpecialEscalation('sudo-all', { runAs, allowedCommand: targetPart }),
         {
           context: 'sudo',
           kind: 'verify',
