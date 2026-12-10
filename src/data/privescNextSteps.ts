@@ -404,6 +404,25 @@ const IN_PROGRAM_ESCAPE: Record<string, string> = {
   emacs: 'Inside emacs press Alt+X, type `term`, press Enter twice.',
 };
 
+const INTERPRETERS = new Set(['python', 'python2', 'python3', 'perl', 'ruby', 'php', 'node', 'lua', 'bash', 'sh', 'dash', 'zsh']);
+const FIND_ARG_PREDICATES = new Set(['-name', '-iname', '-path', '-ipath', '-wholename', '-iwholename', '-regex', '-iregex', '-lname', '-ilname']);
+
+/**
+ * find needs every path before its expression, so the generic "repeat the fixed part" trick breaks it.
+ * Put an always-reached `-exec` inside the part the first `*` covers instead.
+ */
+function findWildcardArgs(before: string, after: string): string {
+  const exec = '-exec /bin/sh \\; -quit';
+  const tokens = before.trimEnd().split(/\s+/);
+  const last = tokens[tokens.length - 1] ?? '';
+  if (/\s$/.test(before) && FIND_ARG_PREDICATES.has(last)) {
+    // `-name x -o -exec sh ; -quit -o -name y<rest>`: the first test fails, so -exec runs on the first file.
+    return `${fillWildcards(before)}x -o ${exec}${after ? ` -o ${last} y${fillWildcards(after)}` : ''}`;
+  }
+  // `*` in the path: the path ends where the `*` starts, then the expression follows.
+  return `${fillWildcards(before)} ${exec}${after ? ` -o -name y${fillWildcards(after)}` : ''}`;
+}
+
 function fixedArgsSudoCards(name: string, profile: BinaryAuditProfile | null, quoted: string, prefix: string, args: string, needsWarning: boolean, fullPath: string): EscalationCard[] {
   const family = ALIASES[name] ?? name;
   const filled = fillWildcards(args);
@@ -417,6 +436,12 @@ function fixedArgsSudoCards(name: string, profile: BinaryAuditProfile | null, qu
     out.push(card('sudo', `Open the allowed file, then escape to a shell`, allowed,
       `The rule only allows \`${quoted} ${args}\`, so extra flags like \`-c\` are refused. Run the allowed command line exactly, then: ${escape}${fillNote}`,
       `sudo matches the full path ${fullPath} and the argument pattern \`${args}\` exactly.`, needsWarning));
+  } else if (INTERPRETERS.has(family)) {
+    const script = filled.split(/\s+/)[0];
+    const dir = script.includes('/') ? script.slice(0, script.lastIndexOf('/')) || '/' : '.';
+    out.push(card('sudo', 'Check if you can change the script, then run it', `ls -la ${script} ${dir}/ && ${allowed}`,
+      `The rule lets ${name} run \`${args}\` as root. If you can write that file, add a line that starts a shell (for example \`import os; os.system("/bin/sh")\` in Python) and run the allowed command. If you can only write the folder, replace the file, or for Python add a module it imports with that line in it. Otherwise read the script for files or commands it uses that you control.${fillNote}`,
+      `sudo matches the full path ${fullPath} and the argument pattern \`${args}\` exactly.`, needsWarning));
   } else {
     out.push(card('sudo', 'Run the exact allowed command line', allowed,
       `The rule fixes the arguments to \`${args}\`. Look for what the program does with them (a file it reads, writes or executes) and whether you control that file.${fillNote}`,
@@ -425,7 +450,13 @@ function fixedArgsSudoCards(name: string, profile: BinaryAuditProfile | null, qu
   if (hasWildcard) {
     const recipe = findRecipe(profile, name, 'sudo');
     const flags = recipe ? recipeFlags(recipe, '/etc/shadow') : null;
-    if (recipe && flags) {
+    if (recipe && family === 'find') {
+      const star = args.indexOf('*');
+      const injected = findWildcardArgs(args.slice(0, star), args.slice(star + 1));
+      out.push(card('sudo', 'Wildcard: slip -exec into the *', `${prefix} ${quoted} ${injected}`,
+        'A `*` in a sudoers rule also matches spaces, so `-exec` can sit inside the part the `*` covers while the rest of the pattern still matches. find needs its paths first, so the shell action goes into the expression. If the path before it does not exist, change it to one that does and still matches.',
+        `The full argument string must still match \`${args}\`.`, needsWarning));
+    } else if (recipe && flags) {
       // `*` in sudoers also matches spaces. Put the flags inside the first `*` so the text after it still matches.
       const star = args.indexOf('*');
       const before = args.slice(0, star);
