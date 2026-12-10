@@ -116,9 +116,9 @@ describe('pivotCommandUtils — Empirical Adversarial & Stress Harness', () => {
       };
 
       // When edge.port is 0, it falls back to the default 1080 (never to lport) because 0 is falsy
-      const resPort0 = generatePivotCommands(edgePort0, '10.10.10.1', '10.10.10.2', '10.10.14.5', '9050');
+      const resPort0 = generatePivotCommands(edgePort0, '10.10.10.1', '10.10.10.2', '10.10.14.5', '9053');
       expect(resPort0.proxychainsSnippet).toContain('socks5 127.0.0.1 1080');
-      expect(resPort0.proxychainsSnippet).not.toContain('9050');
+      expect(resPort0.proxychainsSnippet).not.toContain('9053');
 
       // Port 65535 (max valid TCP port)
       const edgePort65535: AttackGraphEdge = {
@@ -437,7 +437,7 @@ describe('pivotCommandUtils — Empirical Adversarial & Stress Harness', () => {
       expect(formatProxychainsConf()).toBe('[ProxyList]\nsocks5 127.0.0.1 1080');
       expect(formatProxychainsConf(1080)).toBe('[ProxyList]\nsocks5 127.0.0.1 1080');
       expect(formatProxychainsConf(0)).toBe('[ProxyList]\nsocks5 127.0.0.1 0');
-      expect(formatProxychainsConf('9050')).toBe('[ProxyList]\nsocks5 127.0.0.1 9050');
+      expect(formatProxychainsConf('9053')).toBe('[ProxyList]\nsocks5 127.0.0.1 9053');
       expect(formatProxychainsConf(-1)).toBe('[ProxyList]\nsocks5 127.0.0.1 -1');
     });
 

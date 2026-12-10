@@ -74,7 +74,7 @@ describe('pivotCommandUtils', () => {
         '10.10.10.60',
         '192.168.100.20',
         '10.10.14.22',
-        '9050'
+        '9053'
       );
 
       expect(result.listenerCommand).toContain('./chisel server -p 8001 --reverse');
@@ -82,7 +82,7 @@ describe('pivotCommandUtils', () => {
       expect(result.clientCommand).toContain('./chisel client 10.10.14.22:8001 R:1080:socks');
       expect(result.clientCommand).not.toContain('.\\chisel.exe');
       expect(result.proxychainsSnippet).toContain('socks5 127.0.0.1 1080');
-      expect(result.proxychainsSnippet).not.toContain('9050');
+      expect(result.proxychainsSnippet).not.toContain('9053');
       expect(result.verificationCommand).toContain('proxychains4 -q nmap -sT -Pn -n');
       expect(result.verificationCommand).toContain('192.168.100.20');
     });
@@ -93,7 +93,7 @@ describe('pivotCommandUtils', () => {
         '10.10.10.60',
         '192.168.100.20',
         '10.10.14.22',
-        '9050'
+        '9053'
       );
       expect(result.quickCopyText).toBe('./chisel server -p 8123 --reverse');
       expect(result.clientCommand).toContain('./chisel client 10.10.14.22:8123 R:1080:socks');
@@ -106,7 +106,7 @@ describe('pivotCommandUtils', () => {
         '10.10.10.60',
         '192.168.100.20',
         '10.10.14.22',
-        '9050',
+        '9053',
         { pivotOs: 'Windows' }
       );
       expect(result.clientCommand).toContain('.\\chisel.exe client 10.10.14.22:8001 R:1080:socks');
@@ -163,16 +163,16 @@ describe('pivotCommandUtils', () => {
         '10.10.10.80',
         '172.20.0.10',
         '10.10.14.5',
-        '9050'
+        '9053'
       );
       expect(withPort.listenerCommand).toContain(':1088 ');
       expect(withPort.proxychainsSnippet).toContain('socks5 127.0.0.1 1088');
       expect(withPort.quickCopyText).toBe('socks5 127.0.0.1 1088');
       expect(withPort.verificationCommand).toContain('proxychains4 -q nmap -sT -Pn -n');
 
-      const noPort = generatePivotCommands(baseEdge('pivot-socks5'), '10.10.10.80', '172.20.0.10', '10.10.14.5', '9050');
+      const noPort = generatePivotCommands(baseEdge('pivot-socks5'), '10.10.10.80', '172.20.0.10', '10.10.14.5', '9053');
       expect(noPort.quickCopyText).toBe('socks5 127.0.0.1 1080');
-      expect(noPort.proxychainsSnippet).not.toContain('9050');
+      expect(noPort.proxychainsSnippet).not.toContain('9053');
     });
 
     it('never uses LPORT as a SOCKS port for any non-tunnel edge', () => {
@@ -185,10 +185,10 @@ describe('pivotCommandUtils', () => {
         'custom-unknown' as AttackEdgeType,
       ];
       types.forEach((type) => {
-        const result = generatePivotCommands(baseEdge(type, { port: 7777 }), '10.10.10.1', '10.10.10.2', '10.10.14.5', '9050');
+        const result = generatePivotCommands(baseEdge(type, { port: 7777 }), '10.10.10.1', '10.10.10.2', '10.10.14.5', '9053');
         expect(result.proxychainsSnippet).toContain('socks5 127.0.0.1 1080');
         expect(result.proxychainsSnippet).toContain('proxychains4 -q');
-        expect(result.proxychainsSnippet).not.toContain('9050');
+        expect(result.proxychainsSnippet).not.toContain('9053');
         expect(result.proxychainsSnippet).not.toContain('7777');
       });
     });
@@ -420,7 +420,7 @@ describe('pivotCommandUtils', () => {
 
     it('formats proxychains configuration correctly', () => {
       expect(formatProxychainsConf(1080)).toBe('[ProxyList]\nsocks5 127.0.0.1 1080');
-      expect(formatProxychainsConf('9050')).toBe('[ProxyList]\nsocks5 127.0.0.1 9050');
+      expect(formatProxychainsConf('9053')).toBe('[ProxyList]\nsocks5 127.0.0.1 9053');
     });
 
     it('correctly classifies edge categories', () => {
