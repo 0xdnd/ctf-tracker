@@ -38,10 +38,10 @@ describe('pivotCommandUtils — Empirical Adversarial & Stress Harness', () => {
 
       const result = generatePivotCommands(edge, '', '', '', '');
       expect(result).toBeDefined();
-      expect(result.listenerCommand).toBe('ssh -N -D 1080 root@10.10.10.X');
-      expect(result.proxychainsSnippet).toBe('socks5 127.0.0.1 1080');
-      expect(result.verificationCommand).toBe('proxychains4 curl -s -I http://10.10.10.Y');
-      expect(result.quickCopyText).toBe(result.listenerCommand);
+      expect(result.quickCopyText).toBe('ssh -N -D 127.0.0.1:1080 root@10.10.10.X');
+      expect(result.listenerCommand).toContain(result.quickCopyText);
+      expect(result.proxychainsSnippet).toContain('socks5 127.0.0.1 1080');
+      expect(result.verificationCommand).toBe('proxychains4 -q nmap -sT -Pn -n -p 22,80,135,139,445,3389,5985 10.10.10.Y');
     });
 
     it('handles whitespace-only sourceIp and targetIp parameters by trimming and falling back', () => {
@@ -56,10 +56,10 @@ describe('pivotCommandUtils — Empirical Adversarial & Stress Harness', () => {
 
       const result = generatePivotCommands(edge, '   ', '   ', '   ', '   ');
       expect(result).toBeDefined();
-      expect(result.listenerCommand).toBe('chisel server -p 8000 --reverse');
-      expect(result.clientCommand).toBe('chisel client 10.10.14.X:8000 R:1080:socks');
-      expect(result.proxychainsSnippet).toBe('socks5 127.0.0.1 1080');
-      expect(result.verificationCommand).toBe('proxychains4 curl -s -I http://10.10.10.Y');
+      expect(result.quickCopyText).toBe('./chisel server -p 8001 --reverse');
+      expect(result.clientCommand).toContain('./chisel client 10.10.14.X:8001 R:1080:socks');
+      expect(result.proxychainsSnippet).toContain('socks5 127.0.0.1 1080');
+      expect(result.verificationCommand).toBe('proxychains4 -q nmap -sT -Pn -n -p 22,80,135,139,445,3389,5985 10.10.10.Y');
     });
 
     it('documents edge.sourceId / edge.targetId whitespace pitfall (untrimmed fallback)', () => {
@@ -76,7 +76,8 @@ describe('pivotCommandUtils — Empirical Adversarial & Stress Harness', () => {
 
       const result = generatePivotCommands(edgeWithWhitespaceIds, '', '', '', '');
       // Observed behavior: edge.targetId is untrimmed, producing http://
-      expect(result.verificationCommand).toBe('proxychains4 curl -s -I http://   ');
+      expect(result.verificationCommand).toMatch(/5985\s{4}$/);
+      expect(result.verificationCommand).not.toContain('http://');
     });
 
     it('handles null and undefined runtime values without throwing', () => {
@@ -98,12 +99,12 @@ describe('pivotCommandUtils — Empirical Adversarial & Stress Harness', () => {
 
       expect(result).toBeDefined();
       expect(result.listenerCommand).toContain('root@10.10.10.X');
-      expect(result.proxychainsSnippet).toBe('socks5 127.0.0.1 1080');
-      expect(result.verificationCommand).toContain('http://10.10.10.Y');
+      expect(result.proxychainsSnippet).toContain('socks5 127.0.0.1 1080');
+      expect(result.verificationCommand).toContain('10.10.10.Y');
     });
 
     it('handles port boundaries (0, 65535, out-of-range, and negative ports)', () => {
-      // Port 0 in JavaScript is falsy: edge.port ? String(edge.port) : fallback
+      // Port 0 in JavaScript is falsy: edge.port ? String(edge.port) : default
       const edgePort0: AttackGraphEdge = {
         id: 'edge-port-0',
         sourceId: 'src-1',
@@ -114,9 +115,10 @@ describe('pivotCommandUtils — Empirical Adversarial & Stress Harness', () => {
         createdAt: '2026-09-26T20:00:00Z',
       };
 
-      // When edge.port is 0, it falls back to lport (or 1080) because 0 is falsy
+      // When edge.port is 0, it falls back to the default 1080 (never to lport) because 0 is falsy
       const resPort0 = generatePivotCommands(edgePort0, '10.10.10.1', '10.10.10.2', '10.10.14.5', '9050');
-      expect(resPort0.proxychainsSnippet).toBe('socks5 127.0.0.1 9050');
+      expect(resPort0.proxychainsSnippet).toContain('socks5 127.0.0.1 1080');
+      expect(resPort0.proxychainsSnippet).not.toContain('9050');
 
       // Port 65535 (max valid TCP port)
       const edgePort65535: AttackGraphEdge = {
@@ -129,7 +131,7 @@ describe('pivotCommandUtils — Empirical Adversarial & Stress Harness', () => {
         createdAt: '2026-09-26T20:00:00Z',
       };
       const resPort65535 = generatePivotCommands(edgePort65535, '10.10.10.1', '10.10.10.2', '10.10.14.5', '1080');
-      expect(resPort65535.proxychainsSnippet).toBe('socks5 127.0.0.1 65535');
+      expect(resPort65535.proxychainsSnippet).toContain('socks5 127.0.0.1 65535');
 
       // Negative port (-1)
       const edgePortNeg: AttackGraphEdge = {
@@ -142,7 +144,7 @@ describe('pivotCommandUtils — Empirical Adversarial & Stress Harness', () => {
         createdAt: '2026-09-26T20:00:00Z',
       };
       const resPortNeg = generatePivotCommands(edgePortNeg, '10.10.10.1', '10.10.10.2', '10.10.14.5', '1080');
-      expect(resPortNeg.proxychainsSnippet).toBe('socks5 127.0.0.1 -1');
+      expect(resPortNeg.proxychainsSnippet).toContain('socks5 127.0.0.1 -1');
     });
 
     it('handles IPv6 addresses for all command templates', () => {
@@ -162,8 +164,8 @@ describe('pivotCommandUtils — Empirical Adversarial & Stress Harness', () => {
         'fe80::1',
         '1080'
       );
-      expect(resSsh.listenerCommand).toBe('ssh -N -D 1080 root@2001:db8::1');
-      expect(resSsh.verificationCommand).toBe('proxychains4 curl -s -I http://2001:db8::2');
+      expect(resSsh.quickCopyText).toBe('ssh -N -D 127.0.0.1:1080 root@2001:db8::1');
+      expect(resSsh.verificationCommand).toContain('2001:db8::2');
 
       // Chisel with IPv6
       const edgeChisel: AttackGraphEdge = { ...edge, type: 'pivot-chisel' };
@@ -174,7 +176,9 @@ describe('pivotCommandUtils — Empirical Adversarial & Stress Harness', () => {
         'fe80::1',
         '8080'
       );
-      expect(resChisel.clientCommand).toBe('chisel client fe80::1:8000 R:8080:socks');
+      // The SOCKS port stays 1080 even though lport is 8080
+      expect(resChisel.clientCommand).toContain('./chisel client fe80::1:8001 R:1080:socks');
+      expect(resChisel.clientCommand).not.toContain('R:8080:socks');
 
       // Ligolo with IPv6
       const edgeLigolo: AttackGraphEdge = { ...edge, type: 'pivot-ligolo' };
@@ -185,7 +189,8 @@ describe('pivotCommandUtils — Empirical Adversarial & Stress Harness', () => {
         'fe80::1',
         '11601'
       );
-      expect(resLigolo.proxychainsSnippet).toContain('2001:db8::2/32');
+      // A /24 route only makes sense for IPv4, so an IPv6 target falls back to a /32
+      expect(resLigolo.proxychainsSnippet).toContain('--route 2001:db8::2/128');
     });
 
     it('handles unknown/unrecognized edge type via default fallback', () => {
@@ -200,11 +205,11 @@ describe('pivotCommandUtils — Empirical Adversarial & Stress Harness', () => {
 
       const result = generatePivotCommands(edge, '10.10.10.10', '10.10.10.20', '10.10.14.5', '1080');
       expect(result).toBeDefined();
-      expect(result.listenerCommand).toBe('# Custom Pivot / Lateral Movement: custom-unsupported-c2');
+      expect(result.listenerCommand).toBe('# Custom link: custom-unsupported-c2');
       expect(result.clientCommand).toBe('# Target: 10.10.10.20');
-      expect(result.proxychainsSnippet).toBe('socks5 127.0.0.1 1080');
-      expect(result.verificationCommand).toBe('ping -c 2 10.10.10.20');
-      expect(result.quickCopyText).toBe('ping -c 2 10.10.10.20');
+      expect(result.proxychainsSnippet).toContain('socks5 127.0.0.1 1080');
+      expect(result.verificationCommand).toBe('nmap -sT -Pn -n -p 22,80,135,139,445,3389,5985 10.10.10.20');
+      expect(result.quickCopyText).toBe(result.verificationCommand);
     });
 
     it('handles empty string options by falling back to default credentials', () => {
@@ -225,7 +230,7 @@ describe('pivotCommandUtils — Empirical Adversarial & Stress Harness', () => {
         password: '',
       });
 
-      expect(result.listenerCommand).toBe("netexec smb 10.10.10.20 -u 'Administrator' -p 'Password123!'");
+      expect(result.quickCopyText).toBe("nxc smb 10.10.10.0/24 -u 'Administrator' -p 'Password123!' --continue-on-success");
     });
   });
 
@@ -255,8 +260,8 @@ describe('pivotCommandUtils — Empirical Adversarial & Stress Harness', () => {
       );
 
       // The generator performs string template interpolation (not executing commands itself)
-      expect(resultCred.listenerCommand).toBe(
-        `netexec smb 10.10.10.2 -u 'admin' || cat /etc/passwd #' -p 'p'$(reboot)''`
+      expect(resultCred.quickCopyText).toBe(
+        `nxc smb 10.10.10.0/24 -u 'admin' || cat /etc/passwd #' -p 'p'$(reboot)'' --continue-on-success`
       );
 
       // In domain-admin-path
@@ -306,11 +311,12 @@ describe('pivotCommandUtils — Empirical Adversarial & Stress Harness', () => {
         user: userWithSpaces,
       });
 
-      // evil-winrm -i 10.10.10.2 -u admin user -H HASH
-      expect(result.listenerCommand).toBe('evil-winrm -i 10.10.10.2 -u admin user -H HASH');
+      // The user is now quoted, and the default password is used when no hash is given (no HASH placeholder)
+      expect(result.quickCopyText).toBe("evil-winrm -i 10.10.10.2 -u 'admin user' -p 'Password123!'");
+      expect(Object.values(result).join('\n')).not.toMatch(/\bHASH\b/);
     });
 
-    it('verifies Ligolo-ng TUN script includes hardcoded $(whoami) subshell call', () => {
+    it('verifies Ligolo-ng routing no longer shells out to ip tuntap or $(whoami)', () => {
       const edge: AttackGraphEdge = {
         id: 'edge-ligolo-whoami',
         sourceId: 'src-1',
@@ -321,8 +327,10 @@ describe('pivotCommandUtils — Empirical Adversarial & Stress Harness', () => {
       };
 
       const result = generatePivotCommands(edge, '10.10.10.1', '10.200.1.5', '10.10.14.5', '11601');
-      // Notice: $(whoami) is intentionally present in the static helper command for TUN interface creation
-      expect(result.proxychainsSnippet).toContain('sudo ip tuntap add user $(whoami) mode tun ligolo');
+      // The v0.6+ proxy console creates the interface itself, so no host-side subshell is needed
+      expect(result.proxychainsSnippet).toContain('interface_create --name ligolo');
+      expect(result.proxychainsSnippet).not.toContain('ip tuntap');
+      expect(result.proxychainsSnippet).not.toContain('$(whoami)');
     });
   });
 

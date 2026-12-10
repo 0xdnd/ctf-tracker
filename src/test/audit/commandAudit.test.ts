@@ -55,8 +55,6 @@ export const KNOWN_FAILURES: Record<CheckName, string[]> = {
     'methodology:p08-dump-hashes#0',
   ],
   fallback: [
-    'pivot:ad-trust-parent-child:listenerCommand',
-    'pivot:ad-trust-parent-child:quickCopyText',
   ],
 };
 

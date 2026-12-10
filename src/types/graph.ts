@@ -85,7 +85,7 @@ export const ATTACK_EDGE_META: Record<AttackEdgeType, AttackEdgeTypeMeta> = {
     label: 'Chisel Reverse SOCKS',
     category: 'tunnel',
     description: 'HTTP-encapsulated reverse tunnel via Chisel',
-    defaultPort: 8000,
+    defaultPort: 8001,
     defaultProtocol: 'tcp',
     color: '#06B6D4', // cyan
     glowColor: 'rgba(6, 182, 212, 0.4)',

@@ -231,13 +231,18 @@ describe('Milestones 3 & 4: Attack Graph Edges, Dynamic Pivot Vectors & Exporter
       // Verify header and machines info
       expect(screen.getByText('JumpHost')).toBeInTheDocument();
       expect(screen.getByText('InternalDC')).toBeInTheDocument();
-      expect(screen.getByText('10.10.11.50')).toBeInTheDocument();
-      expect(screen.getByText('192.168.100.10')).toBeInTheDocument();
+      // The IPs show in the machine cards and are also woven into the generated commands
+      expect(screen.getAllByText('10.10.11.50').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('192.168.100.10').length).toBeGreaterThan(0);
 
-      // Verify generated commands exist
+      // Verify generated commands exist, under the plain-language step labels
       expect(screen.getByText('Generated Terminal Commands')).toBeInTheDocument();
-      expect(screen.getByText(/ssh -N -D 1080/)).toBeInTheDocument();
-      expect(screen.getByText(/proxychains4/)).toBeInTheDocument();
+      expect(screen.getByText('1. Start here')).toBeInTheDocument();
+      expect(screen.getByText('2. Next step')).toBeInTheDocument();
+      expect(screen.getByText('3. Routing / proxy setup')).toBeInTheDocument();
+      expect(screen.getByText('4. Check it works')).toBeInTheDocument();
+      expect(screen.getAllByText(/ssh -N -D 127\.0\.0\.1:1080/).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(/proxychains4/).length).toBeGreaterThan(0);
     });
 
     it('toggles vector status between potential and compromised', () => {
@@ -289,7 +294,7 @@ describe('Milestones 3 & 4: Attack Graph Edges, Dynamic Pivot Vectors & Exporter
 
       expect(onUpdateEdge).toHaveBeenCalledWith(sampleEdge.id, expect.objectContaining({
         type: 'pivot-chisel',
-        port: 8000,
+        port: 8001,
       }));
     });
 

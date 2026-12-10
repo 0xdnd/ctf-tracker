@@ -116,6 +116,8 @@ export const GraphEdgeInspectorDrawer: React.FC<GraphEdgeInspectorDrawerProps> =
   const pivotOptions: PivotCommandOptions = {
     user: globalVars.user?.trim() || undefined,
     domain: targetMachine?.domain || sourceMachine?.domain || globalVars.domain?.trim() || undefined,
+    sourceDomain: sourceMachine?.domain || undefined,
+    pivotOs: sourceMachine?.os,
     hash: cred && isNtHash(cred) ? cred : undefined,
     password: cred && !isNtHash(cred) ? cred : undefined,
   };
@@ -381,7 +383,7 @@ export const GraphEdgeInspectorDrawer: React.FC<GraphEdgeInspectorDrawerProps> =
             <div className="p-2.5 rounded-lg bg-surface-sunken border border-subtle space-y-1.5 machined-edge">
               <div className="flex items-center justify-between text-xs text-tertiary">
                 <span className="font-semibold text-callout-info-fg">
-                  1. Attacker / Pivot Command
+                  1. Start here
                 </span>
                 <button
                   onClick={() => handleCopy(commands.listenerCommand, 'listener')}
@@ -405,7 +407,7 @@ export const GraphEdgeInspectorDrawer: React.FC<GraphEdgeInspectorDrawerProps> =
             <div className="p-2.5 rounded-lg bg-surface-sunken border border-subtle space-y-1.5 machined-edge">
               <div className="flex items-center justify-between text-xs text-tertiary">
                 <span className="font-semibold text-callout-tip-fg">
-                  2. Remote Target / Client Hook
+                  2. Next step
                 </span>
                 <button
                   onClick={() => handleCopy(commands.clientCommand, 'client')}
@@ -435,7 +437,7 @@ export const GraphEdgeInspectorDrawer: React.FC<GraphEdgeInspectorDrawerProps> =
             <div className="p-2.5 rounded-lg bg-surface-sunken border border-subtle space-y-1.5 machined-edge">
               <div className="flex items-center justify-between text-xs text-muted">
                 <span className="font-semibold text-callout-warn-fg font-sans">
-                  3. Proxychains / Routing Rule
+                  3. Routing / proxy setup
                 </span>
                 <button
                   type="button"
@@ -460,7 +462,7 @@ export const GraphEdgeInspectorDrawer: React.FC<GraphEdgeInspectorDrawerProps> =
             <div className="p-2.5 rounded-lg bg-surface-sunken border border-subtle space-y-1.5 machined-edge">
               <div className="flex items-center justify-between text-xs text-muted">
                 <span className="font-semibold text-callout-info-fg font-sans">
-                  4. Connectivity Verification
+                  4. Check it works
                 </span>
                 <button
                   type="button"

@@ -228,7 +228,7 @@ const CHEATSHEET_GUIDES = {
       {
         heading: 'SSH forwarding',
         prose: [
-          'When you have SSH credentials for the pivot host, SSH needs nothing extra. A local forward (-L) makes one internal port reachable on your machine, which suits a single web panel or database. A dynamic forward (-D) opens a SOCKS proxy for reaching many hosts and ports through the pivot. A remote forward (-R) works the other way, exposing a port on the pivot that leads back to you, for example so an internal host can reach your listener.',
+          'When you have SSH credentials for the pivot host, SSH needs nothing extra. A local forward (-L) makes one internal port reachable on your machine, which suits a single web panel or database. A dynamic forward (-D) opens a SOCKS proxy for reaching many hosts and ports through the pivot. A remote forward (-R) works the other way: run from the pivot, it publishes one of the pivot’s local-only ports on your machine, which needs an SSH server on your side.',
         ],
         items: ['ssh-local-forward', 'ssh-dynamic-socks', 'ssh-reverse-forward'],
       },
@@ -236,7 +236,7 @@ const CHEATSHEET_GUIDES = {
         heading: 'Tunnels without SSH',
         prose: [
           'Chisel runs as a server on your machine and a client on the pivot. The client connects out to you, which helps when the pivot can make outbound connections but you cannot connect in, and the result is a SOCKS proxy like the SSH dynamic forward.',
-          'Ligolo-ng creates a network interface on your machine instead of a proxy. Once you add a route for the internal range, ordinary tools, including full Nmap scans, work without proxychains.',
+          'Ligolo-ng creates a network interface on your machine instead of a proxy. Once you add a route for the internal range, ordinary tools, including full Nmap scans, work without proxychains. To catch a reverse shell from a deeper host, add a listener in the ligolo console so the pivot forwards that port to your own listener.',
         ],
         items: ['chisel-server', 'chisel-client', 'ligolo-ng-setup'],
       },
