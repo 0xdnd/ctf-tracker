@@ -8,6 +8,8 @@
 
 **No signup. No backend. No tracking in the app. Just open it and start hacking.**
 
+**Launch the [ZeroBox CTF Tracker at ctftracker.com](https://ctftracker.com/)**
+
 <br />
 
 [![Launch ZeroBox](https://img.shields.io/badge/%E2%96%B6%20%20LAUNCH%20ZEROBOX%20%E2%80%94%20FREE%20IN%20YOUR%20BROWSER-10B981?style=for-the-badge&labelColor=0B0F19)](https://ctftracker.com/)
@@ -18,13 +20,15 @@
 [![Tests](https://img.shields.io/github/actions/workflow/status/0xdnd/ctf-tracker/ci.yml?branch=main&label=CI&style=for-the-badge&logo=vitest&logoColor=white)](https://github.com/0xdnd/ctf-tracker/actions)
 [![License](https://img.shields.io/badge/License-Non--Commercial%20(ZNSL--1.0)-F59E0B?style=flat-square&logo=shield)](LICENSE)
 
-<a href="https://ctftracker.com/"><img src=".github/assets/screenshot.png" alt="ZeroBox Kanban board tracking HTB and THM machines" width="900" /></a>
+<a href="https://ctftracker.com/"><img src=".github/assets/screenshot.png" alt="ZeroBox CTF tracker Kanban board tracking Hack The Box and TryHackMe machines" width="900" /></a>
 
-**[Try it live](https://ctftracker.com/)** · **[Desktop app](https://github.com/0xdnd/ctf-tracker/releases/latest)** · **[Features](#core-modules)** · **[Practice tracks & guides](#direct-links-practice-tracks-tools--guides)** · **[Run locally](#local-development--build)**
+**[Try it live](https://ctftracker.com/)** · **[Desktop app](https://github.com/0xdnd/ctf-tracker/releases/latest)** · **[Features](#features-ctf-tracker-oscp-exam-simulator--pentest-toolkit)** · **[Practice tracks & guides](#direct-links-practice-tracks-tools--guides)** · **[Run locally](#local-development--build)**
 
 </div>
 
-## Quick start
+**[ZeroBox CTF Tracker](https://ctftracker.com/)** is a free, source-available CTF tracker for [Hack The Box](https://www.hackthebox.com/), [TryHackMe](https://tryhackme.com/), OffSec Proving Grounds and VulnHub. Use it to track your capture the flag (CTF) progress, plan which HTB machines and THM rooms to do next, keep your pentest notes and loot in one place, and prepare for OSCP, CPTS, CRTO, OSEP, CRTP, PNPT and OSWE. It runs offline in your browser at **[ctftracker.com](https://ctftracker.com/)** or as a native desktop app.
+
+## Quick Start
 
 1. **Use it in your browser:** open [ctftracker.com](https://ctftracker.com/). No account needed.
 2. **Or install the desktop app:** download it from [GitHub Releases](https://github.com/0xdnd/ctf-tracker/releases/latest).
@@ -32,23 +36,20 @@
 
 > **If ZeroBox saves you time, please [star the repo](https://github.com/0xdnd/ctf-tracker/stargazers).** It is the best way to help more people find it.
 
----
 
-**[ZeroBox CTF Tracker](https://ctftracker.com/)** is a free, source-available CTF tracker for [Hack The Box](https://www.hackthebox.com/), [TryHackMe](https://tryhackme.com/), OffSec Proving Grounds and VulnHub. Use it to track your capture the flag (CTF) progress, plan which HTB machines and THM rooms to do next, keep your pentest notes and loot in one place, and prepare for OSCP, CPTS, CRTO, OSEP, CRTP, PNPT and OSWE. It runs offline in your browser at **[ctftracker.com](https://ctftracker.com/)** or as a native desktop app.
-
-## Screenshots
+## Screenshots of the CTF Tracker
 
 Captured from the built-in demo data.
 
 | Tracker board | Machine detail |
 | --- | --- |
-| ![Kanban tracker board](docs/screenshots/tracker.webp) | ![Machine detail with checklist](docs/screenshots/machine-detail.webp) |
+| ![ZeroBox CTF tracker Kanban board for HTB and THM machines](docs/screenshots/tracker.webp) | ![Machine page with an OSCP methodology checklist](docs/screenshots/machine-detail.webp) |
 | **Exam simulator** | **Notes** |
-| ![Exam simulator ruleset picker](docs/screenshots/exam-simulator.webp) | ![Notes view with a recon checklist](docs/screenshots/notes.webp) |
+| ![OSCP exam simulator track picker](docs/screenshots/exam-simulator.webp) | ![Pentest notes with a recon checklist](docs/screenshots/notes.webp) |
 
 ---
 
-## Why ZeroBox?
+## Why Use a CTF Tracker for OSCP Prep?
 
 Grinding for **OSCP, CPTS, CRTO, OSEP, CRTP, PNPT or OSWE**? Your progress is probably scattered across browser tabs, a Notion page, a text file of creds and a cheatsheet you keep re-typing IPs into. ZeroBox puts it all in one place:
 
@@ -65,9 +66,9 @@ Grinding for **OSCP, CPTS, CRTO, OSEP, CRTP, PNPT or OSWE**? Your progress is pr
 
 ---
 
-## Core Modules
+## Features: CTF Tracker, OSCP Exam Simulator & Pentest Toolkit
 
-### 1. Lab & Machine Tracker
+### 1. HTB, TryHackMe, PG & VulnHub Machine Tracker
 - **2188-machine catalog:** Active & retired HTB machines and Starting Point labs, THM CTF rooms, OffSec Proving Grounds and VulnHub boxes, plus custom targets, Pro Labs and exams.
 - **Five stages per target:** Backlog, Active Recon, Foothold, Pwned, Completed.
 - **Four views:** Kanban board, sortable table, card grid and an attack graph. Practice tracks show your progress and a next-machine shortcut for structured cert journeys (OSCP, CPTS, CRTO, OSEP, CRTP, PNPT, OSWE).
@@ -75,30 +76,30 @@ Grinding for **OSCP, CPTS, CRTO, OSEP, CRTP, PNPT or OSWE**? Your progress is pr
 - **Filters and search:** filter by platform, difficulty, OS, status and cert track. Search with `/` or `Ctrl+K` / `Cmd+K`, use filter words like `port:` and `os:` in the search box, or jump anywhere from the command palette.
 - **Light and dark themes** with several presets.
 
-### 2. Evidence & Loot Vault
+### 2. Loot Vault & Hash Identifier
 - Credentials, hashes, flags, keys and tokens from every target in one place.
-- Hash type identification for common formats, with matching hashcat modes and John formats.
+- **Hash identifier** for common formats, with matching hashcat modes and John formats.
 - Loot timeline, quick add, batch actions and an export drawer for reports.
 
-### 3. Methodology & Field Manual
+### 3. Pentest Methodology, Cheatsheet & Reverse Shell Generator
 - **Attack methodology:** a phase-by-phase tree with decision branches and playbooks.
 - **Dynamic cheatsheet:** set `LHOST`, `LPORT` and `TARGET_IP` once and they are filled into every command.
-- **Reverse shell builder:** 131 Linux and Windows payloads with matching listeners and one-click copy.
+- **Reverse shell generator:** 131 Linux and Windows payloads with matching listeners and one-click copy.
 - **Payload helpers:** encode a payload for different shells and copy ready-made file transfer commands such as a Python web server.
 - **Notes workspace:** an Obsidian-style note viewer with multiple docked tabs, stored in a private vault in your browser.
 
-### 4. PrivEsc & PEAS Triage (`/privesc`)
-- **Paste, don't parse by hand:** drop in LinPEAS or WinPEAS output, `sudo -l`, SUID `find` output, `getcap` output or `whoami /all`.
+### 4. Privilege Escalation: LinPEAS & WinPEAS Triage
+- **LinPEAS and WinPEAS parser:** at [ctftracker.com/privesc](https://ctftracker.com/privesc/), drop in LinPEAS or WinPEAS output, `sudo -l`, SUID `find` output, `getcap` output or `whoami /all`.
 - **Sorted by severity:** findings are ranked and can be filtered by severity.
 - **A next step for every finding:** each one leads with a copy-ready command to try in your lab, built from the exact path and sudo rule you pasted.
-- **Unix binary reference:** search a binary name or paste a full path (for example `/usr/local/bin/python3.11`) to see why it matters and how to check it.
+- **Unix binary reference for sudo, SUID and capabilities:** search a binary name or paste a full path (for example `/usr/local/bin/python3.11`) to see why it matters, how to check it, and a link to its GTFOBins page.
 - **Try it first:** sample LinPEAS and WinPEAS buttons let you see the result without your own output.
 
-### 5. Writeup Studio & Reports
+### 5. CTF Writeup Editor & OSCP Report Template
 - Side-by-side Markdown editor with live preview.
 - Pentest report templates pre-filled with your target data, exportable as Markdown or HTML for Obsidian or GitBook.
 
-### 6. Analytics & Exam Simulator
+### 6. OSCP Exam Simulator & Progress Analytics
 - **Skill radar and readiness:** see where you are strong or weak, plus a 90-day activity heatmap.
 - **24h exam simulator:** 7 exam tracks (OSCP, CPTS, CRTO, OSEP, CRTP, PNPT and OSWE), scoring, breaks, evidence proofs, and a live burn-down chart.
 
@@ -185,24 +186,33 @@ npm run test:e2e   # browser E2E crawl (Python + Playwright)
 
 ---
 
-## FAQ
+## FAQ: CTF Tracker & OSCP Prep
 
-**What is a CTF tracker?**
+### What is a CTF tracker?
 A CTF tracker is a tool for keeping track of the capture the flag challenges you have started and finished. ZeroBox tracks HTB machines and TryHackMe rooms through each stage, from recon to root, and stores your flags, credentials and notes with them.
 
-**Is ZeroBox free?**
+### Is ZeroBox free?
 Yes. It's free for personal and educational use, needs no account, and has no paywall. Open [ctftracker.com](https://ctftracker.com/) and start.
 
-**Does it work offline? Where is my data stored?**
+### Does it work offline? Where is my data stored?
 Everything is stored locally in your browser (LocalStorage + IndexedDB). There is no backend and nothing is uploaded. You can export a JSON backup at any time.
 
-**Which platforms does it cover?**
+### Which platforms does it cover?
 561 retired Hack The Box machines, 20 active Hack The Box machines (name, OS, difficulty and link only), 559 TryHackMe CTF rooms, 340 OffSec Proving Grounds boxes and 708 VulnHub boxes. You can also add custom targets from any other platform or your own lab, and track your own exams as personal targets.
 
-**Can I use it to prepare for OSCP or CPTS?**
+### Can I use it to prepare for OSCP or CPTS?
 Yes. It includes a 24-hour exam simulator across 7 exam tracks (OSCP, CPTS, CRTO, OSEP, CRTP, PNPT and OSWE), a methodology checklist, and a cheatsheet that fills in your IPs and ports for you.
 
-**Does the PrivEsc page run commands on my target?**
+### Can I track the TJ Null OSCP list?
+Yes. The [TJ Null OSCP list](https://ctftracker.com/tj-null-list/) is a practice track in the app, with your progress and a shortcut to the next machine. There are also tracks for [OSCP-like](https://ctftracker.com/oscp-like-machines/), [CPTS-like](https://ctftracker.com/cpts-like-machines/) and [Active Directory](https://ctftracker.com/active-directory-machines/) machines.
+
+### How is it different from a Notion template or a spreadsheet?
+The machines are already loaded, with platform, OS and difficulty. You move each one through stages from recon to root, and its flags, credentials, notes and timers stay attached to it. The cheatsheet and reverse shell generator fill in your own IPs and ports.
+
+### Is ZeroBox open source?
+It is source-available: you can read, build and run the code for personal and educational use under the [ZNSL 1.0 license](LICENSE). Commercial use and public re-hosting are not allowed.
+
+### Does the PrivEsc page run commands on my target?
 No. It only reads text you paste in. It never connects to a machine, and everything stays in your browser. The commands it suggests are for you to copy and run yourself, on lab machines you are allowed to test.
 
 ---
