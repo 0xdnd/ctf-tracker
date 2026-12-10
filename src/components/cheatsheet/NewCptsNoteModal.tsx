@@ -328,7 +328,7 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
               rows={4}
               value={rawCommands}
               onChange={(e) => setRawCommands(e.target.value)}
-              placeholder="GetUserSPNs.py {DOMAIN}/{USER}:{PASSWORD} -dc-ip {TARGET_IP} -request&#10;hashcat -m 13100 hashes.txt /usr/share/wordlists/rockyou.txt"
+              placeholder="impacket-GetUserSPNs {DOMAIN}/{USER}:{PASSWORD} -dc-ip {TARGET_IP} -request&#10;hashcat -m 13100 hashes.txt /usr/share/wordlists/rockyou.txt"
               className="w-full bg-surface-inverse text-on-inverse p-3 rounded-lg border border-subtle text-secondary text-xs font-mono focus:outline-none focus:border-accent resize-y"
             />
           </div>

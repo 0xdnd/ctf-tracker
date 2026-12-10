@@ -18,7 +18,8 @@ export const FileTransferCheatsheet: React.FC = () => {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const lhost = globalVars.lhost || '10.10.14.X';
-  const lport = globalVars.lport || '8000';
+  // File transfers use their own web server port; the LPORT variable is the reverse-shell listener.
+  const lport = '8000';
   const targetIp = effectiveVars.targetIp || '10.10.10.X';
   const user = globalVars.user || 'kali';
   const cred = globalVars.cred || 'kali';
@@ -148,7 +149,7 @@ export const FileTransferCheatsheet: React.FC = () => {
         </div>
 
         <div className="text-xs text-muted font-mono">
-          LHOST: <span className="text-accent">{lhost}</span> | LPORT:{' '}
+          LHOST: <span className="text-accent">{lhost}</span> | HTTP port:{' '}
           <span className="text-accent">{lport}</span>
         </div>
       </div>

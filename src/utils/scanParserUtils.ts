@@ -61,7 +61,7 @@ export function getServiceIntelligence(port: number, service: string, version: s
     else if (v.includes('samba')) cve = 'Samba Null Session / Share Enumeration';
     else cve = 'MS17-010 (EternalBlue) / Signing Check';
   } else if (s.includes('kerberos') || port === 88) {
-    tools.push('kerbrute userenum', 'GetNPUsers.py (AS-REP)', 'GetUserSPNs.py (Kerberoast)');
+    tools.push('kerbrute userenum', 'impacket-GetNPUsers (AS-REP)', 'impacket-GetUserSPNs (Kerberoast)');
     cve = 'Active Directory Kerberos KDC';
   } else if (s.includes('ldap') || port === 389 || port === 636 || port === 3268) {
     tools.push('ldapsearch -x', 'bloodhound-python', 'netexec ldap');
@@ -71,7 +71,7 @@ export function getServiceIntelligence(port: number, service: string, version: s
   } else if (s.includes('mysql') || port === 3306) {
     tools.push('mysql -h <IP> -u root -p', 'sqlmap');
   } else if (s.includes('mssql') || s.includes('ms-sql') || port === 1433) {
-    tools.push('crackmapexec mssql', 'mssqlclient.py');
+    tools.push('nxc mssql', 'impacket-mssqlclient');
     cve = 'xp_cmdshell Execution / Linked Database Abuse';
   } else if (s.includes('winrm') || port === 5985 || port === 5986) {
     tools.push('evil-winrm -i <IP> -u <USER> -p <PASS>');
