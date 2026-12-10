@@ -22,7 +22,7 @@ import {
   isNonStandardBinaryPath,
   resolveUnixBinary,
 } from '../data/privescBinaries';
-import { buildEscalationSteps, buildSpecialEscalation } from '../data/privescNextSteps';
+import { allowedSudoCommandLine, buildEscalationSteps, buildSpecialEscalation } from '../data/privescNextSteps';
 import type { SpecialEscalationKind } from '../data/privescNextSteps';
 import { WINDOWS_PRIVESC_RULES } from '../data/winPeasRules';
 import { detectPrivEscHint, quotePosixPath, stripAnsiQuick } from './privescDetect';
@@ -69,6 +69,8 @@ export interface PrivEscFinding {
   isCustomPath?: boolean;
   needsPathWarning?: boolean;
   context?: BinaryContext;
+  /** Fixed arguments from the sudo rule, when the finding is a sudo rule. */
+  sudoArgs?: string;
   evidenceLine: string;
   ansiConfidence?: AnsiConfidence;
   explanation: string;
@@ -336,6 +338,7 @@ function buildBinaryFinding(params: {
     isCustomPath: customPath,
     needsPathWarning: needsWarning,
     context: params.context,
+    sudoArgs: params.sudoArgs,
     evidenceLine: params.evidenceLine,
     ansiConfidence: params.ansiConfidence,
     explanation: params.explanation,
@@ -1028,9 +1031,12 @@ export function parsePrivEscArtifact(rawInput: string): PrivEscParseResult | nul
   }
 
   // LD_PRELOAD / LD_LIBRARY_PATH steps name the first allowed sudo command found in the same paste.
-  const firstAllowed = Array.from(findingsMap.values()).find(
+  const firstAllowedFinding = Array.from(findingsMap.values()).find(
     (f) => f.category === 'sudo' && f.context === 'sudo' && f.fullPath && !f.needsPathWarning
-  )?.fullPath;
+  );
+  const firstAllowed = firstAllowedFinding?.fullPath
+    ? allowedSudoCommandLine(firstAllowedFinding.fullPath, firstAllowedFinding.sudoArgs)
+    : undefined;
   if (firstAllowed) {
     for (const [key, f] of findingsMap) {
       if (key !== 'sudo-env-ld-preload' && key !== 'sudo-env-ld-lib') continue;
