@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [2.8.2] - 2026-12-04
 
+### Fixed
+- **PrivEsc triage now tells you how to escalate.** Each finding used to show only check and cleanup commands, so a `sudo -l` rule for vim gave no way forward. Every finding now starts with a "Next step (lab)" command you can copy, built from the exact path and sudo rule: fixed arguments open the allowed file and escape to a shell inside it, a wildcard (`*`) gets a variant with the escape flags slipped in, and run-as users, SUID binaries, capabilities, docker/lxd/disk groups, writable passwd/shadow/sudoers/cron files, `LD_PRELOAD`, NFS `no_root_squash` and `sudo ALL` are covered. Check and cleanup commands moved under a closed "Verify & fix" section.
+- Searching the binary reference for "vim" now selects vim instead of nvim: exact names and paths such as `/usr/bin/vim.basic` rank first.
+- Brought back to Google the pages that earned search clicks (GSC, last 3 months): `/oswe-like-machines/`, `/crto-like-machines/`, eight machine pages (Vaccine, Neighbour, Epoch, Base, Agent T, Pennyworth, Meow, Knife) and `/pentest-notes/05-windows-privesc-lolbas/`; `sitemap.xml` now lists 46 pages.
+- Restored the home page title to "CTF Tracker + OSCP Exam Simulator for HTB, THM, PG & VulnHub | ZeroBox", the version that held the top result for "ctf tracker" until December 2, 2026, and pinned it in `check-seo`.
+- Restored the `README.md` heading to "Free OSCP & CTF Tracker" so the GitHub repository keeps matching "ctf tracker" searches.
+- Filtered `/machines/` `hubNameCell`, `#solved` table, cert-hub writeup notes, and indexable machine `related()` recommendations so indexable pages no longer link out to the 53 `noindex,follow` machine stubs.
+
 ### Changed
 - **SEO & Site-Quality Consolidation (Round 2):** Marked the 21 zero-click `/techniques/<slug>/` subpages `noindex,follow` (keeping HTTP 200 and full commands/tables intact) while keeping `/techniques/` indexable, focusing `sitemap.xml` down to 38 core pages and updating `llms-full.txt` to point at `/techniques/`.
 - Replaced verbatim repeated bullets across all 9 certification hubs (`*-machines/`) with certification-specific pacing and pitfall guidance, consolidated cert-hub technique chips to the `/techniques/` hub, and expanded indexable prose on `/machines/`, `/cheatsheet-library/`, and `/techniques/`.
@@ -12,12 +20,6 @@ All notable changes to this project are documented here. The format follows [Kee
 - Limited the visible "By ... Updated" byline to long-form guides and machine writeups, and the About page now counts only published machine writeups.
 - The 7 cheatsheet pages (`/cheatsheets/<topic>/`) now group their commands by purpose and explain when and why to use each group (for example, content discovery vs. virtual hosts on the web cheatsheet, or SSH forwarding vs. Chisel and Ligolo-ng on the pivoting cheatsheet). Command anchors, titles and descriptions are unchanged.
 - Updated `oscp-exam-scoring-and-time-budget` to post-December 1, 2026 tense with deduplicated next steps and OffSec renewal citations, and featured the guide prominently in `README.md`.
-
-### Fixed
-- Brought back to Google the pages that earned search clicks (GSC, last 3 months): `/oswe-like-machines/`, `/crto-like-machines/`, eight machine pages (Vaccine, Neighbour, Epoch, Base, Agent T, Pennyworth, Meow, Knife) and `/pentest-notes/05-windows-privesc-lolbas/`; `sitemap.xml` now lists 46 pages.
-- Restored the home page title to "CTF Tracker + OSCP Exam Simulator for HTB, THM, PG & VulnHub | ZeroBox", the version that held the top result for "ctf tracker" until December 2, 2026, and pinned it in `check-seo`.
-- Restored the `README.md` heading to "Free OSCP & CTF Tracker" so the GitHub repository keeps matching "ctf tracker" searches.
-- Filtered `/machines/` `hubNameCell`, `#solved` table, cert-hub writeup notes, and indexable machine `related()` recommendations so indexable pages no longer link out to the 53 `noindex,follow` machine stubs.
 
 ## [2.8.1] - 2026-12-04
 
