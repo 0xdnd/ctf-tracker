@@ -799,7 +799,7 @@ export const INITIAL_CHEATSHEET: CheatsheetCommand[] = [
     id: 'proxychains-nmap',
     title: 'Proxychains TCP Full Connect Nmap Scan',
     category: 'pivoting',
-    description: "Scan an internal host through a SOCKS proxy (Chisel or ssh -D on 127.0.0.1:1080, set in /etc/proxychains4.conf as `socks5 127.0.0.1 1080`). Only full TCP connect scans work through a proxy. Set Target IP to the internal host.",
+    description: "Scan an internal host through a SOCKS proxy (Chisel or ssh -D on 127.0.0.1:1080, set in /etc/proxychains4.conf as `socks5 127.0.0.1 1080` in place of the default socks4 9050 line). Only full TCP connect scans work through a proxy. Set Target IP to the internal host.",
     commandTemplate: "proxychains4 -q nmap -sT -Pn -n --top-ports 100 {TARGET_IP}",
     tags: ['proxychains', 'pivot', 'nmap', 'socks'],
     platform: 'Both',
