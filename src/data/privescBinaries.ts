@@ -450,8 +450,8 @@ export function buildFullPathAuditCommands(
       context: 'sudo',
       kind: 'verify',
       label: 'Check Binary Version & Hardening Fix',
-      command: `${quoted} --version 2>/dev/null || file ${quoted}`,
-      howItWorks: `Identifies exact build/version of ${binName} for authorized lab testing and reporting. Remediation: remove unnecessary NOPASSWD/wildcard grants in \`visudo\`.`,
+      command: `timeout 3 ${quoted} --version </dev/null 2>&1 | head -n 2; file -L ${quoted}`,
+      howItWorks: `Shows the version of ${binName} (some escapes only exist in certain versions) and what the file really is. \`timeout\` and \`</dev/null\` stop tools that ignore --version from waiting for input. Remediation: remove unnecessary NOPASSWD/wildcard grants in \`visudo\`.`,
       fullPathWhy: `Checking the exact path (${fullPath}) prevents version mismatches when multiple builds (e.g., /usr/bin vs /usr/local/bin) coexist on the same host.`,
       needsPathWarning: needsWarning,
     });
