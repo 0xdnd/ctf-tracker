@@ -131,6 +131,8 @@ export interface CheatsheetCommand {
   isCustom?: boolean;
   isStarred?: boolean;
   platform?: 'Linux' | 'Windows' | 'Both';
+  /** Where the command is typed: your own machine or the target. Unset when the steps say it per line. */
+  runsOn?: 'attacker' | 'target';
 }
 
 export interface GlobalVariables {

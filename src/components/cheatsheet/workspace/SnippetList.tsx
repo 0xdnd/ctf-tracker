@@ -66,6 +66,11 @@ export const SnippetList: React.FC<SnippetListProps> = ({
                         {cmd.platform}
                       </span>
                     )}
+                    {cmd.runsOn && (
+                      <span className="text-[11px] px-1.5 py-0.2 rounded bg-surface-sunken border border-subtle text-muted">
+                        {cmd.runsOn === 'attacker' ? 'Run on your machine' : 'Run on target'}
+                      </span>
+                    )}
                   </div>
                   <p className="text-[11px] text-muted mt-0.5">{cmd.description}</p>
                 </div>

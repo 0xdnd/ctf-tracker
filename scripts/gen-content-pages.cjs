@@ -864,7 +864,7 @@ for (const t of model.topics) {
     return id;
   };
   const renderItem = (i) =>
-    `<h3 id="${esc(i.id)}">${esc(i.title)}</h3><p>${esc(i.description)}</p>${code(i.commandTemplate)}${(i.tags || []).length ? `<p>${i.tags.map((x) => `<span class="tag">${esc(x)}</span>`).join('')}</p>` : ''}`;
+    `<h3 id="${esc(i.id)}">${esc(i.title)}</h3><p>${i.runsOn ? `<strong>${i.runsOn === 'attacker' ? 'Run on your machine.' : 'Run on the target.'}</strong> ` : ''}${esc(i.description)}</p>${code(i.commandTemplate)}${(i.tags || []).length ? `<p>${i.tags.map((x) => `<span class="tag">${esc(x)}</span>`).join('')}</p>` : ''}`;
   const body = [
     `<p class="lead">${t.items.length} copy-paste commands for ${esc(leadTopicName(t.name))} in CTFs and OSCP-style labs. Placeholders in braces, such as <code>{TARGET_IP}</code>, are values you fill in for your target.</p>`,
     ...guide.intro.map((s) => `<p>${esc(s)}</p>`),

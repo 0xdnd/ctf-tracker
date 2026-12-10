@@ -29,9 +29,6 @@ type CheckName = 'leftover' | 'joined' | 'fallback';
 
 export const KNOWN_FAILURES: Record<CheckName, string[]> = {
   leftover: [
-    'cheatsheet:certipy-req-esc1',
-    'cheatsheet:impacket-wmiexec-pth',
-    'cheatsheet:impacket-psexec-pth',
     'methodology:p02-banner-grab#0',
     'methodology:p02-nse-scripts#0',
     'methodology:p02-web-vhosts#0',
@@ -94,6 +91,10 @@ const VARS: GlobalVariables = {
     DC_IP,
     CRED: PASSWORD,
     WORDLIST: '/usr/share/wordlists/rockyou.txt',
+    // Values a user types in when a command needs them (the UI shows them as "Missing" until set).
+    NTLM_HASH: '8846f7eaee8fb117ad06bdd830b7586c',
+    CA_NAME: 'corp-DC01-CA',
+    TEMPLATE: 'UserAuthentication',
   },
 };
 
