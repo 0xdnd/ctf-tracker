@@ -22,6 +22,8 @@ import {
   isNonStandardBinaryPath,
   resolveUnixBinary,
 } from '../data/privescBinaries';
+import { buildEscalationSteps, buildSpecialEscalation } from '../data/privescNextSteps';
+import type { SpecialEscalationKind } from '../data/privescNextSteps';
 import { WINDOWS_PRIVESC_RULES } from '../data/winPeasRules';
 import { detectPrivEscHint, quotePosixPath, stripAnsiQuick } from './privescDetect';
 import type { FindingSeverity } from '../types/findings';
@@ -180,6 +182,20 @@ const DANGEROUS_LINUX_GROUPS: Record<string, { severity: FindingSeverity; explan
   },
 };
 
+const GROUP_ESCALATION: Record<string, SpecialEscalationKind> = {
+  docker: 'docker-group',
+  lxd: 'lxd-group',
+  lxc: 'lxd-group',
+  disk: 'disk-group',
+};
+
+function writableFileEscalation(filePath: string): SpecialEscalationKind {
+  if (filePath === '/etc/passwd') return 'writable-passwd';
+  if (filePath === '/etc/shadow') return 'writable-shadow';
+  if (filePath.startsWith('/etc/sudoers')) return 'writable-sudoers';
+  return 'writable-cron';
+}
+
 const HIGH_RISK_CAPABILITIES: Record<string, { severity: FindingSeverity; reason: string }> = {
   cap_setuid: { severity: 'critical', reason: 'Permits calling setuid(0) to transition process UID directly to root.' },
   cap_setgid: { severity: 'high', reason: 'Permits transitioning GID to privileged groups such as root or shadow.' },
@@ -286,13 +302,23 @@ function buildBinaryFinding(params: {
   technique: string;
   capability?: string;
   sudoArgs?: string;
+  hasNoPasswd?: boolean;
+  runAs?: string;
 }): PrivEscFinding {
   const { quoted, needsWarning } = quotePosixPath(params.fullPath);
   const customPath = isNonStandardBinaryPath(params.fullPath);
-  const commands = buildFullPathAuditCommands(params.profile, params.fullPath, params.context, {
-    capability: params.capability,
-    sudoArgs: params.sudoArgs,
-  });
+  const commands = [
+    ...buildEscalationSteps(params.profile, params.fullPath, params.context, {
+      sudoArgs: params.sudoArgs,
+      hasNoPasswd: params.hasNoPasswd,
+      runAs: params.runAs,
+      capability: params.capability,
+    }),
+    ...buildFullPathAuditCommands(params.profile, params.fullPath, params.context, {
+      capability: params.capability,
+      sudoArgs: params.sudoArgs,
+    }),
+  ];
   const binName = params.profile?.name ?? extractBinaryBasename(params.fullPath);
 
   const fullPathSummary = customPath
@@ -337,8 +363,10 @@ function parseSudoLine(cleanLine: string, ansi: AnsiConfidence | undefined, find
       remediation: 'Remove `LD_PRELOAD` and `LD_LIBRARY_PATH` from `Defaults env_keep` in `/etc/sudoers` and keep `Defaults env_reset` enabled.',
       technique: 'Dynamic Linker Hijacking (T1574.006)',
       commands: [
+        ...buildSpecialEscalation(isPreload ? 'ld-preload' : 'ld-library-path'),
         {
           context: 'lib-load',
+          kind: 'verify',
           label: 'Audit sudoers Defaults & Linked Libraries',
           command: 'sudo -l && ldd /path/to/allowed-binary',
           howItWorks: 'Verifies `env_keep` is active and confirms the permitted sudo binary is dynamically linked.',
@@ -373,8 +401,10 @@ function parseSudoLine(cleanLine: string, ansi: AnsiConfidence | undefined, find
       remediation: 'Replace `ALL` in `/etc/sudoers` with explicit, non-interactive full-path commands and remove `NOPASSWD`.',
       technique: 'Sudo Unrestricted Privilege Grant (T1548.003)',
       commands: [
+        ...buildSpecialEscalation('sudo-all'),
         {
           context: 'sudo',
+          kind: 'verify',
           label: 'Audit Current sudo Policy',
           command: 'sudo -l',
           howItWorks: 'Confirms whether password prompts, `runas` target, or `Defaults` restrictions apply.',
@@ -434,6 +464,8 @@ function parseSudoLine(cleanLine: string, ansi: AnsiConfidence | undefined, find
       remediation: profile?.remediation ?? `Verify ownership/permissions on ${fullPath} and remove unnecessary sudoers grants via visudo.`,
       technique: 'Sudo Policy Misconfiguration (T1548.003)',
       sudoArgs,
+      hasNoPasswd,
+      runAs,
     });
 
     upsertFinding(findings, `sudo:${fullPath}`, finding);
@@ -620,8 +652,10 @@ function parseLinuxEnvAndFiles(
         remediation: rule.remediation,
         technique: 'Privileged Local Group (T1078)',
         commands: [
+          ...(GROUP_ESCALATION[grp] ? buildSpecialEscalation(GROUP_ESCALATION[grp]) : []),
           {
             context: 'shell',
+            kind: 'verify',
             label: `Find Files Owned by Group ${grp}`,
             command: `id && find / -group ${grp} -ls 2>/dev/null | head -n 40`,
             howItWorks: `Lists exact filesystem paths accessible through membership in \`${grp}\`.`,
@@ -657,8 +691,10 @@ function parseLinuxEnvAndFiles(
         remediation: `Restore strict root-only write permissions (e.g., \`chmod 644 /etc/passwd\`, \`chmod 640 /etc/shadow\`, \`chmod 440 /etc/sudoers\`).`,
         technique: 'Writable System Configuration / Cron (T1053 / T1098)',
         commands: [
+          ...buildSpecialEscalation(writableFileEscalation(filePath), { filePath }),
           {
             context: 'file-write',
+            kind: 'verify',
             label: 'Verify Exact File Permissions & ACLs',
             command: `ls -la ${quoted} && getfacl ${quoted} 2>/dev/null`,
             howItWorks: `Confirms DAC permissions and extended POSIX ACLs on ${filePath}.`,
@@ -685,8 +721,10 @@ function parseLinuxEnvAndFiles(
       remediation: 'Replace `no_root_squash` with `root_squash` (or `all_squash`) in `/etc/exports` and reload with `exportfs -ra`.',
       technique: 'NFS no_root_squash Misconfiguration',
       commands: [
+        ...buildSpecialEscalation('nfs-no-root-squash'),
         {
           context: 'file-write',
+          kind: 'verify',
           label: 'Inspect Active NFS Exports',
           command: 'cat /etc/exports && showmount -e 127.0.0.1 2>/dev/null',
           howItWorks: 'Lists active NFS export paths and their squashing/access flags.',
@@ -874,6 +912,7 @@ function parseWindowsRulesLine(
         );
         return {
           context: 'shell',
+          kind: 'verify',
           label: c.label,
           command: extractedPath
             ? c.command
@@ -984,6 +1023,21 @@ export function parsePrivEscArtifact(rawInput: string): PrivEscParseResult | nul
         commands: pathInLine && pathInLine.startsWith('/')
           ? buildFullPathAuditCommands(resolveUnixBinary(pathInLine), pathInLine, 'shell')
           : [],
+      });
+    }
+  }
+
+  // LD_PRELOAD / LD_LIBRARY_PATH steps name the first allowed sudo command found in the same paste.
+  const firstAllowed = Array.from(findingsMap.values()).find(
+    (f) => f.category === 'sudo' && f.context === 'sudo' && f.fullPath && !f.needsPathWarning
+  )?.fullPath;
+  if (firstAllowed) {
+    for (const [key, f] of findingsMap) {
+      if (key !== 'sudo-env-ld-preload' && key !== 'sudo-env-ld-lib') continue;
+      const kind: SpecialEscalationKind = key === 'sudo-env-ld-preload' ? 'ld-preload' : 'ld-library-path';
+      findingsMap.set(key, {
+        ...f,
+        commands: [...buildSpecialEscalation(kind, { allowedCommand: firstAllowed }), ...f.commands.filter((c) => c.kind !== 'escalate')],
       });
     }
   }

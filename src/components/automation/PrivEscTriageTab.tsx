@@ -21,6 +21,7 @@ import {
   PrivEscFinding,
   parsePrivEscArtifact,
 } from '../../utils/privescParser';
+import type { BinaryCommandAudit } from '../../data/privescBinaries';
 import { TOTAL_INDEXED_UNIX_BINARIES } from '../../data/privescBinaries';
 import {
   SAMPLE_LINPEAS_ANSI,
@@ -124,7 +125,9 @@ export const PrivEscTriageTab: React.FC<PrivEscTriageTabProps> = ({
       let added = 0;
       for (const f of candidates) {
         if (existingTitles.has(f.title.toLowerCase())) continue;
-        const cmdBlock = f.commands.map((c) => `# ${c.label}\n${c.command}`).join('\n\n');
+        const fmt = (cs: BinaryCommandAudit[]) => cs.map((c) => `# ${c.label}\n${c.command}`).join('\n\n');
+        const nextBlock = fmt(f.commands.filter((c) => c.kind === 'escalate'));
+        const cmdBlock = fmt(f.commands.filter((c) => c.kind !== 'escalate'));
         const id = onAddFinding(targetMachine.id, {
           title: f.title,
           severity: f.severity,
@@ -133,6 +136,7 @@ export const PrivEscTriageTab: React.FC<PrivEscTriageTabProps> = ({
           repro: [
             `Evidence: ${f.evidenceLine}`,
             `Full-path analysis: ${f.fullPathSummary}`,
+            nextBlock ? `\nNext step (lab):\n${nextBlock}` : '',
             cmdBlock ? `\nVerification:\n${cmdBlock}` : '',
           ]
             .filter(Boolean)
@@ -176,7 +180,10 @@ export const PrivEscTriageTab: React.FC<PrivEscTriageTabProps> = ({
     if (optSummaryNote && parsed.findings.length > 0) {
       const topLines = parsed.findings
         .slice(0, 8)
-        .map((f) => `- [${f.severity.toUpperCase()}] ${f.title}${f.fullPath ? ` (${f.fullPath})` : ''}`)
+        .map((f) => {
+          const next = f.commands.find((c) => c.kind === 'escalate');
+          return `- [${f.severity.toUpperCase()}] ${f.title}${f.fullPath ? ` (${f.fullPath})` : ''}${next ? `\n  next: ${next.command}` : ''}`;
+        })
         .join('\n');
       const block = `\n\n### PrivEsc Triage Summary [${FORMAT_LABELS[parsed.format] || parsed.format}]\n${topLines}\n`;
       const existing = targetMachine.quickNotes || '';
@@ -196,6 +203,36 @@ export const PrivEscTriageTab: React.FC<PrivEscTriageTabProps> = ({
       setApplyFeedback('No new Critical/High findings or items needed adding.');
       setTimeout(() => setApplyFeedback(null), 2500);
     }
+  };
+
+  const renderCommandCard = (findingId: string, cmd: BinaryCommandAudit, idx: number, isNextStep: boolean) => {
+    const key = `${findingId}-cmd-${idx}`;
+    return (
+      <div key={key} className="p-2 rounded-lg bg-surface-sunken border border-subtle space-y-1">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            {isNextStep && (
+              <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-surface-card border border-subtle text-secondary flex-shrink-0">
+                Next step (lab)
+              </span>
+            )}
+            <span className="text-[11px] font-semibold text-secondary truncate">{cmd.label}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => handleCopy(cmd.command, key)}
+            className="px-2 py-0.5 rounded bg-surface-card border border-subtle text-[11px] text-secondary hover:text-primary inline-flex items-center gap-1"
+          >
+            {copiedKey === key ? <Check className="w-3 h-3 text-callout-success-fg" /> : <Copy className="w-3 h-3" />}
+            <span>{copiedKey === key ? 'Copied' : 'Copy'}</span>
+          </button>
+        </div>
+        <pre className="text-[11px] font-mono text-primary overflow-x-auto whitespace-pre-wrap break-all">
+          {cmd.command}
+        </pre>
+        <p className="text-[11px] text-muted">{cmd.howItWorks}</p>
+      </div>
+    );
   };
 
   return (
@@ -517,32 +554,24 @@ export const PrivEscTriageTab: React.FC<PrivEscTriageTabProps> = ({
 
                     {finding.commands.length > 0 && (
                       <div className="space-y-1.5 pt-1">
-                        {finding.commands.map((cmd, idx) => {
-                          const key = `${finding.id}-cmd-${idx}`;
-                          return (
-                            <div key={key} className="p-2 rounded-lg bg-surface-sunken border border-subtle space-y-1">
-                              <div className="flex items-center justify-between gap-2">
-                                <span className="text-[11px] font-semibold text-secondary">{cmd.label}</span>
-                                <button
-                                  type="button"
-                                  onClick={() => handleCopy(cmd.command, key)}
-                                  className="px-2 py-0.5 rounded bg-surface-card border border-subtle text-[11px] text-secondary hover:text-primary inline-flex items-center gap-1"
-                                >
-                                  {copiedKey === key ? (
-                                    <Check className="w-3 h-3 text-callout-success-fg" />
-                                  ) : (
-                                    <Copy className="w-3 h-3" />
-                                  )}
-                                  <span>{copiedKey === key ? 'Copied' : 'Copy'}</span>
-                                </button>
-                              </div>
-                              <pre className="text-[11px] font-mono text-primary overflow-x-auto whitespace-pre-wrap break-all">
-                                {cmd.command}
-                              </pre>
-                              <p className="text-[11px] text-muted">{cmd.howItWorks}</p>
+                        {finding.commands
+                          .filter((cmd) => cmd.kind === 'escalate')
+                          .map((cmd) => {
+                            const idx = finding.commands.indexOf(cmd);
+                            return renderCommandCard(finding.id, cmd, idx, true);
+                          })}
+                        {finding.commands.some((cmd) => cmd.kind !== 'escalate') && (
+                          <details className="group/verify">
+                            <summary className="cursor-pointer select-none text-[11px] font-semibold text-secondary hover:text-primary">
+                              Verify &amp; fix
+                            </summary>
+                            <div className="space-y-1.5 pt-1.5">
+                              {finding.commands.map((cmd, idx) =>
+                                cmd.kind === 'escalate' ? null : renderCommandCard(finding.id, cmd, idx, false)
+                              )}
                             </div>
-                          );
-                        })}
+                          </details>
+                        )}
                       </div>
                     )}
 

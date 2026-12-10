@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import {
   BinaryAuditProfile,
+  BinaryCommandAudit,
   BinaryContext,
   TOTAL_INDEXED_UNIX_BINARIES,
   buildBinaryReferenceUrl,
@@ -20,6 +21,7 @@ import {
   rankBinaryProfiles,
   resolveUnixBinary,
 } from '../../data/privescBinaries';
+import { buildEscalationSteps } from '../../data/privescNextSteps';
 import { playCyberSound, safeCopyToClipboard } from '../../utils/helpers';
 
 interface PrivEscBinaryReferenceViewProps {
@@ -108,9 +110,10 @@ export const PrivEscBinaryReferenceView: React.FC<PrivEscBinaryReferenceViewProp
 
   const commandCards = useMemo(() => {
     if (!activeProfile) return [];
-    return activeContexts.flatMap((ctx) =>
-      buildFullPathAuditCommands(activeProfile, effectiveFullPath, ctx, { targetFile })
-    );
+    return activeContexts.flatMap((ctx) => [
+      ...buildEscalationSteps(activeProfile, effectiveFullPath, ctx, { targetFile }),
+      ...buildFullPathAuditCommands(activeProfile, effectiveFullPath, ctx, { targetFile }),
+    ]);
   }, [activeProfile, activeContexts, effectiveFullPath, targetFile]);
 
   const handleCopy = (text: string, key: string) => {
@@ -118,6 +121,45 @@ export const PrivEscBinaryReferenceView: React.FC<PrivEscBinaryReferenceViewProp
     setCopiedKey(key);
     if (soundEnabled) playCyberSound('copy');
     setTimeout(() => setCopiedKey(null), 1800);
+  };
+
+  const renderCard = (cmd: BinaryCommandAudit, idx: number) => {
+                  const key = `${activeProfile?.name}-${cmd.context}-${idx}`;
+                  return (
+                    <div key={key} className="p-3 rounded-lg bg-surface-sunken border border-subtle space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-surface-card border border-subtle text-secondary">
+                            {cmd.kind === 'escalate' ? `Next step (lab) · ${CONTEXT_LABEL[cmd.context]}` : CONTEXT_LABEL[cmd.context]}
+                          </span>
+                          <span className="text-xs font-semibold text-primary truncate">{cmd.label}</span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(cmd.command, key)}
+                          className="px-2 py-1 rounded bg-surface-card border border-subtle text-[11px] text-secondary hover:text-primary inline-flex items-center gap-1 flex-shrink-0"
+                        >
+                          {copiedKey === key ? <Check className="w-3 h-3 text-callout-success-fg" /> : <Copy className="w-3 h-3" />}
+                          <span>{copiedKey === key ? 'Copied' : 'Copy'}</span>
+                        </button>
+                      </div>
+
+                      {cmd.needsPathWarning && (
+                        <div className="flex items-center gap-1.5 text-[11px] text-callout-warn-fg bg-callout-warn-bg border border-callout-warn-border rounded px-2 py-1">
+                          <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0" />
+                          <span>Path contains whitespace or shell metacharacters — POSIX-quoted automatically; verify before running.</span>
+                        </div>
+                      )}
+
+                      <pre className="text-xs font-mono text-primary bg-surface-card border border-subtle rounded px-2.5 py-1.5 overflow-x-auto whitespace-pre-wrap break-all">
+                        {cmd.command}
+                      </pre>
+                      <p className="text-[11px] text-secondary">{cmd.howItWorks}</p>
+                      <p className="text-[11px] text-muted">
+                        <strong className="text-secondary">Why full path matters:</strong> {cmd.fullPathWhy}
+                      </p>
+                    </div>
+                  );
   };
 
   return (
@@ -303,44 +345,21 @@ export const PrivEscBinaryReferenceView: React.FC<PrivEscBinaryReferenceViewProp
 
               {/* Command Audit & Full-Path Explanations */}
               <div className="space-y-2.5">
-                {commandCards.map((cmd, idx) => {
-                  const key = `${activeProfile.name}-${cmd.context}-${idx}`;
-                  return (
-                    <div key={key} className="p-3 rounded-lg bg-surface-sunken border border-subtle space-y-1.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-surface-card border border-subtle text-secondary">
-                            {CONTEXT_LABEL[cmd.context]}
-                          </span>
-                          <span className="text-xs font-semibold text-primary truncate">{cmd.label}</span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => handleCopy(cmd.command, key)}
-                          className="px-2 py-1 rounded bg-surface-card border border-subtle text-[11px] text-secondary hover:text-primary inline-flex items-center gap-1 flex-shrink-0"
-                        >
-                          {copiedKey === key ? <Check className="w-3 h-3 text-callout-success-fg" /> : <Copy className="w-3 h-3" />}
-                          <span>{copiedKey === key ? 'Copied' : 'Copy'}</span>
-                        </button>
-                      </div>
-
-                      {cmd.needsPathWarning && (
-                        <div className="flex items-center gap-1.5 text-[11px] text-callout-warn-fg bg-callout-warn-bg border border-callout-warn-border rounded px-2 py-1">
-                          <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0" />
-                          <span>Path contains whitespace or shell metacharacters — POSIX-quoted automatically; verify before running.</span>
-                        </div>
-                      )}
-
-                      <pre className="text-xs font-mono text-primary bg-surface-card border border-subtle rounded px-2.5 py-1.5 overflow-x-auto whitespace-pre-wrap break-all">
-                        {cmd.command}
-                      </pre>
-                      <p className="text-[11px] text-secondary">{cmd.howItWorks}</p>
-                      <p className="text-[11px] text-muted">
-                        <strong className="text-secondary">Why full path matters:</strong> {cmd.fullPathWhy}
-                      </p>
+                {commandCards.some((c) => c.kind === 'escalate') && (
+                  <div className="space-y-2.5">
+                    {commandCards.map((cmd, idx) => (cmd.kind === 'escalate' ? renderCard(cmd, idx) : null))}
+                  </div>
+                )}
+                {commandCards.some((c) => c.kind !== 'escalate') && (
+                  <details className="group/verify">
+                    <summary className="cursor-pointer select-none text-[11px] font-semibold text-secondary hover:text-primary">
+                      Verify &amp; fix
+                    </summary>
+                    <div className="space-y-2.5 pt-2">
+                      {commandCards.map((cmd, idx) => (cmd.kind !== 'escalate' ? renderCard(cmd, idx) : null))}
                     </div>
-                  );
-                })}
+                  </details>
+                )}
               </div>
 
               <div className="p-2.5 rounded-lg bg-callout-success-bg/50 border border-callout-success-border text-[11px] text-secondary flex items-start gap-2">

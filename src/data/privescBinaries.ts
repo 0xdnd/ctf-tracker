@@ -1,5 +1,5 @@
 /**
- * Original offline Unix Binary Privilege Audit Reference (~375 standard Unix binaries).
+ * Original offline Unix Binary Privilege Audit Reference (standard Unix binaries).
  *
  * Classifies binaries commonly flagged in `sudo -l`, SUID/SGID scans (`find / -perm -4000`),
  * and Linux file capability scans (`getcap -r /`), with full-path normalization,
@@ -8,6 +8,7 @@
  */
 
 import { quotePosixPath } from '../utils/privescDetect';
+import { binaryReferenceUrl } from './privescNextSteps';
 
 export type BinaryContext = 'sudo' | 'suid' | 'cap' | 'file-read' | 'file-write' | 'shell' | 'lib-load';
 
@@ -29,6 +30,8 @@ export type BinaryArchetype =
   | 'misc';
 
 export interface BinaryCommandAudit {
+  /** 'escalate' = next-step card, 'verify' / 'fix' = audit and remediation cards. */
+  kind?: 'escalate' | 'verify' | 'fix';
   context: BinaryContext;
   label: string;
   command: string;
@@ -147,7 +150,7 @@ export const STANDARD_OS_SUID_BINARIES = new Set<string>([
 ]);
 
 /**
- * Compact catalog of ~375 Unix binaries.
+ * Compact catalog of Unix binaries.
  * Format: `name:FLAGS:ARCHETYPE`
  * Flags: S=sudo, U=suid, C=capabilities, R=file-read, W=file-write, H=shell, L=lib-load
  */
@@ -305,20 +308,9 @@ for (const row of PACKED_UNIX_BINARIES) {
   });
 }
 
-const CONTEXT_ANCHOR: Record<BinaryContext, string> = {
-  sudo: 'sudo',
-  suid: 'suid',
-  cap: 'capabilities',
-  'file-read': 'file-read',
-  'file-write': 'file-write',
-  shell: 'shell',
-  'lib-load': 'library-load',
-};
-
 /** Builds an optional external reference URL anchored to a specific privilege context (never fetched at runtime). */
 export function buildBinaryReferenceUrl(name: string, context?: BinaryContext): string {
-  const base = `https://gtfobins.github.io/gtfobins/${encodeURIComponent(name)}/`;
-  return context ? `${base}#${CONTEXT_ANCHOR[context]}` : base;
+  return binaryReferenceUrl(name, context);
 }
 
 /** Total unique Unix binaries indexed in the offline audit catalog. */
@@ -447,6 +439,7 @@ export function buildFullPathAuditCommands(
     const argsSuffix = extra?.sudoArgs ? ` ${extra.sudoArgs}` : '';
     out.push({
       context: 'sudo',
+      kind: 'verify',
       label: 'Verify Exact sudoers Full-Path Policy',
       command: `sudo -l && ls -la ${quoted}`,
       howItWorks: `Confirms the exact sudoers rule${argsSuffix ? ` (${argsSuffix.trim()})` : ''}, file ownership, and whether ${binName} is a symlink or writable wrapper.`,
@@ -455,6 +448,7 @@ export function buildFullPathAuditCommands(
     });
     out.push({
       context: 'sudo',
+      kind: 'verify',
       label: 'Check Binary Version & Hardening Fix',
       command: `${quoted} --version 2>/dev/null || file ${quoted}`,
       howItWorks: `Identifies exact build/version of ${binName} for authorized lab testing and reporting. Remediation: remove unnecessary NOPASSWD/wildcard grants in \`visudo\`.`,
@@ -464,6 +458,7 @@ export function buildFullPathAuditCommands(
   } else if (context === 'suid') {
     out.push({
       context: 'suid',
+      kind: 'verify',
       label: 'Inspect SUID Inode, Owner & Dynamic Libraries',
       command: `ls -la ${quoted} && file ${quoted} && ldd ${quoted} 2>/dev/null`,
       howItWorks: `Verifies owner is root, confirms the \`s\` SUID bit on the real binary (not a broken symlink), and inspects shared libraries or custom ELF metadata.`,
@@ -472,6 +467,7 @@ export function buildFullPathAuditCommands(
     });
     out.push({
       context: 'suid',
+      kind: 'fix',
       label: 'Remediation: Strip SUID Bit',
       command: `sudo chmod u-s ${quoted}`,
       howItWorks: `Removes the setuid bit from ${fullPath} so invocations run with the caller's normal UID rather than root's effective UID.`,
@@ -482,6 +478,7 @@ export function buildFullPathAuditCommands(
     const capLabel = extra?.capability || 'cap_setuid+ep';
     out.push({
       context: 'cap',
+      kind: 'verify',
       label: `Verify Capability (${capLabel}) on Exact Path`,
       command: `getcap ${quoted} && ls -la ${quoted}`,
       howItWorks: `Confirms ${capLabel} is active in the Permitted/Effective (+ep) sets on ${fullPath} and checks who can execute it.`,
@@ -490,6 +487,7 @@ export function buildFullPathAuditCommands(
     });
     out.push({
       context: 'cap',
+      kind: 'fix',
       label: 'Remediation: Clear Excess Capabilities',
       command: `sudo setcap -r ${quoted}`,
       howItWorks: `Removes the \`security.capability\` extended attribute from ${fullPath} to eliminate the privilege boundary bypass.`,
@@ -499,6 +497,7 @@ export function buildFullPathAuditCommands(
   } else if (context === 'file-read') {
     out.push({
       context: 'file-read',
+      kind: 'verify',
       label: 'Verify Privileged File-Read Scope',
       command: `ls -la ${quoted} && ls -la ${quotedFile}`,
       howItWorks: `Confirms ${binName} holds elevated privileges (SUID, capability, or sudo) capable of reading restricted files such as ${targetFile}.`,
@@ -508,6 +507,7 @@ export function buildFullPathAuditCommands(
   } else if (context === 'file-write') {
     out.push({
       context: 'file-write',
+      kind: 'verify',
       label: 'Verify Privileged File-Write Exposure',
       command: `ls -la ${quoted} && stat ${quoted}`,
       howItWorks: `Confirms whether elevated invocation of ${binName} can overwrite sensitive system files (such as /etc/passwd, /etc/sudoers, or cron jobs).`,
@@ -517,6 +517,7 @@ export function buildFullPathAuditCommands(
   } else {
     out.push({
       context,
+      kind: 'verify',
       label: 'Inspect Binary Permissions & Full Path',
       command: `ls -la ${quoted} && file ${quoted}`,
       howItWorks: `Audits ownership, mode bits, and binary type for ${fullPath} before documenting authorized lab findings.`,

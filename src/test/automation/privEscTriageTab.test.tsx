@@ -184,4 +184,33 @@ describe('PrivEscTriageTab & transient handoff', () => {
     expect(onUpdateMachine).not.toHaveBeenCalled();
     expect(screen.getByText(/WinPEAS Audit Output/i)).toBeInTheDocument();
   });
+
+  it('leads the vim finding with the next-step command and keeps Verify & fix closed', () => {
+    let text = '';
+    const onRawTextChange = vi.fn((next: string) => {
+      text = next;
+    });
+    const props = {
+      onRawTextChange,
+      targetMachine: makeTarget(),
+      isTargetFrozen: false,
+      soundEnabled: false,
+      onAddFinding: vi.fn(() => 'f-1'),
+      onAddCredential: vi.fn(() => 'c-1'),
+      onUpdateMachine: vi.fn(),
+    };
+    const { rerender, container } = render(<PrivEscTriageTab rawText={text} {...props} />);
+    fireEvent.click(screen.getByRole('button', { name: /Sample LinPEAS/i }));
+    rerender(<PrivEscTriageTab rawText={text} {...props} />);
+
+    const vimCard = Array.from(container.querySelectorAll('pre')).find((el) =>
+      (el.textContent ?? '').startsWith('sudo /usr/bin/vim /var/log/app/x.log')
+    );
+    expect(vimCard).toBeDefined();
+    expect(screen.getAllByText('Next step (lab)').length).toBeGreaterThan(0);
+    const disclosures = container.querySelectorAll('details');
+    expect(disclosures.length).toBeGreaterThan(0);
+    disclosures.forEach((d) => expect(d.open).toBe(false));
+    expect(screen.getAllByText(/Verify & fix/).length).toBeGreaterThan(0);
+  });
 });
