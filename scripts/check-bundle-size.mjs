@@ -31,7 +31,8 @@ const MAX_ENTRY_BYTES = 486 * KB;
 // 2026-12-10: +10 KB more for per-binary wrapper/reader recipes that replace broken generic commands (measured 3,624.3 KB vs 3,618.3 KB limit).
 // 2026-12-10: +5 KB more for the audited wildcard/reader recipes (measured 3,631.0 KB vs 3,629.3 KB limit).
 // plan-approved 2026-12-11: +20 KB baseline for the command-accuracy plan (cheatsheet runsOn + fixes, pivoting, checklist); measured 3,635.0 KB vs 3,634.8 KB at the cheatsheet step. Lazy-loading would not lower this total; entry limit unchanged.
-const BASELINE_TOTAL_BYTES = 3_015_000 + 150 * 1024 + 30 * 1024 + 15 * 1024 + 60 * 1024 + 75 * 1024 + 15 * 1024 + 10 * 1024 + 5 * 1024 + 20 * 1024;
+// user-approved 2026-12-15: +15 KB baseline (~+16.5 KB limit) for Dependabot PR #40 runtime dep bumps (@tanstack/react-virtual +7.05 kB, dompurify +2.05 kB, react-router-dom +0.44 kB, lucide-react -1.05 kB) and catalog-sync headroom; entry limit unchanged.
+const BASELINE_TOTAL_BYTES = 3_015_000 + 150 * 1024 + 30 * 1024 + 15 * 1024 + 60 * 1024 + 75 * 1024 + 15 * 1024 + 10 * 1024 + 5 * 1024 + 20 * 1024 + 15 * 1024;
 const MAX_TOTAL_BYTES = Math.floor(BASELINE_TOTAL_BYTES * 1.10);
 // Mermaid (notes diagrams) loads only when a note with a mermaid block is read, so its chunks
 // are budgeted on their own. Measured 3,421,491 B (57 files) on 2026-11-08; limit = +10%.

@@ -52,6 +52,12 @@ test('dragging from card body and grip handle drops into the exact lane under cu
   await page.goto('/#/tracker');
   await page.getByTestId('view-kanban').click();
   await expect(page.getByTestId('kanban-card').first()).toBeVisible();
+  // Wait for deferred full-catalog hydration (8 starter rows -> 2,180+ catalog rows)
+  // and the top import banner slot to settle so neither swaps cards nor shifts Y coordinates mid-drag.
+  await expect
+    .poll(async () => (await getLaneCounts(page)).backlog, { timeout: 20_000 })
+    .toBeGreaterThan(50);
+  await expect(page.getByTestId('import-slot')).toHaveCount(0);
 
   const backlogLane = page.locator('[data-lane-id="backlog"]');
   const reconLane = page.locator('[data-lane-id="recon"]');
