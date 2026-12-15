@@ -1,32 +1,32 @@
 # סטטיסטיקות קטלוג המכונות של ZeroBox
 
-> נכון לתאריך **2026-12-07**. הקובץ נוצר אוטומטית על ידי `npm run stats:catalog` (scripts/catalog-stats.mjs) מתוך הנתונים שב-`src/data`; אין לערוך אותו ידנית.
+> נכון לתאריך **2026-12-15**. הקובץ נוצר אוטומטית על ידי `npm run stats:catalog` (scripts/catalog-stats.mjs) מתוך הנתונים שב-`src/data`; אין לערוך אותו ידנית.
 
 ## תקציר
 
 | מדד | מספר |
 | --- | --- |
-| סה"כ מכונות ויעדים בודדים בקטלוג | **2192** |
-| מתוכן מכונות אתגר טהורות (Pure CTF Challenges) | **2192** (582 HTB + 559 THM + 343 PG + 708 VulnHub) |
+| סה"כ מכונות ויעדים בודדים בקטלוג | **2193** |
+| מתוכן מכונות אתגר טהורות (Pure CTF Challenges) | **2193** (583 HTB + 559 THM + 343 PG + 708 VulnHub) |
 | מתוכן מעבדות מודרכות ושותפים (Guided Labs) | 0 (הוסרו כליל מהקטלוג) |
-| Hack The Box (HTB) | 582 |
-| מתוכן מפורשות (Retired) | 562 |
+| Hack The Box (HTB) | 583 |
+| מתוכן מפורשות (Retired) | 563 |
 | מתוכן פעילות (Active), מטא-דאטה בלבד | 20 |
 | TryHackMe (THM) | 559 |
 | Proving Grounds (PG) | 343 |
 | VulnHub | 708 |
 | מעבדות ארגוניות מוגדרות מראש (HTB Pro Labs) | **10** מעבדות (170 שרתים, 280 דגלים) |
 
-הקטלוג המובנה כולל 2,192 יעדי אתגר טהורים (איחוד של `src/data/machinesCatalog.ts`, `src/data/activeMachines.json` ו-`src/data/catalogSources`), ובנוסף 10 תבניות מוכנות מראש למעבדות ה-Pro Labs של Hack The Box (Dante, Zephyr, Offshore וכו').
+הקטלוג המובנה כולל 2,193 יעדי אתגר טהורים (איחוד של `src/data/machinesCatalog.ts`, `src/data/activeMachines.json` ו-`src/data/catalogSources`), ובנוסף 10 תבניות מוכנות מראש למעבדות ה-Pro Labs של Hack The Box (Dante, Zephyr, Offshore וכו').
 
 ## Hack The Box: פעילות, מפורשות ושורות מטא-דאטה
 
 | קבוצה | מספר | הסבר |
 | --- | --- | --- |
 | מפורשות עם רשומה מלאה | 419 | תגיות, רמז, תקציר רשמי וקישור ל-writeup, כפי שמותר לתוכן מפורש (HTB AUP §8.3) |
-| מפורשות, מטא-דאטה בלבד | 143 | שם, מערכת הפעלה, רמת קושי וקישור לדף המכונה בלבד |
+| מפורשות, מטא-דאטה בלבד | 144 | שם, מערכת הפעלה, רמת קושי וקישור לדף המכונה בלבד |
 | פעילות | 20 | שם, מערכת הפעלה, רמת קושי, תאריך שחרור וקישור בלבד (HTB AUP §8.2) |
-| **סה"כ HTB** | **582** |  |
+| **סה"כ HTB** | **583** |  |
 
 מתוך 419 הרשומות המלאות, 22 הן מעבדות Starting Point (מעבדות ההיכרות של HTB).
 
@@ -37,23 +37,23 @@
 | רמת קושי | HTB מפורשות (Retired) | HTB פעילות (Active) | THM | סה"כ |
 | --- | --- | --- | --- | --- |
 | Very Easy | 22 | 0 | 1 | 23 |
-| Easy | 163 | 7 | 198 | 368 |
+| Easy | 164 | 7 | 198 | 369 |
 | Medium | 192 | 5 | 251 | 448 |
 | Hard | 119 | 4 | 99 | 222 |
 | Insane | 66 | 4 | 10 | 80 |
-| **סה"כ** | **562** | **20** | **559** | **1141** |
+| **סה"כ** | **563** | **20** | **559** | **1142** |
 
 ## פילוח לפי מערכת הפעלה
 
 | מערכת הפעלה | HTB מפורשות (Retired) | HTB פעילות (Active) | THM | סה"כ |
 | --- | --- | --- | --- | --- |
-| Linux | 384 | 11 | 522 | 917 |
-| Windows | 166 | 9 | 35 | 210 |
+| Linux | 385 | 10 | 522 | 917 |
+| Windows | 166 | 10 | 35 | 211 |
 | BSD | 10 | 0 | 0 | 10 |
 | Other | 1 | 0 | 1 | 2 |
 | Android | 1 | 0 | 0 | 1 |
 | macOS | 0 | 0 | 1 | 1 |
-| **סה"כ** | **562** | **20** | **559** | **1141** |
+| **סה"כ** | **563** | **20** | **559** | **1142** |
 
 ## המכונות הפעילות ב-HTB (20)
 
@@ -61,6 +61,7 @@
 
 | מכונה | רמת קושי | מערכת הפעלה | תאריך שחרור |
 | --- | --- | --- | --- |
+| Darkness | Easy | Windows | 2026-12-12 |
 | Spindle | Easy | Linux | 2026-12-05 |
 | Handler | Insane | Windows | 2026-11-21 |
 | RedEye | Hard | Windows | 2026-11-14 |
@@ -80,7 +81,6 @@
 | DarkZeroReturns | Hard | Windows | 2026-07-25 |
 | Paperwork | Easy | Linux | 2026-07-11 |
 | Enigma | Easy | Linux | 2026-06-27 |
-| Connected | Easy | Linux | 2026-06-06 |
 
 ## מסלולי תרגול
 
@@ -99,8 +99,8 @@
 | `crto-ad` | Active Directory & Red Team Warfare (CRTO) | certification | 80 | 6 | **86** |
 | `web-master` | Web Exploitation Master Pathway | technique | 56 | 31 | **87** |
 | `linux-privesc` | Linux Privilege Escalation Intensive | technique | 8 | 29 | **37** |
-| `windows-privesc` | Windows & Enterprise PrivEsc Domination | technique | 177 | 61 | **238** |
-| `beginner-essentials` | Fast Track: Easy Footholds & Essentials | level | 192 | 199 | **391** |
+| `windows-privesc` | Windows & Enterprise PrivEsc Domination | technique | 178 | 61 | **239** |
+| `beginner-essentials` | Fast Track: Easy Footholds & Essentials | level | 193 | 199 | **392** |
 | `insane-hardcore` | Hardcore & Insane Challenge Track | level | 193 | 109 | **302** |
 
 רשימות השמות של המסלולים נשמרות ב-`src/data/trackSources/` (שמות בלבד, עם תאריך ומקור):
@@ -136,7 +136,7 @@
 - **IppSec** (https://github.com/IppSec/ippsec.github.io, הקובץ dataset.json): המכונות שיש להן סרטון הדרכה.
 - **seriotonctf/HackTheBox-AD-Machines** (https://github.com/seriotonctf/HackTheBox-AD-Machines): מכונות Active Directory.
 - **מפת האתר של TryHackMe** (https://tryhackme.com/sitemaps/rooms.xml): חדרי THM.
-- **צילומי מסך של לשונית Active ב-HTB** שסיפק המשתמש (2026-12-07): רשימת המכונות הפעילות.
+- **צילומי מסך של לשונית Active ב-HTB** שסיפק המשתמש (2026-12-15): רשימת המכונות הפעילות.
 - **Hack The Box Pro Labs Directory** (https://app.hackthebox.com/pro-labs): שמות מעבדות, מספר שרתים, דגלים וקישורים רשמיים.
 
 ## הערת תנאי שימוש

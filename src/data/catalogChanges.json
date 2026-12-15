@@ -1,6 +1,35 @@
 {
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-15",
   "entries": [
+    {
+      "date": "2026-12-15",
+      "added": [
+        {
+          "name": "Darkness",
+          "platform": "HTB",
+          "os": "Windows",
+          "difficulty": "Easy",
+          "releasedAt": "2026-12-12"
+        }
+      ],
+      "active": [
+        {
+          "name": "Darkness",
+          "platform": "HTB",
+          "os": "Windows",
+          "difficulty": "Easy",
+          "releasedAt": "2026-12-12"
+        }
+      ],
+      "retired": [
+        {
+          "name": "Connected",
+          "platform": "HTB",
+          "os": "Linux",
+          "difficulty": "Easy"
+        }
+      ]
+    },
     {
       "date": "2026-12-07",
       "added": [

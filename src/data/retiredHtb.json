@@ -1,7 +1,14 @@
 {
-  "asOf": "2026-12-07",
+  "asOf": "2026-12-15",
   "source": "labs.hackthebox.com API, auto-archived on retirement",
   "machines": [
+    {
+      "name": "Connected",
+      "os": "Linux",
+      "difficulty": "Easy",
+      "releasedAt": "2026-06-06",
+      "retiredAt": "2026-12-15"
+    },
     {
       "name": "Bedside",
       "os": "Linux",

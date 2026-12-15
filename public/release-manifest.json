@@ -1,7 +1,7 @@
 {
   "version": "2.8.2",
   "releasedAt": "2026-12-04",
-  "catalogAsOf": "2026-12-07",
+  "catalogAsOf": "2026-12-15",
   "activePoolCount": 20,
   "highlights": [
     "SEO & Site-Quality Consolidation (Round 2): Marked the 21 zero-click /techniques/<slug>/ subpages noindex,follow (keeping HTTP 200 and full commands/tables intact) while keeping /techniques/ indexable, focusing sitemap.xml down to 38 core pages and updating llms-full.txt to point at /techniques/.",
@@ -13,6 +13,13 @@
   ],
   "machines": {
     "added": [
+      {
+        "name": "Darkness",
+        "platform": "HTB",
+        "os": "Windows",
+        "difficulty": "Easy",
+        "releasedAt": "2026-12-12"
+      },
       {
         "name": "Spindle",
         "platform": "HTB",
@@ -53,6 +60,13 @@
       }
     ],
     "active": [
+      {
+        "name": "Darkness",
+        "platform": "HTB",
+        "os": "Windows",
+        "difficulty": "Easy",
+        "releasedAt": "2026-12-12"
+      },
       {
         "name": "Spindle",
         "platform": "HTB",
@@ -97,6 +111,12 @@
       }
     ],
     "retired": [
+      {
+        "name": "Connected",
+        "platform": "HTB",
+        "os": "Linux",
+        "difficulty": "Easy"
+      },
       {
         "name": "Bedside",
         "platform": "HTB",
