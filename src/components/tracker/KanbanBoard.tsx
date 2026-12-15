@@ -232,7 +232,7 @@ const KanbanCard = React.memo<KanbanCardProps>(({
         <TargetTypeBadge machine={m} />
 
         {/* From xl (>= 1280px) the stage and engage controls float over the card corner so they never overlap narrow 1024px card titles. */}
-        <div className="flex shrink-0 items-center gap-0.5 xl:absolute xl:right-1.5 xl:top-2 xl:rounded-md xl:group-hover:bg-surface-card xl:group-focus-within:bg-surface-card">
+        <div role="presentation" onClick={(e) => e.stopPropagation()} className="flex shrink-0 items-center gap-0.5 xl:absolute xl:right-1.5 xl:top-2 xl:rounded-md xl:group-hover:bg-surface-card xl:group-focus-within:bg-surface-card">
         <div className={`flex shrink-0 items-center gap-0.5 [@media(pointer:coarse)]:gap-3 ${REVEAL}`}>
           {prevLane && (
             <CompactIconButton
@@ -298,7 +298,7 @@ const KanbanCard = React.memo<KanbanCardProps>(({
               max={3}
               className="flex-wrap"
             />
-            <div className={`flex shrink-0 items-center gap-1 ${REVEAL}`}>
+            <div role="presentation" onClick={(e) => e.stopPropagation()} className={`flex shrink-0 items-center gap-1 ${REVEAL}`}>
               <span
                 className={flagChip(hasUser, 'warn')}
                 title={hasUser ? 'User flag captured (initial foothold)' : 'User flag pending (foothold required)'}
@@ -442,11 +442,10 @@ const KanbanLane = React.memo<KanbanLaneProps>(({
           // Only the open lane is mounted; the others are display:none on a phone, so their cards would be dead DOM.
           isMobileActive ? <GridView filteredMachines={displayedMachines} /> : null
         ) : (
-          displayedMachines.map((m, idx) => (
+          displayedMachines.map((m) => (
             <div
               key={m.id}
               className="card-enter"
-              style={{ animationDelay: `${Math.min(idx * 20, 300)}ms` }}
             >
               <KanbanCard
                 machine={m}

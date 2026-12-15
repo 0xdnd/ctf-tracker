@@ -1,4 +1,7 @@
 import { test, expect, type Locator, type Page } from '@playwright/test';
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
 
 /**
  * ZeroBox UI Polish & Interactive Control Acceptance Suite (Milestone 5)
@@ -110,6 +113,7 @@ async function assertContainerGeometry(
 
   const report = await container.evaluate((root) => {
     const isVisible = (el: Element): boolean => {
+      if (el.closest('details:not([open])')) return false;
       const r = el.getBoundingClientRect();
       const s = getComputedStyle(el);
       return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none';
@@ -586,5 +590,238 @@ test.describe('UI Polish & Interactive State Acceptance Suite (M5)', () => {
     await expect(applySeedBtn).toBeEnabled();
 
     await runtime.assertClean('5-state interactive & theme toggle suite');
+  });
+
+  test('GraphView uses dot-grid pattern, horizontal HUD fits 1280x800, and /tracker + /notes preserve h1 >= h2 scale', async ({
+    page,
+  }) => {
+    await page.addInitScript(seedAppState, 'dark');
+    const runtime = attachRuntimeWatcher(page);
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/tracker', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByTestId('view-kanban')).toBeVisible({ timeout: 20_000 });
+
+    // /tracker heading scale check (h1 >= max h2)
+    const trackerHeadings = await page.evaluate(() => {
+      const h1s = [...document.querySelectorAll('h1')].map((el) => parseFloat(getComputedStyle(el).fontSize));
+      const h2s = [...document.querySelectorAll('h2')].map((el) => parseFloat(getComputedStyle(el).fontSize));
+      return {
+        maxH1: h1s.length ? Math.max(...h1s) : 0,
+        maxH2: h2s.length ? Math.max(...h2s) : 0,
+      };
+    });
+    expect(trackerHeadings.maxH1).toBeGreaterThan(0);
+    if (trackerHeadings.maxH2 > 0) {
+      expect(trackerHeadings.maxH1).toBeGreaterThanOrEqual(trackerHeadings.maxH2);
+    }
+
+    // Switch across Kanban -> Table -> Grid -> Graph at 1280x800
+    for (const viewId of ['view-kanban', 'view-table', 'view-grid', 'view-graph'] as const) {
+      await page.getByTestId(viewId).click();
+      await expect(page.getByTestId(viewId)).toHaveAttribute('aria-pressed', 'true');
+      await assertNoHorizontalOverflow(page, `Tracker ${viewId} (1280x800)`);
+    }
+
+    // GraphView Figma dot-grid & horizontal HUD checks
+    await expect(page.getByTestId('graph-viewport-svg')).toBeVisible();
+    const gridPattern = await page.evaluate(() => ({
+      circles: document.querySelectorAll('pattern#graph-grid circle').length,
+      paths: document.querySelectorAll('pattern#graph-grid path').length,
+    }));
+    expect(gridPattern.circles).toBeGreaterThan(0);
+    expect(gridPattern.paths).toBe(0);
+
+    const authoringDock = page.getByTestId('canvas-authoring-toolbar');
+    const navToolbar = page.getByTestId('canvas-nav-toolbar');
+    const fullscreenToggle = page.getByTestId('graph-fullscreen-toggle');
+    await expect(authoringDock).toBeVisible();
+    await expect(navToolbar).toBeVisible();
+    await expect(fullscreenToggle).toBeVisible();
+
+    const authoringBox = await authoringDock.boundingBox();
+    const navBox = await navToolbar.boundingBox();
+    const fsBox = await fullscreenToggle.boundingBox();
+    expect(authoringBox).not.toBeNull();
+    expect(navBox).not.toBeNull();
+    expect(fsBox).not.toBeNull();
+
+    for (const [label, box] of [
+      ['canvas-authoring-toolbar', authoringBox!],
+      ['canvas-nav-toolbar', navBox!],
+      ['graph-fullscreen-toggle', fsBox!],
+    ] as const) {
+      expect(box.y, `${label} top`).toBeGreaterThanOrEqual(0);
+      expect(box.y + box.height, `${label} bottom inside 1280x800`).toBeLessThanOrEqual(800);
+      expect(box.x, `${label} left`).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width, `${label} right inside 1280x800`).toBeLessThanOrEqual(1280);
+    }
+    // Top authoring dock and bottom zoom pill must not collide vertically
+    expect(authoringBox!.y + authoringBox!.height).toBeLessThan(navBox!.y);
+
+    // /notes heading scale check (h1 >= max h2)
+    await page.goto('/notes', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByTestId('notes-app-bar')).toBeVisible({ timeout: 20_000 });
+    await assertNoHorizontalOverflow(page, '/notes (1280x800)');
+
+    const notesHeadings = await page.evaluate(() => {
+      const h1s = [...document.querySelectorAll('h1')].map((el) => parseFloat(getComputedStyle(el).fontSize));
+      const h2s = [...document.querySelectorAll('h2')].map((el) => parseFloat(getComputedStyle(el).fontSize));
+      return {
+        maxH1: h1s.length ? Math.max(...h1s) : 0,
+        maxH2: h2s.length ? Math.max(...h2s) : 0,
+      };
+    });
+    expect(notesHeadings.maxH1).toBeGreaterThan(0);
+    if (notesHeadings.maxH2 > 0) {
+      expect(notesHeadings.maxH1).toBeGreaterThanOrEqual(notesHeadings.maxH2);
+    }
+
+    await runtime.assertClean('GraphView HUD & heading scale verification');
+  });
+
+  test('public landing & static SEO pages pass fold, zero-tilt, overflow, and mobile 44px touch checks', async ({
+    browser,
+  }) => {
+    const distDir = path.resolve(process.cwd(), 'dist');
+    expect(fs.existsSync(path.join(distDir, 'index.html')), 'dist/index.html must exist (run npm run build)').toBe(true);
+
+    const mime: Record<string, string> = {
+      '.html': 'text/html; charset=utf-8',
+      '.css': 'text/css; charset=utf-8',
+      '.js': 'text/javascript; charset=utf-8',
+      '.json': 'application/json; charset=utf-8',
+      '.webmanifest': 'application/manifest+json',
+      '.svg': 'image/svg+xml',
+      '.png': 'image/png',
+      '.webp': 'image/webp',
+      '.ico': 'image/x-icon',
+      '.woff2': 'font/woff2',
+    };
+
+    const server = http.createServer((req, res) => {
+      const rawUrl = (req.url || '/').split('#')[0].split('?')[0];
+      const rel = decodeURIComponent(rawUrl);
+      const abs = path.normalize(path.join(distDir, rel));
+      if (!abs.startsWith(distDir)) {
+        res.writeHead(403).end();
+        return;
+      }
+      const candidates = rel.endsWith('/') ? [path.join(abs, 'index.html')] : [abs, `${abs}.html`, path.join(abs, 'index.html')];
+      const file = candidates.find((c) => fs.existsSync(c) && fs.statSync(c).isFile());
+      if (!file) {
+        res.writeHead(404).end('Not found');
+        return;
+      }
+      res.writeHead(200, { 'content-type': mime[path.extname(file).toLowerCase()] || 'application/octet-stream' });
+      fs.createReadStream(file).pipe(res);
+    });
+
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+    const address = server.address();
+    const port = typeof address === 'object' && address ? address.port : 0;
+    const baseUrl = `http://127.0.0.1:${port}`;
+
+    const staticRoutes = ['/', '/machines/', '/methodology-guide/', '/revshells/', '/oscp-exam-simulator/'] as const;
+    const staticViewports = [
+      { name: 'desktop-1440', width: 1440, height: 900, isMobile: false },
+      { name: 'laptop-1280', width: 1280, height: 800, isMobile: false },
+      { name: 'mobile-390', width: 390, height: 844, isMobile: true },
+    ] as const;
+
+    try {
+      for (const vp of staticViewports) {
+        const context = await browser.newContext({
+          viewport: { width: vp.width, height: vp.height },
+          ...(vp.isMobile ? { isMobile: true, hasTouch: true } : {}),
+        });
+        const page = await context.newPage();
+        await page.route('**/*cloudflareinsights.com/**', (route) =>
+          route.fulfill({ status: 204, body: '' }),
+        );
+        const pageErrors: string[] = [];
+        const consoleErrors: string[] = [];
+        page.on('pageerror', (err) => pageErrors.push(err.message));
+        page.on('console', (msg) => {
+          if (msg.type() !== 'error') return;
+          const text = msg.text();
+          const locUrl = msg.location()?.url || '';
+          if (text.includes('favicon.ico')) return;
+          consoleErrors.push(`${text} (${locUrl})`);
+        });
+
+        try {
+          for (const route of staticRoutes) {
+            const resp = await page.goto(`${baseUrl}${route}`, { waitUntil: 'load' });
+            expect(resp?.status(), `HTTP status for ${route}`).toBe(200);
+            await assertNoHorizontalOverflow(page, `static ${route} (${vp.name})`);
+
+            const header = page.locator('.site-header').first();
+            await assertContainerGeometry(header, `static header ${route} (${vp.name})`);
+
+            if (route === '/' && vp.name === 'laptop-1280') {
+              const heroMetrics = await page.evaluate(() => {
+                const hdr = document.querySelector('.site-header') as HTMLElement | null;
+                const hero = document.querySelector('.hero') as HTMLElement | null;
+                const hRect = hdr?.getBoundingClientRect();
+                const heroRect = hero?.getBoundingClientRect();
+                return {
+                  headerBottom: hRect?.bottom ?? 0,
+                  heroBottom: heroRect?.bottom ?? 0,
+                  tiltingCount: document.querySelectorAll('.is-tilting').length,
+                };
+              });
+              expect(heroMetrics.headerBottom).toBeGreaterThan(0);
+              expect(heroMetrics.heroBottom, 'Landing hero + header should fit within 1280x800 fold').toBeLessThanOrEqual(800);
+              expect(heroMetrics.tiltingCount).toBe(0);
+
+              // Hover/move across first .frame and verify zero .is-tilting transform
+              const firstFrame = page.locator('.frame').first();
+              await firstFrame.scrollIntoViewIfNeeded();
+              const frameBox = await firstFrame.boundingBox();
+              expect(frameBox).not.toBeNull();
+              await page.mouse.move(frameBox!.x + frameBox!.width * 0.25, frameBox!.y + frameBox!.height * 0.25);
+              await page.waitForTimeout(80);
+              const frameState = await firstFrame.evaluate((el) => ({
+                hasTiltingClass: el.classList.contains('is-tilting'),
+                transform: getComputedStyle(el).transform,
+              }));
+              expect(frameState.hasTiltingClass).toBe(false);
+              expect(frameState.transform).toBe('none');
+            }
+
+            if (vp.isMobile) {
+              const touchTargets = await page.evaluate(() => {
+                const selectors = ['.site-header .brand', '.site-header .theme-toggle', '.site-header .btn-sm', '.site-header .nav-menu summary'];
+                return selectors.map((sel) => {
+                  const el = document.querySelector(sel) as HTMLElement | null;
+                  const r = el?.getBoundingClientRect();
+                  return {
+                    sel,
+                    found: Boolean(el),
+                    width: r?.width ?? 0,
+                    height: r?.height ?? 0,
+                  };
+                });
+              });
+              for (const t of touchTargets) {
+                expect(t.found, `${t.sel} missing on ${route}`).toBe(true);
+                expect(t.height, `${t.sel} height < 44px on ${route}`).toBeGreaterThanOrEqual(43.5);
+                if (t.sel.includes('.brand') || t.sel.includes('.theme-toggle')) {
+                  expect(t.width, `${t.sel} width < 44px on ${route}`).toBeGreaterThanOrEqual(43.5);
+                }
+              }
+            }
+          }
+
+          expect(pageErrors, `Static pageerrors (${vp.name})`).toEqual([]);
+          expect(consoleErrors, `Static console errors (${vp.name})`).toEqual([]);
+        } finally {
+          await context.close();
+        }
+      }
+    } finally {
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
   });
 });

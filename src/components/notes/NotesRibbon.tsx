@@ -30,7 +30,7 @@ const PANELS: { id: NotesRibbonPanel; label: string; Icon: LucideIcon }[] = [
 ];
 
 const btn =
-  'flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg transition-colors duration-150 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent';
+  'tap-target flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg transition-colors duration-150 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11';
 
 export const NotesRibbon: React.FC<NotesRibbonProps> = ({
   activePanel,
@@ -47,7 +47,7 @@ export const NotesRibbon: React.FC<NotesRibbonProps> = ({
     data-tour="notes-ribbon"
     className={
       horizontal
-        ? 'flex flex-shrink-0 items-center gap-0.5 [&>button]:h-9 [&>button]:w-9'
+        ? 'flex flex-shrink-0 items-center gap-0.5 [&>button]:h-9 [&>button]:w-9 [@media(pointer:coarse)]:[&>button]:min-h-11 [@media(pointer:coarse)]:[&>button]:min-w-11'
         : 'flex w-11 flex-shrink-0 flex-col items-center gap-1 border-r border-subtle bg-surface-sunken py-2'
     }
   >

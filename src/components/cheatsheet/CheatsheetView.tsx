@@ -574,7 +574,7 @@ const CheatsheetViewContent: React.FC<CheatsheetViewProps> = ({ defaultMode }) =
 
   return (
     <div className={`w-full ${viewMode === 'cpts-manual' ? 'h-full' : 'space-y-6 pb-12'} text-sm`}>
-      {viewMode === 'cpts-manual' && <h1 className="sr-only">Field Manual</h1>}
+      {viewMode === 'cpts-manual' && <h1 className="sr-only text-xl font-semibold tracking-tight">Field Manual</h1>}
       {viewMode === 'cpts-manual' ? (
         <div className="flex h-full flex-col">
           {isFullscreen && <NotesAppBar onBack={goBackToApp} ribbon={ribbonInBar ? ribbonEl : undefined} />}
@@ -670,18 +670,20 @@ const CheatsheetViewContent: React.FC<CheatsheetViewProps> = ({ defaultMode }) =
           </div>
         </div>
       ) : (
-        <TacticalSnippetsSection
-          selectedCategory={selectedCategory}
-          setSelectedCategory={setSelectedCategory}
-          searchQuery={searchQuery}
-          deferredSearchQuery={deferredSearchQuery}
-          setSearchQuery={setSearchQuery}
-          effectiveVars={effectiveVars}
-          onSwitchToNotes={() => {
-            setViewMode('cpts-manual');
-            navigate('/field-manual');
-          }}
-        />
+        <div className="space-y-6 [@media(pointer:coarse)]:[&_.cyber-snippet-contain_button]:min-h-11 [@media(pointer:coarse)]:[&_.cyber-snippet-contain_button]:min-w-11 [@media(pointer:coarse)]:[&_.cyber-snippet-contain_button]:tap-target">
+          <TacticalSnippetsSection
+            selectedCategory={selectedCategory}
+            setSelectedCategory={setSelectedCategory}
+            searchQuery={searchQuery}
+            deferredSearchQuery={deferredSearchQuery}
+            setSearchQuery={setSearchQuery}
+            effectiveVars={effectiveVars}
+            onSwitchToNotes={() => {
+              setViewMode('cpts-manual');
+              navigate('/field-manual');
+            }}
+          />
+        </div>
       )}
 
       <NewCptsNoteModal

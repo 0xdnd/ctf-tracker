@@ -82,7 +82,7 @@ const PhoneRow = React.memo<RowProps>(({
   return (
     <tr
       onClick={() => onSelect(m.id)}
-      className={`cursor-pointer border-b border-subtle last:border-b-0 ${rowBg} ${isActiveTarget ? 'shadow-[inset_2px_0_0_rgb(var(--border-accent))]' : ''}`}
+      className={`cursor-pointer border-b border-subtle last:border-b-0 ${rowBg} ${isActiveTarget ? 'shadow-[inset_0_0_0_1px_rgb(var(--border-accent)/0.35)]' : ''}`}
     >
       <td className="w-9 py-1 pl-2 pr-0" onClick={(e) => e.stopPropagation()}>
         <label className={CHECK_CELL}>
@@ -100,7 +100,7 @@ const PhoneRow = React.memo<RowProps>(({
       <td className="min-w-0 py-1.5 pl-1 pr-2">
         <div className="truncate font-sans text-sm font-semibold leading-5 text-primary">{m.name}</div>
         <div role="presentation" onClick={(e) => e.stopPropagation()} className="leading-4">
-          <CompactIp machine={m} soundEnabled={soundEnabled} onSetAssignIp={onSetAssignIp} onNote={onAnnounce} />
+          <CompactIp machine={m} soundEnabled={soundEnabled} onSetAssignIp={onSetAssignIp} onNote={onAnnounce} className="tap-target [@media(pointer:coarse)]:min-h-11" />
         </div>
       </td>
       <td className="whitespace-nowrap px-1 py-1.5 font-sans text-xs text-secondary">
@@ -109,7 +109,7 @@ const PhoneRow = React.memo<RowProps>(({
           {STAGE_SHORT_LABEL[m.status] ?? m.status}
         </span>
       </td>
-      <td className="px-1 py-1" onClick={(e) => e.stopPropagation()}>
+      <td className="px-1 py-1 [@media(pointer:coarse)]:[&_button]:min-h-11" onClick={(e) => e.stopPropagation()}>
         {m.isActive ? (
           <span className="font-mono text-xs text-muted">-</span>
         ) : (
@@ -122,7 +122,7 @@ const PhoneRow = React.memo<RowProps>(({
           items={items}
           label={`More actions for ${m.name}`}
           triggerContent={<MoreHorizontal className="h-4 w-4" aria-hidden="true" />}
-          triggerClassName="tap-target-sm inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted transition-colors duration-150 hover:bg-surface-hover hover:text-primary active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent aria-expanded:bg-surface-hover aria-expanded:text-primary"
+          triggerClassName="tap-target inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted transition-colors duration-150 hover:bg-surface-hover hover:text-primary active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent aria-expanded:bg-surface-hover aria-expanded:text-primary [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11"
         />
       </td>
     </tr>
@@ -162,7 +162,7 @@ export const PhoneTargetTable: React.FC<PhoneTargetTableProps> = ({
         type="button"
         onClick={(e) => onSort(field, e.shiftKey)}
         aria-label={`Sort by ${label}${state}`}
-        className={`tap-target-sm group flex min-h-6 cursor-pointer items-center gap-1 rounded-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${key ? 'text-primary' : ''}`}
+        className={`tap-target group flex min-h-6 cursor-pointer items-center gap-1 rounded-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11 ${key ? 'text-primary' : ''}`}
       >
         <span>{label}</span>
         <Icon className={`h-3 w-3 ${key ? 'text-accent' : 'text-tertiary'}`} aria-hidden="true" />

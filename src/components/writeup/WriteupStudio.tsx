@@ -24,6 +24,7 @@ import { PentestReportModal } from './PentestReportModal';
 import { CptsNoteEntry, searchCptsNotes, getRecommendedNotesForMachine, mergeUserNotePools } from '../../utils/obsidianManualUtils';
 import { PageHeader } from '../common/PageHeader';
 import type { OverflowItem } from '../common/PageHeader';
+import { CyberButton } from '../common/CyberButton';
 import { OverflowMenu } from '../common/OverflowMenu';
 import { Tooltip } from '../common/Tooltip';
 import { EmptyState } from '../common/EmptyState';
@@ -155,7 +156,7 @@ export const WriteupStudio: React.FC = () => {
       ? `\n\`\`\`bash\n# ${note.title}\n${note.commands.map(c => interpolateCommand(c, targetVars)).join('\n')}\n\`\`\`\n`
       : '';
 
-    const snippet = `\n\n---\n\n### 📚 Notes: ${note.title}\n> **Category:** ${note.category} | **Difficulty:** ${note.difficulty}\n> ${note.summary || note.subCategory}\n${cmdsFormatted}`;
+    const snippet = `\n\n---\n\n### Notes: ${note.title}\n> **Category:** ${note.category} | **Difficulty:** ${note.difficulty}\n> ${note.summary || note.subCategory}\n${cmdsFormatted}`;
 
     const updated = editorContent + snippet;
     setEditorContent(updated);
@@ -512,9 +513,6 @@ export const WriteupStudio: React.FC = () => {
     { id: 'reset-template', label: 'Reset to template', icon: <RotateCcw className="w-3.5 h-3.5" />, onSelect: handleResetToTemplate, danger: true },
   ];
 
-  const iconBtn =
-    'flex items-center justify-center w-8 h-8 max-sm:w-11 max-sm:h-11 rounded-lg bg-surface-card border border-subtle hover:border-strong text-secondary hover:text-primary transition-[transform,background-color,border-color,color] cursor-pointer active:scale-[0.97]';
-
   // The studio fell back to a sample machine: nothing picked in the route, not the active target, nothing written yet.
   const isSampleTarget = Boolean(
     selectedMachine &&
@@ -559,7 +557,7 @@ export const WriteupStudio: React.FC = () => {
                 items={exportItems}
                 label="Export writeup"
                 align="right"
-                triggerClassName="inline-flex items-center gap-1.5 h-9 px-3.5 max-sm:h-11 rounded-lg bg-accent text-on-accent text-sm font-semibold cursor-pointer transition-[transform,opacity] hover:opacity-90 active:scale-[0.97]"
+                triggerClassName="ui-control-states inline-flex items-center justify-center gap-1.5 h-7 px-2.5 rounded-md bg-accent hover:bg-accent-hover active:bg-accent-active text-on-accent text-xs font-semibold border border-accent btn-primary-surface [@media(pointer:coarse)]:min-h-11"
                 triggerContent={
                   <>
                     <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -576,16 +574,18 @@ export const WriteupStudio: React.FC = () => {
             <>
               {hasUserNotes && (
                 <Tooltip content="Toggle the quick reference from your notes">
-                  <button
-                    type="button"
+                  <CyberButton
+                    variant="secondary"
+                    size="md"
+                    soundEnabled={soundEnabled}
+                    iconLeft={<BookOpen className="w-3.5 h-3.5" aria-hidden="true" />}
                     onClick={() => setCptsDrawerOpen((prev) => !prev)}
                     aria-pressed={cptsDrawerOpen}
                     aria-label={`Your notes (${matchingNotes.length})`}
-                    className={`${iconBtn} lg:w-auto lg:gap-1.5 lg:px-2.5 ${cptsDrawerOpen ? 'border-accent text-primary' : ''}`}
+                    className={`w-8 px-0 gap-0 lg:w-auto lg:px-3 lg:gap-1.5 [@media(pointer:coarse)]:min-w-11 ${cptsDrawerOpen ? 'border-accent text-primary' : ''}`}
                   >
-                    <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span className="hidden text-xs font-medium lg:inline">Your notes</span>
-                  </button>
+                    <span className="hidden lg:inline">Your notes</span>
+                  </CyberButton>
                 </Tooltip>
               )}
               <Tooltip
@@ -596,16 +596,18 @@ export const WriteupStudio: React.FC = () => {
                 }
               >
                 <span className="inline-flex">
-                  <button
-                    type="button"
+                  <CyberButton
+                    variant="secondary"
+                    size="md"
+                    soundEnabled={soundEnabled}
+                    iconLeft={<ListChecks className="w-3.5 h-3.5" aria-hidden="true" />}
                     onClick={() => handleInsertLabSummary()}
                     disabled={!labSummary}
                     aria-label="Insert summary (lab summary)"
-                    className={`${iconBtn} lg:w-auto lg:gap-1.5 lg:px-2.5 disabled:opacity-50 disabled:cursor-not-allowed`}
+                    className="w-8 px-0 gap-0 lg:w-auto lg:px-3 lg:gap-1.5 [@media(pointer:coarse)]:min-w-11"
                   >
-                    <ListChecks className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span className="hidden text-xs font-medium lg:inline">Insert summary</span>
-                  </button>
+                    <span className="hidden lg:inline">Insert summary</span>
+                  </CyberButton>
                 </span>
               </Tooltip>
             </>
@@ -613,23 +615,25 @@ export const WriteupStudio: React.FC = () => {
         }
         overflow={selectedMachine?.isActive ? [] : overflowItems}
       >
-        <WriteupTargetBar
-          targetSelectorRef={targetSelectorRef}
-          selectedMachine={selectedMachine}
-          retiredMachines={retiredMachines}
-          soundEnabled={soundEnabled}
-          userPwned={userPwned}
-          rootPwned={rootPwned}
-          readiness={readiness}
-          studioLayout={studioLayout}
-          onSelectMachine={(v) => {
-            setWriteupMachineId(v);
-            navigate(`/writeup/${encodeURIComponent(v)}`);
-          }}
-          onToggleUserFlag={toggleUserFlag}
-          onToggleRootFlag={toggleRootFlag}
-          onChangeLayout={setStudioLayout}
-        />
+        <div className="w-full [@media(pointer:coarse)]:[&_button]:min-h-11">
+          <WriteupTargetBar
+            targetSelectorRef={targetSelectorRef}
+            selectedMachine={selectedMachine}
+            retiredMachines={retiredMachines}
+            soundEnabled={soundEnabled}
+            userPwned={userPwned}
+            rootPwned={rootPwned}
+            readiness={readiness}
+            studioLayout={studioLayout}
+            onSelectMachine={(v) => {
+              setWriteupMachineId(v);
+              navigate(`/writeup/${encodeURIComponent(v)}`);
+            }}
+            onToggleUserFlag={toggleUserFlag}
+            onToggleRootFlag={toggleRootFlag}
+            onChangeLayout={setStudioLayout}
+          />
+        </div>
       </PageHeader>
       {isSampleTarget && (
         <div

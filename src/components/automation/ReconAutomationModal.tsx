@@ -539,8 +539,10 @@ export const ReconAutomationModal: React.FC = () => {
 
                 {isDragging && (
                   <div className="absolute inset-0 bg-surface-inverse/75 backdrop-blur-sm rounded-xl flex items-center justify-center pointer-events-none">
-                    <div className="text-center text-on-inverse space-y-1">
-                      <Upload className="w-8 h-8 mx-auto animate-bounce" />
+                    <div className="text-center text-on-inverse space-y-2">
+                      <div className="w-12 h-12 mx-auto rounded-full bg-white/10 border border-white/25 ring-4 ring-white/10 flex items-center justify-center scale-105">
+                        <Upload className="w-5 h-5" />
+                      </div>
                       <p className="font-semibold text-sm">Drop scan file (.xml, .nmap, .gnmap, .txt) to parse</p>
                     </div>
                   </div>

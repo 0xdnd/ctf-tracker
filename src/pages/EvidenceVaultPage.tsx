@@ -373,35 +373,20 @@ export const EvidenceVaultPage: React.FC = () => {
       />
 
       {evidenceItems.length === 0 ? (
-        <div className="space-y-4">
-          <EmptyState
-            icon={Database}
-            headingAs="h2"
-            title="Your vault is empty"
-            description="Flags, credentials, hashes, SSH keys and recon findings collected across targets aggregate here automatically — masked by default and ready to export."
-            action={{ label: 'Log new evidence', icon: Plus, onClick: () => setIsAddModalOpen(true) }}
-            secondaryAction={{
-              label: 'Load demo data',
-              onClick: () => {
-                void restoreDanielSolves();
-                if (soundEnabled) playCyberSound('click');
-              },
-            }}
-          />
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { title: 'Flags & Proofs', body: 'User and root flags auto-sync from any machine card or dossier.' },
-              { title: 'Credentials & Hashes', body: 'Auto-identifies NTLM/Kerberos hashes with ready-to-copy Hashcat commands.' },
-              { title: 'Cross-Host Matrix', body: 'Track credential reuse across hosts and push active creds straight to the HUD.' },
-              { title: 'Report Exports', body: 'Export masked or unmasked loot as CSV, JSON, or Markdown report tables.' },
-            ].map((cap) => (
-              <div key={cap.title} className="rounded-xl border border-subtle bg-surface-card p-3.5">
-                <div className="text-xs font-semibold text-primary">{cap.title}</div>
-                <p className="mt-1 text-xs leading-relaxed text-muted">{cap.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+        <EmptyState
+          icon={Database}
+          headingAs="h2"
+          title="Your vault is empty"
+          description="Flags, credentials, hashes, SSH keys and recon findings collected across targets aggregate here automatically — masked by default and ready to export."
+          action={{ label: 'Log new evidence', icon: Plus, onClick: () => setIsAddModalOpen(true) }}
+          secondaryAction={{
+            label: 'Load demo data',
+            onClick: () => {
+              void restoreDanielSolves();
+              if (soundEnabled) playCyberSound('click');
+            },
+          }}
+        />
       ) : (
         <>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -421,7 +406,7 @@ export const EvidenceVaultPage: React.FC = () => {
                     }}
                     className={`px-4 py-3 rounded-xl border text-left interactive-surface active:scale-[0.97] cursor-pointer machined-edge focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base ${
                       isFilteredSelection
-                        ? 'border-strong bg-surface-elevated shadow-xs'
+                        ? 'border-accent bg-accent-muted shadow-xs'
                         : 'border-subtle bg-surface-card hover:border-strong'
                     }`}
                   >

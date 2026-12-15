@@ -128,25 +128,26 @@ export const UnifiedHeader: React.FC = () => {
     };
   }, [targetDropdownOpen]);
 
+  const brandCls = 'flex items-center gap-2 group transition-opacity hover:opacity-90 active:scale-[0.97] [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11';
+  const brandInner = (
+    <>
+      <CyberLogo size="sm" />
+      <div className="hidden sm:flex flex-col text-left leading-none" data-tauri-drag-region="false">
+        <span className="font-semibold text-sm tracking-tight text-primary">
+          ZERO<span className="text-accent">BOX</span>
+        </span>
+      </div>
+    </>
+  );
   const brand = (
       <div className="flex items-center flex-shrink-0">
         {isTauriTarget() ? (
-          <Link to="/tracker" className="flex items-center gap-2 group transition-opacity hover:opacity-90 active:scale-[0.97]" title="ZeroBox">
-            <CyberLogo size="sm" />
-            <div className="hidden sm:flex flex-col text-left leading-none" data-tauri-drag-region="false">
-              <span className="font-semibold text-sm tracking-tight text-primary">
-                ZERO<span className="text-accent">BOX</span>
-              </span>
-            </div>
+          <Link to="/tracker" className={brandCls} title="ZeroBox">
+            {brandInner}
           </Link>
         ) : (
-          <a href="/" className="flex items-center gap-2 group transition-opacity hover:opacity-90 active:scale-[0.97]" title="ZeroBox">
-            <CyberLogo size="sm" />
-            <div className="hidden sm:flex flex-col text-left leading-none" data-tauri-drag-region="false">
-              <span className="font-semibold text-sm tracking-tight text-primary">
-                ZERO<span className="text-accent">BOX</span>
-              </span>
-            </div>
+          <a href="/" className={brandCls} title="ZeroBox">
+            {brandInner}
           </a>
         )}
       </div>
@@ -171,7 +172,7 @@ export const UnifiedHeader: React.FC = () => {
     <header
       data-testid="app-header"
       data-tauri-drag-region="true"
-      className="h-[52px] px-1.5 sm:px-4 gap-1.5 sm:gap-2 bg-surface-base border-b border-subtle flex items-center font-sans select-none z-40 transition-colors flex-shrink-0 whitespace-nowrap overflow-hidden"
+      className={headerClass}
     >
       {/* 1. Brand */}
       {brand}
@@ -216,7 +217,7 @@ export const UnifiedHeader: React.FC = () => {
             type="button"
             onClick={() => setTargetDropdownOpen(!targetDropdownOpen)}
             aria-label="Engage target"
-            className="ui-control-states group flex h-8 min-w-0 flex-shrink-0 items-center gap-1.5 rounded-lg border border-subtle bg-surface-card px-2.5 text-xs font-medium text-secondary hover:border-strong hover:bg-surface-hover hover:text-primary active:bg-surface-active"
+            className="ui-control-states group flex h-8 [@media(pointer:coarse)]:min-h-11 min-w-0 flex-shrink-0 items-center gap-1.5 rounded-lg border border-subtle bg-surface-card px-2.5 text-xs font-medium text-secondary hover:border-strong hover:bg-surface-hover hover:text-primary active:bg-surface-active"
           >
             <Crosshair className="w-3.5 h-3.5 text-muted group-hover:text-accent transition-colors" />
             <span className="max-sm:hidden">Engage target</span>

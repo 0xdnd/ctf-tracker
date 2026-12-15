@@ -342,7 +342,7 @@ const MainAppContent: React.FC = () => {
 
   return (
     <div
-      className="h-screen h-[100dvh] max-h-screen max-h-[100dvh] w-full overflow-hidden bg-slate-50 dark:bg-cyber-bg text-slate-900 dark:text-cyber-text flex flex-col font-sans selection:bg-cyan-500/25 selection:text-current dark:selection:bg-cyan-400/25 dark:selection:text-white relative"
+      className="h-screen h-[100dvh] max-h-screen max-h-[100dvh] w-full overflow-hidden bg-surface-base text-primary flex flex-col font-sans selection:bg-cyan-500/25 selection:text-current dark:selection:bg-cyan-400/25 dark:selection:text-white relative"
     >
       {chrome.mainLayout !== 'fullscreen' && (
         <a
@@ -353,7 +353,7 @@ const MainAppContent: React.FC = () => {
             el?.focus();
             el?.scrollIntoView();
           }}
-          className="ui-focus-tight sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[1000] focus:rounded-lg focus:bg-cyber-emerald focus:px-3 focus:py-2 focus:text-sm focus:font-bold focus:text-black focus:shadow-lg"
+          className="ui-focus-tight sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[1000] focus:rounded-lg focus:bg-accent focus:px-3 focus:py-2 focus:text-sm focus:font-bold focus:text-on-accent focus:shadow-lg"
         >
           Skip to content
         </a>

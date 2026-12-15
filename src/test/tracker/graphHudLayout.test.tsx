@@ -52,15 +52,24 @@ describe('graph HUD: legend, toolbar and subnet count', () => {
     expect(screen.queryByText('Scoped')).toBeNull();
   });
 
-  it('stacks the toolbar as a vertical rail below the stats group', () => {
+  it('uses a two-cluster horizontal HUD (top-right authoring dock + bottom-right zoom pill)', () => {
     renderGraph();
-    const toolbar = screen.getByTestId('canvas-nav-toolbar');
-    const hud = toolbar.parentElement as HTMLElement;
-    expect(hud.className).toMatch(/(^| )flex-col( |$)/);
-    expect(toolbar.className).not.toMatch(/(^| )absolute( |$)/);
-    expect(toolbar.className).toMatch(/(^| )flex-col( |$)/);
-    expect(hud.firstElementChild).not.toBe(toolbar);
-    expect(hud.firstElementChild?.className).not.toMatch(/(^| )absolute( |$)/);
+    const zoomPill = screen.getByTestId('canvas-nav-toolbar');
+    const zoomWrapper = zoomPill.parentElement as HTMLElement;
+    expect(zoomWrapper.className).toMatch(/(^| )bottom-4( |$)/);
+    expect(zoomWrapper.className).toMatch(/(^| )right-4( |$)/);
+    expect(zoomPill.className).toMatch(/(^| )flex( |$)/);
+    expect(zoomPill.className).not.toMatch(/(^| )flex-col( |$)/);
+    expect(zoomPill.className).not.toMatch(/(^| )absolute( |$)/);
+
+    const authoringDock = screen.getByTestId('canvas-authoring-toolbar');
+    const topHudRow = authoringDock.parentElement as HTMLElement;
+    expect(topHudRow.className).toMatch(/(^| )top-4( |$)/);
+    expect(topHudRow.className).toMatch(/(^| )justify-between( |$)/);
+    expect(topHudRow.firstElementChild).not.toBe(authoringDock);
+    expect(authoringDock.className).toMatch(/(^| )flex( |$)/);
+    expect(authoringDock.className).not.toMatch(/(^| )flex-col( |$)/);
+    expect(topHudRow.contains(screen.getByText('Backlog or recon'))).toBe(false);
   });
 
   it('keeps the legend out of the top row and the toolbar buttons reachable by name', () => {

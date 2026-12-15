@@ -26,7 +26,8 @@ import {
   Terminal,
   Code,
   Filter,
-  ShieldAlert
+  ShieldAlert,
+  X
 } from 'lucide-react';
 import { useCtfStore } from '../store/useCtfStore';
 import { resolveMachineTargetIp, useEffectiveGlobalVars } from '../hooks/useActiveTargetIp';
@@ -47,6 +48,7 @@ import { CyberSelect } from '../components/common/CyberSelect';
 import { PageHeader } from '../components/common/PageHeader';
 import { CyberButton } from '../components/common/CyberButton';
 import { CompactIconButton } from '../components/common/CompactIconButton';
+import { SegmentedControl, type SegmentedOption } from '../components/common/SegmentedControl';
 import { FilterChip } from '../components/common/FilterChip';
 import { ChecklistWorkspace } from '../components/checklist/ChecklistWorkspace';
 import { GlobalHudVarsBar } from '../components/methodology/GlobalHudVarsBar';
@@ -369,39 +371,37 @@ export const MethodologyPage: React.FC = () => {
           </div>
         )}
         {/* View mode: reference playbook vs live target checklist vs transfers vs tty vs encoder */}
-        <ScrollFade data-tour="methodology-tabs" fadeSize="3.5rem" className="-mx-4 border-b border-subtle px-4 sm:mx-0 sm:px-0 max-sm:pr-14">
-          <div className="flex min-w-max items-center gap-1">
-            {([
-              { id: 'playbook', label: 'Playbook', icon: <BookOpen className="h-3.5 w-3.5" /> },
-              { id: 'checklist', label: 'Live checklist', icon: <CheckCircle2 className="h-3.5 w-3.5" /> },
-              { id: 'transfers', label: 'File Transfers', icon: <Download className="h-3.5 w-3.5" /> },
-              { id: 'tty', label: 'TTY Stabilization', icon: <Terminal className="h-3.5 w-3.5" /> },
-              { id: 'encoder', label: 'PowerShell Encoder', icon: <Cpu className="h-3.5 w-3.5" /> },
-            ] as const).map((tab) => {
-              const selected = viewMode === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => {
-                    setViewMode(tab.id);
-                    if (soundEnabled) playCyberSound('click');
-                  }}
-                  aria-pressed={selected}
-                  className={`-mb-px inline-flex min-h-11 flex-shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 text-[13px] font-medium transition-colors sm:min-h-9 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset ${
-                    selected ? 'border-accent text-primary' : 'border-transparent text-muted hover:text-primary'
-                  }`}
-                >
-                  {tab.icon}
-                  <span>{tab.label}</span>
-                  {tab.id === 'checklist' && activeTargetMachine && (
+        <ScrollFade data-tour="methodology-tabs" fadeSize="3.5rem" className="-mx-4 px-4 sm:mx-0 sm:px-0 max-sm:pr-14">
+          <SegmentedControl<typeof viewMode>
+            mode="tablist"
+            size="md"
+            ariaLabel="Methodology views"
+            value={viewMode}
+            onChange={(next) => {
+              setViewMode(next);
+              if (soundEnabled) playCyberSound('click');
+            }}
+            options={([
+              { value: 'playbook', label: 'Playbook', icon: <BookOpen className="h-3.5 w-3.5" /> },
+              {
+                value: 'checklist',
+                label: activeTargetMachine ? (
+                  <span className="inline-flex items-center gap-1.5">
+                    <span>Live checklist</span>
                     <span className="rounded bg-surface-sunken px-1.5 text-xs font-medium text-secondary">
                       {activeTargetMachine.name}
                     </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
+                  </span>
+                ) : (
+                  'Live checklist'
+                ),
+                icon: <CheckCircle2 className="h-3.5 w-3.5" />,
+              },
+              { value: 'transfers', label: 'File Transfers', icon: <Download className="h-3.5 w-3.5" /> },
+              { value: 'tty', label: 'TTY Stabilization', icon: <Terminal className="h-3.5 w-3.5" /> },
+              { value: 'encoder', label: 'PowerShell Encoder', icon: <Cpu className="h-3.5 w-3.5" /> },
+            ] satisfies SegmentedOption<typeof viewMode>[])}
+          />
         </ScrollFade>
       </PageHeader>
 
@@ -604,7 +604,7 @@ export const MethodologyPage: React.FC = () => {
                     aria-label="Clear search"
                     className="absolute right-2 top-1/2 -translate-y-1/2"
                   >
-                    ✕
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
                   </CompactIconButton>
                 )}
               </div>
@@ -725,7 +725,7 @@ export const MethodologyPage: React.FC = () => {
                           0{phase.phaseNumber}
                         </span>
                         <div className="min-w-0">
-                          <h2 className="text-sm font-semibold text-primary">{phase.title}</h2>
+                          <h2 className="text-base font-semibold text-primary">{phase.title}</h2>
                           <p className="mt-0.5 text-xs text-muted">{phase.description}</p>
                         </div>
                       </div>

@@ -50,8 +50,8 @@ const C = {
   btnBase:
     'inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card [@media(pointer:coarse)]:min-h-11',
 };
-const BTN_PRIMARY = `${C.btnBase} bg-accent px-5 py-2 font-semibold text-on-accent hover:bg-accent-hover`;
-const BTN_GHOST = `-ml-3 ${C.btnBase} px-3 py-2 text-muted hover:text-primary`;
+const BTN_PRIMARY = `${C.btnBase} bg-accent px-5 py-2 font-semibold text-on-accent border border-accent btn-primary-surface hover:bg-accent-hover active:bg-accent-active`;
+const BTN_GHOST = `-ml-3 ${C.btnBase} px-3 py-2 text-muted hover:text-primary hover:bg-surface-hover active:bg-surface-active`;
 
 const DIM = 'rgb(0 0 0 / 0.72)';
 const CARD_SHADOW = '0 20px 40px -12px rgb(0 0 0 / 0.45), 0 4px 12px -4px rgb(0 0 0 / 0.25)';

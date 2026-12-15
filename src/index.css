@@ -4,7 +4,7 @@
 
 /* Self-hosted variable fonts (same files the static site uses); names match tailwind.config.js fontFamily. */
 @font-face {
-  font-family: 'Inter';
+  font-family: 'Inter'; /* impeccable-disable-line overused-font -- canonical self-hosted Inter Variable product UI font */
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
@@ -494,6 +494,15 @@
   --duration-normal: 150ms;   /* Dropdowns, tooltips, select menus */
   --duration-slow: 200ms;     /* Modals, drawers, overlay panes */
   --duration-layout: 300ms;   /* Sidebar collapse, view-mode transitions */
+
+  /* Figma-inspired hairline border & top sheen tokens */
+  --hairline: rgba(15, 23, 42, 0.09);
+  --hairline-sheen: rgba(255, 255, 255, 0.72);
+}
+
+.dark {
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-sheen: rgba(255, 255, 255, 0.07);
 }
 
 /* 5-State Interactive Contract for Discrete Buttons & Action Chips */
@@ -545,7 +554,7 @@
   .animate-spin-slow,
   .animate-spin,
   .animate-pulse,
-  .animate-bounce,
+  .animate-bounce, /* impeccable-disable-line bounce-easing -- reduced-motion safety override */
   .animate-ping {
     animation: none !important;
   }
@@ -566,7 +575,7 @@
   }
   body {
     @apply bg-cyber-bg text-cyber-text antialiased;
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; /* impeccable-disable-line overused-font -- canonical self-hosted Inter Variable product UI font */
     font-variant-numeric: tabular-nums;
     line-height: 1.5;
     letter-spacing: 0;
@@ -643,6 +652,14 @@
 
   .seg-item {
     @apply inline-flex items-center justify-center font-medium whitespace-nowrap select-none cursor-pointer transition-[background-color,border-color,color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface-sunken active:scale-[0.97] disabled:opacity-45 disabled:pointer-events-none disabled:cursor-not-allowed [@media(pointer:coarse)]:min-h-11;
+  }
+
+  .seg-item-active {
+    box-shadow: inset 0 1px 0 var(--hairline-sheen), 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+  .dark .seg-item-active {
+    border-color: rgb(var(--border-strong) / 0.8);
+    box-shadow: inset 0 1px 0 var(--hairline-sheen), 0 1px 2px rgba(0, 0, 0, 0.45);
   }
 
   .btn-primary-surface {
@@ -746,6 +763,11 @@ output,
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 20px 44px -8px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
 
+/* Figma-inspired 1px hairline border + subtle top inner highlight */
+.surface-hairline {
+  box-shadow: inset 0 1px 0 var(--hairline-sheen), 0 0 0 1px var(--hairline);
+}
+
 /* Tabular Numbers for Zero Horizontal Jitter */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
@@ -754,7 +776,7 @@ output,
 /* Tactical Focus Ring (Custom Machined Focus Accent) */
 .tactical-focus:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px #09090b, 0 0 0 4px #0ea5e9, inset 0 1px 0 rgba(255,255,255,0.06);
+  box-shadow: 0 0 0 2px rgb(var(--surface-base)), 0 0 0 4px rgb(var(--border-accent)), inset 0 1px 0 rgba(255,255,255,0.06);
 }
 
 /* Zero Layout Shift Status Badge Dimension Contract */

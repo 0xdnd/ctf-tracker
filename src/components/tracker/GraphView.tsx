@@ -42,7 +42,7 @@ import {
 } from './graph/culling';
 import { AttackNodeCard } from './graph/AttackNodeCard';
 import { MinimapPanel } from './graph/Minimap';
-import { GraphToolbar } from './graph/GraphToolbar';
+import { GraphToolbar, GraphAuthoringDock } from './graph/GraphToolbar';
 import { useGraphLayout } from './graph/useGraphLayout';
 import { useHubView } from './graph/useHubView';
 import { GraphHudStats } from './graph/GraphHudStats';
@@ -557,7 +557,7 @@ export const GraphView: React.FC<GraphViewProps> = ({ filteredMachines = [], ada
       className={`relative w-full border border-subtle bg-surface-card overflow-hidden font-sans shadow-2xl select-none touch-pan-x touch-pan-y transition-[box-shadow,background-color,border-color,color] duration-300 machined-edge ${
         isFullscreen
           ? 'fixed inset-0 z-modal rounded-none h-dvh'
-          : 'rounded-2xl h-[clamp(440px,calc(100dvh-15rem),720px)] lg:h-[clamp(480px,calc(100dvh-10rem),720px)]'
+          : 'rounded-2xl min-h-[420px] h-[calc(100dvh-14.5rem)]'
       }`}
       onPointerDownCapture={viewport.handleCanvasPointerDownCapture}
       onPointerDown={viewport.handleCanvasPointerDown}
@@ -587,8 +587,8 @@ export const GraphView: React.FC<GraphViewProps> = ({ filteredMachines = [], ada
         </div>
       )}
 
-      {/* Top HUD & Navigation Toolbar */}
-      <div className="absolute inset-x-4 top-4 z-20 flex flex-col items-start gap-2 pointer-events-none">
+      {/* Top HUD & Authoring Dock */}
+      <div className="absolute inset-x-4 top-4 z-20 flex flex-wrap items-start justify-between gap-2 pointer-events-none">
         <GraphHudStats
           title={adapter?.title}
           visibleCount={visibleNodes.length}
@@ -617,8 +617,7 @@ export const GraphView: React.FC<GraphViewProps> = ({ filteredMachines = [], ada
           onCollapseHub={foldHub}
         />
 
-        <GraphToolbar
-          scale={portrait ? viewport.scale * viewport.fitAspect : viewport.scale}
+        <GraphAuthoringDock
           isConnectingMode={isConnectingMode}
           onToggleConnecting={() => {
             setIsConnectingMode(!isConnectingMode);
@@ -637,6 +636,13 @@ export const GraphView: React.FC<GraphViewProps> = ({ filteredMachines = [], ada
           autoLayoutDisabled={allNodes.length === 0 || showAllNodes || (collapsible && !expandedHubId)}
           autoLayoutNeedsSubnet={collapsible && !expandedHubId}
           showAllNodes={showAllNodes}
+        />
+      </div>
+
+      {/* Bottom-Right Floating Zoom / Viewport Pill */}
+      <div className="absolute bottom-4 right-4 z-20 pointer-events-none">
+        <GraphToolbar
+          scale={portrait ? viewport.scale * viewport.fitAspect : viewport.scale}
           handleZoomIn={viewport.handleZoomIn}
           handleZoomOut={viewport.handleZoomOut}
           handleResetView={viewport.handleResetView}

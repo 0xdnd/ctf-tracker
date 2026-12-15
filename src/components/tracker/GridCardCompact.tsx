@@ -93,7 +93,7 @@ export const GridCardCompact = React.memo<GridCardCompactProps>(({
     <div
       role="presentation"
       onClick={() => onSelectMachine(m.id)}
-      className={`cyber-card-contain ![contain-intrinsic-size:1px_64px] relative flex h-full cursor-pointer flex-col gap-0.5 overflow-hidden rounded-xl border bg-surface-card px-3 py-1 transition-interactive duration-150 active:scale-[0.97] ${
+      className={`cyber-card-contain ![contain-intrinsic-size:1px_64px] relative flex h-full cursor-pointer flex-col gap-0.5 overflow-hidden rounded-xl border bg-surface-card px-3 py-1 transition-interactive duration-150 ${
         isActiveTarget ? 'border-accent ring-1 ring-accent/40' : 'border-subtle'
       }`}
     >
@@ -106,21 +106,21 @@ export const GridCardCompact = React.memo<GridCardCompactProps>(({
         {m.timeSpentSeconds > 0 && (
           <span className="shrink-0 font-mono text-xs tabular-nums text-muted">{formatDurationHuman(m.timeSpentSeconds)}</span>
         )}
-        <div className="flex shrink-0 items-center gap-2" role="presentation" onClick={(e) => e.stopPropagation()}>
+        <div className="flex shrink-0 items-center gap-2 [@media(pointer:coarse)]:[&_button]:min-h-11 [@media(pointer:coarse)]:[&_button]:min-w-11" role="presentation" onClick={(e) => e.stopPropagation()}>
           {!m.isActive && <FlagPill machine={m} onToggleUserFlag={onToggleUserFlag} onToggleRootFlag={onToggleRootFlag} />}
           <OverflowMenu
             portal
             items={items}
             label={`More actions for ${m.name}`}
             triggerContent={<MoreHorizontal className="h-4 w-4" aria-hidden="true" />}
-            triggerClassName="tap-target-sm inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted transition-colors duration-150 hover:bg-surface-hover hover:text-primary active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent aria-expanded:bg-surface-hover aria-expanded:text-primary"
+            triggerClassName="tap-target inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted transition-colors duration-150 hover:bg-surface-hover hover:text-primary active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent aria-expanded:bg-surface-hover aria-expanded:text-primary [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11"
           />
         </div>
       </div>
 
       {/* Row 2: IP and chips */}
       <div className="flex min-w-0 items-center gap-2" role="presentation" onClick={(e) => e.stopPropagation()}>
-        <CompactIp machine={m} soundEnabled={soundEnabled} onSetAssignIp={onSetAssignIp} onNote={flash} />
+        <CompactIp machine={m} soundEnabled={soundEnabled} onSetAssignIp={onSetAssignIp} onNote={flash} className="tap-target [@media(pointer:coarse)]:min-h-11" />
         {!m.isActive && (
           <div className="min-w-0 flex-1">
             <BadgeOverflow badges={chips} labels={chipLabels} max={2} inline dense moreWord="more" />

@@ -126,13 +126,14 @@ export const TrackerView: React.FC = () => {
   const [filterDrawerSeen, setFilterDrawerSeen] = useState(filterDrawerOpen);
   if (filterDrawerOpen && !filterDrawerSeen) setFilterDrawerSeen(true);
   const [filterDrawerLoading, setFilterDrawerLoading] = useState(false);
+  const playClick = () => { if (soundEnabled) playCyberSound('click'); };
   const openFilters = () => {
     setFilterDrawerOpen(true);
     if (!filterDrawerSeen) {
       setFilterDrawerLoading(true);
       void loadFilterDrawer().finally(() => setFilterDrawerLoading(false));
     }
-    if (soundEnabled) playCyberSound('click');
+    playClick();
   };
 
   // The catalog swap (starter rows -> the full catalog of 1000+ machines) re-derives every list below. Rendering from a deferred
@@ -477,14 +478,14 @@ export const TrackerView: React.FC = () => {
       icon: <Upload className="w-3.5 h-3.5" />,
       onSelect: () => {
         setMultiImportOpen(true);
-        if (soundEnabled) playCyberSound('click');
+        playClick();
       },
     },
   ];
 
   return (
     <div className="space-y-3 w-full">
-      <h1 className="sr-only">CTF tracker</h1>
+      <h1 className="sr-only text-xl font-semibold tracking-tight">CTF tracker</h1>
       {multiImportOpen && (
         <React.Suspense fallback={null}>
         <MultiRecordImportModal
@@ -511,7 +512,7 @@ export const TrackerView: React.FC = () => {
         onExportCsv={handleExportCsv}
         onOpenMultiImport={() => {
           setMultiImportOpen(true);
-          if (soundEnabled) playCyberSound('click');
+          playClick();
         }}
       />
 

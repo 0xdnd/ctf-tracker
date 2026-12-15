@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Plus, Server, Lock } from 'lucide-react';
+import { X, Plus, Server, Lock, Flag } from 'lucide-react';
 import { useCtfStore, KNOWN_ACTIVE_SEASONAL_NAMES, normalizeMachineSlug } from '../../store/useCtfStore';
 import { Platform, OperatingSystem, Difficulty } from '../../types';
 import { playCyberSound, sanitizeExternalUrl } from '../../utils/helpers';
@@ -179,7 +179,7 @@ export const NewMachineModal: React.FC = () => {
                         setTags(preset.tags.join(', '));
                         if (soundEnabled) playCyberSound('click');
                       }}
-                      className={`interactive-surface px-2.5 py-1 rounded-md text-xs font-mono border cursor-pointer active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                      className={`interactive-surface inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono border cursor-pointer active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11 ${
                         name.toLowerCase() === preset.name.toLowerCase()
                           ? 'border-callout-success-border bg-callout-success-bg text-callout-success-fg font-semibold shadow-xs'
                           : 'border-subtle bg-surface-card text-secondary hover:text-primary hover:border-strong'
@@ -187,7 +187,10 @@ export const NewMachineModal: React.FC = () => {
                       title={`${preset.name}: ${preset.hostCount} hosts, ${preset.flagCount} flags (${preset.examAlignment.join(', ')})`}
                     >
                       {preset.name}
-                      <span className="ml-1 text-[11px] opacity-75">({preset.flagCount}🚩)</span>
+                      <span className="ml-1 inline-flex items-center gap-0.5 text-[11px] opacity-75">
+                        ({preset.flagCount}
+                        <Flag className="w-3 h-3" aria-hidden="true" />)
+                      </span>
                     </button>
                   ))}
                 </div>

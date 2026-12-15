@@ -95,67 +95,26 @@ export const Sidebar: React.FC = () => {
   const snippetCount = useCtfStore((s) => (s.cheatsheets ?? []).length);
 
   const navItems = [
-    {
-      id: 'tracker',
-      path: '/tracker',
-      label: 'Tracker',
-      icon: Crosshair,
-      badge: `${rootedMachines}/${totalMachines}`,
-    },
-    {
-      id: 'vault',
-      path: '/vault',
-      label: 'Evidence Vault',
-      icon: KeyRound,
-      badge: `${vaultCount}`,
-    },
-    {
-      id: 'methodology',
-      path: '/methodology',
-      label: 'Attack Methodology',
-      icon: Route,
-    },
-    {
-      id: 'revshell',
-      path: '/reverse-shell',
-      label: 'Reverse Shells',
-      icon: SquareTerminal,
-    },
-    {
-      id: 'privesc',
-      path: '/privesc',
-      label: 'PrivEsc & PEAS',
-      icon: ShieldAlert,
-      badge: 'PEAS',
-    },
-    {
-      id: 'cheatsheet',
-      path: '/cheatsheets',
-      label: 'Snippets',
-      icon: Code,
-      badge: `${snippetCount}`,
-    },
-    {
-      id: 'writeup',
-      path: '/writeup',
-      label: 'Writeup Studio',
-      icon: NotebookPen,
-    },
-    {
-      id: 'analytics',
-      path: '/analytics',
-      label: 'Analytics',
-      icon: AnalyticsMonitorIcon,
-      dueBadge: dueReviews,
-    },
-    {
-      id: 'exam',
-      path: '/exam',
-      label: 'Exam Simulator',
-      icon: Timer,
-      badge: examTrack,
-    },
+    { id: 'tracker', path: '/tracker', label: 'Tracker', icon: Crosshair, badge: `${rootedMachines}/${totalMachines}`, group: 0 },
+    { id: 'analytics', path: '/analytics', label: 'Analytics', icon: AnalyticsMonitorIcon, dueBadge: dueReviews, group: 0 },
+    { id: 'exam', path: '/exam', label: 'Exam Simulator', icon: Timer, badge: examTrack, group: 0 },
+    { id: 'vault', path: '/vault', label: 'Evidence Vault', icon: KeyRound, badge: `${vaultCount}`, group: 0 },
+    { id: 'methodology', path: '/methodology', label: 'Attack Methodology', icon: Route, group: 1 },
+    { id: 'revshell', path: '/reverse-shell', label: 'Reverse Shells', icon: SquareTerminal, group: 1 },
+    { id: 'privesc', path: '/privesc', label: 'PrivEsc & PEAS', icon: ShieldAlert, badge: 'PEAS', group: 1 },
+    { id: 'cheatsheet', path: '/cheatsheets', label: 'Snippets', icon: Code, badge: `${snippetCount}`, group: 1 },
+    { id: 'writeup', path: '/writeup', label: 'Writeup Studio', icon: NotebookPen, group: 2 },
   ] as const;
+
+  const secHead = 'px-2 mb-1 text-[11px] font-semibold uppercase tracking-wider text-muted';
+  const navCls = (active: boolean) =>
+    `interactive-surface w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm border relative group cursor-pointer ${
+      active ? 'bg-surface-hover/85 border-subtle text-primary font-semibold' : 'border-transparent text-secondary hover:text-primary'
+    }`;
+  const extCls = 'ui-focus-tight inline-flex min-h-6 items-center hover:text-primary underline-offset-2 hover:underline rounded';
+  const pathname = location.pathname;
+  const cleanPath = stripTrailingSlash(pathname);
+  const tauri = isTauriTarget();
 
   const handleTabClick = (item: typeof navItems[number]) => {
     setActiveTab(item.id);
@@ -202,122 +161,111 @@ export const Sidebar: React.FC = () => {
 
       {/* Navigation */}
       <div data-tour="sidebar-nav" className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden scrollbar-thin px-2.5 py-3 space-y-0.5">
-        {!collapsed && (
-          <div className="px-2 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted">
-            Modules
-          </div>
-        )}
+        {(['Track', 'Execute', 'Document'] as const).map((groupLabel, groupIdx) => (
+          <div key={groupLabel} className={groupIdx > 0 ? (collapsed ? 'mt-2 pt-2 border-t border-subtle space-y-0.5' : 'mt-3 space-y-0.5') : 'space-y-0.5'}>
+            {!collapsed && <div className={secHead}>{groupLabel}</div>}
+            {navItems.filter((item) => item.group === groupIdx).map((item) => {
+              const Icon = item.icon;
+              const isActive =
+                cleanPath === item.path ||
+                (item.id === 'tracker' && (cleanPath === '/' || pathname.startsWith('/target'))) ||
+                (item.id === 'cheatsheet' && (pathname.startsWith('/cheatsheet') || pathname.startsWith('/cpts'))) ||
+                (item.id === 'privesc' && pathname.startsWith('/privesc')) ||
+                (item.id === 'vault' && (pathname.startsWith('/vault') || pathname.startsWith('/evidence') || pathname.startsWith('/loot')));
+              return (
+                <m.button
+                  key={item.id}
+                  type="button"
+                  whileTap={{ scale: 0.97 }}
+                  onClick={() => handleTabClick(item)}
+                  className={navCls(isActive)}
+                >
+                  <div className="flex-shrink-0">
+                    <Icon className={`w-4 h-4 ${isActive ? 'text-accent' : 'text-muted group-hover:text-secondary'}`} />
+                  </div>
 
-        {navItems.map((item) => {
-          const Icon = item.icon;
-          const isActive =
-            stripTrailingSlash(location.pathname) === item.path ||
-            (item.id === 'tracker' && (stripTrailingSlash(location.pathname) === '/' || location.pathname.startsWith('/target'))) ||
-            (item.id === 'cheatsheet' && (location.pathname.startsWith('/cheatsheet') || location.pathname.startsWith('/cpts'))) ||
-            (item.id === 'privesc' && location.pathname.startsWith('/privesc')) ||
-            (item.id === 'vault' && (location.pathname.startsWith('/vault') || location.pathname.startsWith('/evidence') || location.pathname.startsWith('/loot')));
-          return (
-            <m.button
-              key={item.id}
-              type="button"
-              whileTap={{ scale: 0.97 }}
-              onClick={() => handleTabClick(item)}
-              className={`interactive-surface w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm border relative group cursor-pointer ${
-                isActive
-                  ? 'bg-surface-hover/85 border-subtle text-primary font-semibold'
-                  : 'border-transparent text-secondary hover:text-primary'
-              }`}
-            >
-              <div className="flex-shrink-0">
-                <Icon className={`w-4 h-4 ${isActive ? 'text-accent' : 'text-muted group-hover:text-secondary'}`} />
-              </div>
-
-              {!collapsed && (
-                <div className="flex-1 flex items-center justify-between min-w-0 text-left">
-                  <span className="truncate mr-2">{item.label}</span>
-                  {'badge' in item && item.badge && (
-                    <span
-                      className="text-[11px] px-1.5 py-0.5 rounded bg-surface-sunken text-muted flex-shrink-0 font-mono font-medium whitespace-nowrap tabular-nums"
-                    >
-                      {item.badge}
+                  {!collapsed && (
+                    <div className="flex-1 flex items-center justify-between min-w-0 text-left">
+                      <span className="truncate mr-2">{item.label}</span>
+                      {'badge' in item && item.badge && (
+                        <span className="text-[11px] px-1.5 py-0.5 rounded bg-surface-sunken text-muted flex-shrink-0 font-mono font-medium whitespace-nowrap tabular-nums">
+                          {item.badge}
+                        </span>
+                      )}
+                      {'dueBadge' in item && item.dueBadge > 0 && (
+                        <span
+                          data-testid="review-due-badge"
+                          title={`${item.dueBadge} ${item.dueBadge === 1 ? 'review' : 'reviews'} due`}
+                          className="text-[11px] px-1.5 py-0.5 rounded-full bg-callout-warn-bg text-callout-warn-fg border border-callout-warn-border flex-shrink-0 font-mono font-bold whitespace-nowrap tabular-nums"
+                        >
+                          {item.dueBadge}
+                          <span className="sr-only"> {item.dueBadge === 1 ? 'review' : 'reviews'} due</span>
+                        </span>
+                      )}
+                    </div>
+                  )}
+                  {collapsed && 'dueBadge' in item && item.dueBadge > 0 && (
+                    <span data-testid="review-due-dot" className="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-callout-warn-fg">
+                      <span className="sr-only">{item.dueBadge} {item.dueBadge === 1 ? 'review' : 'reviews'} due</span>
                     </span>
                   )}
-                  {'dueBadge' in item && item.dueBadge > 0 && (
-                    <span
-                      data-testid="review-due-badge"
-                      title={`${item.dueBadge} ${item.dueBadge === 1 ? 'review' : 'reviews'} due`}
-                      className="text-[11px] px-1.5 py-0.5 rounded-full bg-callout-warn-bg text-callout-warn-fg border border-callout-warn-border flex-shrink-0 font-mono font-bold whitespace-nowrap tabular-nums"
-                    >
-                      {item.dueBadge}
-                      <span className="sr-only"> {item.dueBadge === 1 ? 'review' : 'reviews'} due</span>
-                    </span>
+                </m.button>
+              );
+            })}
+
+            {/* Notes: a real link, so a plain click opens the full Notes page and Ctrl/Cmd+click or middle-click open a new tab */}
+            {groupIdx === 2 && (
+              <div className="relative">
+                <m.a
+                  whileTap={{ scale: 0.97 }}
+                  href={notesHref}
+                  onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
+                    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) {
+                      // Desktop uses hash routing in one webview, so open a new app window instead of navigating this one.
+                      if (tauri) {
+                        e.preventDefault();
+                        openInNewTab('/field-manual');
+                      }
+                      return;
+                    }
+                    e.preventDefault();
+                    navigate('/field-manual');
+                    if (soundEnabled) playCyberSound('click');
+                  }}
+                  className={`${navCls(isNotesPage)} ${collapsed ? '' : 'pr-9'}`}
+                  title="Open Notes"
+                  aria-label="Notes"
+                  aria-current={isNotesPage ? 'page' : undefined}
+                >
+                  <div className="flex-shrink-0 relative">
+                    <NotebookText className={`w-4 h-4 ${isNotesPage ? 'text-accent' : 'text-muted group-hover:text-secondary'}`} />
+                  </div>
+
+                  {!collapsed && (
+                    <div className="flex-1 flex items-center justify-between min-w-0 text-left">
+                      <span className="truncate mr-2">Notes</span>
+                    </div>
                   )}
-                </div>
-              )}
-              {collapsed && 'dueBadge' in item && item.dueBadge > 0 && (
-                <span data-testid="review-due-dot" className="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-callout-warn-fg">
-                  <span className="sr-only">{item.dueBadge} {item.dueBadge === 1 ? 'review' : 'reviews'} due</span>
-                </span>
-              )}
-            </m.button>
-          );
-        })}
-
-        {/* Notes: a real link, so a plain click opens the full Notes page and Ctrl/Cmd+click or middle-click open a new tab */}
-        <div className="relative">
-          <m.a
-            whileTap={{ scale: 0.97 }}
-            href={notesHref}
-            onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
-              if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) {
-                // Desktop uses hash routing in one webview, so open a new app window instead of navigating this one.
-                if (isTauriTarget()) {
-                  e.preventDefault();
-                  openInNewTab('/field-manual');
-                }
-                return;
-              }
-              e.preventDefault();
-              navigate('/field-manual');
-              if (soundEnabled) playCyberSound('click');
-            }}
-            className={`interactive-surface w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm border relative group cursor-pointer ${
-              collapsed ? '' : 'pr-9'
-            } ${
-              isNotesPage
-                ? 'bg-surface-hover/85 border-subtle text-primary font-semibold'
-                : 'border-transparent text-secondary hover:text-primary'
-            }`}
-            title="Open Notes"
-            aria-label="Notes"
-            aria-current={isNotesPage ? 'page' : undefined}
-          >
-            <div className="flex-shrink-0 relative">
-              <NotebookText className={`w-4 h-4 ${isNotesPage ? 'text-accent' : 'text-muted group-hover:text-secondary'}`} />
-            </div>
-
-            {!collapsed && (
-              <div className="flex-1 flex items-center justify-between min-w-0 text-left">
-                <span className="truncate mr-2">Notes</span>
+                </m.a>
+                {!collapsed && (
+                  <CompactIconButton
+                    onClick={() => openInNewTab('/field-manual')}
+                    title="Open notes in new tab"
+                    aria-label="Open notes in new tab"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden={true} />
+                  </CompactIconButton>
+                )}
               </div>
             )}
-          </m.a>
-          {!collapsed && (
-            <CompactIconButton
-              onClick={() => openInNewTab('/field-manual')}
-              title="Open notes in new tab"
-              aria-label="Open notes in new tab"
-              className="absolute right-1.5 top-1/2 -translate-y-1/2"
-            >
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden={true} />
-            </CompactIconButton>
-          )}
-        </div>
+          </div>
+        ))}
 
         {/* View switcher when in Tracker view */}
         {activeTab === 'tracker' && !isTargetPage && (
           <div className="mt-3 pt-2.5 border-t border-subtle">
-            {!collapsed && <div className="px-2 text-[11px] font-semibold uppercase tracking-wider text-muted mb-1.5">Layout</div>}
+            {!collapsed && <div className={secHead}>Layout</div>}
             <div
               data-tour="layout-switcher"
               onPointerEnter={() => {
@@ -400,18 +348,18 @@ export const Sidebar: React.FC = () => {
           </button>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-2 text-[11px] text-muted">
             <a
-              href={isTauriTarget() ? 'https://ctftracker.com/privacy/' : '/privacy/'}
-              target={isTauriTarget() ? '_blank' : undefined}
-              rel={isTauriTarget() ? 'noopener noreferrer' : undefined}
-              className="ui-focus-tight inline-flex min-h-6 items-center hover:text-primary underline-offset-2 hover:underline rounded"
+              href={tauri ? 'https://ctftracker.com/privacy/' : '/privacy/'}
+              target={tauri ? '_blank' : undefined}
+              rel={tauri ? 'noopener noreferrer' : undefined}
+              className={extCls}
             >
               Privacy
             </a>
             <a
-              href={isTauriTarget() ? 'https://ctftracker.com/terms/' : '/terms/'}
-              target={isTauriTarget() ? '_blank' : undefined}
-              rel={isTauriTarget() ? 'noopener noreferrer' : undefined}
-              className="ui-focus-tight inline-flex min-h-6 items-center hover:text-primary underline-offset-2 hover:underline rounded"
+              href={tauri ? 'https://ctftracker.com/terms/' : '/terms/'}
+              target={tauri ? '_blank' : undefined}
+              rel={tauri ? 'noopener noreferrer' : undefined}
+              className={extCls}
             >
               Terms
             </a>

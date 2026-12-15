@@ -18,12 +18,12 @@ const heroShot = shots.find((s) => s.name === 'hero-app');
 const heroSrc = heroShot.srcset.reduce((a, b) => (b.w > a.w ? b : a)).src.replace(/^\//, '');
 
 const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:Inter;font-weight:100 900;src:url(${pub('fonts/inter-latin-var.woff2')}) format("woff2")}
+@font-face{font-family:ZeroBoxSans;font-weight:100 900;src:url(${pub('fonts/inter-latin-var.woff2')}) format("woff2")}
 @font-face{font-family:JBM;font-weight:100 800;src:url(${pub('fonts/jetbrains-mono-latin-var.woff2')}) format("woff2")}
 *{box-sizing:border-box;margin:0}
-body{width:1200px;height:630px;background:#09090b;color:#f4f4f5;font-family:Inter,sans-serif;position:relative;overflow:hidden}
+body{width:1200px;height:630px;background:#09090b;color:#f4f4f5;font-family:ZeroBoxSans,sans-serif;position:relative;overflow:hidden}
 .glow{position:absolute;right:-160px;top:-260px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(14,165,233,.26),rgba(14,165,233,0) 66%)}
-.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:48px 48px}
+.grid{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.09) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse 75% 75% at 72% 38%,#000 20%,transparent 100%);mask-image:radial-gradient(ellipse 75% 75% at 72% 38%,#000 20%,transparent 100%)}
 .copy{position:absolute;left:72px;top:64px;bottom:64px;width:520px;display:flex;flex-direction:column}
 .brand{display:flex;align-items:center;gap:16px;font-weight:700;font-size:34px;letter-spacing:-.01em}
 .brand img{width:64px;height:64px}

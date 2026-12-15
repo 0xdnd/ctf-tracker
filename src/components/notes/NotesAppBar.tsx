@@ -28,7 +28,7 @@ export const NotesAppBar: React.FC<NotesAppBarProps> = ({ onBack, ribbon }) => {
       </span>
     </>
   );
-  const brandClass = 'flex items-center gap-2 transition-opacity hover:opacity-90 active:scale-[0.97]';
+  const brandClass = 'flex items-center gap-2 transition-opacity hover:opacity-90 active:scale-[0.97] [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11';
 
   return (
     <header
@@ -45,7 +45,7 @@ export const NotesAppBar: React.FC<NotesAppBarProps> = ({ onBack, ribbon }) => {
         </a>
       )}
       <span aria-hidden="true" className="h-4 flex-shrink-0 border-l border-strong max-sm:hidden" />
-      <span className="text-sm font-medium text-secondary max-sm:hidden">Notes</span>
+      <span className="text-base font-semibold tracking-tight text-primary max-sm:hidden">Notes</span>
       <div className="flex min-w-0 flex-1 items-center">{ribbon}</div>
       <div className="flex flex-shrink-0 items-center gap-1 sm:gap-1.5">
         <button

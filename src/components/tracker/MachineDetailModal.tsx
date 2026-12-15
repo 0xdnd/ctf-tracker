@@ -335,7 +335,7 @@ export const MachineDetailModal: React.FC = () => {
         <div className="modal-header-bar items-start sm:rounded-tl-2xl">
           <div className="min-w-0 max-sm:flex max-sm:flex-1 max-sm:flex-wrap max-sm:items-center max-sm:gap-x-2 max-sm:gap-y-1.5">
             <div className="flex items-center gap-2.5 flex-wrap max-sm:contents">
-              <h2 className="text-xl font-semibold text-primary tracking-tight font-sans max-sm:w-full max-sm:truncate">{machine.name}</h2>
+              <h2 className="text-lg font-semibold text-primary tracking-tight font-sans max-sm:w-full max-sm:truncate">{machine.name}</h2>
               {/* Phones: the chips wrap on their own row under the title; from sm up the wrapper disappears (display: contents). */}
               <div className="flex min-w-0 items-center gap-2 max-sm:flex-wrap sm:contents">
               <TargetTypeBadge machine={machine} size="sm" />

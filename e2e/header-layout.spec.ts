@@ -152,3 +152,108 @@ test('root rem uiScale (compact, normal, huge) keeps header and settings popover
   await zoomIn.click();
   await assertScaleState('122%', 'huge');
 });
+
+test('mobile 390x844 coarse-pointer header and NotesRibbon controls meet >=44px touch targets', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  await context.addInitScript(() => {
+    localStorage.setItem('zerobox_onboarding_completed', 'true');
+    localStorage.setItem('zerobox_onboarding_v1', JSON.stringify({ tourDone: true, tipsOff: true }));
+    localStorage.setItem('zerobox_backup_v1', JSON.stringify({ lastBackupAt: new Date().toISOString() }));
+  });
+  const page = await context.newPage();
+
+  try {
+    await page.goto('/tracker', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByTestId('app-header')).toBeVisible({ timeout: 20_000 });
+
+    const headerBrand = page.getByTestId('app-header').locator('a[title="ZeroBox"]');
+    const headerBrandBox = await headerBrand.boundingBox();
+    expect(headerBrandBox, 'UnifiedHeader brand bounding box').not.toBeNull();
+    expect(headerBrandBox!.width).toBeGreaterThanOrEqual(43.5);
+    expect(headerBrandBox!.height).toBeGreaterThanOrEqual(43.5);
+
+    const engageBtn = page.getByRole('button', { name: 'Engage target', exact: true });
+    const engageBox = await engageBtn.boundingBox();
+    expect(engageBox, 'Engage target bounding box').not.toBeNull();
+    expect(engageBox!.height).toBeGreaterThanOrEqual(43.5);
+
+    const geo = await headerGeometry(page);
+    expect(geo.overlaps).toEqual([]);
+    expect(geo.outside).toEqual([]);
+    expect(geo.pageOverflow).toBeLessThanOrEqual(0);
+
+    // Notes workspace at 390x844: horizontal NotesRibbon buttons and brand link >= 44x44
+    await page.goto('/notes', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByTestId('notes-app-bar')).toBeVisible({ timeout: 20_000 });
+
+    const notesBrand = page.getByTestId('notes-app-bar').locator('a[title="ZeroBox"]');
+    const notesBrandBox = await notesBrand.boundingBox();
+    expect(notesBrandBox, 'NotesAppBar brand bounding box').not.toBeNull();
+    expect(notesBrandBox!.width).toBeGreaterThanOrEqual(43.5);
+    expect(notesBrandBox!.height).toBeGreaterThanOrEqual(43.5);
+
+    const ribbon = page.getByTestId('notes-ribbon');
+    await expect(ribbon).toBeVisible();
+    for (const label of ['Files', 'Search', 'Tags', 'Quick switcher']) {
+      const btnBox = await ribbon.getByRole('button', { name: label }).boundingBox();
+      expect(btnBox, `NotesRibbon "${label}" bounding box`).not.toBeNull();
+      expect(btnBox!.width, `NotesRibbon "${label}" width`).toBeGreaterThanOrEqual(43.5);
+      expect(btnBox!.height, `NotesRibbon "${label}" height`).toBeGreaterThanOrEqual(43.5);
+    }
+  } finally {
+    await context.close();
+  }
+});
+
+test('TrackerToolbar maintains single-row desktop layout at 1280x800', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/tracker', { waitUntil: 'domcontentloaded' });
+  const search = page.locator('#tracker-search-input');
+  await expect(search).toBeVisible({ timeout: 20_000 });
+
+  const rowMetrics = await page.evaluate(() => {
+    const searchEl = document.getElementById('tracker-search-input');
+    const row = searchEl?.parentElement?.parentElement as HTMLElement | null;
+    if (!row) return null;
+    const items = [
+      searchEl,
+      row.querySelector('[role="group"][aria-label="Target status"]'),
+      row.querySelector('#tracker-sort-select'),
+      ...([...row.querySelectorAll('button')].filter((b) =>
+        /Tracks|Filters|Import|Export CSV|Add target/i.test(b.textContent || b.getAttribute('aria-label') || ''),
+      )),
+    ].filter((el): el is HTMLElement => Boolean(el && el.getBoundingClientRect().height > 0));
+
+    const rects = items.map((el) => {
+      const r = el.getBoundingClientRect();
+      return {
+        label: (el.getAttribute('aria-label') || el.id || el.textContent || el.tagName).trim().slice(0, 28),
+        top: r.top,
+        bottom: r.bottom,
+        left: r.left,
+        right: r.right,
+        centerY: r.top + r.height / 2,
+      };
+    });
+    const minY = Math.min(...rects.map((r) => r.centerY));
+    const maxY = Math.max(...rects.map((r) => r.centerY));
+    return {
+      rowHeight: row.getBoundingClientRect().height,
+      centerSpread: maxY - minY,
+      overflowRight: rects.filter((r) => r.right > window.innerWidth + 1).map((r) => r.label),
+      count: rects.length,
+    };
+  });
+
+  expect(rowMetrics).not.toBeNull();
+  expect(rowMetrics!.count).toBeGreaterThanOrEqual(4);
+  expect(rowMetrics!.centerSpread, 'Toolbar controls wrapped onto multiple rows').toBeLessThanOrEqual(8);
+  expect(rowMetrics!.rowHeight).toBeLessThanOrEqual(52);
+  expect(rowMetrics!.overflowRight).toEqual([]);
+});

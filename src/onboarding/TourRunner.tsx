@@ -119,10 +119,10 @@ interface SpotlightProps {
 }
 
 const CORNERS = [
-  { className: 'left-0 top-0 rounded-tl-[5px] border-l-2 border-t-2', x: -5, y: -5 },
-  { className: 'right-0 top-0 rounded-tr-[5px] border-r-2 border-t-2', x: 5, y: -5 },
-  { className: 'bottom-0 left-0 rounded-bl-[5px] border-b-2 border-l-2', x: -5, y: 5 },
-  { className: 'bottom-0 right-0 rounded-br-[5px] border-b-2 border-r-2', x: 5, y: 5 },
+  { className: 'left-0 top-0', d: 'M1 11V5a4 4 0 0 1 4-4h6', x: -5, y: -5 },
+  { className: 'right-0 top-0', d: 'M11 11V5a4 4 0 0 0-4-4H1', x: 5, y: -5 },
+  { className: 'bottom-0 left-0', d: 'M1 1v6a4 4 0 0 0 4 4h6', x: -5, y: 5 },
+  { className: 'bottom-0 right-0', d: 'M11 1v6a4 4 0 0 1-4 4H1', x: 5, y: 5 },
 ];
 
 /**
@@ -154,13 +154,17 @@ const Spotlight: React.FC<SpotlightProps> = ({ top, left, width, height, stepId,
     >
       <span className="absolute inset-0 rounded-lg border border-accent/45" />
       {CORNERS.map((corner, i) => (
-        <m.span
+        <m.svg
           key={`${stepId}-${i}`}
-          className={`absolute h-3 w-3 border-accent ${corner.className}`}
+          viewBox="0 0 12 12"
+          fill="none"
+          className={`absolute h-3 w-3 text-accent ${corner.className}`}
           initial={reduced ? { opacity: 0 } : { opacity: 0, x: corner.x, y: corner.y }}
           animate={{ opacity: 1, x: 0, y: 0 }}
           transition={{ duration: 0.24, delay: reduced ? 0 : 0.14, ease: EASE_OUT }}
-        />
+        >
+          <path d={corner.d} stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </m.svg>
       ))}
     </m.span>
   </m.div>

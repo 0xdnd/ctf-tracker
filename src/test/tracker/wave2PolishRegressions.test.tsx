@@ -1,6 +1,8 @@
-import { render, screen, act } from '@testing-library/react';
+import { render, screen, act, fireEvent, cleanup } from '@testing-library/react';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
+import fs from 'node:fs';
+import path from 'node:path';
 
 vi.mock('../../components/tracker/KanbanBoard', () => ({
   KanbanBoard: () => <div data-testid="mock-kanban" />,
@@ -12,7 +14,13 @@ vi.mock('../../components/tracker/GridView', () => ({
 import { ChecklistWorkspace } from '../../components/checklist/ChecklistWorkspace';
 import { TrackerView } from '../../components/tracker/TrackerView';
 import { ExamSimulatorPage } from '../../pages/ExamSimulatorPage';
+import { NewMachineModal } from '../../components/tracker/NewMachineModal';
+import { ReconAutomationModal } from '../../components/automation/ReconAutomationModal';
+import { OperatorProfileModal } from '../../components/auth/OperatorProfileModal';
+import { MethodologyPage } from '../../pages/MethodologyPage';
+import { exportStandaloneHtmlReport } from '../../utils/examReportGenerator';
 import { useCtfStore } from '../../store/useCtfStore';
+import { useAuthStore } from '../../store/useAuthStore';
 import { checkpointTimerAndFlush } from '../../store/ctfStore';
 import * as resilientStorage from '../../utils/resilientStorage';
 import { useExamStore } from '../../store/examStore';
@@ -236,5 +244,92 @@ describe('Wave 2 Task 2.2: Checklist, ExamSimulator & TrackerView polish', () =>
     await flushPromise;
     expect(settled).toBe(true);
     saveSpy.mockRestore();
+  });
+});
+
+describe('M1/M2 UI Craft & Detector Regressions', () => {
+  afterEach(() => {
+    cleanup();
+    useCtfStore.setState({
+      newMachineModalOpen: false,
+      reconAutomationModalOpen: false,
+    });
+    useAuthStore.setState({ operatorProfileModalOpen: false });
+  });
+
+  it('NewMachineModal renders Lucide Flag icon on Pro Lab presets instead of literal flag emoji', () => {
+    useCtfStore.setState({ newMachineModalOpen: true });
+    render(
+      <MemoryRouter>
+        <NewMachineModal />
+      </MemoryRouter>,
+    );
+
+    const proLabRadio = screen.getByRole('radio', { name: /Pro Lab/i });
+    fireEvent.click(proLabRadio);
+
+    const presetsGroup = screen.getByRole('group', { name: 'Official HTB Pro Lab Presets' });
+    expect(presetsGroup.textContent).not.toContain('🚩');
+    const firstPreset = presetsGroup.querySelector('button');
+    expect(firstPreset?.querySelector('svg')).not.toBeNull();
+  });
+
+  it('MethodologyPage renders SegmentedControl tablist and avoids literal X characters on close triggers', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <MethodologyPage />
+      </MemoryRouter>,
+    );
+
+    const tablist = screen.getByRole('tablist', { name: 'Methodology views' });
+    expect(tablist).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Live checklist/i })).toBeInTheDocument();
+    expect(container.textContent).not.toContain('✕');
+  });
+
+  it('ReconAutomationModal renders without animate-bounce utility classes', () => {
+    useCtfStore.setState({ reconAutomationModalOpen: true });
+    render(
+      <MemoryRouter>
+        <ReconAutomationModal />
+      </MemoryRouter>,
+    );
+
+    const dialog = screen.getByRole('dialog');
+    expect(dialog.querySelector('.animate-bounce')).toBeNull();
+    expect(document.body.querySelector('.animate-bounce')).toBeNull();
+  });
+
+  it('OperatorProfileModal renders SegmentedControl tablist without border-b-2 tabs', () => {
+    useAuthStore.setState({ operatorProfileModalOpen: true });
+    render(
+      <MemoryRouter>
+        <OperatorProfileModal />
+      </MemoryRouter>,
+    );
+
+    const tablist = screen.getByRole('tablist', { name: 'Operator profile sections' });
+    expect(tablist).toBeInTheDocument();
+    expect(tablist.querySelectorAll('.border-b-2').length).toBe(0);
+  });
+
+  it('examReportGenerator outputs clean full-border blockquote CSS without border-left: 3px side-tab', () => {
+    const html = exportStandaloneHtmlReport('# Report\n\n> **Note:** Clean formatting');
+    expect(html).not.toMatch(/border-left:\s*3px/i);
+    expect(html).toContain('blockquote');
+  });
+
+  it('WriteupStudio and TourRunner eliminate literal book emoji and rounded border-t-2/b-2 corner spans', () => {
+    const writeupSrc = fs.readFileSync(
+      path.resolve(process.cwd(), 'src/components/writeup/WriteupStudio.tsx'),
+      'utf8',
+    );
+    expect(writeupSrc).not.toContain('### 📚 Notes:');
+
+    const tourSrc = fs.readFileSync(
+      path.resolve(process.cwd(), 'src/onboarding/TourRunner.tsx'),
+      'utf8',
+    );
+    expect(tourSrc).not.toMatch(/border-[tb]-2/);
   });
 });

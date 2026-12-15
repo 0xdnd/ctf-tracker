@@ -486,7 +486,7 @@ export const TargetDetailPage: React.FC = () => {
 
           {/* Lifecycle */}
           <section aria-labelledby="target-lifecycle-heading">
-            <h2 id="target-lifecycle-heading" className="mb-2 text-sm font-semibold text-primary">Attack lifecycle</h2>
+            <h2 id="target-lifecycle-heading" className="mb-2 text-base font-semibold text-primary">Attack lifecycle</h2>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
               {pipelineStages.map((stage) => {
                 const isSelected = machine.status === stage.id;
@@ -539,7 +539,7 @@ export const TargetDetailPage: React.FC = () => {
           {machine.services && machine.services.length > 0 && (
             <section aria-labelledby="target-surface-heading">
               <div className="mb-2 flex items-center justify-between gap-3">
-                <h2 id="target-surface-heading" className="text-sm font-semibold text-primary">
+                <h2 id="target-surface-heading" className="text-base font-semibold text-primary">
                   Attack surface ({machine.services.length} ports)
                 </h2>
                 <button

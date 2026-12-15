@@ -522,11 +522,14 @@ export function exportStandaloneHtmlReport(markdownReport: string, title?: strin
       display: block;
     }
     blockquote {
-      border-left: 3px solid #10b981;
-      background: rgba(16, 185, 129, 0.05);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      background: rgba(16, 185, 129, 0.06);
       padding: 0.75rem 1rem;
       margin: 1rem 0;
-      border-radius: 0 4px 4px 0;
+      border-radius: 6px;
+    }
+    blockquote > p:first-child strong:first-child {
+      color: #10b981;
     }
     hr {
       border: none;

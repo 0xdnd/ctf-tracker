@@ -43,7 +43,7 @@ const SORT_OPTIONS: CyberSelectOption[] = [
 ];
 
 const TOOLBAR_TRIGGER_BTN =
-  'inline-flex items-center justify-center gap-1.5 rounded-md border border-subtle bg-surface-card text-xs font-medium text-secondary hover:bg-surface-hover hover:border-strong hover:text-primary active:bg-surface-active transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base whitespace-nowrap shadow-xs';
+  'inline-flex items-center justify-center gap-1.5 rounded-md border border-subtle bg-surface-card text-[13px] font-medium text-secondary hover:bg-surface-hover hover:border-strong hover:text-primary active:bg-surface-active transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base whitespace-nowrap btn-secondary-surface [@media(pointer:coarse)]:min-h-11';
 
 type ViewMode = 'kanban' | 'table' | 'grid' | 'graph';
 
@@ -358,7 +358,7 @@ export const TrackerToolbar: React.FC<TrackerToolbarProps> = ({
 
       {/* DESKTOP (>= md) */}
       <div className="hidden md:flex flex-wrap items-center gap-1.5">
-        <div className="relative h-8 w-36 xl:w-40 2xl:w-64 flex-shrink-0 group">
+        <div className="relative h-8 w-36 2xl:w-64 flex-shrink-0 group">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-tertiary group-focus-within:text-accent transition-colors pointer-events-none" />
           <input
             type="text"
@@ -425,7 +425,7 @@ export const TrackerToolbar: React.FC<TrackerToolbarProps> = ({
             aria-expanded={filterDrawerOpen}
             aria-busy={filterDrawerLoading}
             iconLeft={<SlidersHorizontal className={`w-3.5 h-3.5 ${filterDrawerLoading ? 'animate-pulse' : ''}`} />}
-            className={`${FILTER_BTN_PRESSED} px-2.5 ${
+            className={`${FILTER_BTN_PRESSED} px-2 2xl:px-2.5 ${
               activeFilterCount > 0 ? '!border-accent !text-accent' : ''
             }`}
             title="Open filters"
@@ -457,7 +457,7 @@ export const TrackerToolbar: React.FC<TrackerToolbarProps> = ({
             label="Import"
             items={importItems}
             align="right"
-            triggerClassName={`${TOOLBAR_TRIGGER_BTN} h-8 px-2.5`}
+            triggerClassName={`${TOOLBAR_TRIGGER_BTN} h-8 px-2 2xl:px-2.5`}
             triggerContent={
               <>
                 <Upload className="w-3.5 h-3.5" aria-hidden="true" />
@@ -473,7 +473,7 @@ export const TrackerToolbar: React.FC<TrackerToolbarProps> = ({
             soundEnabled={soundEnabled}
             onClick={onExportCsv}
             iconLeft={<Download className="w-3.5 h-3.5" aria-hidden="true" />}
-            className="px-2.5 gap-0 2xl:gap-1.5"
+            className="px-2 2xl:px-2.5 gap-0 2xl:gap-1.5"
             title={`Export ${hiddenByFilters ? 'filtered ' : ''}machines to CSV`}
             aria-label={hiddenByFilters ? 'Export CSV (filtered machines)' : 'Export CSV'}
           >
@@ -486,7 +486,7 @@ export const TrackerToolbar: React.FC<TrackerToolbarProps> = ({
             soundEnabled={soundEnabled}
             onClick={() => setNewMachineModalOpen(true)}
             iconLeft={<Plus className="w-3.5 h-3.5" aria-hidden="true" />}
-            className="px-2.5 gap-0 2xl:gap-1.5"
+            className="px-2 2xl:px-2.5 gap-0 2xl:gap-1.5"
             title="Add target"
             aria-label="Add target"
           >

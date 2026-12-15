@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Calculator } from 'lucide-react';
+import { ArrowRight, Calculator } from 'lucide-react';
 import { PageHeader } from '../components/common/PageHeader';
 import { OscpPointsCalculator } from '../components/exam/OscpPointsCalculator';
 import oscpCalculatorFaq from '../seo/oscpCalculatorFaq.json';
@@ -15,9 +15,10 @@ export const OscpPointsCalculatorPage: React.FC = () => (
       actions={
         <Link
           to="/exam?track=OSCP"
-          className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-surface-card hover:bg-surface-hover active:bg-surface-active border border-subtle hover:border-strong text-xs font-semibold text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base [@media(pointer:coarse)]:min-h-11"
+          className="ui-control-states inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-md bg-surface-card hover:bg-surface-hover active:bg-surface-active border border-subtle hover:border-strong text-[13px] font-medium text-secondary hover:text-primary btn-secondary-surface [@media(pointer:coarse)]:min-h-11"
         >
-          Start timed OSCP mock exam →
+          <span>Start timed OSCP mock exam</span>
+          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
         </Link>
       }
     />
@@ -26,7 +27,7 @@ export const OscpPointsCalculatorPage: React.FC = () => (
       aria-labelledby="oscp-calc-faq-heading"
       className="rounded-xl border border-subtle bg-surface-card/70 p-4 sm:p-5 space-y-3"
     >
-      <h2 id="oscp-calc-faq-heading" className="text-sm font-semibold text-primary">
+      <h2 id="oscp-calc-faq-heading" className="text-base font-semibold text-primary">
         OSCP+ scoring quick answers (70/100 &amp; Dec 1, 2026 100–500 scaled)
       </h2>
       <p className="text-xs sm:text-sm text-secondary leading-relaxed">

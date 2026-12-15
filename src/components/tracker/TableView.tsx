@@ -60,7 +60,7 @@ const STATUS_OPTIONS: CyberSelectOption<PipelineStatus>[] = [
 ];
 
 const OVERFLOW_TRIGGER_BTN =
-  'tap-target-sm inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-muted hover:bg-surface-hover active:bg-surface-active hover:text-primary transition-colors duration-150 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent aria-expanded:bg-surface-hover aria-expanded:text-primary';
+  'tap-target inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-muted hover:bg-surface-hover active:bg-surface-active hover:text-primary transition-colors duration-150 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent aria-expanded:bg-surface-hover aria-expanded:text-primary [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11';
 
 const flagBtnClass = (captured: boolean, tone: 'warn' | 'success') =>
   `inline-flex h-6 items-center gap-1 rounded-md border px-2 font-mono text-xs font-medium tabular-nums transition-colors duration-150 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:h-11 ${
@@ -228,7 +228,7 @@ const TableRow = React.memo<TableRowProps>(({
   return (
     <tr
       className={`interactive-surface hover:bg-surface-hover transition-colors group cursor-pointer border-b border-subtle ${
-        isActiveTarget ? 'bg-accent-muted border-l-2 border-l-accent' : isChecked ? 'bg-surface-sunken' : 'bg-surface-card'
+        isActiveTarget ? 'bg-accent-muted shadow-[inset_0_0_0_1px_rgb(var(--border-accent)/0.35)]' : isChecked ? 'bg-surface-sunken' : 'bg-surface-card'
       }`}
       onClick={() => onSelect(m.id)}
     >

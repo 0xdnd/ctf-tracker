@@ -182,7 +182,7 @@ export const AttackNodeCard: React.FC<AttackNodeCardProps> = React.memo(({
         rx="8"
         fill={tokens.cardBg}
         stroke={isSelected ? tokens.accent : isHovered ? tokens.cardHoverBorder : tokens.cardBorder}
-        strokeWidth={isSelected ? '2' : isHovered ? '1.5' : '1.2'}
+        strokeWidth={isSelected ? '2' : isHovered ? '1.25' : '1'}
         style={{
           filter: tokens.accentGlow && tokens.accentGlow !== 'none'
             ? (isSelected 
@@ -200,7 +200,7 @@ export const AttackNodeCard: React.FC<AttackNodeCardProps> = React.memo(({
         y1={cardY + 1}
         x2={cardX + 176}
         y2={cardY + 1}
-        stroke={isDark ? 'rgba(255, 255, 255, 0.07)' : 'rgba(15, 23, 42, 0.06)'}
+        stroke={isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(15, 23, 42, 0.06)'}
         strokeWidth="1"
         className="pointer-events-none"
       />

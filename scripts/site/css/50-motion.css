@@ -10,19 +10,9 @@
 .proof li:nth-child(2){animation-delay:50ms}
 .proof li:nth-child(3){animation-delay:100ms}
 .proof li:nth-child(4){animation-delay:150ms}
-@supports (animation-timeline:view()){
-.sec-head,.feat-nmap,.privacy-grid>*,.mods,.guides,.closing-inner{animation:rise linear forwards;animation-timeline:view();animation-range:entry 0% entry 24%}
-.feat,.exam-grid>*{animation:rise-soft linear forwards;animation-timeline:view();animation-range:entry 0% entry 18%}
-}
-@keyframes rise-soft{from{opacity:.85;transform:translateY(10px)}}
-@keyframes rise-lg{from{opacity:0;transform:translateY(18px)}}
 @keyframes bar{to{transform:scaleX(1)}}
 @keyframes drift-pace{to{translate:0 -34px}}
 @keyframes lb-in{from{opacity:0;transform:scale(.97)}}
-@supports (animation-timeline:view()){
-/* Stagger: the caption and the code block finish later than their card, so the picture lands first and the words follow. */
-.feat-txt,.feat-nmap .code{animation:rise-lg linear forwards;animation-timeline:view();animation-range:entry 0% entry 65%}
-}
 @supports (animation-timeline:scroll()){
 body.landing::before{content:"";position:fixed;inset:0 0 auto 0;z-index:60;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;pointer-events:none;animation:bar linear both;animation-timeline:scroll(root)}
 @media(min-width:640px){
@@ -33,9 +23,7 @@ body.landing::before{content:"";position:fixed;inset:0 0 auto 0;z-index:60;heigh
 .lb[open]{animation:lb-in 220ms var(--ease)}
 .lb[open]::backdrop{animation:fade 220ms ease-out}
 @media(hover:hover) and (pointer:fine){
-/* Pointer depth: the script sets --tx/--ty/--mx/--my on a hovered frame and --hx/--hy (-1..1) on the hero media. */
-.frame.is-tilting{transform:perspective(1100px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform 90ms linear,box-shadow var(--spring-dur) var(--spring);box-shadow:0 0 0 1px rgb(255 255 255/.16),0 34px 60px -22px rgb(0 0 0/.8)}
-.frame.is-tilting::after{opacity:1}
+/* Pointer depth: the script sets --hx/--hy (-1..1) on the hero media. */
 .hero-media .pace{transform:translate3d(calc(var(--hx,0)*13px),calc(var(--hy,0)*10px),0)}
 }
 @supports (interpolate-size:allow-keywords) and selector(::details-content){

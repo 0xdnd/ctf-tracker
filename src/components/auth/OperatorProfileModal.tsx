@@ -3,6 +3,7 @@ import { Modal } from '../common/Modal';
 import { CyberButton } from '../common/CyberButton';
 import { IconButton } from '../common/IconButton';
 import { CompactIconButton } from '../common/CompactIconButton';
+import { SegmentedControl } from '../common/SegmentedControl';
 import { Check, Edit3, RotateCcw, ShieldCheck, Sparkles, Trophy, UserPlus, Users, X } from 'lucide-react';
 import { useShallow } from 'zustand/react/shallow';
 import { useAuthStore } from '../../store/useAuthStore';
@@ -365,45 +366,18 @@ export const OperatorProfileModal: React.FC = () => {
         </div>
 
         {/* Tab Controls */}
-        <div role="tablist" aria-label="Operator profile sections" className="flex border-b border-subtle bg-surface-sunken px-3 sm:px-5 pt-2 overflow-x-auto scrollbar-none">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'roster'}
-            onClick={() => setActiveTab('roster')}
-            className={`pb-2.5 px-3 [@media(pointer:coarse)]:min-h-11 text-xs font-semibold transition-colors border-b-2 flex items-center gap-1.5 rounded-t-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset ${
-              activeTab === 'roster' ? 'border-accent text-primary' : 'border-transparent text-tertiary hover:text-primary'
-            }`}
-          >
-            <Users className="w-3.5 h-3.5" />
-            <span>Roster ({profiles.length})</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'new'}
-            onClick={() => setActiveTab('new')}
-            className={`pb-2.5 px-3 [@media(pointer:coarse)]:min-h-11 text-xs font-semibold transition-colors border-b-2 flex items-center gap-1.5 rounded-t-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset ${
-              activeTab === 'new' ? 'border-accent text-primary' : 'border-transparent text-tertiary hover:text-primary'
-            }`}
-          >
-            <UserPlus className="w-3.5 h-3.5" />
-            <span>New operator</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'trophies'}
-            onClick={() => setActiveTab('trophies')}
-            className={`pb-2.5 px-3 [@media(pointer:coarse)]:min-h-11 text-xs font-semibold transition-colors border-b-2 flex items-center gap-1.5 rounded-t-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset ${
-              activeTab === 'trophies'
-                ? 'border-accent text-primary'
-                : 'border-transparent text-tertiary hover:text-primary'
-            }`}
-          >
-            <Trophy className="w-3.5 h-3.5" />
-            <span>Trophies ({gamification?.unlockedCount ?? 0}/16)</span>
-          </button>
+        <div className="border-b border-subtle bg-surface-sunken/70 px-4 sm:px-5 py-2.5 overflow-x-auto scrollbar-none">
+          <SegmentedControl
+            mode="tablist"
+            ariaLabel="Operator profile sections"
+            value={activeTab}
+            onChange={setActiveTab}
+            options={[
+              { value: 'roster', label: `Roster (${profiles.length})`, icon: <Users className="w-3.5 h-3.5" /> },
+              { value: 'new', label: 'New operator', icon: <UserPlus className="w-3.5 h-3.5" /> },
+              { value: 'trophies', label: `Trophies (${gamification?.unlockedCount ?? 0}/16)`, icon: <Trophy className="w-3.5 h-3.5" /> },
+            ]}
+          />
         </div>
 
         {/* Body Content */}

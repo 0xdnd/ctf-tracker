@@ -261,9 +261,9 @@ describe('Challenger M1_2 Empirical Stress Harness: EditableIpBadge & Hardware C
       expect(tailwindContent).toContain("azure: '#0ea5e9'");
     });
 
-    it('verifies tactical focus indicator does not break under dark mode', () => {
+    it('verifies tactical focus indicator uses semantic surface and accent tokens', () => {
       expect(cssContent).toContain('.tactical-focus:focus-visible');
-      expect(cssContent).toContain('0 0 0 2px #09090b, 0 0 0 4px #0ea5e9');
+      expect(cssContent).toContain('0 0 0 2px rgb(var(--surface-base)), 0 0 0 4px rgb(var(--border-accent))');
     });
   });
 });

@@ -239,7 +239,7 @@ const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ onNavigate }) => {
                           type="button"
                           aria-label="Copy LHOST"
                           onClick={() => handleCopyVar(globalVars.lhost, 'lhost')}
-                          className="p-2 rounded-md transition-colors flex items-center gap-0.5 text-muted hover:text-primary hover:bg-surface-hover active:bg-surface-active cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                          className="p-2 rounded-md transition-colors inline-flex items-center justify-center gap-0.5 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 text-muted hover:text-primary hover:bg-surface-hover active:bg-surface-active cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                           title="Copy LHOST"
                         >
                           {copiedVar === 'lhost' ? (
@@ -269,7 +269,7 @@ const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ onNavigate }) => {
                           type="button"
                           aria-label="Copy LPORT"
                           onClick={() => handleCopyVar(globalVars.lport, 'lport')}
-                          className="p-2 rounded-md transition-colors flex items-center gap-0.5 text-muted hover:text-primary hover:bg-surface-hover active:bg-surface-active cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                          className="p-2 rounded-md transition-colors inline-flex items-center justify-center gap-0.5 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 text-muted hover:text-primary hover:bg-surface-hover active:bg-surface-active cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                           title="Copy LPORT"
                         >
                           {copiedVar === 'lport' ? (

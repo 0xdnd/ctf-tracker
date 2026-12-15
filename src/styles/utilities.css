@@ -91,9 +91,9 @@
 }
 
 .hardware-chip {
-  background-color: rgba(9, 9, 11, 0.85);
-  border: 1px solid #27272a;
-  color: #a1a1aa;
+  background-color: rgb(var(--surface-sunken) / 0.85);
+  border: 1px solid rgb(var(--border-subtle));
+  color: rgb(var(--text-muted));
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 10px;
   line-height: 14px;
@@ -101,9 +101,9 @@
   text-transform: uppercase;
 }
 html:not(.dark) .hardware-chip {
-  background-color: #f4f4f5;
-  border-color: #d4d4d8;
-  color: #3f3f46;
+  background-color: rgb(var(--surface-sunken));
+  border-color: rgb(var(--border-strong) / 0.65);
+  color: rgb(var(--text-secondary));
 }
 
 /* Butter-Smooth 120 FPS Instant Theme Transition */
@@ -150,7 +150,7 @@ html.theme-transition h3 {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: rgb(var(--border-strong));
   box-shadow: none;
 }
 

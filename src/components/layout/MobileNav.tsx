@@ -67,6 +67,8 @@ export const MobileNav: React.FC = () => {
     'ui-focus-tight flex flex-col items-center justify-center min-w-[44px] min-h-[44px] px-1 rounded-lg transition-colors relative cursor-pointer active:bg-surface-active active:scale-[0.97] focus-visible:ring-offset-surface-card';
   const tabState = (active: boolean) => (active ? 'text-primary font-medium' : 'text-muted hover:text-primary hover:bg-surface-hover/50');
   const currentPath = stripTrailingSlash(location.pathname);
+  const isMethod = location.pathname.startsWith('/methodology');
+  const isCheat = location.pathname.startsWith('/cheatsheet');
   const isTracker = currentPath === '/tracker' || currentPath === '/' || location.pathname.startsWith('/target');
 
   return (
@@ -90,12 +92,12 @@ export const MobileNav: React.FC = () => {
           <button
             type="button"
             onClick={() => handleNavClick('/methodology', 'methodology')}
-            aria-current={location.pathname.startsWith('/methodology') ? 'page' : undefined}
-            className={`${tabBase} ${tabState(location.pathname.startsWith('/methodology'))}`}
+            aria-current={isMethod ? 'page' : undefined}
+            className={`${tabBase} ${tabState(isMethod)}`}
           >
-            <Route className={`w-4 h-4 ${location.pathname.startsWith('/methodology') ? 'text-accent' : ''}`} />
-            <span className="text-[11px] mt-0.5">Playbook</span>
-            {location.pathname.startsWith('/methodology') && <span className="absolute top-0 h-0.5 w-5 rounded-full bg-accent" aria-hidden="true" />}
+            <Route className={`w-4 h-4 ${isMethod ? 'text-accent' : ''}`} />
+            <span className="text-[11px] mt-0.5">Methodology</span>
+            {isMethod && <span className="absolute top-0 h-0.5 w-5 rounded-full bg-accent" aria-hidden="true" />}
           </button>
 
           {/* Automations */}
@@ -116,12 +118,12 @@ export const MobileNav: React.FC = () => {
           <button
             type="button"
             onClick={() => handleNavClick('/cheatsheets', 'cheatsheet')}
-            aria-current={location.pathname.startsWith('/cheatsheet') ? 'page' : undefined}
-            className={`${tabBase} ${tabState(location.pathname.startsWith('/cheatsheet'))}`}
+            aria-current={isCheat ? 'page' : undefined}
+            className={`${tabBase} ${tabState(isCheat)}`}
           >
-            <Code className={`w-4 h-4 ${location.pathname.startsWith('/cheatsheet') ? 'text-accent' : ''}`} />
+            <Code className={`w-4 h-4 ${isCheat ? 'text-accent' : ''}`} />
             <span className="text-[11px] mt-0.5">Snippets</span>
-            {location.pathname.startsWith('/cheatsheet') && <span className="absolute top-0 h-0.5 w-5 rounded-full bg-accent" aria-hidden="true" />}
+            {isCheat && <span className="absolute top-0 h-0.5 w-5 rounded-full bg-accent" aria-hidden="true" />}
           </button>
 
           {/* Notes workspace */}
