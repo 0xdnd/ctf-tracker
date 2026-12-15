@@ -358,7 +358,7 @@ export const TrackerToolbar: React.FC<TrackerToolbarProps> = ({
 
       {/* DESKTOP (>= md) */}
       <div className="hidden md:flex flex-wrap items-center gap-1.5">
-        <div className="relative h-8 w-44 xl:w-48 2xl:w-64 flex-shrink-0 group">
+        <div className="relative h-8 w-36 xl:w-40 2xl:w-64 flex-shrink-0 group">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-tertiary group-focus-within:text-accent transition-colors pointer-events-none" />
           <input
             type="text"
@@ -412,7 +412,7 @@ export const TrackerToolbar: React.FC<TrackerToolbarProps> = ({
             selectedTrackIds={activeTrackIds}
             onSelect={selectTrack}
             onOpenMulti={openTrackDrawer}
-            buttonClassName={`${TOOLBAR_TRIGGER_BTN} h-8 px-2.5 max-w-[16rem]`}
+            buttonClassName={`${TOOLBAR_TRIGGER_BTN} h-8 px-2 max-w-[14rem]`}
             className="ml-auto"
           />
 
