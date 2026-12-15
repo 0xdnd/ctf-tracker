@@ -22,15 +22,15 @@ const SIZE_CLASSES: Record<IconButtonSize, string> = {
 
 const VARIANT_CLASSES: Record<IconButtonVariant, string> = {
   default:
-    'bg-surface-elevated hover:bg-surface-hover active:bg-surface-active border border-subtle hover:border-strong text-secondary hover:text-primary shadow-xs dark:shadow-none',
+    'bg-surface-elevated hover:bg-surface-hover active:bg-surface-active border border-subtle hover:border-strong text-secondary hover:text-primary btn-secondary-surface',
   surface:
-    'bg-surface-card hover:bg-surface-hover active:bg-surface-active border border-subtle hover:border-strong text-secondary hover:text-primary',
+    'bg-surface-card hover:bg-surface-hover active:bg-surface-active border border-subtle hover:border-strong text-secondary hover:text-primary btn-secondary-surface',
   ghost:
-    'bg-transparent hover:bg-surface-hover active:bg-surface-active border border-transparent text-muted hover:text-primary',
+    'bg-transparent hover:bg-surface-hover active:bg-surface-active border border-transparent hover:border-subtle/70 text-muted hover:text-primary',
   danger:
     'bg-transparent hover:bg-callout-danger-bg active:bg-callout-danger-border/30 border border-transparent hover:border-callout-danger-border text-muted hover:text-callout-danger-fg',
   accent:
-    'bg-accent hover:bg-accent-hover active:bg-accent-active border border-accent text-on-accent shadow-xs',
+    'bg-accent hover:bg-accent-hover active:bg-accent-active border border-accent text-on-accent btn-primary-surface',
 };
 
 export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(

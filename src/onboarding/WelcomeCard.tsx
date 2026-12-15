@@ -49,7 +49,7 @@ export const WelcomeCard: React.FC<WelcomeCardProps> = ({ onStart, onSkip, start
     <button
       type="button"
       onClick={importSolved}
-      className="mt-3 w-full rounded-lg border border-subtle bg-surface-card px-3 py-2 text-[13px] font-medium text-secondary transition-colors hover:bg-surface-hover hover:border-strong active:bg-surface-active hover:text-primary active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card [@media(pointer:coarse)]:min-h-11 cursor-pointer"
+      className="btn-secondary-surface mt-3 w-full rounded-lg border border-subtle bg-surface-card px-3 py-2 text-[13px] font-medium text-secondary transition-colors hover:bg-surface-hover hover:border-strong active:bg-surface-active hover:text-primary active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card [@media(pointer:coarse)]:min-h-11 cursor-pointer"
     >
       Import your solved boxes
     </button>

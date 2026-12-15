@@ -73,39 +73,39 @@ export const CyberButton = React.forwardRef<HTMLButtonElement, CyberButtonProps>
       'bg-surface-elevated hover:bg-surface-hover active:bg-surface-active ' +
       'border border-subtle hover:border-strong ' +
       'text-primary ' +
-      'shadow-xs dark:shadow-none machined-edge',
+      'btn-secondary-surface machined-edge',
 
     primary:
       'bg-accent hover:bg-accent-hover active:bg-accent-active ' +
       'text-on-accent font-semibold ' +
-      'border border-accent shadow-xs',
+      'border border-accent btn-primary-surface',
 
     secondary:
       'bg-surface-card hover:bg-surface-hover active:bg-surface-active ' +
       'border border-subtle hover:border-strong ' +
       'text-secondary hover:text-primary ' +
-      'shadow-xs',
+      'btn-secondary-surface',
 
     danger:
       'bg-callout-danger-bg hover:bg-callout-danger-border/25 active:bg-callout-danger-border/35 ' +
       'border border-callout-danger-border ' +
-      'text-callout-danger-fg font-medium',
+      'text-callout-danger-fg font-medium shadow-xs',
 
     ghost:
       'bg-transparent hover:bg-surface-hover active:bg-surface-active ' +
-      'border border-transparent ' +
+      'border border-transparent hover:border-subtle/70 ' +
       'text-secondary hover:text-primary',
 
     outline:
       'bg-transparent hover:bg-surface-hover active:bg-surface-active ' +
-      'border border-strong ' +
-      'text-primary',
+      'border border-strong hover:border-accent/60 ' +
+      'text-primary shadow-xs',
 
     hardware:
       'bg-surface-sunken hover:bg-surface-hover active:bg-surface-active ' +
       'border border-subtle hover:border-strong ' +
       'text-secondary hover:text-primary ' +
-      'machined-edge',
+      'btn-secondary-surface machined-edge',
   };
 
   return (

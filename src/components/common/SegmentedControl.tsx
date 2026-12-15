@@ -66,8 +66,8 @@ export function SegmentedControl<T extends string = string>({
               fullWidth ? 'flex-1 min-w-0' : ''
             } ${SIZE_CLASSES[size]} ${
               active
-                ? 'bg-surface-card text-primary font-semibold border border-strong/70 shadow-xs'
-                : 'text-muted hover:text-primary hover:bg-surface-hover/60 active:bg-surface-active border border-transparent'
+                ? 'bg-surface-card text-primary font-semibold border border-strong shadow-sm dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_1px_2px_rgba(0,0,0,0.45)]'
+                : 'text-muted hover:text-primary hover:bg-surface-hover/70 active:bg-surface-active border border-transparent'
             } ${itemClassName}`}
           >
             {opt.icon && <span className="shrink-0 flex items-center" aria-hidden="true">{opt.icon}</span>}

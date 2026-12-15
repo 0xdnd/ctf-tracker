@@ -31,9 +31,9 @@ export const focusRing =
 const buttonBase = `inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg text-sm font-medium transition-colors ${focusRing} [@media(pointer:coarse)]:min-h-11`;
 
 export const buttonStyles = {
-  primary: `${buttonBase} bg-accent px-5 py-2 font-semibold text-on-accent hover:bg-accent-hover`,
-  secondary: `${buttonBase} border border-subtle bg-surface-card px-4 py-2 text-primary hover:border-strong`,
-  ghost: `${buttonBase} px-3 py-2 text-muted hover:text-primary`,
+  primary: `${buttonBase} bg-accent px-5 py-2 font-semibold text-on-accent border border-accent btn-primary-surface hover:bg-accent-hover active:bg-accent-active`,
+  secondary: `${buttonBase} border border-subtle bg-surface-card px-4 py-2 text-primary btn-secondary-surface hover:bg-surface-hover hover:border-strong active:bg-surface-active`,
+  ghost: `${buttonBase} px-3 py-2 text-muted hover:text-primary hover:bg-surface-hover active:bg-surface-active`,
 };
 
 /** Normal elevated shadow for guide cards (neutral, no accent glow). */

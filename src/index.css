@@ -638,11 +638,43 @@
   }
 
   .seg-well {
-    @apply inline-flex items-center gap-0.5 rounded-lg border border-subtle bg-surface-sunken p-0.5;
+    @apply inline-flex items-center gap-0.5 rounded-lg border border-subtle bg-surface-sunken p-0.5 shadow-[inset_0_1px_2px_rgba(0,0,0,0.08)] dark:shadow-[inset_0_1px_3px_rgba(0,0,0,0.45)];
   }
 
   .seg-item {
     @apply inline-flex items-center justify-center font-medium whitespace-nowrap select-none cursor-pointer transition-[background-color,border-color,color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface-sunken active:scale-[0.97] disabled:opacity-45 disabled:pointer-events-none disabled:cursor-not-allowed [@media(pointer:coarse)]:min-h-11;
+  }
+
+  .btn-primary-surface {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(0, 0, 0, 0.08) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 1px 2px rgba(0, 0, 0, 0.16), 0 4px 12px -2px rgb(var(--border-accent) / 0.28);
+  }
+  .btn-primary-surface:hover:not(:disabled) {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(0, 0, 0, 0.05) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 2px 4px rgba(0, 0, 0, 0.2), 0 6px 16px -2px rgb(var(--border-accent) / 0.38);
+  }
+  .btn-primary-surface:active:not(:disabled) {
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(255, 255, 255, 0.06) 100%);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.24), 0 1px 1px rgba(0, 0, 0, 0.12);
+  }
+
+  .btn-secondary-surface {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+  .dark .btn-secondary-surface {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+  .btn-secondary-surface:hover:not(:disabled) {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 5px rgba(0, 0, 0, 0.09);
+  }
+  .dark .btn-secondary-surface:hover:not(:disabled) {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 6px rgba(0, 0, 0, 0.45);
+  }
+  .btn-secondary-surface:active:not(:disabled) {
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.14);
+  }
+  .dark .btn-secondary-surface:active:not(:disabled) {
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55);
   }
 
   .chip-base {
@@ -650,11 +682,11 @@
   }
 
   .control-input {
-    @apply h-8 w-full rounded-lg border border-subtle bg-surface-sunken px-2.5 text-xs sm:text-[13px] text-primary placeholder:text-tertiary transition-colors hover:border-strong focus-visible:outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30 disabled:opacity-45 disabled:cursor-not-allowed [@media(pointer:coarse)]:h-11;
+    @apply h-8 w-full rounded-lg border border-subtle bg-surface-sunken px-2.5 text-xs sm:text-[13px] text-primary placeholder:text-tertiary shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.35)] transition-[border-color,box-shadow,background-color] duration-150 hover:border-strong focus-visible:outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/35 disabled:opacity-45 disabled:cursor-not-allowed [@media(pointer:coarse)]:h-11;
   }
 
   .control-textarea {
-    @apply w-full rounded-lg border border-subtle bg-surface-sunken px-3 py-2 text-xs sm:text-[13px] text-primary placeholder:text-tertiary transition-colors hover:border-strong focus-visible:outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30 disabled:opacity-45 disabled:cursor-not-allowed;
+    @apply w-full rounded-lg border border-subtle bg-surface-sunken px-3 py-2 text-xs sm:text-[13px] text-primary placeholder:text-tertiary shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.35)] transition-[border-color,box-shadow,background-color] duration-150 hover:border-strong focus-visible:outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/35 disabled:opacity-45 disabled:cursor-not-allowed;
   }
 
   .modal-header-bar {
@@ -701,17 +733,17 @@ output,
 
 /* Dual-Theme Depth Utilities (Calibrated Linear/Vercel Elevation) */
 .surface-card-depth {
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.05);
 }
 .dark .surface-card-depth {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 2px 6px -1px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.03);
 }
 
 .surface-elevated-depth {
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 12px 28px -5px rgba(0, 0, 0, 0.11), 0 8px 12px -6px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.06);
 }
 .dark .surface-elevated-depth {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 16px 36px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 20px 44px -8px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
 
 /* Tabular Numbers for Zero Horizontal Jitter */

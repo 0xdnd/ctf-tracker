@@ -357,8 +357,8 @@ export const TrackerToolbar: React.FC<TrackerToolbarProps> = ({
       </div>
 
       {/* DESKTOP (>= md) */}
-      <div className="hidden md:flex flex-wrap items-center gap-2">
-        <div className="relative h-8 w-52 2xl:w-64 flex-shrink-0 group">
+      <div className="hidden md:flex flex-wrap items-center gap-1.5">
+        <div className="relative h-8 w-44 xl:w-48 2xl:w-64 flex-shrink-0 group">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-tertiary group-focus-within:text-accent transition-colors pointer-events-none" />
           <input
             type="text"
