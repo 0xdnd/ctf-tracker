@@ -23,6 +23,8 @@ import { formatDurationHuman, playCyberSound, triggerRootCelebration } from '../
 import { CardIpBadge } from './CardIpBadge';
 import { BadgeOverflow } from '../common/BadgeOverflow';
 import { OverflowMenu } from '../common/OverflowMenu';
+import { CyberButton } from '../common/CyberButton';
+import { CompactIconButton } from '../common/CompactIconButton';
 import { buildTargetMenuItems } from './targetMenuItems';
 import { machineChips } from './machineChips';
 import { TargetTypeBadge } from '../common/TargetTypeBadge';
@@ -30,8 +32,8 @@ import { isTargetTypeTag } from '../../utils/targetType';
 import { useMediaQuery, PHONE_QUERY } from '../../hooks/useMediaQuery';
 import { GridCardCompact } from './GridCardCompact';
 
-const ICON_BTN =
-  'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-muted hover:bg-surface-hover hover:text-primary transition-colors duration-150 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11';
+const OVERFLOW_TRIGGER_BTN =
+  'tap-target-sm inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-muted hover:bg-surface-hover active:bg-surface-active hover:text-primary transition-colors duration-150 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent aria-expanded:bg-surface-hover aria-expanded:text-primary';
 
 interface GridCardProps {
   machine: Machine;
@@ -125,12 +127,12 @@ const GridCard = React.memo<GridCardProps>(({
   const statusLabel = m.status === 'root' ? 'Root pwned' : m.status.charAt(0).toUpperCase() + m.status.slice(1);
 
   const flagBtn = (captured: boolean, tone: 'warn' | 'success') =>
-    `inline-flex h-6 items-center gap-1 rounded-md border px-2 font-mono text-xs font-medium tabular-nums transition-colors duration-150 active:scale-[0.97] cursor-pointer [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:min-w-11 [@media(pointer:coarse)]:justify-center ${
+    `inline-flex h-6 items-center gap-1 rounded-md border px-2 font-mono text-xs font-medium tabular-nums transition-colors duration-150 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:min-w-11 [@media(pointer:coarse)]:justify-center ${
       captured
         ? tone === 'warn'
           ? 'bg-callout-warn-bg border-callout-warn-border text-callout-warn-fg'
           : 'bg-callout-success-bg border-callout-success-border text-callout-success-fg'
-        : 'bg-surface-sunken border-subtle text-muted hover:text-primary'
+        : 'bg-surface-sunken border-subtle text-muted hover:border-strong hover:text-primary active:bg-surface-active'
     }`;
 
   const moreItems = buildTargetMenuItems(
@@ -328,32 +330,31 @@ const GridCard = React.memo<GridCardProps>(({
         )}
 
         <div className="flex items-center justify-end gap-0.5 [@media(pointer:coarse)]:gap-2">
-          <button
-            type="button"
+          <CompactIconButton
+            tone="muted"
             onClick={() => onSelectMachine(m.id)}
-            className={ICON_BTN}
             title={m.isActive ? 'Open compliance details' : 'Open attack methodology checklist'}
             aria-label={m.isActive ? `Open active target compliance details for ${m.name}` : `Open attack methodology checklist for ${m.name}`}
           >
             <ListChecks className="h-3.5 w-3.5" />
-          </button>
+          </CompactIconButton>
 
-          <button
-            type="button"
+          <CompactIconButton
+            tone="muted"
             onClick={() => onEngageTarget(m.id)}
-            className={`${ICON_BTN} ${isActiveTarget ? 'bg-accent-muted text-accent' : 'hover:text-accent'}`}
+            className={isActiveTarget ? 'bg-accent-muted !text-accent' : 'hover:!text-accent'}
             title="Engage Active Target"
             aria-label={isActiveTarget ? `Currently engaged target: ${m.name}` : `Engage target ${m.name} and start timer`}
           >
             <Crosshair className="h-3.5 w-3.5" />
-          </button>
+          </CompactIconButton>
 
           <OverflowMenu
             portal
             items={moreItems}
             label={`More actions for ${m.name}`}
             triggerContent={<MoreHorizontal className="h-3.5 w-3.5" aria-hidden="true" />}
-            triggerClassName={`${ICON_BTN} aria-expanded:bg-surface-hover aria-expanded:text-primary`}
+            triggerClassName={OVERFLOW_TRIGGER_BTN}
           />
         </div>
       </div>
@@ -508,17 +509,17 @@ export const GridView: React.FC<GridViewProps> = ({ filteredMachines, onStatusCh
 
       {settled && filteredMachines.length > visibleCount && (
         <div className="flex flex-col items-center justify-center pt-4 pb-8">
-          <button
-            type="button"
+          <CyberButton
+            variant="secondary"
+            size="lg"
             onClick={() => {
               // A page the user asked for mounts at once (as before), so this button stays mounted and keeps focus.
               setVisibleCount((prev) => prev + 32);
               setRevealed((prev) => prev + 32);
             }}
-            className="px-6 py-2.5 min-h-[44px] rounded-lg bg-surface-card hover:bg-surface-hover border border-subtle text-secondary hover:text-primary font-medium text-sm transition-colors active:scale-[0.97] cursor-pointer"
           >
             Load more targets <span className="font-mono tabular-nums text-muted">({visibleCount} of {filteredMachines.length})</span>
-          </button>
+          </CyberButton>
         </div>
       )}
     </div>

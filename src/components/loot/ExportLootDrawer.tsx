@@ -17,6 +17,8 @@ import { VaultEvidenceItem } from '../../pages/EvidenceVaultPage';
 import { DRAWER_RIGHT_VARIANTS } from '../../utils/motionTokens';
 import { playCyberSound, safeCopyToClipboard } from '../../utils/helpers';
 import { toCsv } from '../../utils/csv';
+import { CyberButton } from '../common/CyberButton';
+import { IconButton } from '../common/IconButton';
 
 export interface ExportLootDrawerProps {
   isOpen: boolean;
@@ -188,15 +190,16 @@ export const ExportLootDrawer: React.FC<ExportLootDrawerProps> = ({
                 </div>
               </div>
 
-              <button
-                type="button"
+              <IconButton
+                variant="ghost"
+                size="md"
+                tapTarget
                 aria-label="Close export drawer"
                 onClick={onClose}
-                className="p-1.5 max-sm:p-3 rounded-lg text-muted hover:text-primary hover:bg-surface-hover transition-colors active:scale-[0.97] cursor-pointer"
                 title="Close (Esc)"
               >
                 <X className="w-5 h-5" />
-              </button>
+              </IconButton>
             </div>
 
           {/* Body */}
@@ -211,7 +214,7 @@ export const ExportLootDrawer: React.FC<ExportLootDrawerProps> = ({
                 <button
                   type="button"
                   onClick={() => setExportScope('all')}
-                  className={`p-2 rounded-lg text-xs font-semibold border transition-interactive active:scale-[0.97] cursor-pointer text-left ${
+                  className={`p-2 rounded-lg text-xs font-semibold border transition-interactive active:scale-[0.97] cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-sunken ${
  exportScope === 'all'
  ? 'bg-accent/15 border-accent text-accent shadow-xs'
  : 'bg-surface-card border-subtle text-secondary hover:text-primary'
@@ -226,7 +229,7 @@ export const ExportLootDrawer: React.FC<ExportLootDrawerProps> = ({
                 <button
                   type="button"
                   onClick={() => setExportScope('filtered')}
-                  className={`p-2 rounded-lg text-xs font-semibold border transition-interactive active:scale-[0.97] cursor-pointer text-left ${
+                  className={`p-2 rounded-lg text-xs font-semibold border transition-interactive active:scale-[0.97] cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-sunken ${
  exportScope === 'filtered'
  ? 'bg-accent/15 border-accent text-accent shadow-xs'
  : 'bg-surface-card border-subtle text-secondary hover:text-primary'
@@ -254,22 +257,23 @@ export const ExportLootDrawer: React.FC<ExportLootDrawerProps> = ({
                 </div>
               </div>
               <div className="flex items-center gap-2 pt-1">
-                <button
-                  type="button"
+                <CyberButton
+                  variant="default"
+                  size="md"
+                  className="flex-1"
                   onClick={() => handleDownload('json')}
-                  className="flex-1 py-1.5 max-sm:py-3 px-3 rounded-lg bg-surface-elevated border border-strong text-primary hover:bg-surface-hover font-semibold text-xs transition-interactive flex items-center justify-center gap-1.5 active:scale-[0.97] cursor-pointer"
+                  iconLeft={<Download className="w-3.5 h-3.5" />}
                 >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download JSON</span>
-                </button>
-                <button
-                  type="button"
+                  Download JSON
+                </CyberButton>
+                <CyberButton
+                  variant="secondary"
+                  size="md"
                   onClick={() => handleCopy('json')}
-                  className="py-1.5 max-sm:py-3 px-3 rounded-lg bg-surface-elevated hover:bg-surface-hover border border-subtle text-secondary hover:text-primary font-semibold text-xs transition-interactive flex items-center justify-center gap-1.5 active:scale-[0.97] cursor-pointer"
+                  iconLeft={copiedFormat === 'json' ? <Check className="w-3.5 h-3.5 text-callout-success-fg" /> : <Copy className="w-3.5 h-3.5" />}
                 >
-                  {copiedFormat === 'json' ? <Check className="w-3.5 h-3.5 text-callout-success-fg" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copiedFormat === 'json' ? 'Copied' : 'Copy'}</span>
-                </button>
+                  {copiedFormat === 'json' ? 'Copied' : 'Copy'}
+                </CyberButton>
               </div>
             </div>
 
@@ -287,22 +291,23 @@ export const ExportLootDrawer: React.FC<ExportLootDrawerProps> = ({
                 </div>
               </div>
               <div className="flex items-center gap-2 pt-1">
-                <button
-                  type="button"
+                <CyberButton
+                  variant="default"
+                  size="md"
+                  className="flex-1"
                   onClick={() => handleDownload('csv')}
-                  className="flex-1 py-1.5 max-sm:py-3 px-3 rounded-lg bg-surface-elevated border border-strong text-primary hover:bg-surface-hover font-semibold text-xs transition-interactive flex items-center justify-center gap-1.5 active:scale-[0.97] cursor-pointer"
+                  iconLeft={<Download className="w-3.5 h-3.5" />}
                 >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download CSV</span>
-                </button>
-                <button
-                  type="button"
+                  Download CSV
+                </CyberButton>
+                <CyberButton
+                  variant="secondary"
+                  size="md"
                   onClick={() => handleCopy('csv')}
-                  className="py-1.5 max-sm:py-3 px-3 rounded-lg bg-surface-elevated hover:bg-surface-hover border border-subtle text-secondary hover:text-primary font-semibold text-xs transition-interactive flex items-center justify-center gap-1.5 active:scale-[0.97] cursor-pointer"
+                  iconLeft={copiedFormat === 'csv' ? <Check className="w-3.5 h-3.5 text-callout-success-fg" /> : <Copy className="w-3.5 h-3.5" />}
                 >
-                  {copiedFormat === 'csv' ? <Check className="w-3.5 h-3.5 text-callout-success-fg" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copiedFormat === 'csv' ? 'Copied' : 'Copy'}</span>
-                </button>
+                  {copiedFormat === 'csv' ? 'Copied' : 'Copy'}
+                </CyberButton>
               </div>
             </div>
 
@@ -320,35 +325,32 @@ export const ExportLootDrawer: React.FC<ExportLootDrawerProps> = ({
                 </div>
               </div>
               <div className="flex items-center gap-2 pt-1">
-                <button
-                  type="button"
+                <CyberButton
+                  variant="default"
+                  size="md"
+                  className="flex-1"
                   onClick={() => handleDownload('markdown')}
-                  className="flex-1 py-1.5 max-sm:py-3 px-3 rounded-lg bg-surface-elevated border border-strong text-primary hover:bg-surface-hover font-semibold text-xs transition-interactive flex items-center justify-center gap-1.5 active:scale-[0.97] cursor-pointer"
+                  iconLeft={<Download className="w-3.5 h-3.5" />}
                 >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download Markdown</span>
-                </button>
-                <button
-                  type="button"
+                  Download Markdown
+                </CyberButton>
+                <CyberButton
+                  variant="secondary"
+                  size="md"
                   onClick={() => handleCopy('markdown')}
-                  className="py-1.5 max-sm:py-3 px-3 rounded-lg bg-surface-elevated hover:bg-surface-hover border border-subtle text-secondary hover:text-primary font-semibold text-xs transition-interactive flex items-center justify-center gap-1.5 active:scale-[0.97] cursor-pointer"
+                  iconLeft={copiedFormat === 'markdown' ? <Check className="w-3.5 h-3.5 text-callout-success-fg" /> : <Copy className="w-3.5 h-3.5" />}
                 >
-                  {copiedFormat === 'markdown' ? <Check className="w-3.5 h-3.5 text-callout-success-fg" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copiedFormat === 'markdown' ? 'Copied' : 'Copy'}</span>
-                </button>
+                  {copiedFormat === 'markdown' ? 'Copied' : 'Copy'}
+                </CyberButton>
               </div>
             </div>
           </div>
 
           {/* Footer */}
-          <div className="p-3 border-t border-subtle bg-surface-card/60 flex items-center justify-end machined-edge">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-1.5 rounded-lg bg-surface-card hover:bg-surface-hover border border-subtle text-primary text-xs font-semibold transition-colors active:scale-[0.97] cursor-pointer"
-            >
+          <div className="modal-footer-bar">
+            <CyberButton variant="secondary" size="md" onClick={onClose}>
               Done
-            </button>
+            </CyberButton>
           </div>
           </m.div>
         </div>

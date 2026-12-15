@@ -41,6 +41,9 @@ import { platformFullName } from '../common/PlatformBadge';
 import { ObsidianMarkdownBody } from '../cheatsheet/ObsidianMarkdownBody';
 import { TargetSessionTimerDisplay } from './TargetDetailSections';
 import { InlineTimerEditor } from '../common/InlineTimerEditor';
+import { CyberButton } from '../common/CyberButton';
+import { FilterChip } from '../common/FilterChip';
+import { CompactIconButton } from '../common/CompactIconButton';
 
 const FINDING_RANK: Readonly<Record<string, number>> = {
   critical: 0,
@@ -121,29 +124,32 @@ export const TargetReconIntakeHud: React.FC<{
           <Radio className="w-3.5 h-3.5" /> Recon intake &amp; open ports ({machine.openPorts?.length || 0})
         </span>
         <div className="flex flex-wrap items-center gap-2">
-          <label className="cursor-pointer px-2.5 py-1 rounded bg-surface-card border border-strong hover:border-accent text-secondary text-xs font-semibold flex items-center gap-1.5 transition-colors">
-            <Upload className="w-3 h-3" /> Drop / Upload Scan
-            <input type="file" accept=".nmap,.gnmap,.xml,.txt,.log" className="hidden" onChange={(e) => handleFileDrop(e.target.files)} />
+          <label className="interactive-surface inline-flex h-7 items-center gap-1.5 rounded-md border border-subtle bg-surface-card px-2.5 text-xs font-medium text-secondary hover:text-primary hover:border-strong cursor-pointer shadow-xs has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent [@media(pointer:coarse)]:min-h-11">
+            <Upload className="w-3.5 h-3.5" />
+            <span>Drop / Upload Scan</span>
+            <input type="file" accept=".nmap,.gnmap,.xml,.txt,.log" className="sr-only" onChange={(e) => handleFileDrop(e.target.files)} />
           </label>
           {onOpenPrivEsc && (
-            <button
-              type="button"
+            <CyberButton
+              variant="secondary"
+              size="sm"
+              soundEnabled={soundEnabled}
+              iconLeft={<ShieldAlert className="w-3.5 h-3.5 text-callout-warn-fg" />}
               onClick={onOpenPrivEsc}
-              className="px-2 py-1 rounded bg-callout-warn-bg border border-callout-warn-border text-callout-warn-fg text-xs font-semibold flex items-center gap-1 transition-colors hover:brightness-110"
               title="Open PrivEsc & PEAS Triage (LinPEAS, WinPEAS, sudo -l, SUID, full-path binary reference)"
             >
-              <ShieldAlert className="w-3 h-3" />
-              <span>PrivEsc / PEAS</span>
-            </button>
+              PrivEsc / PEAS
+            </CyberButton>
           )}
-          <button
-            type="button"
+          <CyberButton
+            variant="secondary"
+            size="sm"
+            soundEnabled={soundEnabled}
             onClick={onOpenAdvancedRecon}
-            className="px-2 py-1 rounded bg-surface-hover text-secondary text-xs font-medium transition-colors"
             title="Open full Recon & Payload Crafter"
           >
             Advanced Recon
-          </button>
+          </CyberButton>
         </div>
       </div>
 
@@ -208,26 +214,23 @@ export const TargetSessionMetricsBar: React.FC<{
 
     <div className="flex items-center gap-2">
       {!isActiveTarget ? (
-        <button
-          type="button"
+        <CyberButton
+          variant="secondary"
+          size="md"
+          iconLeft={<Crosshair className="w-3.5 h-3.5 text-accent" />}
           onClick={onEngage}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-callout-success-bg border border-callout-success-border text-callout-success-fg hover:bg-callout-success-fg hover:text-primary font-semibold transition-colors"
         >
-          <Crosshair className="w-3.5 h-3.5" /> Set Active Target
-        </button>
+          Set Active Target
+        </CyberButton>
       ) : (
-        <button
-          type="button"
+        <CyberButton
+          variant="secondary"
+          size="md"
+          iconLeft={isTimerRunning ? <Pause className="w-3.5 h-3.5 text-callout-warn-fg" /> : <Play className="w-3.5 h-3.5 text-callout-success-fg" />}
           onClick={isTimerRunning ? onPauseTimer : onStartTimer}
-          className={`flex items-center gap-1 px-3 py-1.5 rounded-md border font-semibold transition-colors ${
-            isTimerRunning
-              ? 'bg-callout-warn-bg border-callout-warn-border text-callout-warn-fg hover:bg-callout-warn-fg hover:text-primary'
-              : 'bg-callout-success-bg border-callout-success-border text-callout-success-fg hover:bg-callout-success-fg hover:text-primary'
-          }`}
         >
-          {isTimerRunning ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
           {isTimerRunning ? 'Pause' : 'Resume'}
-        </button>
+        </CyberButton>
       )}
     </div>
 
@@ -262,18 +265,12 @@ export const TargetRatingAndArchetypes: React.FC<{
           <div className="text-xs font-semibold text-tertiary mb-2">Perceived difficulty vs official</div>
           <div className="flex items-center gap-1.5 flex-wrap">
             {(['Very Easy', 'Easy', 'Medium', 'Hard', 'Insane'] as Difficulty[]).map((diff) => (
-              <button
+              <FilterChip
                 key={diff}
-                type="button"
-                onClick={() => updateMachine(machine.id, { perceivedDifficulty: diff })}
-                className={`px-2 py-1 rounded text-xs border transition-colors ${
-                  machine.perceivedDifficulty === diff
-                    ? 'bg-callout-success-fg text-surface-base font-semibold border-callout-success-border shadow-xs'
-                    : 'bg-surface-card text-secondary border-subtle hover:text-primary'
-                }`}
-              >
-                {diff}
-              </button>
+                label={diff}
+                selected={machine.perceivedDifficulty === diff}
+                onToggle={() => updateMachine(machine.id, { perceivedDifficulty: diff })}
+              />
             ))}
           </div>
         </div>
@@ -282,17 +279,17 @@ export const TargetRatingAndArchetypes: React.FC<{
           <div className="text-xs font-semibold text-tertiary mb-2">Enjoyment rating</div>
           <div className="flex items-center gap-1">
             {[1, 2, 3, 4, 5].map((star) => (
-              <button
+              <CompactIconButton
                 key={star}
-                type="button"
+                tone="muted"
                 onClick={() => updateMachine(machine.id, { rating: star })}
                 aria-label={`Rate ${star} out of 5 stars`}
                 aria-pressed={(machine.rating || 0) >= star}
                 title={`Rate ${star} out of 5 stars`}
-                className="p-1 min-h-6 min-w-6 inline-flex items-center justify-center text-tertiary hover:text-callout-warn-fg transition-colors"
+                className="hover:text-callout-warn-fg"
               >
                 <Star className={`w-4 h-4 ${(machine.rating || 0) >= star ? 'text-callout-warn-fg fill-callout-warn-fg' : ''}`} />
-              </button>
+              </CompactIconButton>
             ))}
             <span className="text-xs text-muted ml-2">{machine.rating ? `${machine.rating} / 5 Stars` : 'Unrated'}</span>
           </div>
@@ -421,22 +418,25 @@ ${findingsBlock}
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <button
-            type="button"
+          <CyberButton
+            variant="secondary"
+            size="sm"
+            soundType="copy"
+            soundEnabled={soundEnabled}
+            iconLeft={copiedReportMd ? <Check className="w-3.5 h-3.5 text-callout-success-fg" /> : <Copy className="w-3.5 h-3.5" />}
             onClick={handleCopyReportMd}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-card border border-subtle hover:border-accent text-secondary hover:text-primary text-xs transition-colors active:scale-[0.97] cursor-pointer"
           >
-            {copiedReportMd ? <Check className="w-3.5 h-3.5 text-callout-success-fg" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copiedReportMd ? 'Copied' : 'Copy MD'}</span>
-          </button>
-          <button
-            type="button"
+            {copiedReportMd ? 'Copied' : 'Copy MD'}
+          </CyberButton>
+          <CyberButton
+            variant="secondary"
+            size="sm"
+            soundEnabled={soundEnabled}
+            iconLeft={<Printer className="w-3.5 h-3.5" />}
             onClick={() => onOpenPrintReport(machine.id)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-callout-tip-bg border border-callout-tip-border text-callout-tip-fg font-semibold text-xs transition-colors shadow-sm active:scale-[0.97] cursor-pointer"
           >
-            <Printer className="w-3.5 h-3.5" />
-            <span>Print / PDF</span>
-          </button>
+            Print / PDF
+          </CyberButton>
         </div>
       </div>
 
@@ -582,14 +582,14 @@ export const TargetWalkthroughTab: React.FC<{
             </div>
           )}
         </div>
-        <button
-          type="button"
+        <CyberButton
+          variant="secondary"
+          size="sm"
+          iconLeft={<FileText className="w-3.5 h-3.5" />}
           onClick={onOpenWriteup}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-callout-success-bg border border-callout-success-border text-callout-success-fg hover:bg-callout-success-fg hover:text-primary font-semibold text-xs transition-colors shadow-sm"
         >
-          <FileText className="w-3.5 h-3.5" />
-          <span>Writeup Studio</span>
-        </button>
+          Writeup Studio
+        </CyberButton>
       </div>
 
       {machine.officialSynopsis && (

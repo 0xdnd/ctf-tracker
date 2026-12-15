@@ -236,13 +236,14 @@ export const TacticalSnippetsSection: React.FC<TacticalSnippetsSectionProps> = (
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search commands, flags, tools (e.g. nmap, ffuf, bloodhound, impacket)..."
-                className="h-11 w-full rounded-lg border border-subtle bg-surface-card pl-9 pr-9 text-sm text-primary transition-colors placeholder:text-muted focus:border-accent focus:outline-none sm:h-9"
+                className="control-input !h-11 sm:!h-9 !bg-surface-card !pl-9 !pr-9 text-sm"
               />
               {searchQuery && (
                 <button
+                  type="button"
                   aria-label="Clear search"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center text-xs text-muted hover:text-primary"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 items-center justify-center rounded-md text-xs text-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   ✕
                 </button>

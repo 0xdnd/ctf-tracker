@@ -4,6 +4,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { useCtfStore } from '../../store/useCtfStore';
 import { useExamStore } from '../../store/examStore';
 import { playCyberSound, safeCopyToClipboard } from '../../utils/helpers';
+import { CyberButton } from './CyberButton';
 import {
   DEFAULT_PASS_STAT_TOGGLES,
   PASS_CARD_HEIGHT,
@@ -146,7 +147,7 @@ export const PassCardPanel: React.FC = () => {
 
   return (
     <>
-      <div className="flex-1 overflow-y-auto p-4 sm:p-5">
+      <div className="p-4 sm:p-5">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-start">
           {/* Options first in reading order; beside the preview on wide screens */}
           <div className="space-y-4 lg:order-2 text-sm">
@@ -184,7 +185,7 @@ export const PassCardPanel: React.FC = () => {
                 value={passDate}
                 max={todayKey()}
                 onChange={(e) => setPassDate(e.target.value)}
-                className="w-full rounded-lg border border-subtle bg-surface-sunken px-3 py-2 max-sm:py-3 text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="control-input"
               />
             </div>
 
@@ -222,7 +223,7 @@ export const PassCardPanel: React.FC = () => {
                 readOnly
                 value={summary}
                 rows={4}
-                className="w-full resize-none rounded-lg border border-subtle bg-surface-sunken px-3 py-2 text-xs text-primary font-mono focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="control-textarea resize-none font-mono"
               />
             </div>
             <p className="text-muted text-xs">
@@ -232,27 +233,29 @@ export const PassCardPanel: React.FC = () => {
         </div>
       </div>
 
-      <div className="px-4 py-3 bg-surface-card border-t border-subtle flex flex-wrap items-center gap-2.5 text-xs">
-        <button
-          type="button"
+      <div className="modal-footer-bar sticky bottom-0 z-10 !justify-start">
+        <CyberButton
+          variant="primary"
+          size="md"
           onClick={handleDownload}
-          className="px-3.5 py-1.5 max-sm:py-3 rounded-lg bg-accent text-on-accent font-medium hover:brightness-110 transition-[transform,filter] active:scale-[0.97] flex items-center gap-1.5"
+          iconLeft={<Download className="w-4 h-4" aria-hidden="true" />}
         >
-          <Download className="w-4 h-4" aria-hidden="true" />
-          <span>Download PNG</span>
-        </button>
-        <button
-          type="button"
+          Download PNG
+        </CyberButton>
+        <CyberButton
+          variant="secondary"
+          size="md"
           onClick={() => { void handleCopyText(); }}
-          className="px-3.5 py-1.5 max-sm:py-3 rounded-lg bg-surface-card border border-subtle hover:border-strong text-primary transition-[transform,background-color,border-color,color] active:scale-[0.97] flex items-center gap-1.5"
+          iconLeft={
+            copyStatus === 'copied' ? (
+              <Check className="w-4 h-4 text-callout-success-fg" aria-hidden="true" />
+            ) : (
+              <Copy className="w-4 h-4" aria-hidden="true" />
+            )
+          }
         >
-          {copyStatus === 'copied' ? (
-            <Check className="w-4 h-4 text-callout-success-fg" aria-hidden="true" />
-          ) : (
-            <Copy className="w-4 h-4" aria-hidden="true" />
-          )}
-          <span>Copy text</span>
-        </button>
+          Copy text
+        </CyberButton>
         <p role="status" aria-live="polite" className="text-xs min-h-[1rem]">
           {copyStatus === 'copied' && <span className="text-callout-success-fg font-medium">Summary copied</span>}
           {copyStatus === 'error' && (

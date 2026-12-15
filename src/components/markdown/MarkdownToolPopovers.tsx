@@ -197,7 +197,7 @@ export function SnippetsPopoverPanel<T extends SnippetCommandItem>({
           aria-label="Search cheatsheet snippets"
           // eslint-disable-next-line jsx-a11y/no-autofocus -- search field opened on demand
           autoFocus
-          className="w-full h-7 pl-6 pr-2 rounded border border-subtle bg-surface-sunken text-[11px] text-primary placeholder-muted focus:outline-none focus:border-accent"
+          className="control-input !h-7 !pl-6 !pr-2 !bg-surface-sunken text-[11px]"
         />
       </div>
       <div className="max-h-56 overflow-y-auto space-y-0.5 pr-0.5">
@@ -209,7 +209,7 @@ export function SnippetsPopoverPanel<T extends SnippetCommandItem>({
               key={cmd.id}
               type="button"
               onClick={() => onSelect(cmd)}
-              className="w-full px-2 py-1.5 rounded flex flex-col text-left hover:bg-surface-sunken transition-colors group cursor-pointer"
+              className="w-full px-2 py-1.5 [@media(pointer:coarse)]:min-h-11 rounded flex flex-col text-left interactive-surface transition-colors group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-semibold text-accent group-hover:text-primary truncate">{cmd.title}</span>
@@ -263,7 +263,7 @@ export const NmapPopoverPanel: React.FC<NmapPopoverPanelProps> = ({
         type="button"
         onClick={onClose}
         aria-label="Close Nmap parser"
-        className="text-[11px] text-muted hover:text-primary cursor-pointer"
+        className="text-[11px] text-muted hover:text-primary cursor-pointer rounded px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         {closeStyle === 'icon' ? <X className="w-3 h-3" /> : 'Esc'}
       </button>
@@ -274,13 +274,13 @@ export const NmapPopoverPanel: React.FC<NmapPopoverPanelProps> = ({
       placeholder={'22/tcp open  ssh     OpenSSH 8.9p1\n80/tcp open  http    Apache httpd 2.4.52\n445/tcp open microsoft-ds'}
       aria-label="Raw Nmap output"
       rows={4}
-      className="w-full p-2 rounded border border-subtle bg-surface-sunken font-mono text-[11px] text-primary placeholder-muted focus:outline-none focus:border-accent resize-y"
+      className="control-textarea !bg-surface-sunken font-mono text-[11px] resize-y"
     />
     <button
       type="button"
       disabled={!value.trim()}
       onClick={() => onSubmit(parseNmapOutputToMarkdown(value, parseOptions))}
-      className="w-full h-7 rounded bg-callout-success-bg hover:bg-surface-hover border border-callout-success-border text-callout-success-fg font-semibold text-[11px] cursor-pointer disabled:opacity-40"
+      className="w-full h-7 [@media(pointer:coarse)]:min-h-11 rounded bg-callout-success-bg hover:bg-surface-hover border border-callout-success-border text-callout-success-fg font-semibold text-[11px] cursor-pointer disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       {submitLabel}
     </button>

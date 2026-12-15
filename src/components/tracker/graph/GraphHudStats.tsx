@@ -66,7 +66,7 @@ export const GraphHudStats: React.FC<GraphHudStatsProps> = ({
         <button
           type="button"
           onClick={onToggleShowAll}
-          className={`inline-flex min-h-6 items-center text-xs font-semibold font-mono px-2 py-0.5 rounded-md border transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer ${
+          className={`tap-target-sm interactive-surface inline-flex min-h-6 items-center text-xs font-semibold font-mono px-2 py-0.5 rounded-md border active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11 ${
             showAllNodes
               ? 'bg-accent text-on-accent border-accent shadow-xs'
               : 'bg-surface-sunken text-accent border-subtle hover:border-accent/40'
@@ -88,7 +88,7 @@ export const GraphHudStats: React.FC<GraphHudStatsProps> = ({
           type="button"
           data-testid="graph-grid-overflow"
           onClick={onShowAll}
-          className="inline-flex min-h-6 items-center text-xs font-semibold font-mono tabular-nums px-2 py-0.5 rounded-md border border-subtle bg-surface-sunken text-accent hover:border-accent/40 transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer"
+          className="tap-target-sm interactive-surface inline-flex min-h-6 items-center text-xs font-semibold font-mono tabular-nums px-2 py-0.5 rounded-md border border-subtle bg-surface-sunken text-accent hover:border-accent/40 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11"
           title="Only the first machines are drawn here. Show all places every machine in its subnet group."
         >
           {formatShowMoreLabel(hiddenCount, filterActive)}
@@ -103,7 +103,7 @@ export const GraphHudStats: React.FC<GraphHudStatsProps> = ({
           data-testid="graph-personal-only-btn"
           aria-pressed={personalOnly}
           onClick={onTogglePersonalOnly}
-          className={`inline-flex min-h-6 items-center gap-1 text-xs font-semibold font-mono px-2 py-0.5 rounded-md border transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+          className={`tap-target-sm inline-flex min-h-6 items-center gap-1 text-xs font-semibold font-mono px-2 py-0.5 rounded-md border transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11 ${
             personalOnly
               ? 'bg-accent text-on-accent border-accent shadow-xs'
               : 'bg-surface-sunken text-secondary border-subtle hover:border-accent/40 hover:text-primary'
@@ -122,7 +122,7 @@ export const GraphHudStats: React.FC<GraphHudStatsProps> = ({
           type="button"
           data-testid="graph-hub-collapse"
           onClick={onCollapseHub}
-          className="flex min-h-6 items-center gap-1 text-xs font-semibold font-mono px-2 py-0.5 rounded-md border border-accent/40 bg-accent/15 text-accent hover:bg-accent hover:text-on-accent transition-[transform,background-color,color] active:scale-[0.97] cursor-pointer"
+          className="tap-target-sm flex min-h-6 items-center gap-1 text-xs font-semibold font-mono px-2 py-0.5 rounded-md border border-accent/40 bg-accent/15 text-accent hover:bg-accent hover:text-on-accent transition-[transform,background-color,color] active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11"
           title={expandedHubName ? `Collapse ${expandedHubName}` : 'Collapse the open subnet'}
         >
           <Minimize2 className="w-3 h-3" />
@@ -140,7 +140,7 @@ export const GraphHudStats: React.FC<GraphHudStatsProps> = ({
           data-testid="graph-hud-summary"
           aria-expanded={detailsOpen}
           onClick={() => setDetailsOpen((o) => !o)}
-          className="flex max-w-full items-center gap-2 rounded-xl border border-subtle bg-surface-elevated/95 px-3 py-2 text-xs font-semibold text-primary shadow-xs backdrop-blur-sm transition-transform active:scale-[0.97] machined-edge cursor-pointer"
+          className="tap-target-sm flex max-w-full items-center gap-2 rounded-xl border border-subtle bg-surface-elevated/95 px-3 py-2 text-xs font-semibold text-primary shadow-xs backdrop-blur-sm transition-transform active:scale-[0.97] machined-edge cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11"
         >
           <Share2 className="h-3.5 w-3.5 flex-shrink-0 text-accent" />
           <span className="truncate font-mono tabular-nums">

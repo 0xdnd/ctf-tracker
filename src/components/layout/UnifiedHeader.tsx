@@ -17,6 +17,7 @@ import { SessionDropdown } from './SessionDropdown';
 import type { SessionField } from './SessionPanel';
 import { useCopyFlash } from './useCopyFlash';
 import { ThemeToggle } from '../common/ThemeToggle';
+import { IconButton } from '../common/IconButton';
 import { UpdateReadyButton } from './UpdateReadyButton';
 import { ExamHeaderCapsule } from '../exam/ExamHeaderCapsule';
 import { useAuthStore } from '../../store/useAuthStore';
@@ -127,9 +128,6 @@ export const UnifiedHeader: React.FC = () => {
     };
   }, [targetDropdownOpen]);
 
-  const iconBtn =
-    'h-8 w-8 p-0 rounded-lg border border-subtle hover:border-strong text-secondary hover:text-primary text-xs font-medium flex flex-shrink-0 items-center justify-center transition-interactive active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11';
-
   const brand = (
       <div className="flex items-center flex-shrink-0">
         {isTauriTarget() ? (
@@ -194,7 +192,7 @@ export const UnifiedHeader: React.FC = () => {
             <button
               type="button"
               onClick={() => setTargetDropdownOpen(!targetDropdownOpen)}
-              className="inline-flex min-h-6 min-w-6 flex-shrink-0 cursor-pointer items-center justify-center rounded-md p-1 text-muted transition-colors hover:bg-surface-hover hover:text-primary"
+              className="ui-focus-tight tap-target inline-flex min-h-6 min-w-6 flex-shrink-0 cursor-pointer items-center justify-center rounded-md p-1 text-muted transition-colors hover:bg-surface-hover active:bg-surface-active hover:text-primary"
               title="Switch Active Target"
               aria-label="Switch Active Target"
             >
@@ -206,7 +204,7 @@ export const UnifiedHeader: React.FC = () => {
                 setActiveTarget(null);
                 if (soundEnabled) playCyberSound('click');
               }}
-              className="inline-flex min-h-6 min-w-6 flex-shrink-0 cursor-pointer items-center justify-center rounded-md p-1 text-muted transition-colors max-sm:hidden hover:bg-callout-danger-bg hover:text-callout-danger-fg active:scale-[0.97]"
+              className="ui-focus-tight inline-flex min-h-6 min-w-6 flex-shrink-0 cursor-pointer items-center justify-center rounded-md p-1 text-muted transition-colors max-sm:hidden hover:bg-callout-danger-bg hover:text-callout-danger-fg active:scale-[0.97]"
               title={`Disengage ${activeMachine.name} — Release active engagement`}
               aria-label="Disengage Active Target"
             >
@@ -218,7 +216,7 @@ export const UnifiedHeader: React.FC = () => {
             type="button"
             onClick={() => setTargetDropdownOpen(!targetDropdownOpen)}
             aria-label="Engage target"
-            className="group flex h-8 min-w-0 flex-shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-subtle bg-surface-card px-2.5 text-xs font-medium text-secondary transition-[transform,background-color,border-color,color] hover:border-strong hover:text-primary active:scale-[0.97]"
+            className="ui-control-states group flex h-8 min-w-0 flex-shrink-0 items-center gap-1.5 rounded-lg border border-subtle bg-surface-card px-2.5 text-xs font-medium text-secondary hover:border-strong hover:bg-surface-hover hover:text-primary active:bg-surface-active"
           >
             <Crosshair className="w-3.5 h-3.5 text-muted group-hover:text-accent transition-colors" />
             <span className="max-sm:hidden">Engage target</span>
@@ -231,7 +229,7 @@ export const UnifiedHeader: React.FC = () => {
           <button
             type="button"
             onClick={() => copy(targetShown, 'target')}
-            className="group inline-flex h-8 min-w-20 shrink-[2] cursor-pointer items-center gap-1.5 rounded-lg border border-subtle bg-surface-sunken px-2 text-xs transition-interactive hover:border-strong hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-[0.97] max-sm:hidden [@media(pointer:coarse)]:h-11"
+            className="ui-control-states group inline-flex h-8 min-w-20 shrink-[2] items-center gap-1.5 rounded-lg border border-subtle bg-surface-sunken px-2 text-xs hover:border-strong hover:bg-surface-hover max-sm:hidden [@media(pointer:coarse)]:h-11"
             title={copied === 'target' ? 'Copied Target IP to clipboard!' : 'Copy Target IP (RHOST)'}
             aria-label={`Copy RHOST ${targetShown}`}
           >
@@ -250,7 +248,7 @@ export const UnifiedHeader: React.FC = () => {
               setSessionField('rhost');
               setSessionOpen(true);
             }}
-            className="inline-flex h-8 min-w-0 flex-shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-dashed border-callout-warn-border/60 bg-surface-sunken px-2 text-xs font-medium text-secondary transition-interactive hover:border-strong hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-[0.97] max-sm:hidden [@media(pointer:coarse)]:h-11"
+            className="ui-control-states inline-flex h-8 min-w-0 flex-shrink-0 items-center gap-1.5 rounded-lg border border-subtle bg-surface-sunken px-2.5 text-xs font-medium text-secondary hover:border-strong hover:bg-surface-hover hover:text-primary active:bg-surface-active max-sm:hidden [@media(pointer:coarse)]:h-11"
             title="Set the target IP (RHOST)"
           >
             <span>Set RHOST</span>
@@ -278,7 +276,7 @@ export const UnifiedHeader: React.FC = () => {
                 value={targetSearch}
                 onChange={(e) => setTargetSearch(e.target.value)}
                 placeholder="Search target name or IP..."
-                className="w-full px-2.5 py-1.5 rounded-lg bg-surface-sunken border border-subtle text-xs text-primary placeholder:text-muted focus:outline-none focus:border-accent tabular-nums"
+                className="control-input font-sans tabular-nums"
                 // eslint-disable-next-line jsx-a11y/no-autofocus -- search field in a dropdown the user just opened
                 autoFocus
               />
@@ -290,7 +288,7 @@ export const UnifiedHeader: React.FC = () => {
                     setTargetDropdownOpen(false);
                     if (soundEnabled) playCyberSound('click');
                   }}
-                  className="w-full p-1.5 rounded-lg bg-callout-danger-bg border border-callout-danger-border/30 flex items-center justify-center gap-1.5 text-callout-danger-fg text-[11px] font-medium transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer"
+                  className="ui-focus-tight w-full p-1.5 rounded-lg bg-callout-danger-bg border border-callout-danger-border/30 flex items-center justify-center gap-1.5 text-callout-danger-fg text-[11px] font-medium hover:bg-callout-danger-border/25 transition-colors active:scale-[0.97] cursor-pointer"
                 >
                   <X className="w-3 h-3" />
                   <span>Disengage target</span>
@@ -300,14 +298,15 @@ export const UnifiedHeader: React.FC = () => {
                 {filteredTargets.map((m) => (
                   <button
                     key={m.id}
+                    type="button"
                     onClick={() => {
                       setTargetDropdownOpen(false);
                       engage(m.id);
                     }}
-                    className={`w-full p-2 rounded-lg flex items-center justify-between text-left transition-colors text-xs cursor-pointer ${
+                    className={`ui-focus-tight w-full p-2 rounded-lg flex items-center justify-between text-left transition-colors text-xs cursor-pointer ${
                       activeTargetId === m.id
                         ? 'bg-surface-hover border border-strong text-primary font-semibold'
-                        : 'hover:bg-surface-hover text-secondary border border-transparent'
+                        : 'hover:bg-surface-hover active:bg-surface-active text-secondary hover:text-primary border border-transparent'
                     }`}
                   >
                     <div className="flex items-center gap-1.5 truncate mr-2">
@@ -332,19 +331,21 @@ export const UnifiedHeader: React.FC = () => {
       <div className="flex flex-shrink-0 items-center gap-0.5 sm:gap-1.5" data-tauri-drag-region="false">
         <SessionDropdown open={sessionOpen} onOpenChange={handleSessionOpenChange} initialField={sessionField} />
 
-        <button
-          type="button"
+        <IconButton
+          variant="surface"
+          size="md"
+          tapTarget
           onClick={() => {
             setCommandPaletteOpen(true);
             if (soundEnabled) playCyberSound('click');
           }}
-          className={`${iconBtn} bg-surface-sunken hover:bg-surface-hover max-sm:hidden`}
+          className="bg-surface-sunken max-sm:hidden"
           title="Open Command Palette (Ctrl+K)"
           data-tour="command-palette"
           aria-label="Search Ctrl+K, open command palette"
         >
           <Search className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
-        </button>
+        </IconButton>
 
         <UpdateReadyButton />
 
@@ -352,13 +353,15 @@ export const UnifiedHeader: React.FC = () => {
         <ThemeToggle size="sm" soundEnabled={soundEnabled} className="flex-shrink-0 max-sm:hidden" />
 
         {/* Operator profile (phones reach it from the menu drawer, which frees room for the target name) */}
-        <button
-          type="button"
+        <IconButton
+          variant="surface"
+          size="md"
+          tapTarget
           onClick={() => {
             setOperatorProfileModalOpen(true);
             if (soundEnabled) playCyberSound('click');
           }}
-          className={`${iconBtn} overflow-hidden bg-transparent hover:bg-surface-hover group max-sm:hidden`}
+          className="overflow-hidden bg-transparent group max-sm:hidden"
           title={`Profile: ${user?.callsign || user?.name || 'Local profile'} (${user?.role || 'Offline Mode'}). Click to switch or log in (Alt+O)`}
           aria-label={`Profile: ${user?.callsign || user?.name || 'Local profile'} · ${operatorRootedCount} rooted. Open profile (Alt+O)`}
         >
@@ -372,7 +375,7 @@ export const UnifiedHeader: React.FC = () => {
           ) : (
             <User className="w-4 h-4" aria-hidden="true" />
           )}
-        </button>
+        </IconButton>
 
         {/* Settings & workspace menu */}
         <SettingsDropdown />

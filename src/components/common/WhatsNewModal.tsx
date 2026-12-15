@@ -2,6 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Archive, Flame, PlusCircle, Sparkles, X } from 'lucide-react';
 import { Modal } from './Modal';
+import { CyberButton } from './CyberButton';
+import { IconButton } from './IconButton';
 import { useUpdateUiStore } from '../../store/useUpdateUiStore';
 import { useCtfStore } from '../../store/useCtfStore';
 import type { CatalogMachineSummary } from '../../utils/whatsNewDiff';
@@ -99,8 +101,8 @@ export const WhatsNewModal: React.FC = () => {
       size="lg"
       panelClassName="text-primary"
     >
-      <div className="flex max-h-[86dvh] flex-col overflow-hidden">
-        <div className="flex items-center justify-between border-b border-subtle bg-surface-card px-4 py-3">
+      <div className="flex flex-col">
+        <div className="modal-header-bar sticky top-0 z-10 !py-3">
           <div className="flex items-center gap-2.5">
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent/15 text-accent">
               <Sparkles className="h-4 w-4" aria-hidden="true" />
@@ -112,17 +114,17 @@ export const WhatsNewModal: React.FC = () => {
               <p className="text-[11px] text-muted">{subtitle}</p>
             </div>
           </div>
-          <button
-            type="button"
+          <IconButton
+            variant="ghost"
+            size="md"
             onClick={handleClose}
             aria-label="Close What's New"
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
           >
             <X className="h-4 w-4" aria-hidden="true" />
-          </button>
+          </IconButton>
         </div>
 
-        <div className="space-y-4 overflow-y-auto p-4 text-xs scrollbar-thin">
+        <div className="space-y-4 p-4 text-xs">
           {payload.highlights.length > 0 && (
             <section aria-label="Release highlights" className="space-y-2">
               <h3 className="text-[11px] font-semibold uppercase tracking-wider text-muted">
@@ -185,14 +187,14 @@ export const WhatsNewModal: React.FC = () => {
                 {BUCKET_META[activeBucket].emptyLabel}
               </div>
             ) : (
-              <div className="flex max-h-44 flex-wrap gap-1.5 overflow-y-auto rounded-xl border border-subtle bg-surface-sunken p-2.5">
+              <div className="flex flex-wrap gap-1.5 rounded-xl border border-subtle bg-surface-sunken p-2.5">
                 {visibleMachines.map((item) => (
                   <button
                     key={`${item.platform}-${item.id || item.name}`}
                     type="button"
                     onClick={() => handleJumpToMachine(item)}
                     title={`Open ${item.name} in Tracker`}
-                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition-colors hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${BUCKET_META[activeBucket].badgeCls}`}
+                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 [@media(pointer:coarse)]:min-h-11 text-[11px] font-medium transition-colors hover:bg-surface-hover active:bg-surface-active active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${BUCKET_META[activeBucket].badgeCls}`}
                   >
                     <span className="font-semibold">{item.name}</span>
                     <span className="font-normal">
@@ -206,17 +208,13 @@ export const WhatsNewModal: React.FC = () => {
           </section>
         </div>
 
-        <div className="flex items-center justify-between border-t border-subtle bg-surface-card px-4 py-3">
+        <div className="modal-footer-bar sticky bottom-0 z-10 !justify-between">
           <span className="text-[11px] text-muted">
             Tip: reopen anytime from About → What&apos;s new
           </span>
-          <button
-            type="button"
-            onClick={handleClose}
-            className="h-9 cursor-pointer rounded-lg bg-accent px-4 text-xs font-semibold text-on-accent transition-[filter,transform] hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:h-11"
-          >
+          <CyberButton variant="primary" size="md" onClick={handleClose}>
             Got it
-          </button>
+          </CyberButton>
         </div>
       </div>
     </Modal>

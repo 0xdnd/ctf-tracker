@@ -656,12 +656,14 @@ export const GraphView: React.FC<GraphViewProps> = ({ filteredMachines = [], ada
           <Network className="w-3.5 h-3.5" />
           <span>{connectingSourceId ? 'Click the machine to link to' : 'Click the machine to link from'}</span>
           <button
+            type="button"
             onClick={() => {
               setIsConnectingMode(false);
               setConnectingSourceId(null);
             }}
-            className="p-0.5 rounded-md hover:bg-surface-inverse/20 ml-1 font-semibold active:scale-[0.98] transition-transform"
+            className="p-0.5 rounded-md hover:bg-surface-inverse/20 ml-1 font-semibold active:scale-[0.97] transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface-base"
             title="Cancel linking"
+            aria-label="Cancel linking"
           >
             <X className="w-3.5 h-3.5" />
           </button>

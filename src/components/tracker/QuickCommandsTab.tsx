@@ -7,6 +7,8 @@ import { Machine } from '../../types';
 import { useCtfStore } from '../../store/useCtfStore';
 import { resolveMachineTargetIp } from '../../hooks/useActiveTargetIp';
 import { playCyberSound, safeCopyToClipboard } from '../../utils/helpers';
+import { CyberButton } from '../common/CyberButton';
+import { FilterChip } from '../common/FilterChip';
 
 interface QuickCommandsTabProps {
   machine: Machine;
@@ -344,26 +346,25 @@ export const QuickCommandsTab: React.FC<QuickCommandsTabProps> = ({ machine }) =
       <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5">
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full flex-wrap">
           {categories.map((cat) => (
-            <button
+            <FilterChip
               key={cat.id}
-              onClick={() => {
+              selected={activeCategory === cat.id}
+              onToggle={() => {
                 setActiveCategory(cat.id);
                 if (soundEnabled) playCyberSound('click');
               }}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-[transform,box-shadow,background-color,border-color,color] active:scale-[0.98] border shadow-xs ${
-                activeCategory === cat.id
-                  ? 'bg-accent-muted border-accent text-accent font-semibold'
-                  : 'bg-surface-sunken border border-subtle text-muted hover:text-primary'
-              }`}
-            >
-              <span>{cat.label}</span>
-              <span className="text-xs ml-1 tabular-nums">({cat.count})</span>
-            </button>
+              label={
+                <>
+                  <span>{cat.label}</span>
+                  <span className="text-xs ml-1 tabular-nums">({cat.count})</span>
+                </>
+              }
+            />
           ))}
         </div>
 
         <div className="relative w-full lg:w-64 flex-shrink-0">
-          <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-muted" />
+          <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
           <input
             id="quick-commands-search-input"
             name="quick-commands-search"
@@ -372,7 +373,7 @@ export const QuickCommandsTab: React.FC<QuickCommandsTabProps> = ({ machine }) =
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search commands, flags, tools..."
-            className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-surface-sunken border border-subtle text-xs text-primary placeholder:text-tertiary focus:outline-none focus:border-accent"
+            className="control-input pl-8 pr-3"
           />
         </div>
       </div>
@@ -399,27 +400,17 @@ export const QuickCommandsTab: React.FC<QuickCommandsTabProps> = ({ machine }) =
                     </span>
                   </div>
 
-                  <button
+                  <CyberButton
+                    variant="secondary"
+                    size="xs"
+                    soundEnabled={soundEnabled}
+                    iconLeft={isCopied ? <Check className="w-3 h-3 text-callout-success-fg stroke-[3]" /> : <Copy className="w-3 h-3" />}
                     onClick={() => handleCopyCommand(cmd)}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-[transform,box-shadow,background-color,border-color,color] active:scale-[0.98] shadow-xs ${
-                      isCopied
-                        ? 'bg-callout-success-fg text-surface-base font-semibold'
-                        : 'bg-surface-sunken hover:bg-accent hover:text-on-accent text-muted border border-subtle'
-                    }`}
+                    className={isCopied ? '!bg-callout-success-bg !border-callout-success-border !text-callout-success-fg' : ''}
                     title="1-Click Copy Command to Clipboard"
                   >
-                    {isCopied ? (
-                      <>
-                        <Check className="w-3 h-3 stroke-[3]" />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3 h-3" />
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
+                    {isCopied ? 'Copied' : 'Copy'}
+                  </CyberButton>
                 </div>
 
                 <p className="text-xs text-muted leading-relaxed">

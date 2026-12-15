@@ -22,6 +22,11 @@ import type { TrackProgressLookup } from '../../utils/trackProgress';
 import { resolveSortMode } from '../../utils/trackerSort';
 import { AVAILABILITY_LABELS } from '../../utils/availabilityFilter';
 import { PRACTICE_TRACKS, TRACK_BY_ID } from '../../data/tracksData';
+import { CyberButton } from '../common/CyberButton';
+import { IconButton } from '../common/IconButton';
+import { CompactIconButton } from '../common/CompactIconButton';
+import { SegmentedControl, type SegmentedOption } from '../common/SegmentedControl';
+import { FilterChip } from '../common/FilterChip';
 import { CyberSelect, type CyberSelectOption } from '../common/CyberSelect';
 import { OverflowMenu, type OverflowItem } from '../common/OverflowMenu';
 import { TrackPicker } from './TrackPicker';
@@ -37,14 +42,10 @@ const SORT_OPTIONS: CyberSelectOption[] = [
   { value: 'recent', label: 'Recently Solved' },
 ];
 
-const TOOLBAR_BTN =
-  'inline-flex items-center justify-center gap-1.5 rounded-lg border border-subtle bg-surface-card text-xs font-medium text-secondary hover:bg-surface-hover hover:text-primary transition-colors active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent whitespace-nowrap';
-const SEGMENT_WRAP =
-  'inline-flex items-center gap-0.5 rounded-lg border border-subtle bg-surface-sunken p-0.5 flex-shrink-0';
-const VIEW_BTN =
-  'inline-flex items-center justify-center rounded-md transition-colors cursor-pointer active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
-const VIEW_BTN_ON = 'bg-surface-card text-accent shadow-xs';
-const VIEW_BTN_OFF = 'text-tertiary hover:text-primary';
+const TOOLBAR_TRIGGER_BTN =
+  'inline-flex items-center justify-center gap-1.5 rounded-md border border-subtle bg-surface-card text-xs font-medium text-secondary hover:bg-surface-hover hover:border-strong hover:text-primary active:bg-surface-active transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base whitespace-nowrap shadow-xs';
+
+type ViewMode = 'kanban' | 'table' | 'grid' | 'graph';
 
 const MOBILE_VIEWS = [
   { mode: 'kanban', label: 'Kanban', Icon: Kanban },
@@ -53,7 +54,7 @@ const MOBILE_VIEWS = [
   { mode: 'graph', label: 'Graph', Icon: Radio },
 ] as const;
 
-const STATUS_PILL_OPTIONS: { value: HtbTargetStatus; label: string }[] = [
+const STATUS_PILL_OPTIONS: readonly SegmentedOption<HtbTargetStatus>[] = [
   { value: 'ALL', label: 'All' },
   { value: 'UNCOMPLETED', label: 'Unsolved' },
   { value: 'FOOTHOLD', label: 'Foothold' },
@@ -237,6 +238,32 @@ export const TrackerToolbar: React.FC<TrackerToolbarProps> = ({
     </span>
   );
 
+  const mobileViewOptions = useMemo<SegmentedOption<ViewMode>[]>(
+    () =>
+      MOBILE_VIEWS.map(({ mode, label, Icon }) => ({
+        value: mode,
+        label: viewMode === mode ? label : '',
+        icon: <Icon className="w-4 h-4" />,
+        ariaLabel: `${label} View`,
+        title: `${label} View`,
+        testId: `view-${mode}-mobile`,
+      })),
+    [viewMode],
+  );
+
+  const desktopViewOptions = useMemo<SegmentedOption<ViewMode>[]>(
+    () =>
+      MOBILE_VIEWS.map(({ mode, label, Icon }) => ({
+        value: mode,
+        label: '',
+        icon: <Icon className="w-3.5 h-3.5" />,
+        ariaLabel: `${label} View`,
+        title: `${label} View`,
+        testId: `view-${mode}`,
+      })),
+    [],
+  );
+
   return (
     <div className="relative z-30 space-y-2">
       {/* MOBILE (< md) */}
@@ -258,46 +285,50 @@ export const TrackerToolbar: React.FC<TrackerToolbarProps> = ({
                 }
               }}
               placeholder="Search targets or IP"
-              className="w-full h-11 pl-9 pr-9 bg-surface-card border border-subtle rounded-lg text-sm font-sans text-primary placeholder:text-tertiary focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-colors"
+              className="control-input h-11 pl-9 pr-9 text-sm"
             />
             {filters.searchQuery && (
-              <button
-                type="button"
+              <IconButton
+                variant="ghost"
+                size="sm"
                 onClick={() => setFilters({ searchQuery: '' })}
-                className="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-md text-tertiary hover:text-primary cursor-pointer transition-colors"
+                className="absolute right-1 top-1/2 -translate-y-1/2 text-tertiary hover:text-primary"
                 title="Clear search"
                 aria-label="Clear search"
               >
                 <X className="w-4 h-4" />
-              </button>
+              </IconButton>
             )}
           </div>
 
-          <button
-            type="button"
+          <CyberButton
+            variant="secondary"
+            size="md"
+            soundEnabled={soundEnabled}
             onClick={openFilters}
             aria-haspopup="dialog"
             aria-expanded={filterDrawerOpen}
             aria-busy={filterDrawerLoading}
-            className={`${TOOLBAR_BTN} ${FILTER_BTN_PRESSED} h-11 px-3.5 ${
-              activeFilterCount > 0 ? 'border-accent text-accent' : ''
+            iconLeft={<SlidersHorizontal className={`w-4 h-4 ${filterDrawerLoading ? 'animate-pulse' : ''}`} />}
+            className={`${FILTER_BTN_PRESSED} h-11 px-3.5 ${
+              activeFilterCount > 0 ? '!border-accent !text-accent' : ''
             }`}
             title="Open filters"
             aria-label={activeFilterCount > 0 ? `Filters ${activeFilterCount} active` : 'Filters'}
           >
-            <SlidersHorizontal className={`w-4 h-4 ${filterDrawerLoading ? 'animate-pulse' : ''}`} />
             <span>Filters</span>
-            {activeFilterCount > 0 && <span className="font-mono text-xs tabular-nums">{activeFilterCount}</span>}
-          </button>
-          <button
-            type="button"
+            {activeFilterCount > 0 && <span className="ml-1 font-mono text-xs tabular-nums">{activeFilterCount}</span>}
+          </CyberButton>
+          <IconButton
+            variant="surface"
+            size="lg"
             onClick={onOpenMultiImport}
-            className={`${TOOLBAR_BTN} h-11 px-2.5`}
+            className="h-11 w-11"
             title="Bulk import scan records"
             aria-label="Bulk import scan records"
           >
             <Upload className="w-4 h-4" />
-          </button>
+          </IconButton>
         </div>
 
         <div className="flex items-center gap-2">
@@ -307,28 +338,19 @@ export const TrackerToolbar: React.FC<TrackerToolbarProps> = ({
             selectedTrackIds={activeTrackIds}
             onSelect={selectTrack}
             onOpenMulti={openTrackDrawer}
-            buttonClassName={`${TOOLBAR_BTN} h-11 px-3 w-full justify-start`}
+            buttonClassName={`${TOOLBAR_TRIGGER_BTN} h-11 px-3 w-full justify-start`}
             className="flex-1 min-w-0"
           />
-          <div role="group" aria-label="View mode" data-tour="tracker-views" className={SEGMENT_WRAP}>
-            {MOBILE_VIEWS.map(({ mode, label, Icon }) => {
-              const on = viewMode === mode;
-              return (
-                <button
-                  key={mode}
-                  type="button"
-                  data-testid={`view-${mode}-mobile`}
-                  aria-label={`${label} View`}
-                  aria-pressed={on}
-                  onClick={() => setViewMode(mode)}
-                  className={`${VIEW_BTN} h-11 gap-1.5 text-xs font-medium ${on ? 'px-2.5' : 'w-11'} ${on ? VIEW_BTN_ON : VIEW_BTN_OFF}`}
-                  title={`${label} View`}
-                >
-                  <Icon className="w-4 h-4" />
-                  {on && <span>{label}</span>}
-                </button>
-              );
-            })}
+          <div data-tour="tracker-views" className="shrink-0">
+            <SegmentedControl
+              options={mobileViewOptions}
+              value={viewMode}
+              onChange={(m) => setViewMode(m)}
+              ariaLabel="View mode"
+              mode="group"
+              size="md"
+              itemClassName="min-h-10 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11"
+            />
           </div>
         </div>
         {hiddenByFilters && countLabel}
@@ -352,18 +374,18 @@ export const TrackerToolbar: React.FC<TrackerToolbarProps> = ({
               }
             }}
             placeholder="Search targets, IP"
-            className="w-full h-8 pl-8 pr-9 bg-surface-card border border-subtle rounded-lg text-xs font-sans text-primary placeholder:text-tertiary focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-colors"
+            className="control-input h-8 pl-8 pr-9"
           />
           {filters.searchQuery ? (
-            <button
-              type="button"
+            <CompactIconButton
+              tone="muted"
               onClick={() => setFilters({ searchQuery: '' })}
-              className="absolute right-1 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center rounded text-tertiary hover:text-primary cursor-pointer transition-colors"
+              className="absolute right-1 top-1/2 -translate-y-1/2"
               title="Clear search (Esc)"
               aria-label="Clear search"
             >
               <X className="w-3.5 h-3.5" />
-            </button>
+            </CompactIconButton>
           ) : (
             <kbd className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none px-1.5 h-5 inline-flex items-center text-xs font-mono text-tertiary bg-surface-sunken border border-subtle rounded">
               /
@@ -371,27 +393,17 @@ export const TrackerToolbar: React.FC<TrackerToolbarProps> = ({
           )}
         </div>
 
-        <div role="group" aria-label="Target status" className={SEGMENT_WRAP}>
-          {STATUS_PILL_OPTIONS.map((st) => {
-            const active = (filters.selectedStatus || 'ALL') === st.value;
-            return (
-              <button
-                key={st.value}
-                type="button"
-                aria-pressed={active}
-                onClick={() => {
-                  setFilters({ selectedStatus: st.value });
-                  if (soundEnabled) playCyberSound('toggle');
-                }}
-                className={`h-7 px-2.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors cursor-pointer active:scale-[0.97] ${
-                  active ? 'bg-surface-card text-primary shadow-xs' : 'text-muted hover:text-primary'
-                }`}
-              >
-                {st.label}
-              </button>
-            );
-          })}
-        </div>
+        <SegmentedControl
+          options={STATUS_PILL_OPTIONS}
+          value={filters.selectedStatus || 'ALL'}
+          onChange={(st) => {
+            setFilters({ selectedStatus: st });
+            if (soundEnabled) playCyberSound('toggle');
+          }}
+          ariaLabel="Target status"
+          mode="group"
+          size="md"
+        />
 
         <div className="contents">
           <TrackPicker
@@ -400,28 +412,30 @@ export const TrackerToolbar: React.FC<TrackerToolbarProps> = ({
             selectedTrackIds={activeTrackIds}
             onSelect={selectTrack}
             onOpenMulti={openTrackDrawer}
-            buttonClassName={`${TOOLBAR_BTN} h-8 px-2.5 max-w-[16rem]`}
+            buttonClassName={`${TOOLBAR_TRIGGER_BTN} h-8 px-2.5 max-w-[16rem]`}
             className="ml-auto"
           />
 
-          <button
-            type="button"
+          <CyberButton
+            variant="secondary"
+            size="md"
+            soundEnabled={soundEnabled}
             onClick={openFilters}
             aria-haspopup="dialog"
             aria-expanded={filterDrawerOpen}
             aria-busy={filterDrawerLoading}
-            className={`${TOOLBAR_BTN} ${FILTER_BTN_PRESSED} h-8 px-2.5 ${
-              activeFilterCount > 0 ? 'border-accent text-accent' : ''
+            iconLeft={<SlidersHorizontal className={`w-3.5 h-3.5 ${filterDrawerLoading ? 'animate-pulse' : ''}`} />}
+            className={`${FILTER_BTN_PRESSED} px-2.5 ${
+              activeFilterCount > 0 ? '!border-accent !text-accent' : ''
             }`}
             title="Open filters"
             aria-label={activeFilterCount > 0 ? `Filters ${activeFilterCount} active` : 'Filters'}
           >
-            <SlidersHorizontal className={`w-3.5 h-3.5 ${filterDrawerLoading ? 'animate-pulse' : ''}`} />
             <span>Filters</span>
-            {activeFilterCount > 0 && <span className="font-mono text-xs tabular-nums">{activeFilterCount}</span>}
-          </button>
+            {activeFilterCount > 0 && <span className="ml-1 font-mono text-xs tabular-nums">{activeFilterCount}</span>}
+          </CyberButton>
 
-          <div className="h-8 flex items-center gap-1 pl-2 rounded-lg border border-subtle bg-surface-card text-xs">
+          <div className="min-h-8 sm:h-8 [@media(pointer:coarse)]:h-auto [@media(pointer:coarse)]:min-h-11 flex items-center gap-1 pl-2 rounded-md border border-subtle bg-surface-card text-xs shadow-xs">
             <ArrowUpDown className="w-3.5 h-3.5 text-tertiary flex-shrink-0" />
             <CyberSelect
               id="tracker-sort-select"
@@ -432,7 +446,7 @@ export const TrackerToolbar: React.FC<TrackerToolbarProps> = ({
               options={sortOptions}
               variant="transparent"
               size="xs"
-              triggerClassName="h-7 py-0 px-1.5 border-none bg-transparent hover:bg-transparent text-secondary text-xs font-medium"
+              triggerClassName="tap-target-sm sm:h-7 py-0 px-1.5 border-none bg-transparent hover:bg-transparent text-secondary text-xs font-medium [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:min-h-11"
               soundEnabled={soundEnabled}
             />
           </div>
@@ -443,7 +457,7 @@ export const TrackerToolbar: React.FC<TrackerToolbarProps> = ({
             label="Import"
             items={importItems}
             align="right"
-            triggerClassName={`${TOOLBAR_BTN} h-8 px-2.5`}
+            triggerClassName={`${TOOLBAR_TRIGGER_BTN} h-8 px-2.5`}
             triggerContent={
               <>
                 <Upload className="w-3.5 h-3.5" aria-hidden="true" />
@@ -453,48 +467,42 @@ export const TrackerToolbar: React.FC<TrackerToolbarProps> = ({
             }
           />
 
-          <button
-            type="button"
+          <CyberButton
+            variant="secondary"
+            size="md"
+            soundEnabled={soundEnabled}
             onClick={onExportCsv}
-            className={`${TOOLBAR_BTN} h-8 px-2.5`}
+            iconLeft={<Download className="w-3.5 h-3.5" aria-hidden="true" />}
+            className="px-2.5 gap-0 2xl:gap-1.5"
             title={`Export ${hiddenByFilters ? 'filtered ' : ''}machines to CSV`}
             aria-label={hiddenByFilters ? 'Export CSV (filtered machines)' : 'Export CSV'}
           >
-            <Download className="w-3.5 h-3.5" aria-hidden="true" />
             <span className="hidden 2xl:inline">Export CSV</span>
-          </button>
+          </CyberButton>
 
-          <button
-            type="button"
-            onClick={() => {
-              setNewMachineModalOpen(true);
-              if (soundEnabled) playCyberSound('click');
-            }}
-            className="inline-flex items-center justify-center gap-1.5 h-8 px-2.5 rounded-lg bg-accent hover:bg-accent-hover text-on-accent text-xs font-medium whitespace-nowrap transition-interactive active:scale-[0.97] cursor-pointer"
+          <CyberButton
+            variant="primary"
+            size="md"
+            soundEnabled={soundEnabled}
+            onClick={() => setNewMachineModalOpen(true)}
+            iconLeft={<Plus className="w-3.5 h-3.5" aria-hidden="true" />}
+            className="px-2.5 gap-0 2xl:gap-1.5"
             title="Add target"
             aria-label="Add target"
           >
-            <Plus className="w-3.5 h-3.5" aria-hidden="true" />
             <span className="hidden 2xl:inline">Add target</span>
-          </button>
+          </CyberButton>
 
           {focusMode && (
-            <div role="group" aria-label="View mode" className={SEGMENT_WRAP}>
-              {MOBILE_VIEWS.map(({ mode, label, Icon }) => (
-                <button
-                  key={mode}
-                  type="button"
-                  data-testid={`view-${mode}`}
-                  aria-label={`${label} View`}
-                  aria-pressed={viewMode === mode}
-                  onClick={() => setViewMode(mode as typeof viewMode)}
-                  className={`${VIEW_BTN} w-7 h-7 ${viewMode === mode ? VIEW_BTN_ON : VIEW_BTN_OFF}`}
-                  title={`${label} View`}
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                </button>
-              ))}
-            </div>
+            <SegmentedControl
+              options={desktopViewOptions}
+              value={viewMode}
+              onChange={(m) => setViewMode(m)}
+              ariaLabel="View mode"
+              mode="group"
+              size="md"
+              itemClassName="w-7 px-0"
+            />
           )}
         </div>
       </div>
@@ -503,38 +511,28 @@ export const TrackerToolbar: React.FC<TrackerToolbarProps> = ({
       {(hasOtherFilters || nextMachine) && (
         <div className="flex flex-wrap items-center gap-1.5">
           {activeFilterPills.map((pill) => (
-            <span
+            <FilterChip
               key={pill.id}
-              className="inline-flex items-center gap-1 h-6 pl-2 pr-1 rounded-md text-xs font-medium bg-surface-sunken border border-subtle text-secondary"
-            >
-              <span className="truncate max-w-[200px]">{pill.label}</span>
-              <button
-                type="button"
-                onClick={() => {
-                  pill.onRemove();
-                  if (soundEnabled) playCyberSound('click');
-                }}
-                className="inline-flex items-center justify-center w-6 h-6 -m-1 rounded text-tertiary hover:text-primary hover:bg-surface-hover transition-colors cursor-pointer [@media(pointer:coarse)]:w-8 [@media(pointer:coarse)]:h-8 [@media(pointer:coarse)]:m-0"
-                title={`Remove ${pill.label}`}
-                aria-label={`Remove filter ${pill.label}`}
-              >
-                <X className="w-3 h-3" />
-              </button>
-            </span>
+              label={<span className="truncate max-w-[200px] block">{pill.label}</span>}
+              removeLabel={`Remove filter ${pill.label}`}
+              onRemove={() => {
+                pill.onRemove();
+                if (soundEnabled) playCyberSound('click');
+              }}
+            />
           ))}
           {hasOtherFilters && (
-            <button
-              type="button"
-              onClick={() => {
-                resetFilters();
-                if (soundEnabled) playCyberSound('toggle');
-              }}
-              className="inline-flex items-center gap-1 h-6 px-2 rounded-md text-xs font-medium text-muted hover:text-primary hover:bg-surface-hover transition-colors active:scale-[0.97] cursor-pointer"
+            <CyberButton
+              variant="ghost"
+              size="xs"
+              soundType="toggle"
+              soundEnabled={soundEnabled}
+              onClick={resetFilters}
+              iconLeft={<RotateCcw className="w-3 h-3" />}
               title="Reset all filters"
             >
-              <RotateCcw className="w-3 h-3" />
-              <span>Clear all</span>
-            </button>
+              Clear all
+            </CyberButton>
           )}
           {nextMachine && (
             <button

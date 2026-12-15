@@ -16,6 +16,7 @@ import { playCyberSound, triggerRootCelebration, safeCopyToClipboard } from '../
 import { extractCandidateNames, matchCandidateNamesToCatalog } from '../../utils/bulkPwnImporter';
 import { CATALOG_TOTAL } from '../../data/catalogStats';
 import type { PipelineStatus } from '../../types';
+import { CyberButton } from '../common/CyberButton';
 
 export const BulkPwnImportTab: React.FC = () => {
   const { machines, soundEnabled, batchUpdateMachineStatus } = useCtfStore(
@@ -83,12 +84,9 @@ export const BulkPwnImportTab: React.FC = () => {
             <Flame className="w-4 h-4 text-muted" />
             <span>Import solved machines</span>
           </div>
-          <button
-            onClick={handleSamplePwns}
-            className="px-2 py-1 max-sm:py-2.5 rounded bg-surface-card hover:bg-surface-hover border border-subtle text-xs text-secondary transition-colors"
-          >
+          <CyberButton variant="secondary" size="xs" onClick={handleSamplePwns}>
             Load sample
-          </button>
+          </CyberButton>
         </div>
         <p className="text-muted text-[11px] leading-relaxed">
           Paste a list of machines you have already solved on <strong>Hack The Box</strong> or{' '}
@@ -101,8 +99,9 @@ export const BulkPwnImportTab: React.FC = () => {
       <div className="rounded-xl border border-subtle bg-surface-card overflow-hidden text-xs">
         <button
           type="button"
+          aria-expanded={showExportGuide}
           onClick={() => setShowExportGuide(!showExportGuide)}
-          className="w-full flex items-center justify-between p-2.5 px-3.5 hover:bg-surface-card transition-colors text-left"
+          className="w-full flex items-center justify-between p-2.5 px-3.5 [@media(pointer:coarse)]:min-h-11 interactive-surface transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset"
         >
           <div className="flex items-center gap-2">
             <HelpCircle className="w-4 h-4 text-muted" />
@@ -149,18 +148,14 @@ export const BulkPwnImportTab: React.FC = () => {
                 <div className="p-2.5 rounded-lg bg-surface-card border border-subtle space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="text-secondary font-medium text-xs">Hack The Box snippet</span>
-                    <button
-                      type="button"
+                    <CyberButton
+                      variant="secondary"
+                      size="xs"
+                      iconLeft={copiedSnippet === 'htb' ? <Check className="w-3 h-3 text-callout-success-fg" /> : <Copy className="w-3 h-3" />}
                       onClick={handleCopyHtbSnippet}
-                      className="px-2 py-0.5 rounded bg-surface-card border border-subtle hover:border-strong text-muted hover:text-primary text-[11px] flex items-center gap-1 transition-colors"
                     >
-                      {copiedSnippet === 'htb' ? (
-                        <Check className="w-3 h-3 text-callout-success-fg" />
-                      ) : (
-                        <Copy className="w-3 h-3" />
-                      )}
-                      <span>{copiedSnippet === 'htb' ? 'Copied' : 'Copy script'}</span>
-                    </button>
+                      {copiedSnippet === 'htb' ? 'Copied' : 'Copy script'}
+                    </CyberButton>
                   </div>
                   <pre className="text-[11px] font-mono text-on-inverse-muted overflow-x-auto p-1.5 rounded bg-surface-inverse border border-inverse whitespace-pre-wrap break-all">
                     {`copy(Array.from(document.querySelectorAll('a[href*="/machines/"]')).map(e=>e.innerText.trim()).filter(n=>n.length>2&&!n.includes('\\n')).filter((v,i,a)=>a.indexOf(v)===i).join('\\n'))`}
@@ -170,18 +165,14 @@ export const BulkPwnImportTab: React.FC = () => {
                 <div className="p-2.5 rounded-lg bg-surface-card border border-subtle space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="text-secondary font-medium text-xs">TryHackMe snippet</span>
-                    <button
-                      type="button"
+                    <CyberButton
+                      variant="secondary"
+                      size="xs"
+                      iconLeft={copiedSnippet === 'thm' ? <Check className="w-3 h-3 text-callout-success-fg" /> : <Copy className="w-3 h-3" />}
                       onClick={handleCopyThmSnippet}
-                      className="px-2 py-0.5 rounded bg-surface-card border border-subtle hover:border-strong text-muted hover:text-primary text-[11px] flex items-center gap-1 transition-colors"
                     >
-                      {copiedSnippet === 'thm' ? (
-                        <Check className="w-3 h-3 text-callout-success-fg" />
-                      ) : (
-                        <Copy className="w-3 h-3" />
-                      )}
-                      <span>{copiedSnippet === 'thm' ? 'Copied' : 'Copy script'}</span>
-                    </button>
+                      {copiedSnippet === 'thm' ? 'Copied' : 'Copy script'}
+                    </CyberButton>
                   </div>
                   <pre className="text-[11px] font-mono text-on-inverse-muted overflow-x-auto p-1.5 rounded bg-surface-inverse border border-inverse whitespace-pre-wrap break-all">
                     {`copy(Array.from(document.querySelectorAll('div, a, span')).map(e=>e.innerText.trim()).filter(t=>t.length>2&&t.length<30&&!t.includes('\\n')).filter((v,i,a)=>a.indexOf(v)===i).join('\\n'))`}
@@ -205,7 +196,7 @@ export const BulkPwnImportTab: React.FC = () => {
             value="completed"
             checked={targetStatus === 'completed'}
             onChange={() => setTargetStatus('completed')}
-            className="text-accent focus-visible:ring-2 focus-visible:ring-accent/50"
+            className="text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface-base"
           />
           <span className={targetStatus === 'completed' ? 'text-primary font-medium' : 'text-muted'}>
             Completed (rooted)
@@ -220,7 +211,7 @@ export const BulkPwnImportTab: React.FC = () => {
             value="foothold"
             checked={targetStatus === 'foothold'}
             onChange={() => setTargetStatus('foothold')}
-            className="text-accent focus-visible:ring-2 focus-visible:ring-accent/50"
+            className="text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface-base"
           />
           <span className={targetStatus === 'foothold' ? 'text-primary font-medium' : 'text-muted'}>
             Foothold (user only)
@@ -246,7 +237,7 @@ export const BulkPwnImportTab: React.FC = () => {
           value={bulkInputText}
           onChange={(e) => setBulkInputText(e.target.value)}
           placeholder={'Paste names here, e.g.:\nLame\nForest\nSauna\nShocker\nBlue'}
-          className="w-full p-3 rounded-xl bg-surface-card border border-subtle text-xs text-primary placeholder:text-muted focus:outline-none focus:border-accent resize-none font-mono"
+          className="control-textarea !bg-surface-card resize-none font-mono"
         />
       </div>
 
@@ -265,7 +256,7 @@ export const BulkPwnImportTab: React.FC = () => {
             </div>
             <div className="text-[11px] text-muted">Matched</div>
           </div>
-          <div className="p-2.5 rounded-lg bg-accent-muted border border-accent/40 text-center">
+          <div className="p-2.5 rounded-lg bg-surface-card border border-subtle text-center">
             <div className="text-base font-semibold text-primary font-mono tabular-nums">
               {parseResult.newSolves.length}
             </div>
@@ -337,24 +328,16 @@ export const BulkPwnImportTab: React.FC = () => {
       <div className="flex items-center justify-between pt-2 border-t border-subtle">
         <span className="text-[11px] text-muted">Preserves all custom notes and never deletes progress.</span>
 
-        <button
+        <CyberButton
+          variant="primary"
+          size="md"
+          iconLeft={bulkApplied ? <Check className="w-4 h-4 stroke-[3]" /> : <Zap className="w-4 h-4" />}
           onClick={handleApplyBulkSolves}
           data-tour="bulk-apply"
           disabled={parseResult.newSolves.length === 0 || bulkApplied}
-          className="flex items-center gap-2 px-4 py-2 max-sm:py-3 rounded-xl text-xs font-medium bg-accent hover:brightness-110 text-on-accent disabled:opacity-40 disabled:cursor-not-allowed transition-[filter,transform] active:scale-[0.97]"
         >
-          {bulkApplied ? (
-            <>
-              <Check className="w-4 h-4 stroke-[3]" />
-              <span>Solves applied</span>
-            </>
-          ) : (
-            <>
-              <Zap className="w-4 h-4" />
-              <span>Apply {parseResult.newSolves.length} solves to catalog</span>
-            </>
-          )}
-        </button>
+          {bulkApplied ? 'Solves applied' : `Apply ${parseResult.newSolves.length} solves to catalog`}
+        </CyberButton>
       </div>
     </div>
   );

@@ -5,6 +5,8 @@ import { useTargetIpField } from '../../hooks/useTargetIpField';
 import { useShallow } from 'zustand/react/shallow';
 import { useNavigate } from 'react-router-dom';
 import { Modal } from './Modal';
+import { IconButton } from './IconButton';
+import { CyberButton } from './CyberButton';
 import { ReverseShellGenerator } from '../cheatsheet/ReverseShellGenerator';
 
 export const RevShellModal: React.FC = () => {
@@ -31,8 +33,7 @@ export const RevShellModal: React.FC = () => {
   };
 
   const labelCls = 'block text-[11px] text-muted font-medium mb-1';
-  const inputCls =
-    'w-full px-2.5 py-1.5 rounded-lg bg-surface-base border border-subtle text-primary text-xs font-mono tabular-nums placeholder:text-muted focus:border-accent focus:outline-none';
+  const inputCls = 'control-input !bg-surface-base font-mono tabular-nums';
 
   return (
     <Modal
@@ -45,9 +46,9 @@ export const RevShellModal: React.FC = () => {
       size="2xl"
       zIndex="modalNested"
     >
-      <div data-testid="revshell-modal" className="flex flex-col max-h-[88dvh] min-h-0">
+      <div data-testid="revshell-modal" className="flex flex-col min-h-0">
         {/* Header */}
-        <div className="flex-shrink-0 flex items-center justify-between px-5 py-3.5 bg-surface-sunken border-b border-subtle">
+        <div className="modal-header-bar sticky top-0 z-10 !py-3">
           <div className="flex items-center gap-2">
             <Radio className="w-4 h-4 text-accent" />
             <span id="revshell-modal-title" className="font-semibold text-sm text-primary tracking-tight">
@@ -57,14 +58,14 @@ export const RevShellModal: React.FC = () => {
               Alt+R
             </kbd>
           </div>
-          <button
-            type="button"
+          <IconButton
+            variant="ghost"
+            size="md"
             onClick={() => setRevShellModalOpen(false)}
             aria-label="Close Reverse Shell Generator"
-            className="p-1.5 rounded-lg text-muted hover:text-primary hover:bg-surface-hover transition-colors cursor-pointer [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <X className="w-4 h-4" />
-          </button>
+          </IconButton>
         </div>
 
         {/* Live variable sync */}
@@ -130,25 +131,26 @@ export const RevShellModal: React.FC = () => {
         </div>
 
         {/* Unified Full ReverseShellGenerator */}
-        <div data-tour="revshell-list" className="flex-1 min-h-0 overflow-y-auto p-5">
+        <div data-tour="revshell-list" className="p-5">
           <ReverseShellGenerator />
         </div>
 
         {/* Footer */}
-        <div className="flex-shrink-0 flex items-center justify-between px-5 py-2.5 bg-surface-sunken border-t border-subtle text-xs text-muted">
+        <div className="modal-footer-bar sticky bottom-0 z-10 !justify-between text-xs text-muted">
           <span>Variables auto-interpolated from active engagement context</span>
-          <button
-            type="button"
+          <CyberButton
+            variant="ghost"
+            size="sm"
             onClick={() => {
               setRevShellModalOpen(false);
               navigate('/reverse-shell');
             }}
             data-tour="revshell-full"
-            className="flex items-center gap-1 text-accent hover:underline text-xs font-medium cursor-pointer"
+            className="!text-accent"
+            iconRight={<ArrowRight className="w-3.5 h-3.5" />}
           >
-            <span>Full RevShell arsenal</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+            Full RevShell arsenal
+          </CyberButton>
         </div>
       </div>
     </Modal>

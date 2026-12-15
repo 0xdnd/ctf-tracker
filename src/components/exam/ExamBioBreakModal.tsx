@@ -16,6 +16,8 @@ import { useExamStore } from '../../store/examStore';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { formatSecondsToHms } from '../../utils/examPacingUtils';
 import { TACTICAL_SPRING } from '../../utils/motionTokens';
+import { CyberButton } from '../common/CyberButton';
+import { IconButton } from '../common/IconButton';
 
 export interface ExamBioBreakModalProps {
   isOpen: boolean;
@@ -132,7 +134,7 @@ export const ExamBioBreakModal: React.FC<ExamBioBreakModalProps> = ({
             }}
           >
             {/* Header */}
-            <div className="px-5 py-4 border-b border-subtle bg-surface-sunken flex items-center justify-between">
+            <div className="modal-header-bar">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-lg bg-callout-warn-bg border border-callout-warn-border text-callout-warn-fg">
                   <Coffee className="w-5 h-5" />
@@ -150,15 +152,15 @@ export const ExamBioBreakModal: React.FC<ExamBioBreakModalProps> = ({
                 </div>
               </div>
 
-              <button
-                type="button"
+              <IconButton
+                variant="ghost"
+                size="md"
                 data-testid="break-modal-close"
                 onClick={onClose}
-                className="p-1.5 rounded-lg text-muted hover:text-primary hover:bg-surface-hover transition-[transform,background-color,border-color,color] active:scale-[0.97]"
                 aria-label="Close bio-break modal"
               >
                 <X className="w-4 h-4" />
-              </button>
+              </IconButton>
             </div>
 
             {/* Content Body */}
@@ -219,15 +221,16 @@ export const ExamBioBreakModal: React.FC<ExamBioBreakModalProps> = ({
                   </div>
 
                   {/* Conclude Button */}
-                  <button
-                    type="button"
+                  <CyberButton
+                    variant="secondary"
+                    size="lg"
                     data-testid="break-cancel-btn"
                     onClick={handleCancelBreak}
-                    className="w-full py-2.5 px-4 rounded-lg bg-surface-card hover:bg-surface-hover text-callout-warn-fg border border-callout-warn-border text-xs font-semibold transition-[transform,background-color,border-color,color] flex items-center justify-center gap-2 active:scale-[0.97]"
+                    className="w-full !text-callout-warn-fg !border-callout-warn-border"
+                    iconLeft={<RotateCcw className="w-4 h-4" />}
                   >
-                    <RotateCcw className="w-4 h-4" />
-                    <span>End break and resume</span>
-                  </button>
+                    End break and resume
+                  </CyberButton>
                 </div>
               ) : (
                 /* Presets Selection */
@@ -248,7 +251,7 @@ export const ExamBioBreakModal: React.FC<ExamBioBreakModalProps> = ({
                         type="button"
                         data-testid={testId}
                         onClick={() => handleStartPreset(type)}
-                        className="p-3.5 rounded-xl bg-surface-sunken border border-subtle hover:border-accent hover:bg-surface-hover text-left transition-[transform,background-color,border-color,color] active:scale-[0.97]"
+                        className="p-3.5 rounded-xl bg-surface-sunken border border-subtle hover:border-accent hover:bg-surface-hover active:bg-surface-active text-left transition-[transform,background-color,border-color,color] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card cursor-pointer"
                       >
                         <div className="flex items-center justify-between mb-2">
                           <Icon className="w-4 h-4 text-accent" />
@@ -289,22 +292,24 @@ export const ExamBioBreakModal: React.FC<ExamBioBreakModalProps> = ({
                             }
                             setCustomMinutes(Math.min(720, Math.max(1, parsed)));
                           }}
-                          className="w-full bg-surface-card border border-subtle rounded-lg px-3 py-1.5 text-xs font-mono tabular-nums text-primary placeholder:text-muted focus:outline-none focus:border-accent"
+                          className="control-input !bg-surface-card font-mono tabular-nums pr-10"
                         />
-                        <span className="absolute right-3 top-1.5 text-xs text-muted">
+                        <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted pointer-events-none">
                           min
                         </span>
                       </div>
                     </div>
 
-                    <button
+                    <CyberButton
                       type="submit"
+                      variant="primary"
+                      size="md"
                       data-testid="break-preset-custom"
-                      className="mt-5 px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-on-accent text-xs font-semibold transition-[transform,background-color,border-color,color] flex items-center gap-1 active:scale-[0.97]"
+                      className="mt-5"
+                      iconLeft={<Play className="w-3 h-3" />}
                     >
-                      <Play className="w-3 h-3" />
-                      <span>Start break</span>
-                    </button>
+                      Start break
+                    </CyberButton>
                   </form>
                 </div>
               )}
@@ -335,17 +340,13 @@ export const ExamBioBreakModal: React.FC<ExamBioBreakModalProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="px-5 py-3 border-t border-subtle bg-surface-sunken flex items-center justify-between text-xs">
+            <div className="modal-footer-bar !justify-between text-xs">
               <span className="text-[11px] text-muted">
                 Press <kbd className="px-1 py-0.5 rounded bg-surface-card border border-subtle text-secondary font-mono">Esc</kbd> to dismiss
               </span>
-              <button
-                type="button"
-                onClick={onClose}
-                className="px-3 py-1 rounded-lg border border-subtle hover:bg-surface-hover text-secondary hover:text-primary transition-[transform,background-color,border-color,color] active:scale-[0.97]"
-              >
+              <CyberButton variant="secondary" size="sm" onClick={onClose}>
                 Close
-              </button>
+              </CyberButton>
             </div>
           </m.div>
         </m.div>

@@ -1,5 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Modal } from '../common/Modal';
+import { CyberButton } from '../common/CyberButton';
+import { IconButton } from '../common/IconButton';
+import { CompactIconButton } from '../common/CompactIconButton';
 import { Check, Edit3, RotateCcw, ShieldCheck, Sparkles, Trophy, UserPlus, Users, X } from 'lucide-react';
 import { useShallow } from 'zustand/react/shallow';
 import { useAuthStore } from '../../store/useAuthStore';
@@ -131,9 +134,9 @@ export const OperatorProfileModal: React.FC = () => {
       zIndex="modalNested"
       instant
     >
-      <div className="flex flex-col max-h-[90dvh] min-h-0">
+      <div className="flex flex-col min-h-0">
         {/* Header */}
-        <div className="px-5 py-4 border-b border-subtle flex items-center justify-between bg-surface-base backdrop-blur-sm">
+        <div className="modal-header-bar sticky top-0 z-10 backdrop-blur-sm">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-surface-sunken border border-subtle flex items-center justify-center text-accent">
               <Users className="w-5 h-5" />
@@ -151,14 +154,13 @@ export const OperatorProfileModal: React.FC = () => {
             </div>
           </div>
 
-          <button
+          <IconButton
             aria-label="Close operator profiles"
-            onClick={() => setOperatorProfileModalOpen(false)}
-            className="p-1.5 max-sm:p-3 rounded-lg text-tertiary hover:text-primary hover:bg-surface-sunken transition-colors"
             title="Close (Esc)"
+            onClick={() => setOperatorProfileModalOpen(false)}
           >
             <X className="w-5 h-5" />
-          </button>
+          </IconButton>
         </div>
 
         {/* Active Operator Banner */}
@@ -197,45 +199,42 @@ export const OperatorProfileModal: React.FC = () => {
                             setIsEditingActiveCallsign(false);
                           }
                         }}
-                        className="px-2 py-0.5 text-xs font-medium rounded-lg border border-strong bg-surface-card text-primary focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
+                        className="control-input !h-7 !w-auto !px-2 text-xs font-medium"
                         // eslint-disable-next-line jsx-a11y/no-autofocus -- inline rename field, focus is the intent
                         autoFocus
                         placeholder="New Callsign"
                       />
-                      <button
+                      <CompactIconButton
                         aria-label="Save callsign"
-                        type="button"
-                        onClick={handleSaveActiveCallsign}
-                        className="p-1 rounded-md bg-accent hover:brightness-105 text-on-accent transition-colors cursor-pointer"
                         title="Save Callsign (Enter)"
+                        onClick={handleSaveActiveCallsign}
+                        className="bg-accent text-on-accent hover:bg-accent-hover active:bg-accent-active"
                       >
                         <Check className="w-3 h-3" />
-                      </button>
-                      <button
+                      </CompactIconButton>
+                      <CompactIconButton
                         aria-label="Cancel rename"
-                        type="button"
-                        onClick={() => setIsEditingActiveCallsign(false)}
-                        className="p-1 rounded-md bg-surface-hover text-muted hover:bg-surface-hover transition-colors cursor-pointer"
                         title="Cancel (Esc)"
+                        onClick={() => setIsEditingActiveCallsign(false)}
+                        className="bg-surface-hover text-muted"
                       >
                         <X className="w-3 h-3" />
-                      </button>
+                      </CompactIconButton>
                     </div>
                   ) : (
                     <>
                       <span className="text-sm font-semibold text-primary">{user.callsign || user.name}</span>
-                      <button
+                      <CompactIconButton
                         aria-label="Quick-edit active callsign"
-                        type="button"
+                        title="Quick-Edit Active Callsign"
                         onClick={() => {
                           setIsEditingActiveCallsign(true);
                           setActiveCallsignInput(user.callsign || user.name);
                         }}
-                        className="p-1 rounded-md text-tertiary hover:text-accent hover:bg-surface-hover transition-colors cursor-pointer"
-                        title="Quick-Edit Active Callsign"
+                        className="hover:text-accent hover:bg-surface-hover"
                       >
                         <Edit3 className="w-3 h-3" />
-                      </button>
+                      </CompactIconButton>
                       <span
                         className={`px-1.5 py-0.5 rounded text-[11px] font-semibold ${gamification.currentRank.badgeColor} bg-surface-inverse border border-current`}
                       >
@@ -320,8 +319,10 @@ export const OperatorProfileModal: React.FC = () => {
 
           <div className="flex items-center gap-2 flex-shrink-0">
             {userSolvesReset ? (
-              <button
-                type="button"
+              <CyberButton
+                variant="secondary"
+                size="sm"
+                iconLeft={<Sparkles className="w-3.5 h-3.5" />}
                 onClick={async () => {
                   const ok = await confirmAction({
                     title: 'Load sample solves?',
@@ -334,15 +335,15 @@ export const OperatorProfileModal: React.FC = () => {
                     if (soundEnabled) playCyberSound('engage');
                   }
                 }}
-                className="px-2.5 py-1 max-sm:py-2.5 rounded-lg text-xs font-medium bg-surface-card text-secondary border border-subtle hover:bg-surface-hover transition-colors flex items-center gap-1.5 cursor-pointer"
                 title={`Load ${SAMPLE_SOLVE_COUNT} sample solves as a reference baseline`}
               >
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Load sample solves ({SAMPLE_SOLVE_COUNT})</span>
-              </button>
+                Load sample solves ({SAMPLE_SOLVE_COUNT})
+              </CyberButton>
             ) : (
-              <button
-                type="button"
+              <CyberButton
+                variant="secondary"
+                size="sm"
+                iconLeft={<RotateCcw className="w-3.5 h-3.5" />}
                 onClick={async () => {
                   const ok = await confirmAction({
                     title: 'Reset all catalog solves to 0?',
@@ -355,42 +356,49 @@ export const OperatorProfileModal: React.FC = () => {
                     if (soundEnabled) playCyberSound('root');
                   }
                 }}
-                className="px-2.5 py-1 max-sm:py-2.5 rounded-lg text-xs font-medium bg-surface-card text-secondary border border-subtle hover:bg-surface-hover transition-colors flex items-center gap-1.5 cursor-pointer"
                 title="Start fresh at 0% to track your own CTF conquests"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Reset to my solves (0)</span>
-              </button>
+                Reset to my solves (0)
+              </CyberButton>
             )}
           </div>
         </div>
 
         {/* Tab Controls */}
-        <div className="flex border-b border-subtle bg-surface-sunken px-3 sm:px-5 pt-2 overflow-x-auto scrollbar-none">
+        <div role="tablist" aria-label="Operator profile sections" className="flex border-b border-subtle bg-surface-sunken px-3 sm:px-5 pt-2 overflow-x-auto scrollbar-none">
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'roster'}
             onClick={() => setActiveTab('roster')}
-            className={`pb-2.5 px-3 text-xs font-semibold transition-colors border-b-2 flex items-center gap-1.5 ${
-              activeTab === 'roster' ? 'border-accent text-primary' : 'border-transparent text-tertiary hover:text-primary '
+            className={`pb-2.5 px-3 [@media(pointer:coarse)]:min-h-11 text-xs font-semibold transition-colors border-b-2 flex items-center gap-1.5 rounded-t-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset ${
+              activeTab === 'roster' ? 'border-accent text-primary' : 'border-transparent text-tertiary hover:text-primary'
             }`}
           >
             <Users className="w-3.5 h-3.5" />
             <span>Roster ({profiles.length})</span>
           </button>
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'new'}
             onClick={() => setActiveTab('new')}
-            className={`pb-2.5 px-3 text-xs font-semibold transition-colors border-b-2 flex items-center gap-1.5 ${
-              activeTab === 'new' ? 'border-accent text-primary' : 'border-transparent text-tertiary hover:text-primary '
+            className={`pb-2.5 px-3 [@media(pointer:coarse)]:min-h-11 text-xs font-semibold transition-colors border-b-2 flex items-center gap-1.5 rounded-t-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset ${
+              activeTab === 'new' ? 'border-accent text-primary' : 'border-transparent text-tertiary hover:text-primary'
             }`}
           >
             <UserPlus className="w-3.5 h-3.5" />
             <span>New operator</span>
           </button>
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'trophies'}
             onClick={() => setActiveTab('trophies')}
-            className={`pb-2.5 px-3 text-xs font-semibold transition-colors border-b-2 flex items-center gap-1.5 ${
+            className={`pb-2.5 px-3 [@media(pointer:coarse)]:min-h-11 text-xs font-semibold transition-colors border-b-2 flex items-center gap-1.5 rounded-t-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset ${
               activeTab === 'trophies'
                 ? 'border-accent text-primary'
-                : 'border-transparent text-tertiary hover:text-primary '
+                : 'border-transparent text-tertiary hover:text-primary'
             }`}
           >
             <Trophy className="w-3.5 h-3.5" />
@@ -399,7 +407,7 @@ export const OperatorProfileModal: React.FC = () => {
         </div>
 
         {/* Body Content */}
-        <div className="p-5 overflow-y-auto flex-1 space-y-4">
+        <div className="p-5 space-y-4">
           {activeTab === 'roster' && (
             <OperatorRosterTab profileStatsMap={profileStatsMap} onAddNew={() => setActiveTab('new')} />
           )}

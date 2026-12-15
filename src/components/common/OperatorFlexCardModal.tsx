@@ -16,6 +16,8 @@ import { getTrackProgress } from '../../utils/trackProgress';
 import { evaluateOperatorGamification } from '../../utils/gamificationEngine';
 import type { FlexCardMode } from '../../store/useCtfStore';
 import { PassCardPanel } from './PassCardPanel';
+import { CyberButton } from './CyberButton';
+import { IconButton } from './IconButton';
 
 const MODES: { id: FlexCardMode; label: string }[] = [
   { id: 'achievement', label: 'Progress card' },
@@ -364,9 +366,9 @@ export const OperatorFlexCardModal: React.FC = () => {
       className="backdrop-blur-md !bg-surface-inverse/60"
       panelClassName="!shadow-2xl !max-h-[95dvh]"
     >
-      <div className="flex flex-col max-h-[95dvh] min-h-0">
+      <div className="flex flex-col min-h-0">
         {/* Header */}
-        <div className="flex-shrink-0 flex items-center justify-between border-b border-subtle px-4 py-3 bg-surface-card">
+        <div className="modal-header-bar sticky top-0 z-10 !py-3">
           <div className="flex items-center gap-2">
             <Award className="w-4 h-4 text-muted" />
             <h2 id="flex-card-title" className="font-semibold text-primary text-sm tracking-[-0.01em]">
@@ -374,14 +376,15 @@ export const OperatorFlexCardModal: React.FC = () => {
             </h2>
           </div>
 
-          <button
+          <IconButton
+            variant="ghost"
+            size="md"
             onClick={() => setFlexCardModalOpen(false)}
-            className="p-1.5 max-sm:p-3 rounded-lg text-muted hover:text-primary hover:bg-surface-hover transition-[transform,background-color,border-color,color] active:scale-[0.97]"
             aria-label="Close card"
             title="Close (Esc)"
           >
             <X className="w-4 h-4" />
-          </button>
+          </IconButton>
         </div>
 
         <div
@@ -401,7 +404,7 @@ export const OperatorFlexCardModal: React.FC = () => {
               tabIndex={mode === m.id ? 0 : -1}
               onClick={() => setMode(m.id)}
               onKeyDown={onTabKeyDown}
-              className={`px-3 py-1.5 max-sm:py-2.5 rounded-lg text-xs font-medium border transition-[background-color,border-color,color] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+              className={`px-3 py-1.5 [@media(pointer:coarse)]:min-h-11 rounded-lg text-xs font-medium border transition-[background-color,border-color,color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface-card cursor-pointer ${
                 mode === m.id
                   ? 'bg-surface-sunken border-strong text-primary'
                   : 'border-transparent text-muted hover:text-primary hover:bg-surface-hover'
@@ -429,7 +432,7 @@ export const OperatorFlexCardModal: React.FC = () => {
           className="flex flex-col flex-1 min-h-0"
         >
         {/* Card Canvas Preview */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5 flex flex-col items-center space-y-3">
+        <div className="p-4 sm:p-5 flex flex-col items-center space-y-3">
           <div className="relative w-full max-w-3xl rounded-xl border border-subtle overflow-hidden bg-surface-inverse">
             <canvas 
               ref={canvasRef} 
@@ -444,52 +447,55 @@ export const OperatorFlexCardModal: React.FC = () => {
         </div>
 
         {/* Action Buttons Footer */}
-        <div className="px-4 py-3 bg-surface-card border-t border-subtle flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        <div className="modal-footer-bar sticky bottom-0 z-10 !justify-between text-xs">
           <div className="flex items-center gap-2">
-            <button
+            <CyberButton
+              variant="primary"
+              size="md"
               onClick={handleDownloadPng}
-              className="px-3.5 py-1.5 max-sm:py-3 rounded-lg bg-accent text-on-accent font-medium hover:brightness-110 transition-[transform,filter] active:scale-[0.97] flex items-center gap-1.5"
+              iconLeft={<Download className="w-4 h-4" />}
             >
-              <Download className="w-4 h-4" />
-              <span>Download PNG</span>
-            </button>
+              Download PNG
+            </CyberButton>
 
-            <button
+            <CyberButton
+              variant="secondary"
+              size="md"
               onClick={handleCopyPng}
-              className="px-3.5 py-1.5 max-sm:py-3 rounded-lg bg-surface-card border border-subtle hover:border-strong text-primary transition-[transform,background-color,border-color,color] active:scale-[0.97] flex items-center gap-1.5"
-            >
-              {copied ? (
-                <>
+              iconLeft={
+                copied ? (
                   <Check className="w-4 h-4 text-callout-success-fg" />
-                  <span className="text-callout-success-fg font-medium">Copied</span>
-                </>
-              ) : (
-                <>
+                ) : (
                   <Copy className="w-4 h-4" />
-                  <span>Copy image</span>
-                </>
-              )}
-            </button>
+                )
+              }
+            >
+              {copied ? 'Copied' : 'Copy image'}
+            </CyberButton>
           </div>
 
           <div className="flex items-center gap-2">
-            <button
+            <CyberButton
+              variant="secondary"
+              size="md"
               onClick={handleShareLinkedIn}
-              className="px-3.5 py-1.5 max-sm:py-3 rounded-lg bg-surface-card hover:bg-surface-hover border border-subtle text-primary font-medium transition-[transform,background-color,border-color,color] active:scale-[0.97] flex items-center gap-1.5"
+              iconLeft={<Share2 className="w-3.5 h-3.5" />}
             >
-              <Share2 className="w-3.5 h-3.5" />
-              <span>Share on LinkedIn</span>
-            </button>
+              Share on LinkedIn
+            </CyberButton>
 
-            <button
+            <CyberButton
+              variant="secondary"
+              size="md"
               onClick={handleShareTwitter}
-              className="px-3.5 py-1.5 max-sm:py-3 rounded-lg bg-surface-card hover:bg-surface-hover border border-subtle text-primary font-medium transition-[transform,background-color,border-color,color] active:scale-[0.97] flex items-center gap-1.5"
+              iconLeft={
+                <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              }
             >
-              <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-              </svg>
-              <span>Share on X</span>
-            </button>
+              Share on X
+            </CyberButton>
           </div>
         </div>
         </div>

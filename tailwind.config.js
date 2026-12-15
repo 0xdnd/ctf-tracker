@@ -110,10 +110,12 @@ export default {
           elevated: 'rgb(var(--surface-elevated) / <alpha-value>)',
           sunken: 'rgb(var(--surface-sunken) / <alpha-value>)',
           hover: 'rgb(var(--surface-hover) / <alpha-value>)',
+          active: 'rgb(var(--surface-active) / <alpha-value>)',
         },
         accent: {
           DEFAULT: 'rgb(var(--border-accent) / <alpha-value>)',
-          hover: 'rgb(var(--border-accent) / 0.85)',
+          hover: 'rgb(var(--accent-hover) / <alpha-value>)',
+          active: 'rgb(var(--accent-active) / <alpha-value>)',
           muted: 'rgb(var(--border-accent) / 0.15)',
           lime: '#9fef00',
           azure: '#0ea5e9',

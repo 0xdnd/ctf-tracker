@@ -2,6 +2,8 @@ import React from 'react';
 import { X, Keyboard, Command, Eye, Zap } from 'lucide-react';
 import { useCtfStore } from '../../store/useCtfStore';
 import { Modal } from './Modal';
+import { CyberButton } from './CyberButton';
+import { IconButton } from './IconButton';
 import { GuideControls } from '../../onboarding/GuideControls';
 
 interface ShortcutEntry {
@@ -65,9 +67,9 @@ export const KeyboardShortcutsModal: React.FC = () => {
       size="xl"
       instant
     >
-      <div className="flex flex-col max-h-[90dvh] min-h-0">
+      <div className="flex flex-col min-h-0">
         {/* Header */}
-        <div className="flex-shrink-0 flex items-center justify-between p-3.5 border-b border-subtle bg-surface-card">
+        <div className="modal-header-bar sticky top-0 z-10 !py-3">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-surface-sunken border border-subtle flex items-center justify-center text-secondary">
               <Keyboard className="w-4 h-4" />
@@ -78,17 +80,18 @@ export const KeyboardShortcutsModal: React.FC = () => {
             </div>
           </div>
 
-          <button
+          <IconButton
+            variant="surface"
+            size="md"
             aria-label="Close keyboard shortcuts"
             onClick={() => setShortcutsModalOpen(false)}
-            className="p-1.5 rounded-lg border border-subtle bg-surface-card text-muted hover:text-primary hover:border-strong active:scale-[0.97] transition-[transform,background-color,border-color,color] cursor-pointer [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 flex items-center justify-center"
           >
             <X className="w-4 h-4" />
-          </button>
+          </IconButton>
         </div>
 
         {/* Shortcuts body */}
-        <div className="flex-1 min-h-0 overflow-y-auto p-4 pb-8 sm:p-6 sm:pb-6 space-y-5 text-xs scrollbar-thin">
+        <div className="p-4 pb-8 sm:p-6 sm:pb-6 space-y-5 text-xs">
           {sections.map(({ id, title, Icon }) => (
             <div key={id} className="space-y-2.5">
               <div className="flex items-center gap-2 text-xs font-medium text-secondary">
@@ -124,16 +127,13 @@ export const KeyboardShortcutsModal: React.FC = () => {
         </div>
 
         {/* Footer */}
-        <div className="flex-shrink-0 p-3 px-4 border-t border-subtle bg-surface-card flex items-center justify-between text-xs">
+        <div className="modal-footer-bar sticky bottom-0 z-10 !justify-between text-xs">
           <span className="text-[11px] text-muted">
             Tip: press <kbd className="px-1.5 py-0.5 rounded-md bg-surface-sunken border border-strong text-primary font-mono">?</kbd> anywhere to open this sheet
           </span>
-          <button
-            onClick={() => setShortcutsModalOpen(false)}
-            className="px-4 py-1.5 rounded-lg bg-surface-card border border-subtle text-primary hover:border-strong active:scale-[0.97] transition-[transform,background-color,border-color,color] cursor-pointer"
-          >
+          <CyberButton variant="secondary" size="md" onClick={() => setShortcutsModalOpen(false)}>
             Close
-          </button>
+          </CyberButton>
         </div>
       </div>
     </Modal>

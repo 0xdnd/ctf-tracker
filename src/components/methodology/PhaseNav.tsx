@@ -31,7 +31,7 @@ export interface PhaseNavProps {
 export const phaseSectionId = (phaseId: string): string => `phase-section-${phaseId}`;
 
 const entryBase =
-  'inline-flex min-h-11 flex-shrink-0 items-center gap-2 max-sm:max-w-[13rem] max-sm:py-1 rounded-md border px-3 text-[13px] font-medium transition-[transform,background-color,border-color,color] active:scale-[0.97] sm:min-h-8 cursor-pointer lg:flex lg:w-full lg:min-w-0 lg:items-start lg:justify-between lg:py-1.5 lg:text-left';
+  'inline-flex min-h-11 flex-shrink-0 items-center gap-2 max-sm:max-w-[13rem] max-sm:py-1 rounded-md border px-3 text-[13px] font-medium interactive-surface active:scale-[0.97] sm:min-h-8 cursor-pointer lg:flex lg:w-full lg:min-w-0 lg:items-start lg:justify-between lg:py-1.5 lg:text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface-base';
 const entryOn = 'border-accent bg-accent-muted text-primary';
 const entryOff = 'border-subtle bg-surface-card text-secondary hover:border-strong hover:text-primary';
 

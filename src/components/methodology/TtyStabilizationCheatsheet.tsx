@@ -5,6 +5,8 @@ import { safeCopyToClipboard, playCyberSound } from '../../utils/helpers';
 import { toast } from '../../store/useToastStore';
 
 import { generateTtyStabilizationSteps } from '../../utils/offensiveTransferUtils';
+import { CyberButton } from '../common/CyberButton';
+import { IconButton } from '../common/IconButton';
 
 export const TtyStabilizationCheatsheet: React.FC = () => {
   const { soundEnabled } = useCtfStore();
@@ -39,14 +41,14 @@ export const TtyStabilizationCheatsheet: React.FC = () => {
             <Terminal className="w-4 h-4 text-accent" />
             <h3 className="text-sm font-semibold text-primary">Fully Interactive TTY Shell Stabilization</h3>
           </div>
-          <button
-            type="button"
+          <CyberButton
+            variant="secondary"
+            size="sm"
             onClick={() => handleCopy(oneLiner, 'one-liner')}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-subtle bg-surface-sunken text-xs font-medium text-secondary hover:text-accent hover:border-accent transition-colors cursor-pointer"
+            iconLeft={copiedId === 'one-liner' ? <Check className="w-3.5 h-3.5 text-callout-success-fg" /> : <Copy className="w-3.5 h-3.5" />}
           >
-            {copiedId === 'one-liner' ? <Check className="w-3.5 h-3.5 text-callout-success-fg" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>Copy Step 1 Fallback</span>
-          </button>
+            Copy Step 1 Fallback
+          </CyberButton>
         </div>
         <p className="text-xs text-muted leading-relaxed">
           Upgrades raw dumb reverse shells (netcat, bash /dev/tcp) into fully functional interactive TTYs with tab-completion, clear screen, Ctrl+C interrupt handling, and job control.
@@ -86,18 +88,21 @@ export const TtyStabilizationCheatsheet: React.FC = () => {
                   </pre>
                 </div>
                 {!s.isKeystroke && (
-                  <button
-                    type="button"
+                  <IconButton
+                    variant="surface"
+                    size="md"
+                    tapTarget
+                    aria-label={`Copy ${s.title} command`}
                     onClick={() => handleCopy(s.command, `step-${s.step}`)}
-                    className={`p-2 rounded-lg border text-xs transition-colors cursor-pointer active:scale-95 flex-shrink-0 ${
+                    className={
                       isCopied
-                        ? 'bg-callout-success-bg text-callout-success-fg border-callout-success-border'
-                        : 'bg-surface-sunken border-subtle text-secondary hover:text-accent hover:border-accent'
-                    }`}
+                        ? '!bg-callout-success-bg !text-callout-success-fg !border-callout-success-border'
+                        : ''
+                    }
                     title="Copy command"
                   >
                     {isCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  </button>
+                  </IconButton>
                 )}
               </div>
             </div>

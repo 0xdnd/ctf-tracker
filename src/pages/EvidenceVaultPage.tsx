@@ -409,23 +409,25 @@ export const EvidenceVaultPage: React.FC = () => {
               .filter((tile) => tile.value > 0)
               .map((tile) => {
                 const isSelected = selectedCategory === tile.category;
+                const isFilteredSelection = isSelected && tile.category !== 'all';
                 return (
                   <button
                     key={tile.label}
                     type="button"
+                    aria-pressed={isSelected}
                     onClick={() => {
                       setSelectedCategory(tile.category);
                       if (soundEnabled) playCyberSound('click');
                     }}
-                    className={`px-4 py-3 rounded-xl border text-left transition-interactive active:scale-[0.97] cursor-pointer machined-edge ${
-                      isSelected
-                        ? 'border-accent bg-accent/10 shadow-xs'
-                        : 'border-subtle bg-surface-card hover:border-strong hover:bg-surface-hover/50'
+                    className={`px-4 py-3 rounded-xl border text-left interactive-surface active:scale-[0.97] cursor-pointer machined-edge focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base ${
+                      isFilteredSelection
+                        ? 'border-strong bg-surface-elevated shadow-xs'
+                        : 'border-subtle bg-surface-card hover:border-strong'
                     }`}
                   >
-                    <div className={`text-xs ${isSelected ? 'text-accent font-medium' : 'text-muted'}`}>{tile.label}</div>
+                    <div className={`text-xs ${isFilteredSelection ? 'text-primary font-medium' : 'text-muted'}`}>{tile.label}</div>
                     <div
-                      className={`mt-1 text-xl font-semibold font-mono tabular-nums ${isSelected ? 'text-accent' : 'text-primary'}`}
+                      className={`mt-1 text-xl font-semibold font-mono tabular-nums ${isFilteredSelection ? 'text-accent' : 'text-primary'}`}
                     >
                       {tile.value}
                     </div>

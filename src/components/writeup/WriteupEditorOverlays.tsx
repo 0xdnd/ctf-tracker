@@ -16,6 +16,7 @@ import type { AiBriefMode } from '../../utils/writeupAiBrief';
 import type { CheatsheetCommand, GlobalVariables, Machine } from '../../types';
 import { WriteupFindingComposer } from './WriteupFindingComposer';
 import type { GuidedInsertHandler } from './WriteupGuidedBuilder';
+import { CompactIconButton } from '../common/CompactIconButton';
 
 export type ActiveToolbarPopover =
   | 'code-lang'
@@ -309,7 +310,7 @@ export const WriteupFindBar: React.FC<WriteupFindBarProps> = ({
       }}
       placeholder="Find..."
       aria-label="Find text in writeup"
-      className="w-36 sm:w-44 rounded border border-subtle bg-surface-card px-2 py-0.5 text-primary placeholder:text-muted focus:outline-none focus:border-accent"
+      className="control-input !h-7 !w-36 sm:!w-44 !px-2 !bg-surface-card text-[11px]"
     />
     <span className="font-mono text-muted tabular-nums min-w-[3.2rem] text-center">
       {matchCount > 0 ? `${activeMatchIndex + 1}/${matchCount}` : '0/0'}
@@ -318,7 +319,7 @@ export const WriteupFindBar: React.FC<WriteupFindBarProps> = ({
       type="button"
       onClick={() => onStep(-1)}
       disabled={matchCount === 0}
-      className="px-1.5 py-0.5 rounded border border-subtle bg-surface-card text-secondary hover:text-primary disabled:opacity-40 cursor-pointer"
+      className="px-1.5 py-0.5 [@media(pointer:coarse)]:min-h-11 rounded border border-subtle bg-surface-card text-secondary hover:text-primary disabled:opacity-40 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       Prev
     </button>
@@ -326,7 +327,7 @@ export const WriteupFindBar: React.FC<WriteupFindBarProps> = ({
       type="button"
       onClick={() => onStep(1)}
       disabled={matchCount === 0}
-      className="px-1.5 py-0.5 rounded border border-subtle bg-surface-card text-secondary hover:text-primary disabled:opacity-40 cursor-pointer"
+      className="px-1.5 py-0.5 [@media(pointer:coarse)]:min-h-11 rounded border border-subtle bg-surface-card text-secondary hover:text-primary disabled:opacity-40 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       Next
     </button>
@@ -339,13 +340,13 @@ export const WriteupFindBar: React.FC<WriteupFindBarProps> = ({
       }}
       placeholder="Replace..."
       aria-label="Replace text in writeup"
-      className="w-32 sm:w-40 rounded border border-subtle bg-surface-card px-2 py-0.5 text-primary placeholder:text-muted focus:outline-none focus:border-accent"
+      className="control-input !h-7 !w-32 sm:!w-40 !px-2 !bg-surface-card text-[11px]"
     />
     <button
       type="button"
       onClick={onReplaceOne}
       disabled={matchCount === 0}
-      className="px-2 py-0.5 rounded border border-subtle bg-surface-card text-secondary hover:text-primary disabled:opacity-40 cursor-pointer"
+      className="px-2 py-0.5 [@media(pointer:coarse)]:min-h-11 rounded border border-subtle bg-surface-card text-secondary hover:text-primary disabled:opacity-40 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       Replace
     </button>
@@ -353,17 +354,16 @@ export const WriteupFindBar: React.FC<WriteupFindBarProps> = ({
       type="button"
       onClick={onReplaceAll}
       disabled={matchCount === 0}
-      className="px-2 py-0.5 rounded border border-subtle bg-surface-card text-secondary hover:text-primary disabled:opacity-40 cursor-pointer"
+      className="px-2 py-0.5 [@media(pointer:coarse)]:min-h-11 rounded border border-subtle bg-surface-card text-secondary hover:text-primary disabled:opacity-40 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       All
     </button>
-    <button
-      type="button"
+    <CompactIconButton
       onClick={onClose}
       aria-label="Close find bar"
-      className="ml-auto p-0.5 rounded text-muted hover:text-primary cursor-pointer"
+      className="ml-auto"
     >
       <X className="w-3.5 h-3.5" />
-    </button>
+    </CompactIconButton>
   </div>
 );

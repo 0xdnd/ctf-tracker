@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Award, Check, Layers, Sparkles, Target, Terminal, UserPlus } from 'lucide-react';
+import { CyberButton } from '../common/CyberButton';
 import { useShallow } from 'zustand/react/shallow';
 import { useAuthStore } from '../../store/useAuthStore';
 import { useCtfStore } from '../../store/useCtfStore';
@@ -91,7 +92,7 @@ export const NewOperatorTab: React.FC<{ onCancel: () => void }> = ({ onCancel })
           value={operatorName}
           onChange={(e) => setOperatorName(e.target.value)}
           placeholder="e.g. Sarah, Alex, GhostNinja"
-          className="w-full px-3 py-2 max-sm:py-3 rounded-xl bg-surface-base border border-strong text-primary text-sm font-medium focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40 transition-[box-shadow,background-color,border-color,color]"
+          className="control-input !h-10 text-sm font-medium"
           required
         />
         <span className="text-[11px] text-tertiary mt-0.5 block">
@@ -113,11 +114,12 @@ export const NewOperatorTab: React.FC<{ onCancel: () => void }> = ({ onCancel })
               <button
                 key={avatar.id}
                 type="button"
+                aria-pressed={isSelected}
                 onClick={() => setSelectedAvatarId(avatar.id)}
-                className={`group relative p-1.5 rounded-xl border flex flex-col items-center gap-1 transition-colors cursor-pointer ${
+                className={`group relative p-1.5 [@media(pointer:coarse)]:min-h-11 rounded-xl border flex flex-col items-center gap-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                   isSelected
                     ? 'bg-surface-sunken border-subtle ring-2 ring-accent scale-105'
-                    : 'bg-surface-base border-subtle hover:border-accent'
+                    : 'bg-surface-base border-subtle hover:border-accent interactive-surface'
                 }`}
                 title={`${avatar.name}: ${avatar.description}`}
               >
@@ -149,11 +151,12 @@ export const NewOperatorTab: React.FC<{ onCancel: () => void }> = ({ onCancel })
               <button
                 key={r.id}
                 type="button"
+                aria-pressed={isSelected}
                 onClick={() => setSelectedRole(r.id)}
-                className={`p-2 rounded-lg text-left text-xs font-medium border transition-colors flex items-center gap-2 ${
+                className={`p-2 [@media(pointer:coarse)]:min-h-11 rounded-lg text-left text-xs font-medium border transition-colors flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                   isSelected
                     ? 'bg-accent-muted border-accent text-primary font-semibold'
-                    : 'bg-surface-base border-subtle text-secondary hover:border-strong '
+                    : 'bg-surface-base border-subtle text-secondary hover:border-strong interactive-surface'
                 }`}
               >
                 <r.icon className="w-3.5 h-3.5 flex-shrink-0" />
@@ -171,8 +174,10 @@ export const NewOperatorTab: React.FC<{ onCancel: () => void }> = ({ onCancel })
             <button
               key={c.id}
               type="button"
+              aria-label={c.name}
+              aria-pressed={selectedColor === c.id}
               onClick={() => setSelectedColor(c.id)}
-              className={`w-7 h-7 rounded-lg ${c.bg} flex items-center justify-center transition-transform ${
+              className={`w-7 h-7 [@media(pointer:coarse)]:w-11 [@media(pointer:coarse)]:h-11 rounded-lg ${c.bg} flex items-center justify-center transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card ${
                 selectedColor === c.id
                   ? 'ring-2 ring-offset-2 ring-offset-surface-card ring-accent scale-110'
                   : 'opacity-80 hover:opacity-100'
@@ -192,10 +197,10 @@ export const NewOperatorTab: React.FC<{ onCancel: () => void }> = ({ onCancel })
             type="button"
             aria-pressed={workspaceMode === 'fresh'}
             onClick={() => setWorkspaceMode('fresh')}
-            className={`p-3 rounded-xl border cursor-pointer transition-colors text-left ${
+            className={`p-3 rounded-xl border cursor-pointer transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
               workspaceMode === 'fresh'
-                ? 'bg-surface-sunken border-subtle '
-                : 'bg-surface-base border-subtle opacity-70 hover:opacity-100'
+                ? 'bg-surface-sunken border-subtle'
+                : 'bg-surface-base border-subtle opacity-70 hover:opacity-100 interactive-surface'
             }`}
           >
             <div className="flex items-center gap-1.5 font-semibold text-xs text-primary">
@@ -213,10 +218,10 @@ export const NewOperatorTab: React.FC<{ onCancel: () => void }> = ({ onCancel })
             type="button"
             aria-pressed={workspaceMode === 'clone'}
             onClick={() => setWorkspaceMode('clone')}
-            className={`p-3 rounded-xl border cursor-pointer transition-colors text-left ${
+            className={`p-3 rounded-xl border cursor-pointer transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
               workspaceMode === 'clone'
-                ? 'bg-surface-sunken border-subtle '
-                : 'bg-surface-base border-subtle opacity-70 hover:opacity-100'
+                ? 'bg-surface-sunken border-subtle'
+                : 'bg-surface-base border-subtle opacity-70 hover:opacity-100 interactive-surface'
             }`}
           >
             <div className="flex items-center gap-1.5 font-semibold text-xs text-primary">
@@ -229,21 +234,13 @@ export const NewOperatorTab: React.FC<{ onCancel: () => void }> = ({ onCancel })
         </div>
       </div>
 
-      <div className="pt-2 flex items-center justify-end gap-2 border-t border-subtle">
-        <button
-          type="button"
-          onClick={onCancel}
-          className="px-4 py-2 max-sm:py-3 rounded-xl text-xs font-medium text-muted hover:bg-surface-sunken transition-colors"
-        >
+      <div className="modal-footer-bar !px-0 !pb-0 !pt-3 !bg-transparent">
+        <CyberButton type="button" variant="secondary" size="md" onClick={onCancel}>
           Cancel
-        </button>
-        <button
-          type="submit"
-          className="px-5 py-2 max-sm:py-3 rounded-xl text-xs font-medium bg-accent hover:bg-accent-hover text-on-accent transition-[background-color,border-color,color,transform] active:scale-[0.97] flex items-center gap-1.5"
-        >
-          <UserPlus className="w-3.5 h-3.5" />
-          <span>Log in as {operatorName.trim() || 'Operator'}</span>
-        </button>
+        </CyberButton>
+        <CyberButton type="submit" variant="primary" size="md" iconLeft={<UserPlus className="w-3.5 h-3.5" />}>
+          Log in as {operatorName.trim() || 'Operator'}
+        </CyberButton>
       </div>
     </form>
   );

@@ -32,6 +32,7 @@ import { ExamTargetCard } from '../components/exam/ExamTargetCard';
 import { buildBurndownSeries, resolveChartWindow, readPersistedChartExpiry } from '../utils/examBurndown';
 import { PageHeader } from '../components/common/PageHeader';
 import { CyberButton } from '../components/common/CyberButton';
+import { SegmentedControl } from '../components/common/SegmentedControl';
 import { ExamBioBreakModal } from '../components/exam/ExamBioBreakModal';
 import { ExamReportModal } from '../components/exam/ExamReportModal';
 import { ExamPivotGraphPanel } from '../components/exam/ExamPivotGraphPanel';
@@ -492,53 +493,35 @@ export const ExamSimulatorPage: React.FC = () => {
 
           {/* Cockpit Workspace Switcher: Targets vs Isolated Exam Pivot Graph */}
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div
-              role="tablist"
-              aria-label="Exam workspace view"
-              className="inline-flex items-center gap-1 rounded-xl border border-subtle bg-surface-card p-1"
-            >
-              <button
-                type="button"
-                role="tab"
-                data-testid="exam-tab-targets"
-                aria-selected={workspaceTab === 'targets'}
-                onClick={() => setWorkspaceTab('targets')}
-                className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:h-10 ${
-                  workspaceTab === 'targets'
-                    ? 'bg-accent text-on-accent shadow-xs'
-                    : 'text-secondary hover:bg-surface-hover hover:text-primary'
-                }`}
-              >
-                <Target className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Targets ({boxes.length})</span>
-              </button>
-              <button
-                type="button"
-                role="tab"
-                data-testid="exam-tab-pivot-graph"
-                aria-selected={workspaceTab === 'graph'}
-                onClick={() => setWorkspaceTab('graph')}
-                className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:h-10 ${
-                  workspaceTab === 'graph'
-                    ? 'bg-accent text-on-accent shadow-xs'
-                    : 'text-secondary hover:bg-surface-hover hover:text-primary'
-                }`}
-              >
-                <Network className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Pivot Graph ({boxes.length + examCustomNodeCount})</span>
-                {examGraphEdgeCount > 0 && (
-                  <span
-                    className={`rounded-full px-1.5 text-[11px] font-mono tabular-nums ${
-                      workspaceTab === 'graph'
-                        ? 'bg-surface-base/20 text-on-accent'
-                        : 'bg-surface-sunken text-accent'
-                    }`}
-                  >
-                    {examGraphEdgeCount}
-                  </span>
-                )}
-              </button>
-            </div>
+            <SegmentedControl
+              mode="tablist"
+              ariaLabel="Exam workspace view"
+              value={workspaceTab}
+              onChange={setWorkspaceTab}
+              options={[
+                {
+                  value: 'targets',
+                  testId: 'exam-tab-targets',
+                  icon: <Target className="h-3.5 w-3.5" />,
+                  label: `Targets (${boxes.length})`,
+                },
+                {
+                  value: 'graph',
+                  testId: 'exam-tab-pivot-graph',
+                  icon: <Network className="h-3.5 w-3.5" />,
+                  label: (
+                    <span className="inline-flex items-center gap-1.5">
+                      <span>Pivot Graph ({boxes.length + examCustomNodeCount})</span>
+                      {examGraphEdgeCount > 0 && (
+                        <span className="rounded-full bg-surface-sunken px-1.5 text-[11px] font-mono tabular-nums text-accent">
+                          {examGraphEdgeCount}
+                        </span>
+                      )}
+                    </span>
+                  ),
+                },
+              ]}
+            />
           </div>
 
           {workspaceTab === 'graph' ? (
@@ -640,7 +623,7 @@ export const ExamSimulatorPage: React.FC = () => {
               value={scratchNotes}
               onChange={(e) => setScratchNotes(e.target.value)}
               rows={6}
-              className="w-full p-3.5 rounded-lg bg-surface-sunken border border-subtle text-xs text-primary placeholder:text-muted focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40 leading-relaxed resize-none"
+              className="control-textarea p-3.5 leading-relaxed resize-none"
               placeholder="Record compromised credentials, active SOCKS5 tunnels, pivot routing tables, and Nmap discovery logs here..."
             />
           </div>

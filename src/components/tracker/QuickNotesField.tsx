@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Eye, Pencil } from 'lucide-react';
 import { GlobalVariables } from '../../types';
 import { ObsidianMarkdownBody } from '../cheatsheet/ObsidianMarkdownBody';
+import { SegmentedControl } from '../common/SegmentedControl';
 
 export interface QuickNotesFieldProps
   extends Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, 'value' | 'onChange'> {
@@ -14,9 +15,6 @@ export interface QuickNotesFieldProps
   /** Extra classes for the preview panel (match the textarea's surface). */
   previewClassName?: string;
 }
-
-const TOGGLE_BTN =
-  'inline-flex h-8 items-center gap-1 rounded-md px-2.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:h-11 cursor-pointer';
 
 /**
  * Machine quick notes: the existing autosaving textarea plus a Preview mode
@@ -48,22 +46,17 @@ export const QuickNotesField: React.FC<QuickNotesFieldProps> = ({
 
   return (
     <div className="space-y-2">
-      <div role="group" aria-label="Preview or edit notes" className="inline-flex gap-1 rounded-lg border border-subtle bg-surface-sunken p-0.5">
-        {(['preview', 'edit'] as const).map((m) => (
-          <button
-            key={m}
-            type="button"
-            aria-pressed={mode === m}
-            onClick={() => setMode(m)}
-            className={`${TOGGLE_BTN} ${
-              mode === m ? 'bg-surface-card text-primary shadow-xs' : 'text-muted hover:text-primary'
-            }`}
-          >
-            {m === 'preview' ? <Eye className="h-3.5 w-3.5" /> : <Pencil className="h-3.5 w-3.5" />}
-            {m === 'preview' ? 'Preview' : 'Edit'}
-          </button>
-        ))}
-      </div>
+      <SegmentedControl<'preview' | 'edit'>
+        ariaLabel="Preview or edit notes"
+        mode="group"
+        size="md"
+        value={mode}
+        onChange={setMode}
+        options={[
+          { value: 'preview', label: 'Preview', icon: <Eye className="h-3.5 w-3.5" /> },
+          { value: 'edit', label: 'Edit', icon: <Pencil className="h-3.5 w-3.5" /> },
+        ]}
+      />
 
       {mode === 'edit' ? (
         <textarea {...textareaProps} value={value} onChange={(e) => onChange(e.target.value)} />

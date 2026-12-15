@@ -23,6 +23,8 @@ import { useCtfStore } from '../../store/useCtfStore';
 import { generatePivotCommands, PivotCommandOptions } from '../../utils/pivotCommandUtils';
 import { safeCopyToClipboard, playCyberSound } from '../../utils/helpers';
 import { SyntaxHighlightedCommand } from '../common/SyntaxHighlightedCommand';
+import { CyberButton } from '../common/CyberButton';
+import { IconButton } from '../common/IconButton';
 import { DRAWER_RIGHT_VARIANTS } from '../../utils/motionTokens';
 import { toMermaid } from '../../utils/mermaidExport';
 import { isNtHash } from '../../utils/shellEncoders';
@@ -263,13 +265,16 @@ export const GraphEdgeInspectorDrawer: React.FC<GraphEdgeInspectorDrawerProps> =
           </div>
         </div>
 
-        <button aria-label="Close inspector"
+        <IconButton
+          aria-label="Close inspector"
+          variant="ghost"
+          size="md"
+          tapTarget
           onClick={handleClose}
-          className="p-1.5 rounded-lg text-tertiary hover:text-primary hover:bg-surface-sunken transition-colors active:scale-[0.97] cursor-pointer"
           title="Close Inspector (Esc)"
         >
           <X className="w-5 h-5" />
-        </button>
+        </IconButton>
       </div>
 
       {/* Body */}
@@ -322,7 +327,7 @@ export const GraphEdgeInspectorDrawer: React.FC<GraphEdgeInspectorDrawerProps> =
             <select id={`${uid}-305`}
               value={edge.type}
               onChange={(e) => handleTypeChange(e.target.value as AttackEdgeType)}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-surface-card border border-strong text-primary text-xs font-semibold focus:outline-none focus:border-accent"
+              className="control-input font-semibold"
             >
               {ATTACK_EDGE_TYPES.map((t) => (
                 <option key={t} value={t}>
@@ -343,7 +348,7 @@ export const GraphEdgeInspectorDrawer: React.FC<GraphEdgeInspectorDrawerProps> =
                 onChange={(e) => setCustomPort(e.target.value)}
                 onBlur={handlePortBlur}
                 placeholder={meta.defaultPort ? String(meta.defaultPort) : '1080'}
-                className="w-full px-2.5 py-1.5 rounded-lg bg-surface-card border border-strong text-primary text-xs font-mono tabular-nums focus:outline-none focus:border-accent"
+                className="control-input font-mono tabular-nums"
               />
             </div>
 
@@ -354,7 +359,7 @@ export const GraphEdgeInspectorDrawer: React.FC<GraphEdgeInspectorDrawerProps> =
               <button
                 type="button"
                 onClick={handleStatusToggle}
-                className={`w-full py-1.5 px-2 rounded-lg font-semibold text-xs border transition-colors flex items-center justify-center gap-1.5 active:scale-[0.97] cursor-pointer ${
+                className={`tap-target-sm [@media(pointer:coarse)]:min-h-11 w-full py-1.5 px-2 rounded-lg font-semibold text-xs border transition-colors flex items-center justify-center gap-1.5 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                   edge.status === 'compromised'
                     ? 'bg-callout-success-bg border-callout-success-border text-callout-success-fg'
                     : 'bg-callout-warn-bg border-callout-warn-border text-callout-warn-fg'
@@ -386,8 +391,9 @@ export const GraphEdgeInspectorDrawer: React.FC<GraphEdgeInspectorDrawerProps> =
                   1. Start here
                 </span>
                 <button
+                  type="button"
                   onClick={() => handleCopy(commands.listenerCommand, 'listener')}
-                  className="px-2 py-0.5 rounded bg-surface-elevated hover:bg-accent hover:text-on-accent text-secondary text-xs font-semibold transition-colors flex items-center gap-1 active:scale-[0.97] cursor-pointer"
+                  className="tap-target-sm px-2 py-0.5 rounded bg-surface-elevated hover:bg-accent hover:text-on-accent text-secondary text-xs font-semibold transition-colors flex items-center gap-1 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   {copiedKey === 'listener' ? <Check className="w-3 h-3 text-callout-success-fg" /> : <Copy className="w-3 h-3" />}
                   <span>{copiedKey === 'listener' ? 'Copied' : 'Copy'}</span>
@@ -410,8 +416,9 @@ export const GraphEdgeInspectorDrawer: React.FC<GraphEdgeInspectorDrawerProps> =
                   2. Next step
                 </span>
                 <button
+                  type="button"
                   onClick={() => handleCopy(commands.clientCommand, 'client')}
-                  className="px-2 py-0.5 rounded bg-surface-elevated hover:bg-callout-tip-fg hover:text-primary text-secondary text-xs font-semibold transition-colors flex items-center gap-1 active:scale-[0.97] cursor-pointer"
+                  className="tap-target-sm px-2 py-0.5 rounded bg-surface-elevated hover:bg-surface-hover text-secondary hover:text-primary border border-subtle text-xs font-semibold transition-colors flex items-center gap-1 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   {copiedKey === 'client' ? <Check className="w-3 h-3 text-callout-success-fg" /> : <Copy className="w-3 h-3" />}
                   <span>{copiedKey === 'client' ? 'Copied' : 'Copy'}</span>
@@ -442,7 +449,7 @@ export const GraphEdgeInspectorDrawer: React.FC<GraphEdgeInspectorDrawerProps> =
                 <button
                   type="button"
                   onClick={() => handleCopy(commands.proxychainsSnippet, 'proxy')}
-                  className="px-2 py-0.5 rounded bg-surface-elevated hover:bg-surface-hover text-secondary hover:text-primary text-xs font-semibold border border-subtle transition-colors flex items-center gap-1 active:scale-[0.97] cursor-pointer"
+                  className="tap-target-sm px-2 py-0.5 rounded bg-surface-elevated hover:bg-surface-hover text-secondary hover:text-primary text-xs font-semibold border border-subtle transition-colors flex items-center gap-1 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   {copiedKey === 'proxy' ? <Check className="w-3 h-3 text-callout-success-fg" /> : <Copy className="w-3 h-3" />}
                   <span>{copiedKey === 'proxy' ? 'Copied' : 'Copy'}</span>
@@ -467,7 +474,7 @@ export const GraphEdgeInspectorDrawer: React.FC<GraphEdgeInspectorDrawerProps> =
                 <button
                   type="button"
                   onClick={() => handleCopy(commands.verificationCommand, 'verify')}
-                  className="px-2 py-0.5 rounded bg-surface-elevated hover:bg-surface-hover text-secondary hover:text-primary text-xs font-semibold border border-subtle transition-colors flex items-center gap-1 active:scale-[0.97] cursor-pointer"
+                  className="tap-target-sm px-2 py-0.5 rounded bg-surface-elevated hover:bg-surface-hover text-secondary hover:text-primary text-xs font-semibold border border-subtle transition-colors flex items-center gap-1 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   {copiedKey === 'verify' ? <Check className="w-3 h-3 text-callout-success-fg" /> : <Copy className="w-3 h-3" />}
                   <span>{copiedKey === 'verify' ? 'Copied' : 'Copy'}</span>
@@ -491,38 +498,40 @@ export const GraphEdgeInspectorDrawer: React.FC<GraphEdgeInspectorDrawerProps> =
             onChange={(e) => handleNotesChange(e.target.value)}
             onBlur={flushNotes}
             placeholder="Add operational notes (e.g. ssh user/pass, pivoting interface, subnet notes)..."
-            className="w-full p-2 rounded-lg bg-surface-card border border-subtle text-primary text-xs focus:outline-none focus:border-accent resize-none"
+            className="control-textarea resize-none"
           />
         </div>
       </div>
 
       {/* Footer */}
-      <div className="p-3 border-t border-subtle bg-surface-card/60 flex items-center justify-between gap-2 machined-edge">
-        <button
-          type="button"
+      <div className="modal-footer-bar justify-between">
+        <CyberButton
+          variant="danger"
+          size="sm"
+          iconLeft={<Trash2 className="w-3.5 h-3.5" />}
           onClick={handleDelete}
-          className="px-3 py-1.5 rounded-lg text-callout-danger-fg hover:bg-callout-danger-bg border border-callout-danger-border text-xs font-semibold transition-colors flex items-center gap-1.5 active:scale-[0.97] cursor-pointer"
         >
-          <Trash2 className="w-3.5 h-3.5" />
-          <span>Delete Vector</span>
-        </button>
+          Delete Vector
+        </CyberButton>
 
-        <button
-          type="button"
-          onClick={handleCopyMermaid}
-          className="px-3 py-1.5 rounded-lg bg-surface-card hover:bg-surface-hover border border-subtle text-secondary text-xs font-semibold transition-colors flex items-center gap-1.5 active:scale-[0.97] cursor-pointer"
-        >
-          {copiedKey === 'mermaid' ? <Check className="w-3.5 h-3.5 text-callout-success-fg" /> : <Copy className="w-3.5 h-3.5" />}
-          <span>{copiedKey === 'mermaid' ? 'Copied' : 'Copy Mermaid'}</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <CyberButton
+            variant="secondary"
+            size="sm"
+            iconLeft={copiedKey === 'mermaid' ? <Check className="w-3.5 h-3.5 text-callout-success-fg" /> : <Copy className="w-3.5 h-3.5" />}
+            onClick={handleCopyMermaid}
+          >
+            {copiedKey === 'mermaid' ? 'Copied' : 'Copy Mermaid'}
+          </CyberButton>
 
-        <button
-          type="button"
-          onClick={handleClose}
-          className="px-4 py-1.5 rounded-lg bg-surface-card hover:bg-surface-hover border border-subtle text-primary text-xs font-semibold transition-colors active:scale-[0.97] cursor-pointer"
-        >
-          Done
-        </button>
+          <CyberButton
+            variant="primary"
+            size="sm"
+            onClick={handleClose}
+          >
+            Done
+          </CyberButton>
+        </div>
       </div>
           </m.div>
         </div>

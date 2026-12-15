@@ -25,6 +25,8 @@ import { playCyberSound, safeCopyToClipboard } from '../../utils/helpers';
 import { PlatformBadge, PlatformIcon } from '../common/PlatformBadge';
 import { OsBadge } from '../common/OsBadge';
 import { CyberSelect } from '../common/CyberSelect';
+import { CyberButton } from '../common/CyberButton';
+import { IconButton } from '../common/IconButton';
 import { 
   detectAndParseScan, 
   ScanImportResult} from '../../utils/scanParserUtils';
@@ -281,7 +283,7 @@ export const ReconAutomationModal: React.FC = () => {
     >
       <div className="flex flex-col h-full min-h-0">
         {/* Modal Header */}
-        <div className="flex-shrink-0 flex items-center justify-between p-3.5 border-b border-subtle bg-surface-sunken">
+        <div className="modal-header-bar !py-3">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-surface-card border border-subtle flex items-center justify-center text-secondary">
               <Zap className="w-4 h-4" />
@@ -301,14 +303,14 @@ export const ReconAutomationModal: React.FC = () => {
             </div>
           </div>
 
-          <button
-            type="button"
+          <IconButton
+            variant="surface"
+            size="md"
             aria-label="Close automation hub"
             onClick={() => setReconAutomationModalOpen(false)}
-            className="p-1.5 rounded-lg border border-subtle bg-surface-sunken text-muted hover:text-primary hover:border-strong active:scale-[0.98] transition-[transform,background-color,border-color,color]"
           >
             <X className="w-4 h-4" />
-          </button>
+          </IconButton>
         </div>
 
         {/* Target Machine Selection Bar */}
@@ -357,13 +359,14 @@ export const ReconAutomationModal: React.FC = () => {
                 Detected IP <strong className="text-primary font-mono tabular-nums">{parsedResults?.detectedIp}</strong> matches catalog target <strong className="text-primary">{autoMatchedTarget.name}</strong> ({autoMatchedTarget.platform})
               </span>
             </div>
-            <button
+            <CyberButton
+              variant="primary"
+              size="sm"
               onClick={() => setTargetMachineId(autoMatchedTarget.id)}
-              className="px-2.5 py-1 rounded-lg bg-accent text-on-accent font-semibold text-xs hover:brightness-110 active:scale-[0.98] transition-[transform,box-shadow,background-color,border-color,color] flex items-center gap-1"
+              iconRight={<ArrowRight className="w-3 h-3" />}
             >
-              <span>Switch to {autoMatchedTarget.name}</span>
-              <ArrowRight className="w-3 h-3" />
-            </button>
+              Switch to {autoMatchedTarget.name}
+            </CyberButton>
           </div>
         )}
 
@@ -439,18 +442,18 @@ export const ReconAutomationModal: React.FC = () => {
                       Detected <strong>{formatPrivEscHintLabel(detectedPrivEscInScanBox)}</strong> — triage full-path findings, SUID/capabilities, and WinPEAS vectors in the PrivEsc tab.
                     </span>
                   </div>
-                  <button
-                    type="button"
+                  <CyberButton
+                    variant="primary"
+                    size="sm"
                     onClick={() => {
                       setPrivescText(scanText);
                       setScanText('');
                       setActiveTab('privesc');
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-accent text-on-accent font-semibold text-xs hover:brightness-110 inline-flex items-center gap-1"
+                    iconRight={<ArrowRight className="w-3 h-3" />}
                   >
-                    <span>Open in PrivEsc &amp; PEAS</span>
-                    <ArrowRight className="w-3 h-3" />
-                  </button>
+                    Open in PrivEsc &amp; PEAS
+                  </CyberButton>
                 </div>
               )}
               {/* Controls bar */}
@@ -531,7 +534,7 @@ export const ReconAutomationModal: React.FC = () => {
                   onChange={(e) => setScanText(e.target.value)}
                   placeholder="Paste or drag-and-drop raw scan logs here... Supports Nmap XML, Standard Nmap (.nmap), Grepable (.gnmap), Rustscan, and raw port lists."
                   rows={6}
-                  className="w-full bg-surface-sunken px-3.5 py-2.5 rounded-xl border border-subtle text-primary font-mono text-xs focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40 transition-[box-shadow,background-color,border-color,color] shadow-inner leading-relaxed"
+                  className="control-textarea px-3.5 py-2.5 rounded-xl font-mono shadow-inner leading-relaxed"
                 />
 
                 {isDragging && (
@@ -635,15 +638,16 @@ export const ReconAutomationModal: React.FC = () => {
 
                     {/* Apply to Target Button with Frozen Solve Guard */}
                     <button
+                      type="button"
                       disabled={isTargetFrozen || parsedResults.ports.length === 0}
                       onClick={handleApplyToMachine}
                       title={isTargetFrozen ? "Target is marked completed. Select an in-progress target." : undefined}
-                      className={`px-3 py-1.5 rounded-lg font-semibold text-xs flex items-center gap-1.5 transition-[box-shadow,background-color,border-color,color] ${
+                      className={`px-3 py-1.5 rounded-lg font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-[background-color,border-color,color,opacity,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base disabled:opacity-45 disabled:cursor-not-allowed ${
                         isTargetFrozen
-                          ? 'bg-surface-elevated text-muted border border-strong cursor-not-allowed opacity-60'
+                          ? 'bg-surface-elevated text-muted border border-strong'
                           : appliedSuccess
-                          ? 'bg-callout-success-fg text-on-accent active:scale-[0.98]'
-                          : 'bg-accent text-on-accent hover:brightness-110 active:brightness-95 active:scale-[0.98]'
+                          ? 'bg-callout-success-fg text-on-accent active:scale-[0.97]'
+                          : 'bg-accent hover:bg-accent-hover active:bg-accent-active text-on-accent active:scale-[0.97]'
                       }`}
                     >
                       {isTargetFrozen ? (
@@ -750,18 +754,14 @@ export const ReconAutomationModal: React.FC = () => {
         </div>
 
         {/* Modal Footer */}
-        <div className="flex-shrink-0 p-3 px-4 border-t border-subtle bg-surface-sunken flex items-center justify-between text-xs">
+        <div className="modal-footer-bar !justify-between text-xs">
           <span className="text-[11px] text-muted">
             Press <kbd className="px-1.5 py-0.5 rounded-md bg-surface-card border border-subtle text-primary">ESC</kbd> to close
           </span>
 
-          <button
-            type="button"
-            onClick={() => setReconAutomationModalOpen(false)}
-            className="px-4 py-1.5 rounded-lg bg-surface-card border border-subtle text-primary hover:border-strong active:scale-[0.98] transition-[transform,background-color,border-color,color]"
-          >
+          <CyberButton variant="secondary" size="md" onClick={() => setReconAutomationModalOpen(false)}>
             Close
-          </button>
+          </CyberButton>
         </div>
       </div>
     </Modal>

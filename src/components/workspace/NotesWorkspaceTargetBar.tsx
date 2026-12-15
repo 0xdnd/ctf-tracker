@@ -482,7 +482,7 @@ nmap -sC -sV -p- --min-rate 5000 -oN nmap_${activeMachine.name.toLowerCase().rep
             aria-label="Filter targets"
             // eslint-disable-next-line jsx-a11y/no-autofocus -- popover filter opened on demand
             autoFocus
-            className="w-full h-7 px-2 rounded border border-subtle bg-surface-sunken text-[11px] text-primary placeholder-muted focus:outline-none focus:border-accent"
+            className="control-input !h-7 !px-2 !bg-surface-sunken text-[11px]"
           />
           <div className="max-h-48 overflow-y-auto space-y-0.5">
             {filteredMachines.map((m) => (
@@ -494,7 +494,7 @@ nmap -sC -sV -p- --min-rate 5000 -oN nmap_${activeMachine.name.toLowerCase().rep
                   setPickerOpen(false);
                   if (soundEnabled) playCyberSound('click');
                 }}
-                className={`w-full px-2 py-1.5 rounded flex items-center justify-between text-left hover:bg-surface-sunken transition-colors cursor-pointer ${
+                className={`w-full px-2 py-1.5 [@media(pointer:coarse)]:min-h-11 rounded flex items-center justify-between text-left interactive-surface transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                   activeMachine?.id === m.id ? 'bg-accent-muted text-accent font-semibold' : 'text-primary'
                 }`}
               >
@@ -558,7 +558,7 @@ nmap -sC -sV -p- --min-rate 5000 -oN nmap_${activeMachine.name.toLowerCase().rep
               aria-label="Loot username"
               // eslint-disable-next-line jsx-a11y/no-autofocus -- inline form opened on demand
               autoFocus
-              className="w-full h-7 px-2 rounded border border-subtle bg-surface-sunken text-[11px] font-mono text-primary placeholder-muted focus:outline-none focus:border-accent"
+              className="control-input !h-7 !px-2 !bg-surface-sunken text-[11px] font-mono"
             />
             <input
               type="text"
@@ -566,14 +566,14 @@ nmap -sC -sV -p- --min-rate 5000 -oN nmap_${activeMachine.name.toLowerCase().rep
               onChange={(e) => setLootSecret(e.target.value)}
               placeholder="Password, NTLM hash, or token"
               aria-label="Loot secret"
-              className="w-full h-7 px-2 rounded border border-subtle bg-surface-sunken text-[11px] font-mono text-primary placeholder-muted focus:outline-none focus:border-accent"
+              className="control-input !h-7 !px-2 !bg-surface-sunken text-[11px] font-mono"
             />
             <div className="flex items-center justify-between gap-2">
               <select
                 value={lootType}
                 onChange={(e) => setLootType(e.target.value as CredentialType)}
                 aria-label="Loot credential type"
-                className="h-7 px-1.5 rounded border border-subtle bg-surface-sunken text-[11px] text-primary focus:outline-none focus:border-accent"
+                className="control-input !h-7 !w-auto !px-1.5 !bg-surface-sunken text-[11px]"
               >
                 <option value="password">Password</option>
                 <option value="hash">Hash</option>

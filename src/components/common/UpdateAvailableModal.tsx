@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowDownCircle, RefreshCw, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { Modal } from './Modal';
+import { CyberButton } from './CyberButton';
+import { IconButton } from './IconButton';
 import { useDesktopUpdate } from '../../hooks/DesktopUpdateContext';
 import { useUpdateUiStore } from '../../store/useUpdateUiStore';
 import { APP_VERSION } from '../../utils/appVersion';
@@ -69,7 +71,7 @@ export const UpdateAvailableModal: React.FC = () => {
       panelClassName="text-primary"
     >
       <div className="flex flex-col overflow-hidden">
-        <div className="flex items-center justify-between border-b border-subtle bg-surface-card px-4 py-3">
+        <div className="modal-header-bar !py-3">
           <div className="flex items-center gap-2">
             <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-accent/15 text-accent">
               <ArrowDownCircle className="h-4 w-4" aria-hidden="true" />
@@ -85,14 +87,14 @@ export const UpdateAvailableModal: React.FC = () => {
               </p>
             </div>
           </div>
-          <button
-            type="button"
+          <IconButton
+            variant="ghost"
+            size="md"
             onClick={close}
             aria-label="Close update notice"
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
           >
             <X className="h-4 w-4" aria-hidden="true" />
-          </button>
+          </IconButton>
         </div>
 
         <div className="space-y-3 p-4 text-xs">
@@ -117,22 +119,18 @@ export const UpdateAvailableModal: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-2 border-t border-subtle bg-surface-card px-4 py-3">
-          <button
-            type="button"
-            onClick={close}
-            className="h-9 cursor-pointer rounded-lg border border-subtle bg-surface-sunken px-3.5 text-xs font-medium text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:h-11"
-          >
+        <div className="modal-footer-bar">
+          <CyberButton variant="secondary" size="md" onClick={close}>
             Later
-          </button>
-          <button
-            type="button"
+          </CyberButton>
+          <CyberButton
+            variant="primary"
+            size="md"
             onClick={handlePrimary}
-            className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-accent px-4 text-xs font-semibold text-on-accent transition-[filter,transform] hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:h-11"
+            iconLeft={<RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />}
           >
-            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{primaryLabel}</span>
-          </button>
+            {primaryLabel}
+          </CyberButton>
         </div>
       </div>
     </Modal>

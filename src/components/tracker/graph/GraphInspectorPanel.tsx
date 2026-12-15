@@ -7,6 +7,8 @@ import { playCyberSound } from '../../../utils/helpers';
 import { CategoryBadge } from '../../common/CategoryBadge';
 import { EditableIpBadge } from '../../common/EditableIpBadge';
 import { PlatformIcon } from '../../common/PlatformBadge';
+import { CyberButton } from '../../common/CyberButton';
+import { IconButton } from '../../common/IconButton';
 import { GraphEdgeInspectorDrawer } from '../GraphEdgeInspectorDrawer';
 import type { GraphViewAdapter } from '../GraphView';
 import { GRAPH_STATUS_LABELS } from './graphViewportMath';
@@ -101,15 +103,18 @@ export const GraphInspectorPanel: React.FC<GraphInspectorPanelProps> = ({
                 </div>
               </div>
 
-              <button
+              <IconButton
                 data-testid="flyout-close-btn"
+                variant="ghost"
+                size="sm"
+                tapTarget
                 onClick={onCloseNode}
-                className="p-1 rounded-md text-muted hover:text-primary flex-shrink-0 active:scale-[0.97] transition-transform cursor-pointer"
+                className="flex-shrink-0"
                 title="Close details"
                 aria-label="Close details"
               >
                 <X className="w-4 h-4" />
-              </button>
+              </IconButton>
             </div>
 
             <div className="grid grid-cols-2 gap-2 text-xs">
@@ -146,7 +151,11 @@ export const GraphInspectorPanel: React.FC<GraphInspectorPanelProps> = ({
             />
 
             <div className="flex items-center gap-2 pt-2 border-t border-subtle">
-              <button
+              <CyberButton
+                variant="secondary"
+                size="sm"
+                soundEnabled={false}
+                iconLeft={<Crosshair className="w-3.5 h-3.5 text-callout-success-fg" />}
                 title={
                   adapter
                     ? adapter.activateNodeLabel || 'Focus this target'
@@ -160,38 +169,44 @@ export const GraphInspectorPanel: React.FC<GraphInspectorPanelProps> = ({
                   }
                   if (soundEnabled) playCyberSound('engage');
                 }}
-                className="flex-1 py-1.5 px-3 rounded-lg bg-callout-success-bg border border-callout-success-border text-callout-success-fg hover:bg-callout-success-fg hover:text-surface-base font-semibold text-xs transition-[transform,box-shadow,background-color,border-color,color] active:scale-[0.97] flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
+                className="flex-1"
               >
-                <Crosshair className="w-3.5 h-3.5" />
-                <span>{adapter?.activateNodeLabel || 'Set as active machine'}</span>
-              </button>
+                {adapter?.activateNodeLabel || 'Set as active machine'}
+              </CyberButton>
 
-              <button
+              <CyberButton
                 data-testid="flyout-connect-btn"
+                variant="secondary"
+                size="sm"
+                soundEnabled={soundEnabled}
+                iconLeft={<Network className="w-3.5 h-3.5 text-accent" />}
                 onClick={() => onStartLinkFromNode(selectedNode.id)}
-                className="py-1.5 px-2.5 rounded-lg bg-accent/15 border border-accent/40 text-accent hover:bg-accent hover:text-on-accent text-xs font-semibold transition-colors flex items-center gap-1 active:scale-[0.97] cursor-pointer"
+                className="border-accent/40 text-accent"
                 title="Draw a link from this machine to another one"
               >
-                <Network className="w-3.5 h-3.5" />
-                <span>Link from here</span>
-              </button>
+                Link from here
+              </CyberButton>
 
               {adapter?.onDeleteNode && selectedNode.machine.isCustom ? (
-                <button
-                  type="button"
+                <IconButton
+                  variant="danger"
+                  size="sm"
+                  tapTarget
                   onClick={() => {
                     adapter.onDeleteNode?.(selectedNode.machine);
                     onCloseNode();
                     if (soundEnabled) playCyberSound('click');
                   }}
-                  className="py-1.5 px-2.5 rounded-lg bg-surface-sunken border border-subtle hover:border-callout-danger-border text-muted hover:text-callout-danger-fg text-xs transition-colors active:scale-[0.97] cursor-pointer"
                   title="Remove internal host"
                   aria-label="Remove internal host"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
-                </button>
+                </IconButton>
               ) : !adapter || adapter.onOpenNodeDetails ? (
-                <button
+                <IconButton
+                  variant="surface"
+                  size="sm"
+                  tapTarget
                   onClick={() => {
                     if (adapter?.onOpenNodeDetails) {
                       adapter.onOpenNodeDetails(selectedNode.machine);
@@ -200,12 +215,11 @@ export const GraphInspectorPanel: React.FC<GraphInspectorPanelProps> = ({
                     }
                     if (soundEnabled) playCyberSound('click');
                   }}
-                  className="py-1.5 px-2.5 rounded-lg bg-surface-sunken border border-subtle hover:border-accent text-muted hover:text-primary text-xs transition-colors active:scale-[0.97] cursor-pointer"
                   title="Open full machine details"
                   aria-label="Open full machine details"
                 >
                   <Maximize2 className="w-3.5 h-3.5" />
-                </button>
+                </IconButton>
               ) : null}
             </div>
           </m.div>

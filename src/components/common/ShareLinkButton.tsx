@@ -37,10 +37,10 @@ export const ShareLinkButton: React.FC<ShareLinkButtonProps> = ({
       onClick={handleShare}
       title={copied ? 'Direct link copied to clipboard!' : `Share direct link to ${title}`}
       aria-label={`Share direct link to ${title}`}
-      className={`active:scale-[0.97] relative inline-flex items-center justify-center gap-1.5 transition-interactive text-xs font-medium rounded-lg ${
+      className={`ui-control-states relative inline-flex items-center justify-center gap-1.5 text-xs font-medium rounded-lg ${
         copied
           ? 'bg-callout-success-bg border border-callout-success-border/50 text-callout-success-fg'
-          : 'bg-surface-sunken hover:bg-surface-hover border border-subtle text-secondary hover:text-primary hover:border-strong'
+          : 'bg-surface-sunken hover:bg-surface-hover active:bg-surface-active border border-subtle text-secondary hover:text-primary hover:border-strong'
       } ${className}`}
     >
       {copied ? (

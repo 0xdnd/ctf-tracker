@@ -76,13 +76,13 @@ const TimerDisplay: React.FC = React.memo(() => {
 
 const labelCls = 'w-12 shrink-0 text-[11px] font-medium text-muted';
 const inputCls =
-  'h-8 min-w-0 flex-1 rounded-lg border border-subtle bg-surface-sunken px-2 font-mono text-xs font-semibold tabular-nums text-primary placeholder:font-sans placeholder:font-normal placeholder:text-muted focus:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:h-11';
+  'control-input min-w-0 flex-1 px-2 font-mono text-xs font-semibold tabular-nums placeholder:font-sans placeholder:font-normal placeholder:text-muted';
 const iconBtnCls =
-  'inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted transition-interactive hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-[0.97] [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11';
+  'inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted transition-interactive hover:bg-surface-hover active:bg-surface-active hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-[0.97] [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11';
 const actionBtnCls =
-  'inline-flex h-8 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-subtle px-2.5 text-xs font-medium transition-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-[0.97] [@media(pointer:coarse)]:h-11';
+  'inline-flex h-8 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-subtle px-2.5 text-xs font-medium transition-interactive hover:border-strong active:bg-surface-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-[0.97] [@media(pointer:coarse)]:h-11';
 const rowBtnCls =
-  'flex h-8 w-full min-w-0 cursor-pointer items-center gap-2 rounded-md px-2 text-left text-[13px] font-medium text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:h-11';
+  'interactive-surface flex h-8 w-full min-w-0 cursor-pointer items-center gap-2 rounded-md px-2 text-left text-[13px] font-medium text-secondary hover:text-primary [@media(pointer:coarse)]:h-11';
 const groupLabelCls = 'px-1 pb-1 text-[11px] font-medium text-muted';
 
 /** The open Session popover: attacker variables, stopwatch, flag shortcuts and quick tools. Loaded the first time it opens. */

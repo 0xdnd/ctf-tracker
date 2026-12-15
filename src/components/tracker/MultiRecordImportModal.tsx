@@ -157,11 +157,18 @@ export const MultiRecordImportModal: React.FC<ModalProps> = ({
 
   return (
     <Modal open={open} onClose={close} ariaLabel="Import multiple records" size="xl">
-      <div className="p-4 space-y-3">
-        <h2 className="text-sm font-semibold text-primary">Import multiple records</h2>
+      <div className="modal-header-bar sticky top-0 z-10">
+        <div>
+          <h2 className="text-sm font-semibold text-primary">Import multiple records</h2>
+          <p className="text-xs text-muted mt-0.5">
+            Paste Nmap, Rustscan or similar output covering several hosts, or load a file.
+          </p>
+        </div>
+      </div>
+
+      <div className="p-5 space-y-3">
         <p className="text-xs text-muted">
-          Paste Nmap, Rustscan or similar output covering several hosts, or load a file. New hosts become targets
-          (and graph nodes); hosts already tracked at the same IP get their ports merged.
+          New hosts become targets (and graph nodes); hosts already tracked at the same IP get their ports merged.
         </p>
         <textarea
           aria-label="Scan output"
@@ -169,7 +176,7 @@ export const MultiRecordImportModal: React.FC<ModalProps> = ({
           onChange={(e) => setText(e.target.value)}
           rows={6}
           placeholder="Paste scan output here"
-          className="w-full p-2 rounded-lg bg-surface-card border border-subtle text-primary text-xs font-mono focus:outline-none focus:border-accent resize-y"
+          className="control-textarea font-mono resize-y"
         />
         <div className="flex items-center gap-2">
           <input
@@ -203,21 +210,21 @@ export const MultiRecordImportModal: React.FC<ModalProps> = ({
             <MultiRecordPreviewTable rows={rows} />
           </>
         )}
+      </div>
 
-        <div className="flex justify-end gap-2">
-          <CyberButton variant="ghost" size="sm" onClick={close} soundEnabled={soundEnabled}>Cancel</CyberButton>
-          <CyberButton
-            variant="primary"
-            size="sm"
-            iconLeft={updateCount > 0 && createCount === 0 ? <RefreshCw /> : <Plus />}
-            disabled={rows.length === 0}
-            soundType="root"
-            soundEnabled={soundEnabled}
-            onClick={confirm}
-          >
-            Import {rows.length} {rows.length === 1 ? 'record' : 'records'}
-          </CyberButton>
-        </div>
+      <div className="modal-footer-bar sticky bottom-0 z-10">
+        <CyberButton variant="ghost" size="sm" onClick={close} soundEnabled={soundEnabled}>Cancel</CyberButton>
+        <CyberButton
+          variant="primary"
+          size="sm"
+          iconLeft={updateCount > 0 && createCount === 0 ? <RefreshCw /> : <Plus />}
+          disabled={rows.length === 0}
+          soundType="root"
+          soundEnabled={soundEnabled}
+          onClick={confirm}
+        >
+          Import {rows.length} {rows.length === 1 ? 'record' : 'records'}
+        </CyberButton>
       </div>
     </Modal>
   );

@@ -6,6 +6,8 @@ import {
   formatIsoTimestamp 
 } from '../../pages/EvidenceVaultPage';
 import { CyberBadge } from '../common/CyberBadge';
+import { SegmentedControl } from '../common/SegmentedControl';
+import { IconButton } from '../common/IconButton';
 import { playCyberSound } from '../../utils/helpers';
 
 export interface LootTimelineProps {
@@ -166,32 +168,17 @@ export const LootTimeline: React.FC<LootTimelineProps> = ({
     <div className="space-y-5" data-testid="loot-timeline-view">
       {/* Control Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <div className="flex items-center p-0.5 rounded-lg bg-surface-sunken border border-subtle">
-            <button
-              type="button"
-              onClick={() => handleGroupingToggle('phase')}
-              className={`flex items-center gap-1.5 px-3 h-8 max-sm:h-11 rounded-md text-xs font-medium transition-interactive active:scale-[0.97] cursor-pointer ${
- groupingMode === 'phase'
- ? 'bg-surface-card text-primary shadow-xs' : 'text-muted hover:text-primary'
- }`}
-            >
-              <Layers className="w-3.5 h-3.5" />
-              <span>Kill-chain phases</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleGroupingToggle('chronological')}
-              className={`flex items-center gap-1.5 px-3 h-8 max-sm:h-11 rounded-md text-xs font-medium transition-interactive active:scale-[0.97] cursor-pointer ${
- groupingMode === 'chronological'
- ? 'bg-surface-card text-primary shadow-xs' : 'text-muted hover:text-primary'
- }`}
-            >
-              <Clock className="w-3.5 h-3.5" />
-              <span>Chronological stream</span>
-            </button>
-          </div>
-        </div>
+        <SegmentedControl
+          ariaLabel="Timeline grouping"
+          mode="group"
+          size="md"
+          value={groupingMode}
+          onChange={handleGroupingToggle}
+          options={[
+            { value: 'phase', label: 'Kill-chain phases', icon: <Layers className="w-3.5 h-3.5" /> },
+            { value: 'chronological', label: 'Chronological stream', icon: <Clock className="w-3.5 h-3.5" /> },
+          ]}
+        />
 
         <div className="flex items-center gap-2">
           <label htmlFor={`${uid}-195`} className="text-xs font-medium text-muted">
@@ -200,7 +187,7 @@ export const LootTimeline: React.FC<LootTimelineProps> = ({
           <select id={`${uid}-195`}
             value={filterTarget}
             onChange={(e) => setFilterTarget(e.target.value)}
-            className="px-2.5 h-8 max-sm:h-11 rounded-lg bg-surface-card border border-subtle text-primary text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus:border-accent cursor-pointer"
+            className="control-input !w-auto !bg-surface-card cursor-pointer"
           >
             <option value="all">All targets ({items.length} items)</option>
             {targetOptions.map((t) => (
@@ -372,48 +359,41 @@ const TimelineCard: React.FC<TimelineCardProps> = React.memo(({
         {/* Action Buttons: Mask/Reveal, Copy, Delete */}
         <div className="flex items-center gap-1 shrink-0 [@media(hover:hover)_and_(min-width:640px)]:opacity-0 [@media(hover:hover)_and_(min-width:640px)]:group-hover:opacity-100 [@media(hover:hover)_and_(min-width:640px)]:group-focus-within:opacity-100 transition-opacity">
           {!isService && (
-            <button
-              type="button"
+            <IconButton
+              variant="ghost"
+              size="sm"
+              tapTarget
               onClick={onToggleReveal}
-              className="p-1.5 tap-target rounded-lg text-muted hover:text-primary hover:bg-surface-hover transition-colors active:scale-[0.97] cursor-pointer"
               title={isRevealed ? 'Mask secret' : 'Reveal secret'}
               aria-label={isRevealed ? 'Mask secret' : 'Reveal secret'}
             >
               {isRevealed ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-            </button>
+            </IconButton>
           )}
 
-          <button
-            type="button"
+          <IconButton
+            variant="ghost"
+            size="sm"
+            tapTarget
             onClick={onCopy}
-            className={`p-1.5 tap-target rounded-lg text-xs font-medium transition-interactive flex items-center gap-1 active:scale-[0.97] cursor-pointer ${
- isCopied
- ? 'bg-callout-success-bg text-callout-success-fg px-2'
- : 'text-muted hover:text-primary hover:bg-surface-hover'
- }`}
+            className={isCopied ? '!bg-callout-success-bg !text-callout-success-fg' : ''}
             title="Copy secret to clipboard"
+            aria-label="Copy secret to clipboard"
           >
-            {isCopied ? (
-              <>
-                <Check className="w-3.5 h-3.5 stroke-[2.5]" />
-                <span className="text-xs">Copied</span>
-              </>
-            ) : (
-              <Copy className="w-3.5 h-3.5" />
-            )}
-          </button>
+            {isCopied ? <Check className="w-3.5 h-3.5 stroke-[2.5]" /> : <Copy className="w-3.5 h-3.5" />}
+          </IconButton>
 
           {onDelete && (
-            <button
-              type="button"
+            <IconButton
+              variant="danger"
+              size="sm"
+              tapTarget
               onClick={onDelete}
-              className="p-1.5 tap-target inline-flex items-center gap-1 rounded-lg text-muted hover:text-callout-danger-fg hover:bg-callout-danger-bg transition-colors active:scale-[0.97] cursor-pointer"
               title="Delete custom loot"
               aria-label="Delete custom loot"
             >
               <Trash2 className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline text-[11px] font-medium">Delete</span>
-            </button>
+            </IconButton>
           )}
         </div>
       </div>

@@ -228,7 +228,7 @@ export const PhoneTargetTable: React.FC<PhoneTargetTableProps> = ({
           <button
             type="button"
             onClick={() => setVisible((v) => v + PAGE)}
-            className="min-h-11 cursor-pointer rounded-lg border border-subtle bg-surface-sunken px-3 text-xs font-medium text-secondary transition-colors hover:text-primary active:scale-[0.97]"
+            className="interactive-surface min-h-11 cursor-pointer rounded-lg border border-subtle bg-surface-sunken px-3 text-xs font-medium text-secondary hover:text-primary active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             Show {Math.min(PAGE, machines.length - visible)} more
           </button>

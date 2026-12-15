@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { useCtfStore } from '../../store/useCtfStore';
 import { useTargetIpField } from '../../hooks/useTargetIpField';
+import { CyberButton } from '../common/CyberButton';
 
 const inputBase =
-  'h-11 w-full min-w-0 rounded-lg border border-subtle bg-surface-sunken px-2.5 font-mono text-xs tabular-nums text-primary transition-colors placeholder:text-muted focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 sm:h-8';
+  'control-input !h-11 sm:!h-8 !bg-surface-sunken font-mono text-xs tabular-nums';
 
 interface YourDetailsCardProps {
   /** data-tour value for the card (first-visit guides). */
@@ -55,13 +56,13 @@ export const YourDetailsCard: React.FC<YourDetailsCardProps> = ({ tourAnchor, he
             <dd className="m-0 truncate">{summaryTarget || 'IP not set'}</dd>
           </div>
         </dl>
-        <button
-          type="button"
+        <CyberButton
+          variant="secondary"
+          size="sm"
           onClick={() => setExpanded(true)}
-          className="inline-flex h-8 items-center rounded-lg border border-subtle bg-surface-sunken px-3 text-xs font-medium text-secondary transition-colors hover:text-primary cursor-pointer [@media(pointer:coarse)]:h-11"
         >
           Edit
-        </button>
+        </CyberButton>
       </div>
     );
   }
@@ -119,16 +120,16 @@ export const YourDetailsCard: React.FC<YourDetailsCardProps> = ({ tourAnchor, he
         </label>
 
         {allFilled && (
-          <button
-            type="button"
+          <CyberButton
+            variant="secondary"
+            size="sm"
             onClick={() => {
               flushTarget();
               setExpanded(false);
             }}
-            className="inline-flex h-11 items-center justify-center rounded-lg border border-subtle bg-surface-sunken px-3 text-xs font-medium text-secondary transition-colors hover:text-primary cursor-pointer sm:h-8"
           >
             Done
-          </button>
+          </CyberButton>
         )}
       </div>
     </div>

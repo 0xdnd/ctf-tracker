@@ -273,7 +273,7 @@ export const WriteupGuidedBuilder: React.FC<WriteupGuidedBuilderProps> = ({
           onChange={(e) => commitDoc({ ...doc, preamble: updateReportTitle(doc.preamble, e.target.value) })}
           placeholder={selectedMachine ? `${selectedMachine.name} — Penetration Testing Report` : 'Report Title'}
           aria-label="Report title"
-          className="w-full rounded-lg border border-subtle bg-surface-sunken px-3 py-1.5 text-sm font-semibold text-primary placeholder:text-muted focus:outline-none focus:border-accent"
+          className="control-input !h-9 !bg-surface-sunken text-sm font-semibold"
         />
 
         {selectedMachine && (
@@ -308,7 +308,7 @@ export const WriteupGuidedBuilder: React.FC<WriteupGuidedBuilderProps> = ({
                 value={doc.frontmatterFields.author ?? ''}
                 onChange={(e) => commitDoc(updateFrontmatterField(doc, 'author', e.target.value))}
                 placeholder="ZeroBox Operator"
-                className="w-full rounded-md border border-subtle bg-surface-sunken px-2 py-1 text-xs text-primary focus:outline-none focus:border-accent"
+                className="control-input !h-7 !px-2 !bg-surface-sunken text-xs"
               />
             </label>
             <label className="space-y-0.5">
@@ -318,7 +318,7 @@ export const WriteupGuidedBuilder: React.FC<WriteupGuidedBuilderProps> = ({
                 value={doc.frontmatterFields.date ?? ''}
                 onChange={(e) => commitDoc(updateFrontmatterField(doc, 'date', e.target.value))}
                 placeholder="YYYY-MM-DD"
-                className="w-full rounded-md border border-subtle bg-surface-sunken px-2 py-1 text-xs font-mono text-primary focus:outline-none focus:border-accent"
+                className="control-input !h-7 !px-2 !bg-surface-sunken text-xs font-mono"
               />
             </label>
             <label className="space-y-0.5">
@@ -328,7 +328,7 @@ export const WriteupGuidedBuilder: React.FC<WriteupGuidedBuilderProps> = ({
                 value={(doc.frontmatterFields.tags ?? '').replace(/^\[|\]$/g, '')}
                 onChange={(e) => commitDoc(updateFrontmatterField(doc, 'tags', e.target.value))}
                 placeholder="pentest, web, ctf"
-                className="w-full rounded-md border border-subtle bg-surface-sunken px-2 py-1 text-xs font-mono text-primary focus:outline-none focus:border-accent"
+                className="control-input !h-7 !px-2 !bg-surface-sunken text-xs font-mono"
               />
             </label>
           </div>
@@ -345,7 +345,7 @@ export const WriteupGuidedBuilder: React.FC<WriteupGuidedBuilderProps> = ({
             aria-label="Report introduction"
             rows={6}
             placeholder="Start writing your writeup or add structured sections below..."
-            className="w-full rounded-lg border border-subtle bg-surface-sunken p-2.5 text-xs font-mono text-primary placeholder:text-muted focus:outline-none focus:border-accent resize-y leading-relaxed"
+            className="control-textarea !bg-surface-sunken text-xs font-mono resize-y leading-relaxed"
             spellCheck={false}
           />
         </div>
@@ -390,7 +390,7 @@ export const WriteupGuidedBuilder: React.FC<WriteupGuidedBuilderProps> = ({
                   onFocus={() => onActiveSectionChange(idx)}
                   onChange={(e) => commitDoc(updateSection(doc, idx, { heading: e.target.value }))}
                   aria-label={`Section ${idx + 1} heading`}
-                  className="flex-1 min-w-0 bg-transparent text-xs font-semibold text-primary focus:outline-none focus:bg-surface-sunken rounded px-1.5 py-0.5"
+                  className="flex-1 min-w-0 bg-transparent text-xs font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus:bg-surface-sunken rounded px-1.5 py-0.5"
                 />
 
                 <span className="text-[11px] font-mono text-muted tabular-nums px-1.5">{words}w</span>
@@ -585,7 +585,7 @@ export const WriteupGuidedBuilder: React.FC<WriteupGuidedBuilderProps> = ({
                     aria-label={`${sec.heading} content`}
                     rows={Math.min(12, Math.max(4, sec.body.split('\n').length + 1))}
                     placeholder="Write notes, paste screenshots (Ctrl+V), or insert findings & code blocks above..."
-                    className="w-full rounded-lg border border-subtle bg-surface-sunken/70 p-2.5 text-xs font-mono text-primary placeholder:text-muted focus:outline-none focus:border-accent resize-y leading-relaxed"
+                    className="control-textarea !bg-surface-sunken/70 text-xs font-mono resize-y leading-relaxed"
                     spellCheck={false}
                   />
                 </div>
@@ -608,7 +608,7 @@ export const WriteupGuidedBuilder: React.FC<WriteupGuidedBuilderProps> = ({
               type="button"
               data-testid={`add-section-${preset.id}`}
               onClick={() => handleAddPreset(preset.heading, preset.body)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-subtle bg-surface-sunken hover:bg-surface-hover hover:border-strong text-[11px] font-medium text-secondary hover:text-primary transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 [@media(pointer:coarse)]:min-h-11 rounded-lg border border-subtle bg-surface-sunken hover:bg-surface-hover hover:border-strong text-[11px] font-medium text-secondary hover:text-primary transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <Plus className="w-3 h-3 text-accent" aria-hidden="true" />
               <span>{preset.label}</span>

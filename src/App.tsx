@@ -353,7 +353,7 @@ const MainAppContent: React.FC = () => {
             el?.focus();
             el?.scrollIntoView();
           }}
-          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[1000] focus:rounded-lg focus:bg-cyber-emerald focus:px-3 focus:py-2 focus:text-sm focus:font-bold focus:text-black focus:shadow-lg"
+          className="ui-focus-tight sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[1000] focus:rounded-lg focus:bg-cyber-emerald focus:px-3 focus:py-2 focus:text-sm focus:font-bold focus:text-black focus:shadow-lg"
         >
           Skip to content
         </a>
@@ -382,8 +382,9 @@ const MainAppContent: React.FC = () => {
             </span>
             <span className="text-muted text-[11px] hidden sm:inline">Press Esc or</span>
             <button
+              type="button"
               onClick={() => setFocusMode(false)}
-              className="px-2.5 min-h-6 rounded-md text-[11px] font-semibold bg-accent text-on-accent hover:brightness-105 transition-[filter,transform] active:scale-[0.97] flex items-center gap-1 cursor-pointer"
+              className="ui-control-states px-2.5 min-h-6 rounded-md text-[11px] font-semibold bg-accent text-on-accent hover:bg-accent-hover active:bg-accent-active flex items-center gap-1 focus-visible:ring-offset-surface-card"
               title="Exit focus mode"
             >
               Exit focus
@@ -514,7 +515,7 @@ const MainAppContent: React.FC = () => {
                   useCtfStore.getState().exportWorkspace();
                   setStorageAlert(null);
                 }}
-                className="px-3 py-1.5 bg-accent text-on-accent font-semibold rounded-lg text-xs hover:bg-accent-hover active:scale-[0.97] transition-[background-color,transform] flex items-center gap-1.5 cursor-pointer [@media(pointer:coarse)]:min-h-11"
+                className="ui-control-states px-3 py-1.5 bg-accent text-on-accent font-semibold rounded-lg text-xs hover:bg-accent-hover active:bg-accent-active flex items-center gap-1.5 focus-visible:ring-offset-surface-inverse [@media(pointer:coarse)]:min-h-11"
               >
                 <Database className="w-3.5 h-3.5" />
                 <span>Export Backup</span>
@@ -522,7 +523,7 @@ const MainAppContent: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setStorageAlert(null)}
-                className="px-2 py-1 text-on-inverse-muted hover:text-on-inverse text-xs cursor-pointer [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:px-3"
+                className="ui-focus-tight px-2.5 py-1.5 rounded-lg text-on-inverse-muted hover:text-on-inverse hover:bg-surface-inverse-elevated active:scale-[0.97] text-xs transition-colors cursor-pointer [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:px-3"
               >
                 Dismiss
               </button>

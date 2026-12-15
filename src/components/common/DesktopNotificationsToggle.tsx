@@ -19,7 +19,7 @@ export interface SettingsSwitchProps {
 }
 
 const SW_BASE =
-  'inline-flex items-center gap-2 rounded-full pl-2.5 pr-1.5 py-1 border text-[11px] font-medium transition-interactive active:scale-[0.97] cursor-pointer shrink-0 [@media(pointer:coarse)]:min-h-11';
+  'inline-flex items-center gap-2 rounded-full pl-2.5 pr-1.5 py-1 border text-[11px] font-medium transition-[background-color,border-color,color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base active:scale-[0.97] cursor-pointer shrink-0 [@media(pointer:coarse)]:min-h-11';
 
 /** Shared tactile sliding switch used across Operator settings rows. */
 export const SettingsSwitch: React.FC<SettingsSwitchProps> = ({

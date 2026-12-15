@@ -23,6 +23,8 @@ import {
 } from '../../data/privescBinaries';
 import { buildEscalationSteps } from '../../data/privescNextSteps';
 import { playCyberSound, safeCopyToClipboard } from '../../utils/helpers';
+import { CyberButton } from '../common/CyberButton';
+import { FilterChip } from '../common/FilterChip';
 
 interface PrivEscBinaryReferenceViewProps {
   soundEnabled: boolean;
@@ -134,14 +136,15 @@ export const PrivEscBinaryReferenceView: React.FC<PrivEscBinaryReferenceViewProp
                           </span>
                           <span className="text-xs font-semibold text-primary truncate">{cmd.label}</span>
                         </div>
-                        <button
-                          type="button"
+                        <CyberButton
+                          variant="secondary"
+                          size="xs"
                           onClick={() => handleCopy(cmd.command, key)}
-                          className="px-2 py-1 rounded bg-surface-card border border-subtle text-[11px] text-secondary hover:text-primary inline-flex items-center gap-1 flex-shrink-0"
+                          className="flex-shrink-0"
+                          iconLeft={copiedKey === key ? <Check className="w-3 h-3 text-callout-success-fg" /> : <Copy className="w-3 h-3" />}
                         >
-                          {copiedKey === key ? <Check className="w-3 h-3 text-callout-success-fg" /> : <Copy className="w-3 h-3" />}
-                          <span>{copiedKey === key ? 'Copied' : 'Copy'}</span>
-                        </button>
+                          {copiedKey === key ? 'Copied' : 'Copy'}
+                        </CyberButton>
                       </div>
 
                       {cmd.needsPathWarning && (
@@ -193,7 +196,7 @@ export const PrivEscBinaryReferenceView: React.FC<PrivEscBinaryReferenceViewProp
               }}
               placeholder="Search binary or paste /full/path..."
               aria-label="Search Unix binary or paste full path"
-              className="w-full pl-8 pr-2.5 py-1.5 rounded-lg bg-surface-card border border-subtle text-xs text-primary placeholder:text-muted focus:outline-none focus:border-accent"
+              className="control-input !bg-surface-card pl-8"
             />
           </div>
 
@@ -203,7 +206,7 @@ export const PrivEscBinaryReferenceView: React.FC<PrivEscBinaryReferenceViewProp
             onChange={(e) => setCustomFullPath(e.target.value)}
             placeholder={`Full path override (${activeProfile?.defaultPath ?? '/usr/bin/find'})`}
             aria-label="Full path override"
-            className="w-full px-2.5 py-1.5 rounded-lg bg-surface-card border border-subtle text-xs font-mono text-primary placeholder:text-muted focus:outline-none focus:border-accent"
+            className="control-input !bg-surface-card font-mono"
           />
 
           <input
@@ -212,25 +215,19 @@ export const PrivEscBinaryReferenceView: React.FC<PrivEscBinaryReferenceViewProp
             onChange={(e) => setTargetFile(e.target.value)}
             placeholder="Target file path (/etc/shadow)"
             aria-label="Target file path"
-            className="w-full px-2.5 py-1.5 rounded-lg bg-surface-card border border-subtle text-xs font-mono text-primary placeholder:text-muted focus:outline-none focus:border-accent"
+            className="control-input !bg-surface-card font-mono"
           />
         </div>
 
         {/* Context Filter Pills */}
         <div className="flex flex-wrap gap-1.5">
           {CONTEXT_FILTERS.map((f) => (
-            <button
+            <FilterChip
               key={f.id}
-              type="button"
-              onClick={() => setContextFilter(f.id)}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-colors ${
-                contextFilter === f.id
-                  ? 'bg-accent text-on-accent border-accent'
-                  : 'bg-surface-card text-secondary border-subtle hover:text-primary hover:border-strong'
-              }`}
-            >
-              {f.label}
-            </button>
+              label={f.label}
+              selected={contextFilter === f.id}
+              onToggle={() => setContextFilter(f.id)}
+            />
           ))}
         </div>
       </div>
@@ -255,10 +252,10 @@ export const PrivEscBinaryReferenceView: React.FC<PrivEscBinaryReferenceViewProp
                     setUserPicked(true);
                     setCustomFullPath('');
                   }}
-                  className={`w-full text-left px-3 py-2 transition-colors flex items-center justify-between gap-2 ${
+                  className={`w-full text-left px-3 py-2 interactive-surface flex items-center justify-between gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset cursor-pointer [@media(pointer:coarse)]:min-h-11 ${
                     selected
                       ? 'bg-accent-muted text-primary'
-                      : 'hover:bg-surface-sunken text-secondary'
+                      : 'text-secondary'
                   }`}
                 >
                   <div className="min-w-0">

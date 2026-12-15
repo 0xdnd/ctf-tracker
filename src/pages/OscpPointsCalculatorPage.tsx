@@ -15,7 +15,7 @@ export const OscpPointsCalculatorPage: React.FC = () => (
       actions={
         <Link
           to="/exam?track=OSCP"
-          className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-surface-card hover:bg-surface-hover border border-subtle hover:border-strong text-xs font-semibold text-primary transition-colors"
+          className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-surface-card hover:bg-surface-hover active:bg-surface-active border border-subtle hover:border-strong text-xs font-semibold text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base [@media(pointer:coarse)]:min-h-11"
         >
           Start timed OSCP mock exam →
         </Link>

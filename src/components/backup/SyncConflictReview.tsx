@@ -1,5 +1,6 @@
 import { AlertTriangle, GitMerge, Loader2 } from 'lucide-react';
 import type { ConflictChoice, MachineSideSummary, SyncConflict } from '../../utils/syncMerge';
+import { CyberButton } from '../common/CyberButton';
 
 const STATUS_LABEL: Record<string, string> = {
   backlog: 'Backlog',
@@ -87,7 +88,7 @@ export default function SyncConflictReview({ conflicts, resolutions, onChoose, o
                           onChange={() => onChoose(c.id, side)}
                           disabled={busy}
                           aria-describedby={`${inputId}-summary`}
-                          className="mt-0.5 text-accent focus-visible:ring-2 focus-visible:ring-accent/50 cursor-pointer"
+                          className="mt-0.5 text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface-base cursor-pointer"
                         />
                         <div>
                           <label htmlFor={inputId} className="block font-medium text-primary cursor-pointer">
@@ -112,23 +113,18 @@ export default function SyncConflictReview({ conflicts, resolutions, onChoose, o
           {resolved} of {conflicts.length} resolved
         </span>
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onCancel}
-            disabled={busy}
-            className="px-3 py-1.5 max-sm:py-3 rounded-lg bg-surface-card border border-subtle text-primary hover:border-strong transition-colors disabled:opacity-50"
-          >
+          <CyberButton variant="secondary" size="md" onClick={onCancel} disabled={busy}>
             Cancel merge
-          </button>
-          <button
-            type="button"
+          </CyberButton>
+          <CyberButton
+            variant="primary"
+            size="md"
+            iconLeft={busy ? <Loader2 className="w-3.5 h-3.5 motion-safe:animate-spin" aria-hidden="true" /> : <GitMerge className="w-3.5 h-3.5" aria-hidden="true" />}
             onClick={onApply}
             disabled={!allResolved || busy}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 max-sm:py-3 rounded-lg bg-accent text-on-accent font-medium hover:brightness-110 active:scale-[0.97] transition-[opacity,filter,transform] disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            {busy ? <Loader2 className="w-3.5 h-3.5 motion-safe:animate-spin" aria-hidden="true" /> : <GitMerge className="w-3.5 h-3.5" aria-hidden="true" />}
-            <span>Apply merge</span>
-          </button>
+            Apply merge
+          </CyberButton>
         </div>
       </div>
     </section>

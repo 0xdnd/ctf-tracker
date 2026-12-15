@@ -163,7 +163,7 @@ export const EditableIpBadge: React.FC<EditableIpBadgeProps> = React.memo(({
           onKeyDown={handleKeyDown}
           onBlur={handleBlur}
           onClick={(e) => e.stopPropagation()}
-          className={`bg-surface-card text-primary border ${variant === 'hardware' ? 'border-strong focus:border-accent' : 'border-accent/40'} rounded-[3px] px-1 font-mono font-bold focus:outline-none tabular-nums ${sizeClasses.input}`}
+          className={`bg-surface-card text-primary border ${variant === 'hardware' ? 'border-strong focus:border-accent' : 'border-accent/40'} rounded-[3px] px-1 font-mono font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent tabular-nums ${sizeClasses.input}`}
           placeholder="10.10.x.x"
         />
         <button

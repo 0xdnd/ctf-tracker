@@ -12,6 +12,8 @@ import { useResolvedImageUrls } from '../../hooks/useResolvedImageUrls';
 import { ScrollFade } from '../common/ScrollFade';
 import { ObsidianMarkdownBody } from '../cheatsheet/ObsidianMarkdownBody';
 import { forEachNonFencedLine } from '../../utils/writeupTemplates';
+import { CyberButton } from '../common/CyberButton';
+import { IconButton } from '../common/IconButton';
 export { generateWriteupTemplate } from '../../utils/writeupTemplates';
 
 export const DeferredMarkdownPreviewPane: React.FC<{ content: string; targetIp?: string }> = React.memo(
@@ -140,18 +142,17 @@ export const WriteupQuickRefDrawer: React.FC<{
           {matchingNotes.length} matches (max 20)
         </span>
       </div>
-      <button
+      <IconButton
         aria-label="Close quick reference"
-        type="button"
+        size="sm"
         onClick={onClose}
-        className="p-1 max-sm:p-3 rounded text-muted hover:text-primary cursor-pointer active:scale-[0.97]"
       >
         <X className="w-4 h-4" />
-      </button>
+      </IconButton>
     </div>
 
     <div className="relative">
-      <Search className="w-3.5 h-3.5 text-muted absolute left-2.5 top-1/2 -translate-y-1/2" />
+      <Search className="w-3.5 h-3.5 text-muted absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
       <input
         type="text"
         id="writeup-notes-search"
@@ -160,7 +161,7 @@ export const WriteupQuickRefDrawer: React.FC<{
         value={search}
         onChange={(e) => onSearchChange(e.target.value)}
         placeholder="Search notes and commands (kerberoast, suid, lfi, bloodhound)..."
-        className="w-full bg-surface-sunken border border-strong rounded-lg pl-8 pr-3 py-1.5 text-xs text-primary placeholder:text-muted focus:outline-none focus:border-accent"
+        className="control-input !h-8 !bg-surface-sunken !pl-8 !pr-3 text-xs"
       />
     </div>
 
@@ -195,15 +196,15 @@ export const WriteupQuickRefDrawer: React.FC<{
             )}
             <div className="flex items-center justify-between gap-2 pt-1 border-t border-subtle">
               <span className="text-[11px] text-muted truncate">{note.category}</span>
-              <button
-                type="button"
+              <CyberButton
+                variant="secondary"
+                size="xs"
+                iconLeft={<Plus className="w-3 h-3" />}
                 onClick={() => onInsertNote(note)}
-                className="flex items-center gap-1 px-2.5 py-1 max-sm:py-2.5 rounded bg-surface-card hover:bg-surface-hover border border-subtle text-secondary hover:text-primary text-xs font-medium transition-colors cursor-pointer active:scale-[0.97]"
                 title="Insert this note and commands into active writeup"
               >
-                <Plus className="w-3 h-3" />
-                <span>Insert</span>
-              </button>
+                Insert
+              </CyberButton>
             </div>
           </div>
         ))

@@ -3,6 +3,8 @@ import { AlertTriangle, ChevronDown, ChevronRight, Flag, Trophy } from 'lucide-r
 import { ExamBox } from '../../utils/examComplianceUtils';
 import { OsBadge } from '../common/OsBadge';
 import { DifficultyBadge } from '../common/DifficultyBadge';
+import { IconButton } from '../common/IconButton';
+import { CyberButton } from '../common/CyberButton';
 import { ExamEvidenceDropzone } from './ExamEvidenceDropzone';
 
 export interface ExamTargetCardProps {
@@ -48,16 +50,17 @@ export const ExamTargetCard: React.FC<ExamTargetCardProps> = React.memo(
             <span className="whitespace-nowrap text-xs font-semibold text-primary px-2 py-0.5 rounded bg-surface-sunken border border-subtle font-mono tabular-nums">
               {box.userPoints + box.rootPoints} pts total
             </span>
-            <button
+            <IconButton
+              variant="surface"
+              size="sm"
+              tapTarget
               aria-label={isExpanded ? 'Collapse evidence drawer' : 'Expand evidence drawer'}
               aria-expanded={isExpanded}
-              type="button"
               onClick={() => onToggleExpand(box.id, isExpanded)}
-              className="p-1 max-sm:p-3 rounded-lg bg-surface-sunken hover:bg-surface-hover text-muted hover:text-primary transition-interactive border border-subtle active:scale-[0.97]"
               title={isExpanded ? 'Collapse evidence drawer' : 'Expand evidence drawer'}
             >
               {isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-            </button>
+            </IconButton>
           </div>
         </div>
 
@@ -85,13 +88,13 @@ export const ExamTargetCard: React.FC<ExamTargetCardProps> = React.memo(
               <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
               Rabbit hole: {rabbitHoleMinutes}m without a flag. Pivot to another target.
             </span>
-            <button
-              type="button"
+            <CyberButton
+              variant="danger"
+              size="xs"
               onClick={onSnoozeRabbitHole}
-              className="px-2 py-1 max-sm:py-2 rounded border border-callout-danger-border font-semibold transition-interactive active:scale-[0.97]"
             >
               Snooze 30m
-            </button>
+            </CyberButton>
           </div>
         )}
 
@@ -100,10 +103,10 @@ export const ExamTargetCard: React.FC<ExamTargetCardProps> = React.memo(
             <button
               type="button"
               onClick={() => onTogglePwn(box.id, 'user')}
-              className={`p-2 max-sm:p-3 rounded-lg border text-xs flex items-center justify-between transition-interactive active:scale-[0.97] ${
+              className={`p-2 max-sm:p-3 rounded-lg border text-xs flex items-center justify-between transition-[background-color,border-color,color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card active:scale-[0.97] cursor-pointer ${
                 box.userPwned
                   ? 'bg-callout-success-bg border-callout-success-border text-callout-success-fg font-medium'
-                  : 'bg-surface-sunken hover:bg-surface-hover border-subtle text-muted hover:text-primary'
+                  : 'bg-surface-sunken hover:bg-surface-hover active:bg-surface-active border-subtle text-secondary hover:text-primary'
               }`}
             >
               <span className="flex items-center gap-1.5">
@@ -122,10 +125,10 @@ export const ExamTargetCard: React.FC<ExamTargetCardProps> = React.memo(
             <button
               type="button"
               onClick={() => onTogglePwn(box.id, 'root')}
-              className={`p-2 max-sm:p-3 rounded-lg border text-xs flex items-center justify-between transition-interactive active:scale-[0.97] ${
+              className={`p-2 max-sm:p-3 rounded-lg border text-xs flex items-center justify-between transition-[background-color,border-color,color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card active:scale-[0.97] cursor-pointer ${
                 box.rootPwned
                   ? 'bg-callout-success-bg border-callout-success-border text-callout-success-fg font-medium'
-                  : 'bg-surface-sunken hover:bg-surface-hover border-subtle text-muted hover:text-primary'
+                  : 'bg-surface-sunken hover:bg-surface-hover active:bg-surface-active border-subtle text-secondary hover:text-primary'
               }`}
             >
               <span className="flex items-center gap-1.5">
@@ -154,10 +157,10 @@ export const ExamTargetCard: React.FC<ExamTargetCardProps> = React.memo(
                     <button
                       type="button"
                       onClick={() => onSelectProofTab('user')}
-                      className={`flex-1 py-1 max-sm:py-3 px-2 rounded-lg text-xs font-medium border transition-interactive active:scale-[0.97] ${
+                      className={`flex-1 py-1.5 max-sm:py-3 px-2 rounded-lg text-xs font-medium border transition-[background-color,border-color,color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card active:scale-[0.97] cursor-pointer ${
                         effectiveProofTab === 'user'
                           ? 'bg-accent-muted border-accent text-accent'
-                          : 'bg-surface-sunken border-subtle text-muted hover:text-primary'
+                          : 'bg-surface-sunken border-subtle text-muted hover:text-primary hover:bg-surface-hover active:bg-surface-active'
                       }`}
                     >
                       User Evidence ({box.userProof.flagText ? '✓' : '○'})
@@ -168,10 +171,10 @@ export const ExamTargetCard: React.FC<ExamTargetCardProps> = React.memo(
                     <button
                       type="button"
                       onClick={() => onSelectProofTab('root')}
-                      className={`flex-1 py-1 max-sm:py-3 px-2 rounded-lg text-xs font-medium border transition-interactive active:scale-[0.97] ${
+                      className={`flex-1 py-1.5 max-sm:py-3 px-2 rounded-lg text-xs font-medium border transition-[background-color,border-color,color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card active:scale-[0.97] cursor-pointer ${
                         effectiveProofTab === 'root'
                           ? 'bg-accent-muted border-accent text-accent'
-                          : 'bg-surface-sunken border-subtle text-muted hover:text-primary'
+                          : 'bg-surface-sunken border-subtle text-muted hover:text-primary hover:bg-surface-hover active:bg-surface-active'
                       }`}
                     >
                       Root Evidence ({box.rootProof.flagText ? '✓' : '○'})

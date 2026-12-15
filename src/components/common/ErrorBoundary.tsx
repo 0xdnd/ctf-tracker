@@ -76,14 +76,16 @@ export class ErrorBoundary extends Component<Props, State> {
 
             <div className="flex items-center justify-end gap-2.5 pt-2">
               <button
+                type="button"
                 onClick={() => window.location.reload()}
-                className="px-3.5 py-1.5 rounded-lg bg-surface-card border border-subtle text-primary text-xs hover:border-strong transition-[transform,background-color,border-color,color] active:scale-[0.98]"
+                className="ui-control-states h-8 px-3.5 rounded-md bg-surface-elevated border border-subtle text-primary text-xs font-medium hover:bg-surface-hover hover:border-strong active:bg-surface-active focus-visible:ring-offset-surface-card"
               >
                 Reload page
               </button>
               <button
+                type="button"
                 onClick={this.handleReset}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-callout-danger-bg border border-callout-danger-border text-callout-danger-fg font-medium text-xs hover:bg-callout-danger-bg/80 transition-[transform,background-color,border-color,color] active:scale-[0.98]"
+                className="ui-control-states flex h-8 items-center gap-1.5 px-3.5 rounded-md bg-callout-danger-bg border border-callout-danger-border text-callout-danger-fg font-medium text-xs hover:bg-callout-danger-border/25 active:bg-callout-danger-border/35 focus-visible:ring-offset-surface-card"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Reset store and recover</span>

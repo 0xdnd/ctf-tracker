@@ -105,7 +105,7 @@ export const PortTriageTable: React.FC<PortTriageTableProps> = ({ machine, class
                       onChange={(e) =>
                         setPortTriage(machine.id, key, { status: e.target.value as PortTriageStatus })
                       }
-                      className="h-7 px-2 rounded-lg border border-subtle bg-surface-sunken text-xs font-medium text-primary focus:border-accent focus:outline-none cursor-pointer"
+                      className="control-input h-7 px-2 text-xs font-medium cursor-pointer"
                     >
                       {TRIAGE_OPTIONS.map((opt) => (
                         <option key={opt.value} value={opt.value}>
@@ -122,7 +122,7 @@ export const PortTriageTable: React.FC<PortTriageTableProps> = ({ machine, class
                       maxLength={500}
                       onChange={(e) => setPortTriage(machine.id, key, { note: e.target.value })}
                       placeholder="Add note (e.g. vulnerable vsftpd 2.3.4, sqli on login form)"
-                      className="w-full h-7 px-2.5 rounded-lg border border-subtle bg-surface-sunken text-xs text-primary placeholder:text-muted/60 focus:border-accent focus:outline-none"
+                      className="control-input h-7 px-2.5 text-xs placeholder:text-muted/60"
                     />
                   </td>
                 </tr>

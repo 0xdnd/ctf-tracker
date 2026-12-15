@@ -4,6 +4,7 @@ import { Target } from 'lucide-react';
 import { useCtfStore } from '../../store/useCtfStore';
 import { computeReadiness } from '../../utils/readiness';
 import { playCyberSound } from '../../utils/helpers';
+import { CyberButton } from '../common/CyberButton';
 
 const CARD = 'p-5 rounded-2xl border border-subtle bg-surface-card machined-edge';
 
@@ -83,13 +84,13 @@ export const ReadinessSection: React.FC = () => {
           {due === 1 ? 'machine is' : 'machines are'} due for review
         </div>
         {due > 0 && (
-        <button
-          type="button"
+        <CyberButton
+          variant="secondary"
+          size="md"
           onClick={showDueInTracker}
-          className="inline-flex items-center h-8 px-2.5 rounded-lg border border-subtle bg-surface-card text-xs font-medium text-secondary hover:bg-surface-hover hover:text-primary transition-colors active:scale-[0.97] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:h-11"
         >
           Show due in tracker
-        </button>
+        </CyberButton>
         )}
       </div>
       )}

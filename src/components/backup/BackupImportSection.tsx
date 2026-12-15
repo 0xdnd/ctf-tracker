@@ -9,6 +9,7 @@ import type { ConflictChoice, SyncConflict, SyncMergeSummary } from '../../utils
 import { playCyberSound } from '../../utils/helpers';
 import { decryptBackup, isEncryptedBackup } from '../../utils/backupCrypto';
 import { checkBackupIntegrity, importBackupFile, isV3BackupText } from '../../store/backupFile';
+import { CyberButton } from '../common/CyberButton';
 import {
   PASSPHRASE_INPUT_CLASS,
   describeCryptoError,
@@ -257,7 +258,7 @@ export const BackupImportSection: React.FC<BackupImportSectionProps> = ({
             checked={importMode === 'merge'}
             onChange={() => setImportMode('merge')}
             aria-describedby="backup-import-mode-merge-help"
-            className="mt-0.5 text-accent focus-visible:ring-2 focus-visible:ring-accent/50 cursor-pointer"
+            className="mt-0.5 text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface-base cursor-pointer"
           />
           <div>
             <label
@@ -281,7 +282,7 @@ export const BackupImportSection: React.FC<BackupImportSectionProps> = ({
             checked={importMode === 'replace'}
             onChange={() => setImportMode('replace')}
             aria-describedby="backup-import-mode-replace-help"
-            className="mt-0.5 text-accent focus-visible:ring-2 focus-visible:ring-accent/50 cursor-pointer"
+            className="mt-0.5 text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface-base cursor-pointer"
           />
           <div>
             <label
@@ -330,7 +331,7 @@ export const BackupImportSection: React.FC<BackupImportSectionProps> = ({
         value={importText}
         onChange={(e) => setImportText(e.target.value)}
         placeholder="Or paste exported JSON content directly here..."
-        className="w-full p-2.5 rounded bg-surface-card border border-subtle text-xs text-primary placeholder:text-muted focus:outline-none focus:border-accent resize-none font-mono text-xs"
+        className="control-textarea !bg-surface-card resize-none font-mono text-xs"
       />
 
       {importIsEncrypted && (
@@ -466,10 +467,11 @@ export const BackupImportSection: React.FC<BackupImportSectionProps> = ({
       )}
 
       {!pendingMerge && (
-        <button
+        <CyberButton
+          variant="primary"
+          size="md"
           disabled={!importText.trim() || crypto.busy !== null || mergeBusy || (importIsEncrypted && !importPassphrase)}
           onClick={handleExecuteImport}
-          className="px-3.5 py-1.5 max-sm:py-3 rounded-lg bg-accent text-on-accent font-medium hover:brightness-110 active:scale-[0.97] transition-[opacity,filter,transform] disabled:opacity-40 disabled:cursor-not-allowed"
         >
           {importMode === 'merge'
             ? importIsEncrypted
@@ -478,7 +480,7 @@ export const BackupImportSection: React.FC<BackupImportSectionProps> = ({
             : importIsEncrypted
               ? 'Decrypt and import'
               : 'Import and apply'}
-        </button>
+        </CyberButton>
       )}
     </div>
   );

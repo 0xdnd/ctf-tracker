@@ -8,6 +8,8 @@ import type { Machine, OperatingSystem } from '../../types';
 import type { AttackGraphEdge, AttackNodePosition } from '../../types/graph';
 import type { GraphHistoryBackend, GraphNodeCred, GraphViewAdapter } from '../tracker/GraphView';
 import { Modal } from '../common/Modal';
+import { CyberButton } from '../common/CyberButton';
+import { IconButton } from '../common/IconButton';
 
 const GraphView = lazy(() => import('../tracker/GraphView').then((m) => ({ default: m.GraphView })));
 
@@ -127,27 +129,26 @@ const AddInternalHostModal: React.FC<AddInternalHostModalProps> = ({ open, onClo
     onClose();
   };
 
-  const fieldCls =
-    'h-9 w-full rounded-lg border border-subtle bg-surface-sunken px-2.5 text-xs text-primary placeholder:text-muted focus:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+  const fieldCls = 'control-input';
 
   return (
     <Modal open={open} onClose={onClose} labelledBy="add-internal-host-title" size="md" panelClassName="text-primary">
       <form onSubmit={handleSubmit} className="flex flex-col overflow-hidden">
-        <div className="flex items-center justify-between border-b border-subtle bg-surface-card px-4 py-3">
+        <div className="modal-header-bar">
           <div className="flex items-center gap-2">
             <Server className="h-4 w-4 text-accent" aria-hidden="true" />
             <h2 id="add-internal-host-title" className="text-sm font-semibold text-primary">
               Add discovered internal host
             </h2>
           </div>
-          <button
-            type="button"
+          <IconButton
+            variant="ghost"
+            size="md"
             onClick={onClose}
             aria-label="Close add internal host dialog"
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-muted hover:bg-surface-hover hover:text-primary"
           >
             <X className="h-4 w-4" aria-hidden="true" />
-          </button>
+          </IconButton>
         </div>
 
         <div className="space-y-3 p-4 text-xs">
@@ -250,27 +251,24 @@ const AddInternalHostModal: React.FC<AddInternalHostModalProps> = ({ open, onClo
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Ligolo tun0 route 172.16.1.0/24 via MS01; SMB 445 + WinRM 5985 open"
-              className="w-full rounded-lg border border-subtle bg-surface-sunken px-2.5 py-2 text-xs text-primary placeholder:text-muted focus:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent resize-none"
+              className="control-textarea resize-none"
             />
           </label>
         </div>
 
-        <div className="flex items-center justify-end gap-2 border-t border-subtle bg-surface-card px-4 py-3">
-          <button
-            type="button"
-            onClick={onClose}
-            className="h-9 cursor-pointer rounded-lg border border-subtle bg-surface-sunken px-3.5 text-xs font-medium text-secondary hover:bg-surface-hover hover:text-primary"
-          >
+        <div className="modal-footer-bar">
+          <CyberButton variant="secondary" size="md" onClick={onClose}>
             Cancel
-          </button>
-          <button
+          </CyberButton>
+          <CyberButton
             type="submit"
+            variant="primary"
+            size="md"
             disabled={!name.trim()}
-            className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-accent px-4 text-xs font-semibold text-on-accent hover:brightness-110 disabled:opacity-50"
+            iconLeft={<Plus className="h-3.5 w-3.5" aria-hidden="true" />}
           >
-            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Add to pivot graph</span>
-          </button>
+            Add to pivot graph
+          </CyberButton>
         </div>
       </form>
     </Modal>
@@ -420,15 +418,16 @@ export const ExamPivotGraphPanel: React.FC<ExamPivotGraphPanelProps> = ({ onFocu
             Map lateral movement, Ligolo/Chisel pivots, and credential reuse. Drag cards, link hops, or export to SVG / Obsidian Canvas.
           </span>
         </div>
-        <button
-          type="button"
+        <CyberButton
+          variant="primary"
+          size="md"
           data-testid="exam-add-internal-host-btn"
           onClick={() => setAddModalOpen(true)}
-          className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-accent px-3 text-xs font-semibold text-on-accent transition-[filter,transform] hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:h-10"
+          className="shrink-0"
+          iconLeft={<Plus className="h-3.5 w-3.5" aria-hidden="true" />}
         >
-          <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Add internal host</span>
-        </button>
+          Add internal host
+        </CyberButton>
       </div>
 
       <Suspense

@@ -22,9 +22,12 @@ import {
 } from 'lucide-react';
 import { useCtfStore, ThemePreset, normalizeThemePreset } from '../../store/useCtfStore';
 import { useShallow } from 'zustand/react/shallow';
-import { useTheme, extractCoordinates } from '../../hooks/useTheme';
+import { useTheme } from '../../hooks/useTheme';
 import { playCyberSound, safeCopyToClipboard } from '../../utils/helpers';
 import { GuideControls } from '../../onboarding/GuideControls';
+import { CyberButton } from './CyberButton';
+import { IconButton } from './IconButton';
+import { SegmentedControl } from './SegmentedControl';
 import { DesktopNotificationsToggle, SettingsSwitch } from './DesktopNotificationsToggle';
 
 type PaletteTuple = readonly [base: string, card: string, border: string, accent: string];
@@ -87,17 +90,11 @@ const SCALE_STOPS = [
   ['huge', '122%'],
 ] as const;
 
-const MODE_OPTIONS = [
-  ['dark', 'Dark', Moon],
-  ['light', 'Light', Sun],
-] as const;
-
 const VAR_FIELDS = [
   ['settings-lhost', 'Attacker IP (LHOST)', '10.10.14.x', 'lhost', false],
   ['settings-lport', 'Attacker Port (LPORT)', '4444', 'lport', true],
 ] as const;
 
-const PRESS_CLS = 'transition-interactive active:scale-[0.97] cursor-pointer';
 const TAP_CLS = '[@media(pointer:coarse)]:min-h-11';
 const SECTION_CLS = 'pt-3.5 border-t border-subtle space-y-2';
 const BETWEEN_CLS = 'flex items-center justify-between gap-2';
@@ -110,10 +107,7 @@ const MINI_CARD_CLS = 'h-3.5 rounded-[3px] border px-1.5 flex items-center gap-1
 const ICON_MUTED = 'w-3.5 h-3.5 text-muted shrink-0';
 const SWATCH_DOT = 'w-3 h-3 rounded-full border border-strong';
 const INSET_CLS = 'border border-subtle bg-surface-sunken/80 dark:bg-surface-base';
-const BAR_CLS = 'sticky z-10 px-5 sm:px-6 bg-surface-card flex items-center justify-between';
-const INPUT_CLS =
-  'w-full h-8 px-2.5 rounded-md bg-surface-card dark:bg-surface-base border border-subtle hover:border-strong text-xs text-primary placeholder:text-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 font-mono tabular-nums transition-colors';
-const FOOTER_BTN_CLS = `px-3 py-1.5 rounded-md text-xs font-medium text-secondary hover:text-primary hover:bg-surface-hover hover:border-strong flex items-center justify-center gap-1.5 border border-subtle bg-surface-sunken/50 [@media(pointer:coarse)]:min-w-11 ${PRESS_CLS} ${TAP_CLS}`;
+const FOCUS_RING_CLS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base';
 
 export const SettingsModal: React.FC = () => {
   const { settingsModalOpen, themePreset, soundEnabled, uiScale, globalVars } = useCtfStore(
@@ -169,7 +163,7 @@ export const SettingsModal: React.FC = () => {
     >
       <div className="flex flex-col">
         {/* Sticky Header Bar (Modal owns the single scroll container) */}
-        <div className={`${BAR_CLS} top-0 py-3 border-b border-subtle gap-3`}>
+        <div className="modal-header-bar sticky top-0 z-10">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-8 h-8 rounded-md bg-accent/15 border border-accent/25 flex items-center justify-center text-accent shrink-0">
               <Settings className="w-4 h-4" aria-hidden />
@@ -183,14 +177,14 @@ export const SettingsModal: React.FC = () => {
               </p>
             </div>
           </div>
-          <button
-            type="button"
+          <IconButton
+            variant="surface"
+            size="md"
             onClick={close}
-            className={`w-8 h-8 rounded-md border border-subtle bg-surface-card text-muted hover:text-primary hover:bg-surface-hover hover:border-strong flex items-center justify-center shrink-0 [@media(pointer:coarse)]:min-w-11 ${PRESS_CLS} ${TAP_CLS}`}
             aria-label="Close Settings"
           >
             <X className="w-4 h-4" aria-hidden />
-          </button>
+          </IconButton>
         </div>
 
         {/* Modal Body */}
@@ -219,10 +213,10 @@ export const SettingsModal: React.FC = () => {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => { ctf.setThemePreset(id); click(); }}
-                    className={`group p-2.5 rounded-lg border text-left transition-interactive active:scale-[0.985] cursor-pointer flex flex-col gap-2 bg-surface-card ${
+                    className={`group p-2.5 rounded-lg border text-left transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.985] cursor-pointer flex flex-col gap-2 bg-surface-card ${FOCUS_RING_CLS} ${
                       isSelected
                         ? 'dark:bg-surface-sunken/80 border-accent ring-1 ring-accent/35 shadow-xs'
-                        : 'border-subtle hover:border-strong hover:bg-surface-sunken/30'
+                        : 'border-subtle hover:border-strong hover:bg-surface-hover/50 active:bg-surface-active'
                     }`}
                   >
                     {/* Live miniature ZeroBox workspace preview */}
@@ -320,7 +314,7 @@ export const SettingsModal: React.FC = () => {
                     key={varName}
                     type="button"
                     onClick={() => handleCopyToken(varName)}
-                    className={`group px-2.5 py-1.5 rounded-md border border-subtle bg-surface-card hover:border-strong transition-interactive active:scale-[0.985] cursor-pointer text-left flex items-center gap-2.5 ${TAP_CLS}`}
+                    className={`group px-2.5 py-1.5 rounded-md border border-subtle bg-surface-card hover:border-strong hover:bg-surface-hover active:bg-surface-active transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.985] cursor-pointer text-left flex items-center gap-2.5 ${FOCUS_RING_CLS} ${TAP_CLS}`}
                     title={`Click to copy ${varName}`}
                   >
                     <span
@@ -364,25 +358,17 @@ export const SettingsModal: React.FC = () => {
               {/* Color Mode */}
               <div className={ROW_CLS}>
                 {rowTitle('Color Mode', isDark ? 'Dark mode active' : 'Light mode active')}
-                <div role="group" aria-label="Color Mode" className={`inline-flex items-center gap-0.5 p-0.5 rounded-md shrink-0 ${INSET_CLS}`}>
-                  {MODE_OPTIONS.map(([id, label, Icon]) => {
-                    const active = id === 'dark' ? isDark : !isDark;
-                    return (
-                      <button
-                        key={id}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={(e) => { setTheme(id, extractCoordinates(e)); click(); }}
-                        className={`flex items-center gap-1.5 px-2.5 py-1 rounded-xs text-xs font-medium ${TAP_CLS} ${PRESS_CLS} ${
-                          active ? 'bg-accent text-on-accent shadow-xs' : 'text-secondary hover:text-primary'
-                        }`}
-                      >
-                        <Icon className="w-3.5 h-3.5" aria-hidden />
-                        <span>{label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+                <SegmentedControl
+                  ariaLabel="Color Mode"
+                  mode="group"
+                  size="md"
+                  value={isDark ? 'dark' : 'light'}
+                  onChange={(mode) => { setTheme(mode); click(); }}
+                  options={[
+                    { value: 'dark', label: 'Dark', icon: <Moon className="w-3.5 h-3.5" /> },
+                    { value: 'light', label: 'Light', icon: <Sun className="w-3.5 h-3.5" /> },
+                  ]}
+                />
               </div>
 
               {/* Audio Feedback */}
@@ -415,35 +401,33 @@ export const SettingsModal: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => { ctf.setUiScale('normal'); click(); }}
-                      className={`inline-flex items-center px-1.5 text-[11px] font-medium text-accent hover:underline cursor-pointer shrink-0 tabular-nums ${TAP_CLS}`}
+                      className={`inline-flex items-center px-1.5 rounded-sm text-[11px] font-medium text-accent hover:underline cursor-pointer shrink-0 tabular-nums ${FOCUS_RING_CLS} ${TAP_CLS}`}
                     >
                       Reset ({activeScalePct})
                     </button>
                   )}
                 </div>
-                <div className={`flex items-stretch gap-1 sm:grid sm:grid-cols-5 p-1 rounded-md ${INSET_CLS}`}>
-                  {SCALE_STOPS.map(([id, pct]) => {
-                    const isActive = activeScale === id;
-                    return (
-                      <button
-                        key={id}
-                        type="button"
-                        aria-pressed={isActive}
-                        onClick={() => { ctf.setUiScale(id); click(); }}
-                        className={`flex-auto sm:flex-none min-w-0 py-1.5 px-1 rounded-xs border text-center flex flex-col items-center justify-center gap-0.5 ${PRESS_CLS} ${TAP_CLS} ${
-                          isActive
-                            ? 'bg-surface-card border-accent text-primary shadow-xs'
-                            : 'border-transparent text-secondary hover:text-primary hover:bg-surface-hover/60'
-                        }`}
-                      >
-                        <span className="capitalize font-semibold text-[11px] sm:text-[11px] leading-tight">{id}</span>
-                        <span className={`text-[11px] font-mono tabular-nums leading-tight ${isActive ? 'text-accent' : 'text-muted'}`}>
+                <SegmentedControl
+                  ariaLabel="Interface scale"
+                  mode="group"
+                  size="md"
+                  fullWidth
+                  value={activeScale}
+                  onChange={(id) => { ctf.setUiScale(id); click(); }}
+                  className="grid grid-cols-5 sm:inline-flex"
+                  itemClassName="px-1.5 sm:px-2.5"
+                  options={SCALE_STOPS.map(([id, pct]) => ({
+                    value: id,
+                    label: (
+                      <span className="inline-flex items-center gap-1">
+                        <span className="capitalize">{id}</span>
+                        <span className={`font-mono tabular-nums text-[11px] ${activeScale === id ? 'text-secondary' : 'text-muted'}`}>
                           {pct}
                         </span>
-                      </button>
-                    );
-                  })}
-                </div>
+                      </span>
+                    ),
+                  }))}
+                />
               </div>
             </div>
           </div>
@@ -471,7 +455,7 @@ export const SettingsModal: React.FC = () => {
                     value={globalVars[key]}
                     onChange={(e) => ctf.setGlobalVars({ [key]: e.target.value })}
                     placeholder={placeholder}
-                    className={INPUT_CLS}
+                    className="control-input font-mono tabular-nums"
                   />
                 </div>
               ))}
@@ -497,7 +481,7 @@ export const SettingsModal: React.FC = () => {
         </div>
 
         {/* Sticky Footer Bar */}
-        <div className={`${BAR_CLS} bottom-0 py-2.5 border-t border-subtle gap-2`}>
+        <div className="modal-footer-bar sticky bottom-0 z-10 !justify-between">
           <div className="flex items-center gap-2">
             {(
               [
@@ -505,20 +489,22 @@ export const SettingsModal: React.FC = () => {
                 ['License', 'View license', ShieldCheck, () => ctf.setLicenseModalOpen(true)],
               ] as const
             ).map(([label, aria, Icon, open]) => (
-              <button key={label} aria-label={aria} type="button" onClick={() => { close(); open(); }} className={FOOTER_BTN_CLS}>
-                <Icon className={ICON_MUTED} aria-hidden />
+              <CyberButton
+                key={label}
+                variant="secondary"
+                size="md"
+                aria-label={aria}
+                iconLeft={<Icon className="w-3.5 h-3.5 text-muted" aria-hidden />}
+                onClick={() => { close(); open(); }}
+              >
                 <span className="hidden sm:inline">{label}</span>
-              </button>
+              </CyberButton>
             ))}
           </div>
 
-          <button
-            type="button"
-            onClick={close}
-            className={`px-4 py-1.5 rounded-md text-xs font-semibold bg-accent hover:bg-accent-hover text-on-accent shadow-xs ${PRESS_CLS} ${TAP_CLS}`}
-          >
+          <CyberButton variant="primary" size="md" onClick={close}>
             Done
-          </button>
+          </CyberButton>
         </div>
       </div>
     </Modal>

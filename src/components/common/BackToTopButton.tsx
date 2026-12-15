@@ -34,8 +34,9 @@ export const BackToTopButton: React.FC = React.memo(() => {
           exit={{ opacity: 0, scale: 0.9, y: 12, transition: { duration: 0.12 } }}
           whileTap={{ scale: 0.98 }}
           transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+          type="button"
           onClick={handleClick}
-          className="fixed bottom-20 right-4 md:bottom-16 md:right-4 z-40 flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-card hover:bg-surface-hover border border-subtle hover:border-strong text-secondary hover:text-primary shadow-md text-xs font-sans transition-colors group [@media(pointer:coarse)]:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="ui-control-states fixed bottom-20 right-4 md:bottom-16 md:right-4 z-40 flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-card hover:bg-surface-hover active:bg-surface-active border border-subtle hover:border-strong text-secondary hover:text-primary shadow-md text-xs font-sans group [@media(pointer:coarse)]:min-h-11"
           title="Scroll Back to Top"
         >
           <div className="relative">

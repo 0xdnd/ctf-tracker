@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, Check, Edit3, Sparkles, Trash2, User, UserPlus, X } from 'lucide-react';
+import { CyberButton } from '../common/CyberButton';
+import { CompactIconButton } from '../common/CompactIconButton';
 import { useShallow } from 'zustand/react/shallow';
 import { useAuthStore, DEFAULT_DANIEL_PROFILE } from '../../store/useAuthStore';
 import { useCtfStore } from '../../store/useCtfStore';
@@ -145,29 +147,27 @@ export const OperatorRosterTab: React.FC<OperatorRosterTabProps> = ({ profileSta
                               setEditingProfileId(null);
                             }
                           }}
-                          className="px-2 py-0.5 text-xs rounded border border-strong bg-surface-card text-primary focus:outline-none focus:border-accent"
+                          className="control-input !h-7 !w-auto !px-2 text-xs"
                           // eslint-disable-next-line jsx-a11y/no-autofocus -- inline rename field, focus is the intent
                           autoFocus
                           placeholder="Callsign"
                         />
-                        <button
+                        <CompactIconButton
                           aria-label="Save callsign"
-                          type="button"
-                          onClick={() => handleSaveRename(p.id)}
-                          className="p-1 rounded bg-accent text-on-accent hover:brightness-105 transition-colors cursor-pointer"
                           title="Save Callsign (Enter)"
+                          onClick={() => handleSaveRename(p.id)}
+                          className="bg-accent text-on-accent hover:bg-accent-hover active:bg-accent-active"
                         >
                           <Check className="w-3 h-3" />
-                        </button>
-                        <button
+                        </CompactIconButton>
+                        <CompactIconButton
                           aria-label="Cancel rename"
-                          type="button"
-                          onClick={() => setEditingProfileId(null)}
-                          className="p-1 rounded bg-surface-hover text-muted hover:bg-surface-hover transition-colors cursor-pointer"
                           title="Cancel (Esc)"
+                          onClick={() => setEditingProfileId(null)}
+                          className="bg-surface-hover text-muted"
                         >
                           <X className="w-3 h-3" />
-                        </button>
+                        </CompactIconButton>
                       </div>
                     ) : (
                       <div className="flex items-center gap-1.5">
@@ -181,26 +181,25 @@ export const OperatorRosterTab: React.FC<OperatorRosterTabProps> = ({ profileSta
 
                 {!isEditing && (
                   <div className="flex items-center gap-1">
-                    <button
+                    <CompactIconButton
                       aria-label="Rename callsign"
+                      title="Rename Call-sign"
                       onClick={() => {
                         setEditingProfileId(p.id);
                         setEditingName(p.name);
                       }}
-                      className="p-1 rounded text-tertiary hover:text-muted transition-colors"
-                      title="Rename Call-sign"
                     >
                       <Edit3 className="w-3 h-3" />
-                    </button>
+                    </CompactIconButton>
                     {profiles.length > 1 && (
-                      <button
+                      <CompactIconButton
                         aria-label="Delete profile"
-                        onClick={() => handleDeleteProfile(p.id, p.name)}
-                        className="p-1 rounded text-tertiary hover:text-callout-danger-fg transition-colors"
                         title="Delete Profile"
+                        tone="danger"
+                        onClick={() => handleDeleteProfile(p.id, p.name)}
                       >
                         <Trash2 className="w-3 h-3" />
-                      </button>
+                      </CompactIconButton>
                     )}
                   </div>
                 )}
@@ -218,13 +217,14 @@ export const OperatorRosterTab: React.FC<OperatorRosterTabProps> = ({ profileSta
                     <span>Active</span>
                   </span>
                 ) : (
-                  <button
+                  <CyberButton
+                    variant="secondary"
+                    size="xs"
+                    iconRight={<ArrowRight className="w-3 h-3" />}
                     onClick={() => handleSwitchOperator(p.id)}
-                    className="px-2 py-1 max-sm:py-2.5 rounded-lg text-xs font-medium bg-surface-hover hover:bg-surface-hover text-secondary hover:text-primary transition-colors flex items-center gap-1"
                   >
-                    <span>Switch</span>
-                    <ArrowRight className="w-3 h-3" />
-                  </button>
+                    Switch
+                  </CyberButton>
                 )}
               </div>
             </div>
@@ -260,17 +260,18 @@ export const OperatorRosterTab: React.FC<OperatorRosterTabProps> = ({ profileSta
                 <span className="font-mono tabular-nums font-semibold">{SAMPLE_SOLVE_COUNT}</span> sample solves
               </div>
 
-              <button
+              <CyberButton
+                variant="secondary"
+                size="xs"
+                iconLeft={<Sparkles className="w-3 h-3 text-secondary" />}
                 onClick={async () => {
                   await loginAsOperator(DEFAULT_DANIEL_PROFILE);
                   await restoreDanielSolves();
                   if (soundEnabled) playCyberSound('engage');
                 }}
-                className="px-2.5 py-1 max-sm:py-2.5 rounded-lg text-xs font-medium bg-surface-card hover:bg-surface-hover text-secondary hover:text-primary border border-subtle transition-colors flex items-center gap-1 cursor-pointer"
               >
-                <Sparkles className="w-3 h-3 text-secondary" />
-                <span>Explore showcase</span>
-              </button>
+                Explore showcase
+              </CyberButton>
             </div>
           </div>
         )}
@@ -278,8 +279,9 @@ export const OperatorRosterTab: React.FC<OperatorRosterTabProps> = ({ profileSta
 
       <div className="pt-2">
         <button
+          type="button"
           onClick={onAddNew}
-          className="w-full py-2.5 max-sm:py-3.5 rounded-xl border border-dashed border-strong hover:border-accent text-muted hover:text-primary text-xs font-medium transition-colors flex items-center justify-center gap-1.5"
+          className="w-full py-2.5 max-sm:py-3.5 [@media(pointer:coarse)]:min-h-11 rounded-xl border border-dashed border-strong hover:border-accent text-muted hover:text-primary text-xs font-medium transition-colors flex items-center justify-center gap-1.5 interactive-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <UserPlus className="w-4 h-4" />
           <span>Log in as a different operator</span>

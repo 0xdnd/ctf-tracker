@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Check, ChevronDown, Copy, ExternalLink, Eye, EyeOff, Key, Search, Terminal, Trash2 } from 'lucide-react';
 import { PlatformIcon } from '../common/PlatformBadge';
 import { CyberButton } from '../common/CyberButton';
+import { IconButton } from '../common/IconButton';
 import { EmptyState } from '../common/EmptyState';
 import { CyberBadge } from '../common/CyberBadge';
 import { isPlaceholderIp } from '../../utils/ipInput';
@@ -129,18 +130,20 @@ export const EvidenceVaultTable: React.FC<EvidenceVaultTableProps> = ({
                     <CyberBadge variant={getCategoryVariant(item.category)} size="sm">
                       {item.typeLabel}
                     </CyberBadge>
-                    <button
+                    <IconButton
+                      variant="ghost"
+                      size="md"
+                      tapTarget
                       aria-label={isRevealed ? 'Mask secret' : 'Reveal secret'}
-                      type="button"
                       onClick={() => {
                         onToggleReveal(item.id);
                         if (!isRevealed) setExpandedRows((prev) => ({ ...prev, [item.id]: true }));
                       }}
-                      className="relative z-10 flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted transition-colors hover:bg-surface-hover hover:text-primary active:scale-[0.97] sm:hidden"
+                      className="relative z-10 sm:hidden"
                       title={isRevealed ? 'Mask secret' : 'Reveal secret'}
                     >
                       {isRevealed ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
+                    </IconButton>
                     <ChevronDown aria-hidden="true" className={`h-4 w-4 shrink-0 text-muted transition-transform duration-150 sm:hidden ${isOpen ? 'rotate-180' : ''}`} />
                   </td>
 
@@ -157,15 +160,17 @@ export const EvidenceVaultTable: React.FC<EvidenceVaultTableProps> = ({
                       <div className={`flex-1 min-w-0 sm:max-w-md bg-surface-sunken border border-subtle rounded-lg px-2.5 py-1.5 font-mono text-xs text-secondary overflow-hidden text-ellipsis whitespace-nowrap tabular-nums ${isRevealed ? 'select-text' : 'select-none'}`}>
                         {isRevealed ? item.secret : '••••••••••••••••••••••••'}
                       </div>
-                      <button
+                      <IconButton
+                        variant="ghost"
+                        size="sm"
+                        tapTarget
                         aria-label={isRevealed ? 'Mask secret' : 'Reveal secret'}
-                        type="button"
                         onClick={() => onToggleReveal(item.id)}
-                        className="p-1.5 tap-target rounded-md hover:bg-surface-hover text-muted hover:text-primary transition-colors cursor-pointer active:scale-[0.97] max-sm:hidden"
+                        className="max-sm:hidden"
                         title={isRevealed ? 'Mask secret' : 'Reveal secret'}
                       >
                         {isRevealed ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                      </button>
+                      </IconButton>
                     </div>
                     {hashCandidates.length > 0 && (() => {
                       const cracking = getCrackingCommands(item.secret, hashCandidates[0]);
@@ -217,56 +222,56 @@ export const EvidenceVaultTable: React.FC<EvidenceVaultTableProps> = ({
 
                   {/* Actions */}
                   <td role="cell" className={`block sm:table-cell py-2.5 sm:px-4 text-right sm:pr-6 max-sm:w-full max-sm:py-0 max-sm:pb-1 ${openOnly}`}>
-                    <div className="flex items-center justify-end gap-1.5 opacity-85 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
+                    <div className="flex items-center justify-end gap-1.5">
                       {(item.category === 'password' || item.category === 'hash' || item.category === 'token') && (
-                        <button
+                        <IconButton
+                          variant="surface"
+                          size="sm"
+                          tapTarget
                           aria-label="Use in HUD variables"
-                          type="button"
                           onClick={() => onUseInHud(item)}
-                          className="p-1.5 tap-target rounded-md border border-subtle bg-surface-sunken text-secondary hover:border-accent hover:text-accent transition-colors cursor-pointer active:scale-[0.97]"
                           title="Set active HUD credential"
                         >
                           <Key className="w-3.5 h-3.5" />
-                        </button>
+                        </IconButton>
                       )}
 
-                      <button
+                      <IconButton
+                        variant="surface"
+                        size="sm"
+                        tapTarget
                         aria-label="Copy secret to clipboard"
-                        type="button"
                         onClick={() => onCopy(item.secret, item.id)}
-                        className={`p-1.5 tap-target rounded-md border text-xs font-medium transition-colors cursor-pointer active:scale-[0.97] ${
-                          isCopied
-                            ? 'bg-callout-success-bg text-callout-success-fg border-callout-success-border'
-                            : 'bg-surface-sunken border-subtle text-secondary hover:border-accent hover:text-accent'
-                        }`}
+                        className={isCopied ? '!bg-callout-success-bg !text-callout-success-fg !border-callout-success-border' : ''}
                         title="Copy secret to clipboard"
                       >
                         {isCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                      </button>
+                      </IconButton>
 
                       {item.targetId && item.targetId !== 'global' && (
-                        <button
+                        <IconButton
+                          variant="surface"
+                          size="sm"
+                          tapTarget
                           aria-label="Inspect target details"
-                          type="button"
                           onClick={() => navigate(`/target/${item.targetId}`)}
-                          className="p-1.5 tap-target rounded-md border border-subtle bg-surface-sunken text-secondary hover:border-accent hover:text-accent transition-colors cursor-pointer active:scale-[0.97]"
                           title="Inspect target details"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
-                        </button>
+                        </IconButton>
                       )}
 
                       {item.isCustom && (
-                        <button
-                          type="button"
+                        <IconButton
+                          variant="danger"
+                          size="sm"
+                          tapTarget
                           onClick={() => onDeleteCustom(item.id)}
-                          className="p-1.5 tap-target inline-flex items-center gap-1 rounded-md border border-subtle bg-surface-sunken text-muted hover:text-callout-danger-fg hover:border-callout-danger-border transition-colors cursor-pointer active:scale-[0.97]"
                           title="Delete custom loot entry"
                           aria-label="Delete custom loot entry"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
-                          <span className="hidden sm:inline text-[11px] font-medium">Delete</span>
-                        </button>
+                        </IconButton>
                       )}
                     </div>
                   </td>

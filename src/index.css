@@ -29,17 +29,20 @@
   --surface-elevated: 255 255 255;      /* #ffffff - Elevated Popover */
   --surface-sunken: 228 228 231;        /* #e4e4e7 - Zinc-200 Recessed Input/Code */
   --surface-hover: 228 228 231;         /* #e4e4e7 - Visible hover on white cards */
+  --surface-active: 222 222 227;        /* #dedee3 - Tactile active press (WCAG AA on 15% accent-muted) */
 
   --border-subtle: 228 228 231;         /* #e4e4e7 - Sharp Zinc Divider */
   --border-strong: 180 180 188;         /* #b4b4bc - Hover/emphasis border, distinct from subtle */
   --border-accent: 7 89 133;            /* #075985 - Deep Sky-800 Accent (>=4.77:1 even on 15%-tinted sunken surface) */
+  --accent-hover: 12 74 110;            /* #0c4a6e - Opaque Sky-900 hover (9.46:1 w/ white) */
+  --accent-active: 8 56 86;             /* #083856 - Opaque Sky-950 press (12.28:1 w/ white) */
   --accent-fg: 255 255 255;             /* white on deep sky accent #075985 (7.56:1) */
 
   --text-primary: 9 9 11;               /* #09090b - Deep Contrast (>14:1) */
   --text-secondary: 51 65 85;           /* #334155 - Slate-700 (>9:1 WCAG AAA) */
   --text-muted: 82 82 91;               /* #52525b - Zinc-600 (>5.5:1 WCAG AA) */
-  --text-tertiary: 100 100 108;         /* #64646c - AA-calibrated */
-  --text-dim: 88 102 122;               /* #58667a - AA-calibrated */
+  --text-tertiary: 92 92 100;           /* #5c5c64 - AA-calibrated >= 4.65:1 on surface-active */
+  --text-dim: 82 95 115;                /* #525f73 - AA-calibrated >= 4.65:1 on surface-active */
 
   /* Categorical tokens (--cat-N-fg/bg/border): calm hues, fg >= 4.5:1 on own bg and on every surface */
   --cat-1-fg: 29 78 216;  --cat-1-bg: 219 234 254;  --cat-1-border: 147 197 253;   /* blue */
@@ -73,12 +76,12 @@
   --cyber-text: var(--text-primary);
   --cyber-muted: var(--text-muted);
   --cyber-code: var(--surface-sunken);
-  --cyber-cyan: 3 105 161;
+  --cyber-cyan: 3 95 148;
   --cyber-emerald: 21 128 61;
   --cyber-crimson: 225 29 72;
   --cyber-amber: 180 83 9;
   --cyber-purple: 147 51 234;
-  --cyber-neon: 3 105 161;
+  --cyber-neon: 3 95 148;
   --cyber-box: 9 9 11;
 }
 
@@ -92,10 +95,13 @@
   --surface-elevated: 24 24 27;         /* #18181b - Luminance Stack 2 (Modals/Popovers) */
   --surface-sunken: 12 12 15;           /* #0c0c0f - Sunken Input/Code Surface */
   --surface-hover: 30 30 35;            /* #1e1e23 - Tactile Hover */
+  --surface-active: 22 22 27;           /* #16161b - Tactile Active Press */
 
   --border-subtle: 39 39 42;            /* #27272a - 1px Architectural Divider */
   --border-strong: 63 63 70;            /* #3f3f46 - High-Contrast Perimeter */
   --border-accent: 14 165 233;          /* #0ea5e9 - Technical Sky Accent */
+  --accent-hover: 56 189 248;           /* #38bdf8 - Sky-400 hover (9.29:1 w/ #09090b) */
+  --accent-active: 14 142 204;          /* #0e8ecc - Calibrated press (5.46:1 w/ #09090b) */
   --accent-fg: 9 9 11;                  /* near-black on light-luminance accent (>=4.5:1) */
 
   --text-primary: 244 244 245;          /* #f4f4f5 - High-Contrast Zinc-100 */
@@ -152,10 +158,13 @@
   --surface-elevated: 18 24 32;         /* #121820 - Elevated Dialog/Popover */
   --surface-sunken: 5 7 10;             /* #05070a - Sunken Code/Input Surface */
   --surface-hover: 22 32 44;            /* #16202c - Tactile Hover */
+  --surface-active: 16 23 32;           /* #101720 - Tactile Active Press */
 
   --border-subtle: 28 38 51;            /* #1c2633 - Sharp 1px Structural Divider */
   --border-strong: 42 58 78;            /* #2a3a4e - High-Contrast Perimeter */
   --border-accent: 159 239 0;           /* #9fef00 - Official HTB Lime */
+  --accent-hover: 179 245 48;           /* #b3f530 - Calibrated HTB hover (15.18:1) */
+  --accent-active: 142 217 0;           /* #8ed900 - Calibrated HTB press (11.44:1) */
   --accent-fg: 9 9 11;                  /* near-black on light-luminance accent (>=4.5:1) */
 
   --text-primary: 255 255 255;          /* #ffffff - Pure White Contrast (>14:1) */
@@ -212,17 +221,20 @@
   --surface-elevated: 255 255 255;      /* #ffffff - Elevated Popover */
   --surface-sunken: 226 232 240;        /* #e2e8f0 - Slate-200 Recessed Input/Code */
   --surface-hover: 226 232 240;         /* #e2e8f0 - Subtle Hover */
+  --surface-active: 218 224 234;        /* #dae0ea - Tactile Active Press */
 
   --border-subtle: 203 213 225;         /* #cbd5e1 - Slate-300 Divider */
   --border-strong: 148 163 184;         /* #94a3b8 - Slate-400 High-Contrast Border */
   --border-accent: 18 95 46;            /* #125f2e - HTB Tactical Forest Lime (>=5.03:1 even on 15%-tinted sunken surface) */
+  --accent-hover: 15 80 38;             /* #0f5026 - Opaque Forest hover (9.56:1 w/ white) */
+  --accent-active: 10 60 28;            /* #0a3c1c - Opaque Forest press (12.53:1 w/ white) */
   --accent-fg: 255 255 255;             /* white on deep forest accent (7.77:1) */
 
   --text-primary: 15 23 42;             /* #0f172a - Slate-900 (>15:1 WCAG AAA) */
   --text-secondary: 51 65 85;           /* #334155 - Slate-700 (>9:1 WCAG AAA) */
   --text-muted: 71 85 105;              /* #475569 - Slate-600 (>5.5:1 WCAG AA) */
-  --text-tertiary: 89 103 124;          /* #59677c - AA-calibrated */
-  --text-dim: 89 103 124;               /* #59677c - AA-calibrated */
+  --text-tertiary: 82 96 116;           /* #526074 - AA-calibrated (4.71:1 on surface-active) */
+  --text-dim: 82 96 116;                /* #526074 - AA-calibrated (4.71:1 on surface-active) */
 
   /* Categorical tokens (--cat-N-fg/bg/border): calm hues, fg >= 4.5:1 on own bg and on every surface */
   --cat-1-fg: 29 78 216;  --cat-1-bg: 219 234 254;  --cat-1-border: 147 197 253;   /* blue */
@@ -261,7 +273,7 @@
   --cyber-crimson: 225 29 72;
   --cyber-amber: 217 119 6;
   --cyber-purple: 126 34 206;
-  --cyber-neon: 21 115 56;
+  --cyber-neon: 18 105 50;
   --cyber-box: 15 23 42;
 }
 
@@ -272,10 +284,13 @@
   --surface-elevated: 22 22 28;  /* #16161c - Elevated Dialog/Popover */
   --surface-sunken: 5 5 8;  /* #050508 - Sunken Code/Input Surface */
   --surface-hover: 24 24 30;  /* #18181e - Tactile Hover */
+  --surface-active: 18 18 23;  /* #121217 - Tactile Active Press */
 
   --border-subtle: 39 39 48;  /* #272730 - Sharp 1px Structural Divider */
   --border-strong: 63 63 76;  /* #3f3f4c - High-Contrast Perimeter */
   --border-accent: 255 82 82;  /* #ff5252 - Tactical Red (>=4.60:1 even on 15%-tinted hover surface) */
+  --accent-hover: 255 107 107;  /* #ff6b6b - Calibrated hover (7.57:1 w/ black) */
+  --accent-active: 245 66 66;  /* #f54242 - Calibrated press (5.74:1 w/ black) */
   --accent-fg: 0 0 0;  /* black on tactical red: 6.58:1 at rest, >=4.95:1 on the 85% hover mix */
 
   --text-primary: 244 244 245;  /* #f4f4f5 - High-Contrast Zinc-100 (>14:1) */
@@ -332,17 +347,20 @@
   --surface-elevated: 255 255 255;  /* #ffffff - Elevated Popover */
   --surface-sunken: 226 232 240;  /* #e2e8f0 - Slate-200 Recessed Input/Code */
   --surface-hover: 226 232 240;  /* #e2e8f0 - Subtle Hover */
+  --surface-active: 218 224 234;  /* #dae0ea - Tactile Active Press */
 
   --border-subtle: 203 213 225;  /* #cbd5e1 - Slate-300 Divider */
   --border-strong: 148 163 184;  /* #94a3b8 - Slate-400 High-Contrast Border */
   --border-accent: 153 27 27;           /* #991b1b - OffSec Deep Blood Red (>=5.21:1 even on 15%-tinted sunken surface) */
+  --accent-hover: 127 29 29;            /* #7f1d1d - Opaque Blood Red hover (10.02:1 w/ white) */
+  --accent-active: 105 21 21;           /* #691515 - Opaque Blood Red press (12.22:1 w/ white) */
   --accent-fg: 255 255 255;             /* white on deep blood red accent (8.31:1) */
 
   --text-primary: 15 23 42;  /* #0f172a - Slate-900 (>15:1 WCAG AAA) */
   --text-secondary: 51 65 85;  /* #334155 - Slate-700 (>9:1 WCAG AAA) */
   --text-muted: 71 85 105;  /* #475569 - Slate-600 (>5.5:1 WCAG AA) */
-  --text-tertiary: 89 103 124;  /* #59677c - AA-calibrated */
-  --text-dim: 89 103 124;  /* #59677c - AA-calibrated */
+  --text-tertiary: 82 96 116;  /* #526074 - AA-calibrated (4.71:1 on surface-active) */
+  --text-dim: 82 96 116;  /* #526074 - AA-calibrated (4.71:1 on surface-active) */
 
   /* Categorical tokens (--cat-N-fg/bg/border): calm hues, fg >= 4.5:1 on own bg and on every surface */
   --cat-1-fg: 29 78 216;  --cat-1-bg: 219 234 254;  --cat-1-border: 147 197 253;   /* blue */
@@ -393,9 +411,12 @@
   --surface-elevated: 18 18 22;
   --surface-sunken: 5 5 7;
   --surface-hover: 24 24 28;
+  --surface-active: 16 16 20;
   --border-subtle: 39 39 42;
   --border-strong: 63 63 70;
   --border-accent: 56 189 248;
+  --accent-hover: 125 211 252;
+  --accent-active: 36 174 242;
   --accent-fg: 9 9 11;                  /* near-black on light-luminance accent (>=4.5:1) */
   --text-primary: 255 255 255;
   --text-muted: 161 161 170;
@@ -429,13 +450,17 @@
   --surface-elevated: 255 255 255;
   --surface-sunken: 238 238 238;
   --surface-hover: 238 238 238;
+  --surface-active: 224 224 228;
   --border-subtle: 220 220 225;
   --border-strong: 180 180 185;
   --border-accent: 3 105 161;
+  --accent-hover: 7 89 133;
+  --accent-active: 12 74 110;
   --accent-fg: 255 255 255;             /* white on deep sky accent #0369a1 (~5.9:1) */
   --text-primary: 9 9 11;
   --text-muted: 82 82 91;
-  --text-tertiary: 100 100 108;
+  --text-tertiary: 94 94 102;
+  --text-dim: 94 94 102;
   --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 8px;
@@ -484,6 +509,7 @@
 }
 .interactive-button:active {
   transform: scale(0.97);
+  background-color: rgb(var(--surface-active));
 }
 .interactive-button:focus-visible {
   outline: none;
@@ -491,7 +517,7 @@
 }
 .interactive-button:disabled,
 .interactive-button[aria-disabled="true"] {
-  opacity: 0.4;
+  opacity: 0.45;
   cursor: not-allowed;
   pointer-events: none;
 }
@@ -522,6 +548,12 @@
   .animate-bounce,
   .animate-ping {
     animation: none !important;
+  }
+
+  button:active,
+  [role="button"]:active,
+  .interactive-button:active {
+    transform: none !important;
   }
 }
 
@@ -567,31 +599,70 @@
     -webkit-user-select: none;
   }
 
-  /* Keyboard focus ring. Doubled :focus-visible lifts specificity to (0,2,1) so it
-     beats Tailwind `focus:outline-none` / `focus-visible:outline-none` (0,2,0).
-     :focus-visible never matches on plain mouse focus, so no ring on click. */
-  button:focus-visible:focus-visible,
-  a:focus-visible:focus-visible,
-  input:focus-visible:focus-visible,
-  select:focus-visible:focus-visible,
-  textarea:focus-visible:focus-visible,
-  summary:focus-visible:focus-visible,
-  [role="button"]:focus-visible:focus-visible,
-  [role="tab"]:focus-visible:focus-visible,
-  [role="menuitem"]:focus-visible:focus-visible,
-  [role="menuitemradio"]:focus-visible:focus-visible,
-  [role="menuitemcheckbox"]:focus-visible:focus-visible,
-  [role="combobox"]:focus-visible:focus-visible,
-  [role="slider"]:focus-visible:focus-visible,
-  [role="switch"]:focus-visible:focus-visible,
-  [role="checkbox"]:focus-visible:focus-visible,
-  [role="radio"]:focus-visible:focus-visible,
-  [role="option"]:focus-visible:focus-visible,
-  [role="link"]:focus-visible:focus-visible,
-  [role="treeitem"]:focus-visible:focus-visible,
-  [tabindex]:not([tabindex="-1"]):focus-visible:focus-visible {
+  /* Fallback keyboard focus ring wrapped in :where() (specificity 0,1,0) so Tailwind
+     focus-visible:outline-none focus-visible:ring-2 (0,2,0) renders one clean ring without double outlines. */
+  :where(
+    button,
+    a,
+    input,
+    select,
+    textarea,
+    summary,
+    [role="button"],
+    [role="tab"],
+    [role="menuitem"],
+    [role="menuitemradio"],
+    [role="menuitemcheckbox"],
+    [role="combobox"],
+    [role="slider"],
+    [role="switch"],
+    [role="checkbox"],
+    [role="radio"],
+    [role="option"],
+    [role="link"],
+    [role="treeitem"],
+    [tabindex]:not([tabindex="-1"])
+  ):focus-visible {
     outline: 2px solid rgb(var(--border-accent));
     outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .ui-control-states {
+    @apply select-none cursor-pointer transition-[background-color,border-color,color,opacity,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base active:scale-[0.97] disabled:opacity-45 disabled:pointer-events-none disabled:cursor-not-allowed disabled:shadow-none;
+  }
+
+  .ui-focus-tight {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface-base;
+  }
+
+  .seg-well {
+    @apply inline-flex items-center gap-0.5 rounded-lg border border-subtle bg-surface-sunken p-0.5;
+  }
+
+  .seg-item {
+    @apply inline-flex items-center justify-center font-medium whitespace-nowrap select-none cursor-pointer transition-[background-color,border-color,color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface-sunken active:scale-[0.97] disabled:opacity-45 disabled:pointer-events-none disabled:cursor-not-allowed [@media(pointer:coarse)]:min-h-11;
+  }
+
+  .chip-base {
+    @apply inline-flex items-center gap-1.5 h-7 rounded-md border text-xs font-medium select-none transition-[background-color,border-color,color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface-base disabled:opacity-45 disabled:pointer-events-none disabled:cursor-not-allowed [@media(pointer:coarse)]:min-h-11;
+  }
+
+  .control-input {
+    @apply h-8 w-full rounded-lg border border-subtle bg-surface-sunken px-2.5 text-xs sm:text-[13px] text-primary placeholder:text-tertiary transition-colors hover:border-strong focus-visible:outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30 disabled:opacity-45 disabled:cursor-not-allowed [@media(pointer:coarse)]:h-11;
+  }
+
+  .control-textarea {
+    @apply w-full rounded-lg border border-subtle bg-surface-sunken px-3 py-2 text-xs sm:text-[13px] text-primary placeholder:text-tertiary transition-colors hover:border-strong focus-visible:outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30 disabled:opacity-45 disabled:cursor-not-allowed;
+  }
+
+  .modal-header-bar {
+    @apply px-5 py-4 border-b border-subtle bg-surface-card flex items-center justify-between gap-3 shrink-0;
+  }
+
+  .modal-footer-bar {
+    @apply px-5 py-3.5 border-t border-subtle bg-surface-card flex flex-wrap items-center justify-end gap-2 shrink-0;
   }
 }
 
@@ -668,11 +739,11 @@ output,
 /* Semantic callout tokens (info/tip/warn/danger/success) - fg >= 4.5:1 on bg.
    Light is the default for every preset; dark overrides under .dark. */
 :root {
-  --callout-info-fg: 3 105 161;     --callout-info-bg: 224 242 254;     --callout-info-border: 125 211 252;
+  --callout-info-fg: 3 95 148;      --callout-info-bg: 224 242 254;     --callout-info-border: 125 211 252;
   --callout-tip-fg: 109 40 217;     --callout-tip-bg: 237 233 254;      --callout-tip-border: 196 181 253;
   --callout-warn-fg: 146 64 14;     --callout-warn-bg: 254 243 199;     --callout-warn-border: 252 211 77;
   --callout-danger-fg: 185 28 28;   --callout-danger-bg: 254 226 226;   --callout-danger-border: 252 165 165;
-  --callout-success-fg: 21 115 56;  --callout-success-bg: 220 252 231;  --callout-success-border: 134 239 172;
+  --callout-success-fg: 18 105 50;  --callout-success-bg: 220 252 231;  --callout-success-border: 134 239 172;
 }
 .dark,
 [data-theme="obsidian"].dark,

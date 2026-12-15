@@ -156,13 +156,13 @@ export const SnippetsDrawer: React.FC = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search commands, flags, tools (nmap, smb, hashcat)..."
-                className="w-full pl-9 pr-8 py-1.5 bg-surface-inverse-elevated border border-inverse rounded-lg text-xs text-on-inverse placeholder:text-on-inverse-muted focus:outline-none focus:border-syntax-flag focus-visible:ring-2 focus-visible:ring-accent/50"
+                className="w-full pl-9 pr-8 py-1.5 bg-surface-inverse-elevated border border-inverse rounded-lg text-xs text-on-inverse placeholder:text-on-inverse-muted focus-visible:outline-none focus-visible:border-syntax-flag focus-visible:ring-2 focus-visible:ring-syntax-flag/50"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded text-on-inverse-muted hover:text-on-inverse cursor-pointer"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 items-center justify-center rounded text-on-inverse-muted hover:text-on-inverse cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-syntax-flag"
                   aria-label="Clear search"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -193,8 +193,9 @@ export const SnippetsDrawer: React.FC = () => {
             ].map((cat) => (
               <button
                 key={cat.id}
+                type="button"
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors whitespace-nowrap flex items-center gap-1 cursor-pointer ${
+                className={`px-2.5 py-1 [@media(pointer:coarse)]:min-h-11 rounded-md text-[11px] font-medium transition-colors whitespace-nowrap flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-syntax-flag ${
                   selectedCategory === cat.id
                     ? 'bg-surface-inverse-elevated text-on-inverse border border-syntax-flag/60'
                     : 'text-on-inverse-muted hover:text-on-inverse hover:bg-surface-inverse-elevated border border-transparent'
@@ -245,7 +246,7 @@ export const SnippetsDrawer: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => toggleStarCommand(cmd.id)}
-                        className={`inline-flex min-h-6 min-w-6 items-center justify-center p-1 max-md:p-2 rounded hover:bg-surface-inverse transition-colors cursor-pointer ${
+                        className={`tap-target-sm inline-flex min-h-6 min-w-6 items-center justify-center p-1 max-md:p-2 rounded hover:bg-surface-inverse transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-syntax-flag ${
                           cmd.isStarred ? 'text-syntax-number' : 'text-on-inverse-muted hover:text-on-inverse'
                         }`}
                         title={cmd.isStarred ? 'Unstar' : 'Star command'}
@@ -259,7 +260,7 @@ export const SnippetsDrawer: React.FC = () => {
                           setSnippetsDrawerOpen(false);
                           useNotesWorkspaceStore.getState().openCheat(cmd.id);
                         }}
-                        className="inline-flex min-h-6 min-w-6 items-center justify-center p-1 max-md:p-2 rounded text-on-inverse-muted hover:text-on-inverse hover:bg-surface-inverse transition-colors cursor-pointer"
+                        className="tap-target-sm inline-flex min-h-6 min-w-6 items-center justify-center p-1 max-md:p-2 rounded text-on-inverse-muted hover:text-on-inverse hover:bg-surface-inverse transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-syntax-flag"
                         title="Open in Notes"
                         aria-label={`Open ${cmd.title} in Notes`}
                       >
@@ -268,7 +269,7 @@ export const SnippetsDrawer: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleCopy(cmd.id, interpolated)}
-                        className={`min-h-6 px-2 py-0.5 rounded text-[11px] font-medium transition-colors flex items-center gap-1 border cursor-pointer active:scale-[0.97] ${
+                        className={`tap-target-sm min-h-6 px-2 py-0.5 rounded text-[11px] font-medium transition-colors flex items-center gap-1 border cursor-pointer active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-syntax-flag ${
                           isCopied
                             ? 'border-syntax-string/60 text-syntax-string'
                             : unresolved.length > 0
@@ -307,11 +308,12 @@ export const SnippetsDrawer: React.FC = () => {
           <div className="flex items-center justify-between px-4 py-2.5 bg-surface-inverse-elevated border-t border-inverse text-xs text-on-inverse-muted">
             <span className="tabular-nums">{filteredCommands.length} snippets available</span>
             <button
+              type="button"
               onClick={() => {
                 setSnippetsDrawerOpen(false);
                 navigate('/cheatsheets');
               }}
-              className="flex items-center gap-1 text-syntax-flag hover:underline text-xs cursor-pointer"
+              className="flex items-center gap-1 rounded px-1.5 py-0.5 text-syntax-flag hover:underline text-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-syntax-flag"
             >
               <span>Full cheatsheet matrix</span>
               <ExternalLink className="w-3 h-3" />

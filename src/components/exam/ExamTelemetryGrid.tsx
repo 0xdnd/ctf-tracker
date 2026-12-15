@@ -1,5 +1,6 @@
 import React from 'react';
 import { AlertTriangle, Clock, Flame, Layers, Pause, Play, RotateCcw, Target, Zap } from 'lucide-react';
+import { IconButton } from '../common/IconButton';
 import { ExamBurndownChart } from './ExamBurndownChart';
 import { formatSecondsToHms, type PacingAnalysis } from '../../utils/examPacingUtils';
 import type { BurndownSeries } from '../../utils/examBurndown';
@@ -86,31 +87,27 @@ export const ExamTelemetryGrid: React.FC<ExamTelemetryGridProps> = ({
           </div>
         </div>
 
-        <div className="flex flex-shrink-0 items-center gap-1">
-          <button
-            type="button"
+        <div className="flex flex-shrink-0 items-center gap-1.5">
+          <IconButton
+            variant={status === 'running' ? 'surface' : 'accent'}
+            size="md"
             data-testid="exam-timer-toggle-btn"
             onClick={onToggleTimer}
-            className={`p-2 max-sm:p-3 rounded-lg border transition-interactive active:scale-[0.97] ${
-              status === 'running'
-                ? 'bg-surface-card border-subtle text-secondary hover:bg-surface-hover'
-                : 'bg-accent border-accent text-on-accent'
-            }`}
             title={status === 'running' ? 'Pause exam' : 'Resume exam'}
             aria-label={status === 'running' ? 'Pause exam' : 'Resume exam'}
           >
             {status === 'running' ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-          </button>
-          <button
-            type="button"
+          </IconButton>
+          <IconButton
+            variant="surface"
+            size="md"
             data-testid="exam-timer-reset-btn"
             onClick={onResetExam}
-            className="p-2 max-sm:p-3 rounded-lg bg-surface-card hover:bg-surface-hover border border-subtle text-muted hover:text-primary active:scale-[0.97] transition-interactive"
             title="Reset exam session"
             aria-label="Reset exam session"
           >
             <RotateCcw className="w-4 h-4" />
-          </button>
+          </IconButton>
         </div>
       </div>
     </div>

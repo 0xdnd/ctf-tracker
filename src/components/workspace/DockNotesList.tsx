@@ -415,7 +415,7 @@ export const DockNotesList: React.FC<DockNotesListProps> = ({ onOpened, classNam
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onKeyDown}
             placeholder="Filter notes..."
-            className="w-full min-w-0 bg-transparent text-xs text-primary placeholder:text-muted focus:outline-none"
+            className="w-full min-w-0 bg-transparent text-xs text-primary placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 rounded"
           />
         </div>
         {activeTag && (

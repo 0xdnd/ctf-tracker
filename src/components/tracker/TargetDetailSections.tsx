@@ -25,6 +25,9 @@ import { communityLink, ownWriteupHref, resolveHubRootWriteupHref } from '../../
 import { resolveMachineTargetIp } from '../../hooks/useActiveTargetIp';
 import { QuickNotesField } from './QuickNotesField';
 import { InlineTimerEditor } from '../common/InlineTimerEditor';
+import { CyberButton } from '../common/CyberButton';
+import { IconButton } from '../common/IconButton';
+import { CompactIconButton } from '../common/CompactIconButton';
 
 export type TargetSurfaceVariant = 'drawer' | 'page';
 
@@ -225,30 +228,31 @@ export const TargetFlagsVault: React.FC<{
                   value={value}
                   onChange={(e) => handleFlagChange(type, e.target.value)}
                   placeholder={`Enter ${type} flag...`}
-                  className="h-9 sm:h-8 min-w-0 flex-1 rounded-lg border border-subtle bg-surface-sunken px-3 font-mono tabular-nums text-xs text-primary transition-colors placeholder:text-muted focus:border-accent focus:outline-none"
+                  className="control-input min-w-0 flex-1 font-mono tabular-nums"
                 />
-                <button
-                  type="button"
+                <IconButton
+                  variant="surface"
+                  size="md"
                   onClick={() => setRevealed((prev) => ({ ...prev, [type]: !prev[type] }))}
                   title={shown ? 'Hide Flag' : 'Show Flag'}
                   aria-label={shown ? `Hide ${type} flag` : `Show ${type} flag`}
-                  className="inline-flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-lg border border-subtle bg-surface-card text-muted hover:text-primary transition-colors active:scale-[0.97] cursor-pointer [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
                 >
                   {shown ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-                </button>
-                <button
-                  type="button"
+                </IconButton>
+                <IconButton
+                  variant="surface"
+                  size="md"
                   onClick={() => handleCopy(value, type)}
                   title={`Copy ${type === 'user' ? 'User' : 'Root'} Flag`}
                   aria-label={isCopied ? `Copied ${type} flag` : `Copy ${type} flag`}
-                  className={`inline-flex h-9 sm:h-8 min-w-9 sm:min-w-8 px-2 items-center justify-center gap-1 rounded-lg border transition-colors active:scale-[0.97] cursor-pointer [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:min-w-11 ${
+                  className={
                     isCopied
-                      ? 'border-callout-success-border bg-callout-success-bg text-callout-success-fg font-semibold'
-                      : 'border-subtle bg-surface-card text-muted hover:text-primary'
-                  }`}
+                      ? '!border-callout-success-border !bg-callout-success-bg !text-callout-success-fg'
+                      : ''
+                  }
                 >
                   {isCopied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                </button>
+                </IconButton>
               </div>
             </div>
           );
@@ -299,8 +303,8 @@ export const TargetFieldNotesSection: React.FC<{
         rows={4}
         className={
           isDrawer
-            ? 'w-full p-3 rounded-md border border-subtle bg-surface-sunken text-primary placeholder:text-tertiary text-xs font-sans leading-relaxed focus:outline-none focus:border-accent selection:bg-accent/20 resize-y shadow-xs'
-            : 'w-full resize-none rounded-xl border border-subtle bg-surface-sunken p-3 text-sm text-primary transition-colors placeholder:text-muted focus:border-accent focus:outline-none'
+            ? 'control-textarea p-3 rounded-md text-xs font-sans leading-relaxed selection:bg-accent/20 resize-y shadow-xs'
+            : 'control-textarea resize-none rounded-xl p-3 text-sm'
         }
       />
     </section>
@@ -403,17 +407,16 @@ export const TargetTagsSection: React.FC<{
           {machine.tags.map((t) => (
             <span
               key={t}
-              className="inline-flex items-center gap-1 rounded-md border border-subtle bg-surface-sunken px-2 py-0.5 text-xs text-secondary"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-subtle bg-surface-sunken pl-2.5 pr-1 text-xs font-medium text-secondary"
             >
               <span>{t}</span>
-              <button
-                type="button"
+              <CompactIconButton
+                tone="danger"
                 aria-label={`Remove tag ${t}`}
                 onClick={() => handleRemoveTag(t)}
-                className="text-muted transition-colors hover:text-callout-danger-fg cursor-pointer px-0.5"
               >
                 ×
-              </button>
+              </CompactIconButton>
             </span>
           ))}
         </div>
@@ -433,15 +436,15 @@ export const TargetTagsSection: React.FC<{
             }
           }}
           placeholder="Add tag (e.g. SSRF, Kerberoast)..."
-          className="h-9 sm:h-8 min-w-0 flex-1 rounded-lg border border-strong bg-surface-sunken px-3 text-xs text-primary transition-colors placeholder:text-muted focus:border-accent focus:outline-none"
+          className="control-input min-w-0 flex-1 border-strong"
         />
-        <button
-          type="button"
+        <CyberButton
+          variant="secondary"
+          size="md"
           onClick={handleAddTag}
-          className="h-9 sm:h-8 px-3.5 rounded-lg bg-surface-sunken hover:bg-surface-hover border border-strong hover:border-accent text-primary text-xs font-medium active:scale-[0.98] transition-colors cursor-pointer [@media(pointer:coarse)]:h-11"
         >
           Add
-        </button>
+        </CyberButton>
       </div>
     </section>
   );

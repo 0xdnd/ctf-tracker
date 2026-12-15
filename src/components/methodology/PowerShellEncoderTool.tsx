@@ -4,6 +4,7 @@ import { encodeUtf16LeBase64 } from '../../utils/shellEncoders';
 import { safeCopyToClipboard, playCyberSound } from '../../utils/helpers';
 import { toast } from '../../store/useToastStore';
 import { useCtfStore } from '../../store/useCtfStore';
+import { CyberButton } from '../common/CyberButton';
 
 export const PowerShellEncoderTool: React.FC = () => {
   const uid = useId();
@@ -80,17 +81,17 @@ export const PowerShellEncoderTool: React.FC = () => {
         <div className="text-xs font-medium text-secondary">Quick Presets</div>
         <div className="flex flex-wrap gap-1.5">
           {presets.map((p) => (
-            <button
+            <CyberButton
               key={p.label}
-              type="button"
+              variant="secondary"
+              size="sm"
               onClick={() => {
                 setInputCommand(p.code);
                 if (soundEnabled) playCyberSound('click');
               }}
-              className="px-2.5 py-1 rounded-lg border border-subtle bg-surface-card hover:border-accent hover:text-accent text-xs text-secondary transition-colors cursor-pointer"
             >
               {p.label}
-            </button>
+            </CyberButton>
           ))}
         </div>
       </div>
@@ -106,7 +107,7 @@ export const PowerShellEncoderTool: React.FC = () => {
           value={inputCommand}
           onChange={(e) => setInputCommand(e.target.value)}
           placeholder="Enter raw PowerShell command..."
-          className="w-full p-3 rounded-xl bg-surface-sunken border border-subtle font-mono text-xs text-primary focus:border-accent focus:outline-none resize-y"
+          className="control-textarea p-3 rounded-xl font-mono resize-y"
         />
       </div>
 
@@ -156,18 +157,19 @@ export const PowerShellEncoderTool: React.FC = () => {
             {fullCommandLine || '# Enter a command above to see encoded output'}
           </pre>
           {fullCommandLine && (
-            <button
-              type="button"
+            <CyberButton
+              variant="secondary"
+              size="sm"
               onClick={handleCopy}
-              className={`absolute right-2.5 top-2.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer active:scale-95 inline-flex items-center gap-1.5 shadow-xs ${
+              className={`absolute right-2.5 top-2.5 ${
                 copied
-                  ? 'bg-callout-success-bg text-callout-success-fg border-callout-success-border'
-                  : 'bg-surface-card border-subtle text-secondary hover:text-accent hover:border-accent'
+                  ? '!bg-callout-success-bg !text-callout-success-fg !border-callout-success-border'
+                  : ''
               }`}
+              iconLeft={copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
             >
-              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copied ? 'Copied' : 'Copy Command'}</span>
-            </button>
+              {copied ? 'Copied' : 'Copy Command'}
+            </CyberButton>
           )}
         </div>
       </div>

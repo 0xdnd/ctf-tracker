@@ -27,6 +27,7 @@ import {
 import { buildBackupFile } from '../../store/backupFile';
 import { CatalogNotLoadedError } from '../../store/catalogGuard';
 import { isChecksumAvailable } from '../../utils/backupChecksum';
+import { CyberButton } from '../common/CyberButton';
 
 const STRENGTH_LABEL: Record<PassphraseStrength, string> = {
   'too-short': 'Too short',
@@ -44,8 +45,7 @@ const STRENGTH_CLASS: Record<PassphraseStrength, string> = {
 
 const EXPORT_BUILD_ERROR = 'Could not read your notes from IndexedDB, so no backup was made. Try again.';
 
-export const PASSPHRASE_INPUT_CLASS =
-  'w-full p-2.5 rounded bg-surface-card border border-subtle text-xs text-primary placeholder:text-muted focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/50 font-mono';
+export const PASSPHRASE_INPUT_CLASS = 'control-input font-mono !bg-surface-card';
 
 export const describeCryptoError = (err: unknown): string =>
   err instanceof BackupCryptoError || err instanceof CatalogNotLoadedError ? err.message : WRONG_PASSPHRASE_MESSAGE;
@@ -246,7 +246,7 @@ export const BackupExportSection: React.FC<BackupExportSectionProps> = ({
             type="checkbox"
             checked={redactSecrets}
             onChange={(e) => setRedactSecrets(e.target.checked)}
-            className="w-3.5 h-3.5 rounded border-strong text-accent focus-visible:ring-2 focus-visible:ring-accent/50 bg-surface-card cursor-pointer"
+            className="w-3.5 h-3.5 rounded border-strong text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface-base bg-surface-card cursor-pointer"
           />
           <span className="flex items-center gap-1.5">
             <Shield className="w-3.5 h-3.5 text-muted" />
@@ -275,7 +275,7 @@ export const BackupExportSection: React.FC<BackupExportSectionProps> = ({
                   setExportPassphraseConfirm('');
                 }
               }}
-              className="w-3.5 h-3.5 rounded border-strong text-accent focus-visible:ring-2 focus-visible:ring-accent/50 bg-surface-card cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-3.5 h-3.5 rounded border-strong text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface-base bg-surface-card cursor-pointer disabled:cursor-not-allowed disabled:opacity-45"
             />
             <span className="flex items-center gap-1.5">
               <Lock className="w-3.5 h-3.5 text-muted" />
@@ -354,30 +354,25 @@ export const BackupExportSection: React.FC<BackupExportSectionProps> = ({
         </div>
 
         <div className="flex items-center gap-2 pt-1 flex-wrap">
-          <button
+          <CyberButton
+            variant="secondary"
+            size="md"
+            iconLeft={<Download className="w-3.5 h-3.5" />}
             onClick={handleDownloadBackup}
             disabled={exportBlocked}
-            className="flex items-center gap-1.5 px-3 py-1.5 max-sm:py-3 rounded-lg bg-surface-hover text-primary font-medium hover:bg-surface-hover transition-[background-color,border-color,color,transform] active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <Download className="w-3.5 h-3.5" /> {encrypting ? 'Download encrypted JSON' : 'Download JSON'}
-          </button>
-          <button
+            {encrypting ? 'Download encrypted JSON' : 'Download JSON'}
+          </CyberButton>
+          <CyberButton
+            variant="secondary"
+            size="md"
+            iconLeft={copied ? <Check className="w-3.5 h-3.5 text-callout-success-fg" /> : <Copy className="w-3.5 h-3.5" />}
             onClick={handleCopyBackup}
             disabled={exportBlocked}
-            className="flex items-center gap-1 px-3 py-1.5 max-sm:py-3 rounded-lg bg-surface-card border border-subtle text-primary hover:border-strong transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className={copied ? 'text-callout-success-fg' : ''}
           >
-            {copied ? (
-              <>
-                <Check className="w-3.5 h-3.5 text-callout-success-fg" />
-                <span className="text-callout-success-fg font-medium">Copied</span>
-              </>
-            ) : (
-              <>
-                <Copy className="w-3.5 h-3.5" />
-                <span>{encrypting ? 'Copy encrypted JSON' : 'Copy JSON'}</span>
-              </>
-            )}
-          </button>
+            {copied ? 'Copied' : encrypting ? 'Copy encrypted JSON' : 'Copy JSON'}
+          </CyberButton>
         </div>
 
         {crypto.busy === 'export' && (
@@ -405,15 +400,16 @@ export const BackupExportSection: React.FC<BackupExportSectionProps> = ({
               the file yourself. Import it on the other device with Merge.
             </span>
           </div>
-          <button
-            type="button"
+          <CyberButton
+            variant="secondary"
+            size="md"
+            iconLeft={<Lock className="w-3.5 h-3.5" aria-hidden="true" />}
             onClick={handleExportSyncFile}
             disabled={!crypto.available || crypto.busy !== null || (encrypting && !exportPassphraseValid)}
             aria-describedby="backup-sync-export-help"
-            className="flex items-center gap-1.5 px-3 py-1.5 max-sm:py-3 rounded-lg bg-surface-card border border-subtle text-primary font-medium hover:border-strong transition-colors active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <Lock className="w-3.5 h-3.5" aria-hidden="true" /> Export sync file
-          </button>
+            Export sync file
+          </CyberButton>
           {syncExportNotice && (
             <p role="status" className="text-[11px] text-secondary">
               {syncExportNotice}
@@ -437,23 +433,21 @@ export const BackupExportSection: React.FC<BackupExportSectionProps> = ({
         </div>
 
         <div className="flex items-center gap-2">
-          <button
+          <CyberButton
+            variant="secondary"
+            size="md"
+            iconLeft={
+              isExportingVault ? (
+                <Sparkles className="w-4 h-4 motion-safe:animate-spin" />
+              ) : (
+                <Package className="w-4 h-4" />
+              )
+            }
             disabled={isExportingVault}
             onClick={handleExportObsidianVault}
-            className="flex items-center gap-2 px-3.5 py-2 max-sm:py-3 rounded-lg bg-accent text-on-accent font-medium hover:brightness-110 active:brightness-95 active:scale-[0.97] transition-[background-color,border-color,color,transform] disabled:opacity-50"
           >
-            {isExportingVault ? (
-              <>
-                <Sparkles className="w-4 h-4 motion-safe:animate-spin text-on-accent" />
-                <span>Compiling vault...</span>
-              </>
-            ) : (
-              <>
-                <Package className="w-4 h-4" />
-                <span>Export vault (.zip)</span>
-              </>
-            )}
-          </button>
+            {isExportingVault ? 'Compiling vault...' : 'Export vault (.zip)'}
+          </CyberButton>
         </div>
       </div>
     </>

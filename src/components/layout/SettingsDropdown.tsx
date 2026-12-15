@@ -98,14 +98,15 @@ export const SettingsDropdown: React.FC = () => {
     <div className="relative font-sans" ref={dropdownRef}>
       {/* Settings trigger button */}
       <button
+        type="button"
         onClick={() => {
           setIsOpen(!isOpen);
           if (soundEnabled) playCyberSound('click');
         }}
-        className={`h-8 w-8 rounded-lg border flex items-center justify-center group relative cursor-pointer transition-interactive active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 ${
+        className={`ui-control-states h-8 w-8 rounded-lg border flex items-center justify-center group relative [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 ${
           isOpen
             ? 'bg-surface-hover text-primary border-strong'
-            : 'bg-transparent border-subtle text-secondary hover:bg-surface-hover hover:text-primary hover:border-strong'
+            : 'bg-surface-card border-subtle text-secondary hover:bg-surface-hover hover:text-primary hover:border-strong active:bg-surface-active'
         }`}
         title="Settings & Workspace Utilities"
         data-tour="settings-menu"

@@ -6,6 +6,7 @@ import { useProofImage } from '../../hooks/useProofImage';
 import type { ExamBox, ScreenshotProof } from '../../utils/examComplianceUtils';
 import { FINDING_SEVERITIES, type Finding, type FindingSeverity } from '../../types/findings';
 import { calculateCvssScore, scoreToSeverity } from '../../utils/cvss';
+import { CyberButton } from '../common/CyberButton';
 
 const SEVERITY_BADGE: Record<FindingSeverity, string> = {
   critical: 'bg-callout-danger-bg text-callout-danger-fg border-callout-danger-border',
@@ -15,13 +16,11 @@ const SEVERITY_BADGE: Record<FindingSeverity, string> = {
   info: 'bg-surface-sunken text-secondary border-subtle',
 };
 
-const FIELD_CLASS =
-  'w-full bg-surface-card border border-subtle rounded-lg px-2.5 py-1.5 text-primary focus:outline-none focus:border-accent text-xs';
+const FIELD_CLASS = 'control-input !bg-surface-card';
+const TEXTAREA_CLASS = 'control-textarea !bg-surface-card';
 const LABEL_CLASS = 'text-[11px] text-muted mb-1 block';
 const CHECKBOX_CLASS =
-  'rounded border-subtle bg-surface-card accent-[rgb(var(--border-accent))] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent';
-const GHOST_BTN =
-  'px-2.5 py-1.5 rounded-lg border border-subtle bg-surface-card hover:bg-surface-hover text-primary text-xs font-semibold inline-flex items-center gap-1.5 transition-[transform,background-color,border-color,color] active:scale-[0.97]';
+  'rounded border-subtle bg-surface-card accent-[rgb(var(--border-accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 
 const SeverityBadge: React.FC<{ severity: FindingSeverity }> = ({ severity }) => (
   <span className={`text-[11px] px-1.5 py-0.5 rounded border font-semibold uppercase ${SEVERITY_BADGE[severity]}`}>
@@ -201,7 +200,7 @@ const FindingForm: React.FC<{ finding: Finding; boxes: ExamBox[]; onDone: () => 
             rows={field === 'description' ? 3 : 2}
             value={finding[field] || ''}
             onChange={(e) => patch({ [field]: e.target.value })}
-            className={FIELD_CLASS}
+            className={TEXTAREA_CLASS}
           />
         </div>
       ))}
@@ -236,10 +235,15 @@ const FindingForm: React.FC<{ finding: Finding; boxes: ExamBox[]; onDone: () => 
       </fieldset>
 
       <div className="flex justify-end">
-        <button type="button" data-testid="finding-done" onClick={onDone} className={GHOST_BTN}>
-          <Check className="w-3.5 h-3.5 text-accent" />
-          <span>Done</span>
-        </button>
+        <CyberButton
+          variant="secondary"
+          size="sm"
+          data-testid="finding-done"
+          onClick={onDone}
+          iconLeft={<Check className="w-3.5 h-3.5 text-accent" />}
+        >
+          Done
+        </CyberButton>
       </div>
     </div>
   );
@@ -264,15 +268,15 @@ export const ExamFindingsEditor: React.FC<{ boxes: ExamBox[] }> = ({ boxes }) =>
           <Bug className="w-3.5 h-3.5 text-accent" />
           <span>2. Findings ({list.length})</span>
         </h3>
-        <button
-          type="button"
+        <CyberButton
+          variant="secondary"
+          size="sm"
           data-testid="finding-add-btn"
           onClick={() => setEditingId(addFinding())}
-          className={GHOST_BTN}
+          iconLeft={<Plus className="w-3.5 h-3.5 text-accent" />}
         >
-          <Plus className="w-3.5 h-3.5 text-accent" />
-          <span>Add finding</span>
-        </button>
+          Add finding
+        </CyberButton>
       </div>
 
       {list.length === 0 && (
@@ -297,19 +301,20 @@ export const ExamFindingsEditor: React.FC<{ boxes: ExamBox[] }> = ({ boxes }) =>
                   {f.affectedHosts.length > 0 && <span className="text-muted">{f.affectedHosts.join(', ')}</span>}
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
+                  <CyberButton
+                    variant="secondary"
+                    size="sm"
                     data-testid={`finding-edit-${f.id}`}
                     onClick={() => setEditingId(f.id)}
                     aria-label={`Edit finding ${f.title || 'Untitled finding'}`}
-                    className={GHOST_BTN}
+                    iconLeft={<Pencil className="w-3.5 h-3.5" />}
                   >
-                    <Pencil className="w-3.5 h-3.5" />
-                    <span>Edit</span>
-                  </button>
+                    Edit
+                  </CyberButton>
                   {confirmDeleteId === f.id ? (
-                    <button
-                      type="button"
+                    <CyberButton
+                      variant="danger"
+                      size="sm"
                       data-testid={`finding-delete-confirm-${f.id}`}
                       onClick={() => {
                         deleteFinding(f.id);
@@ -317,22 +322,21 @@ export const ExamFindingsEditor: React.FC<{ boxes: ExamBox[] }> = ({ boxes }) =>
                       }}
                       onBlur={() => setConfirmDeleteId(null)}
                       ref={(el) => el?.focus()}
-                      className={`${GHOST_BTN} !border-callout-danger-border !text-callout-danger-fg`}
+                      iconLeft={<Trash2 className="w-3.5 h-3.5" />}
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
-                      <span>Confirm delete</span>
-                    </button>
+                      Confirm delete
+                    </CyberButton>
                   ) : (
-                    <button
-                      type="button"
+                    <CyberButton
+                      variant="secondary"
+                      size="sm"
                       data-testid={`finding-delete-${f.id}`}
                       onClick={() => setConfirmDeleteId(f.id)}
                       aria-label={`Delete finding ${f.title || 'Untitled finding'}`}
-                      className={GHOST_BTN}
+                      iconLeft={<Trash2 className="w-3.5 h-3.5" />}
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
-                      <span>Delete</span>
-                    </button>
+                      Delete
+                    </CyberButton>
                   )}
                 </div>
               </div>

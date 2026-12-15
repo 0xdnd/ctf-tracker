@@ -56,7 +56,7 @@ export const BackupReminderCard: React.FC<{ placement?: 'default' | 'notes' }> =
   };
 
   const btn =
-    'cursor-pointer rounded-lg text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11';
+    'ui-control-states rounded-lg text-sm font-medium focus-visible:ring-offset-surface-card [@media(pointer:coarse)]:min-h-11';
 
   return (
     <m.section
@@ -89,7 +89,7 @@ export const BackupReminderCard: React.FC<{ placement?: 'default' | 'notes' }> =
         <button
           type="button"
           onClick={() => snooze()}
-          className={`${btn} px-2 py-2 text-muted hover:text-primary`}
+          className={`${btn} px-2.5 py-2 text-muted hover:bg-surface-hover active:bg-surface-active hover:text-primary`}
         >
           Remind me in 7 days
         </button>
@@ -97,7 +97,7 @@ export const BackupReminderCard: React.FC<{ placement?: 'default' | 'notes' }> =
           type="button"
           onClick={backUpNow}
           disabled={busy}
-          className={`${btn} bg-accent px-4 py-2 font-semibold text-on-accent hover:bg-accent-hover disabled:opacity-60`}
+          className={`${btn} bg-accent px-4 py-2 font-semibold text-on-accent hover:bg-accent-hover active:bg-accent-active`}
         >
           Back up now
         </button>

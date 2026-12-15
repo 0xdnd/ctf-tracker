@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Check, Copy, Eye, EyeOff, KeyRound, Radio } from 'lucide-react';
 import { useCtfStore } from '../../../store/useCtfStore';
 import { playCyberSound, safeCopyToClipboard } from '../../../utils/helpers';
+import { CompactIconButton } from '../../common/CompactIconButton';
 
 export interface GraphNodeCred {
   id: string;
@@ -77,28 +78,26 @@ export const NodeCredentialsList: React.FC<NodeCredentialsListProps> = ({ creds,
               </div>
               {cred.secret && (
                 <>
-                  <button
-                    type="button"
+                  <CompactIconButton
+                    tone="muted"
                     onClick={() => setRevealedId((prev) => (prev === cred.id ? null : cred.id))}
                     aria-label={isRevealed ? `Hide secret for ${identity}` : `Reveal secret for ${identity}`}
                     title={isRevealed ? 'Hide secret' : 'Reveal secret'}
-                    className="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded text-muted transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     {isRevealed ? <EyeOff className="h-3 w-3" aria-hidden="true" /> : <Eye className="h-3 w-3" aria-hidden="true" />}
-                  </button>
-                  <button
-                    type="button"
+                  </CompactIconButton>
+                  <CompactIconButton
+                    tone="muted"
                     onClick={() => handleCopy(cred)}
                     aria-label={`Copy secret for ${identity}`}
                     title="Copy secret"
-                    className="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded text-muted transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     {copiedId === cred.id ? (
                       <Check className="h-3 w-3 text-callout-success-fg" aria-hidden="true" />
                     ) : (
                       <Copy className="h-3 w-3" aria-hidden="true" />
                     )}
-                  </button>
+                  </CompactIconButton>
                 </>
               )}
               <button

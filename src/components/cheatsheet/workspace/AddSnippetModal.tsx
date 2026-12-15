@@ -2,6 +2,7 @@ import React from 'react';
 import { Code } from 'lucide-react';
 import { Modal } from '../../common/Modal';
 import { CyberSelect, CyberSelectOption } from '../../common/CyberSelect';
+import { CyberButton } from '../../common/CyberButton';
 
 const SNIPPET_CATEGORIES: CyberSelectOption[] = [
   { value: 'network', label: '01. Network Discovery & Port Scanning' },
@@ -69,7 +70,7 @@ export const AddSnippetModal: React.FC<AddSnippetModalProps> = ({
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
               placeholder="e.g. Chamilo LMS RCE Exploit"
-              className="w-full bg-surface-sunken px-3 py-2 rounded-lg border border-subtle text-primary focus:outline-none focus:border-accent"
+              className="control-input !bg-surface-sunken"
             />
           </div>
 
@@ -101,7 +102,7 @@ export const AddSnippetModal: React.FC<AddSnippetModalProps> = ({
               value={newDesc}
               onChange={(e) => setNewDesc(e.target.value)}
               placeholder="Brief note on exploit parameters..."
-              className="w-full bg-surface-sunken px-3 py-2 rounded-lg border border-subtle text-primary focus:outline-none focus:border-accent"
+              className="control-input !bg-surface-sunken"
             />
           </div>
 
@@ -117,7 +118,7 @@ export const AddSnippetModal: React.FC<AddSnippetModalProps> = ({
               value={newTemplate}
               onChange={(e) => setNewTemplate(e.target.value)}
               placeholder="python3 exploit.py -t {TARGET_IP} -l {LHOST} -p {LPORT}"
-              className="w-full bg-surface-sunken px-3 py-2 rounded-lg border border-subtle text-primary focus:outline-none focus:border-accent font-mono resize-none"
+              className="control-textarea !bg-surface-sunken font-mono resize-none"
             />
           </div>
 
@@ -132,24 +133,17 @@ export const AddSnippetModal: React.FC<AddSnippetModalProps> = ({
               value={newTags}
               onChange={(e) => setNewTags(e.target.value)}
               placeholder="rce, python, cve-2023-xxxx"
-              className="w-full bg-surface-sunken px-3 py-2 rounded-lg border border-subtle text-primary focus:outline-none focus:border-accent"
+              className="control-input !bg-surface-sunken"
             />
           </div>
 
-          <div className="pt-2 flex items-center justify-end gap-2 border-t border-subtle">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 rounded-lg bg-surface-sunken border border-subtle text-muted hover:text-primary text-xs transition-[transform,background-color,border-color,color] active:scale-[0.98]"
-            >
+          <div className="modal-footer-bar !px-0 !pb-0 !pt-3 !bg-transparent">
+            <CyberButton type="button" variant="secondary" size="md" onClick={onClose}>
               Cancel
-            </button>
-            <button
-              type="submit"
-              className="px-4 py-2 rounded-lg bg-accent text-on-accent font-semibold text-xs hover:bg-accent/90 transition-[transform,box-shadow,background-color,border-color,color] active:scale-[0.98]"
-            >
+            </CyberButton>
+            <CyberButton type="submit" variant="primary" size="md">
               Save Snippet
-            </button>
+            </CyberButton>
           </div>
         </form>
       </div>

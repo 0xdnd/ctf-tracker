@@ -1,4 +1,5 @@
 import { CyberSelect } from '../common/CyberSelect';
+import { CyberButton } from '../common/CyberButton';
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Check, FileSpreadsheet, X } from 'lucide-react';
 import { useShallow } from 'zustand/react/shallow';
@@ -284,24 +285,26 @@ export const CsvImportPanel: React.FC<CsvImportPanelProps> = ({ onApplied, focus
         <p role="status" aria-live="polite" className="text-xs text-secondary">{statusText}</p>
         <div className="flex flex-wrap items-center gap-2 max-sm:w-full max-sm:flex-col-reverse">
           {(parsed || error) && (
-            <button
-              type="button"
+            <CyberButton
+              variant="ghost"
+              size="lg"
               onClick={reset}
-              className="inline-flex items-center justify-center gap-1.5 px-3 h-10 rounded-xl text-sm text-secondary hover:text-primary hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent max-sm:w-full [@media(pointer:coarse)]:h-11"
+              iconLeft={<X className="w-4 h-4" aria-hidden="true" />}
+              className="max-sm:w-full"
             >
-              <X className="w-4 h-4" aria-hidden="true" />
-              <span>Cancel</span>
-            </button>
+              Cancel
+            </CyberButton>
           )}
-          <button
-            type="button"
+          <CyberButton
+            variant="primary"
+            size="lg"
             onClick={apply}
             disabled={importable === 0}
-            className="inline-flex items-center justify-center gap-2 px-4 h-10 rounded-xl text-sm font-medium bg-accent hover:brightness-110 text-on-accent disabled:opacity-40 disabled:cursor-not-allowed transition-[filter,transform] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent max-sm:w-full [@media(pointer:coarse)]:h-11"
+            iconLeft={<Check className="w-4 h-4" aria-hidden="true" />}
+            className="max-sm:w-full"
           >
-            <Check className="w-4 h-4" aria-hidden="true" />
-            <span>{importable > 0 ? `Import ${plural(importable, 'machine', 'machines')}` : 'Import'}</span>
-          </button>
+            {importable > 0 ? `Import ${plural(importable, 'machine', 'machines')}` : 'Import'}
+          </CyberButton>
         </div>
       </div>
     </section>

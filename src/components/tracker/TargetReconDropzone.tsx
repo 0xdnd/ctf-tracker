@@ -22,6 +22,7 @@ import { useCtfStore } from '../../store/useCtfStore';
 import { MultiHostImportPanel } from './MultiHostImportPanel';
 import { playCyberSound, safeCopyToClipboard } from '../../utils/helpers';
 import { confirmAction } from '../../store/useConfirmStore';
+import { CyberButton } from '../common/CyberButton';
 
 interface TargetReconDropzoneProps {
   machine: Machine;
@@ -237,35 +238,35 @@ export const TargetReconDropzone: React.FC<TargetReconDropzoneProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
+            <CyberButton
+              variant="secondary"
+              size="sm"
+              iconLeft={<Terminal className="w-3.5 h-3.5" />}
               onClick={() => setIsPasteMode(!isPasteMode)}
-              className="px-3 py-1.5 rounded-lg border border-subtle bg-surface-card text-xs font-semibold text-secondary hover:text-primary hover:border-accent transition-colors flex items-center gap-1.5"
             >
-              <Terminal className="w-3.5 h-3.5" />
-              <span>{isPasteMode ? 'Switch to Dropzone' : 'Paste Scan Output'}</span>
-            </button>
+              {isPasteMode ? 'Switch to Dropzone' : 'Paste Scan Output'}
+            </CyberButton>
 
-            <button
-              type="button"
+            <CyberButton
+              variant="secondary"
+              size="sm"
+              iconLeft={<Sparkles className="w-3.5 h-3.5 text-callout-tip-fg" />}
               onClick={handleLoadSample}
-              className="px-3 py-1.5 rounded-lg border border-callout-tip-border bg-callout-tip-bg text-xs font-semibold text-callout-tip-fg hover:bg-callout-tip-bg transition-colors flex items-center gap-1.5"
               title="Load sample Nmap scan for demonstration"
             >
-              <Sparkles className="w-3.5 h-3.5 text-callout-tip-fg" />
-              <span>Sample Scan</span>
-            </button>
+              Sample Scan
+            </CyberButton>
 
             {activeServices.length > 0 && (
-              <button
-                type="button"
+              <CyberButton
+                variant="danger"
+                size="sm"
+                iconLeft={<Trash2 className="w-3.5 h-3.5" />}
                 onClick={handleClearScan}
-                className="px-3 py-1.5 rounded-lg border border-callout-danger-border bg-callout-danger-bg text-xs font-semibold text-callout-danger-fg hover:bg-callout-danger-bg transition-colors flex items-center gap-1.5"
                 title="Clear current scan services"
               >
-                <Trash2 className="w-3.5 h-3.5" />
-                <span>Clear</span>
-              </button>
+                Clear
+              </CyberButton>
             )}
           </div>
         </div>
@@ -309,28 +310,29 @@ export const TargetReconDropzone: React.FC<TargetReconDropzoneProps> = ({
           <div className="space-y-3">
             <textarea
               rows={6}
+              aria-label="Paste raw scan text"
               value={pastedText}
               onChange={(e) => setPastedText(e.target.value)}
               placeholder="Paste raw Nmap, Rustscan, LinPEAS, WinPEAS, sudo -l, SUID, or getcap terminal text here..."
-              className="w-full bg-surface-card p-3 rounded-lg border border-subtle text-primary text-xs font-mono focus:outline-none focus:border-accent resize-y"
+              className="control-textarea p-3 font-mono resize-y"
             />
             <div className="flex justify-end gap-2">
-              <button
-                type="button"
+              <CyberButton
+                variant="ghost"
+                size="sm"
                 onClick={() => setPastedText('')}
-                className="px-3 py-1.5 rounded-lg border border-subtle text-xs text-muted hover:text-primary transition-[transform,background-color,border-color,color] active:scale-[0.98]"
               >
                 Clear Text
-              </button>
-              <button
-                type="button"
+              </CyberButton>
+              <CyberButton
+                variant="primary"
+                size="sm"
+                iconLeft={<Zap className="w-3.5 h-3.5" />}
                 onClick={() => handleProcessScanText(pastedText)}
                 disabled={!pastedText.trim()}
-                className="px-4 py-1.5 rounded-lg bg-accent text-on-accent font-semibold text-xs hover:bg-accent-hover transition-[transform,background-color,border-color,color] active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5"
               >
-                <Zap className="w-3.5 h-3.5" />
-                <span>Parse & Apply Scan</span>
-              </button>
+                Parse &amp; Apply Scan
+              </CyberButton>
             </div>
           </div>
         )}
@@ -356,8 +358,9 @@ export const TargetReconDropzone: React.FC<TargetReconDropzoneProps> = ({
               </span>
             </div>
             {!machine.isActive && machine.status !== 'completed' ? (
-              <button
-                type="button"
+              <CyberButton
+                variant="primary"
+                size="sm"
                 onClick={() => {
                   openReconAutomationWithHandoff({
                     tab: 'privesc',
@@ -366,10 +369,9 @@ export const TargetReconDropzone: React.FC<TargetReconDropzoneProps> = ({
                   });
                   setPendingPrivEsc(null);
                 }}
-                className="px-3 py-1 rounded-lg bg-accent text-on-accent font-semibold text-xs hover:brightness-110"
               >
                 Open PrivEsc Triage
-              </button>
+              </CyberButton>
             ) : (
               <span className="text-[11px] font-semibold">
                 {machine.isActive ? 'Protected (Active Box)' : 'Protected (Completed Solve)'}
@@ -453,7 +455,7 @@ export const TargetReconDropzone: React.FC<TargetReconDropzoneProps> = ({
                         onChange={(e) =>
                           setPortTriage(machine.id, triageKey, { status: e.target.value as PortTriageStatus })
                         }
-                        className="h-7 px-2 rounded-lg border border-subtle bg-surface-sunken text-xs font-medium text-primary focus:border-accent focus:outline-none cursor-pointer"
+                        className="control-input h-7 px-2 text-xs font-medium cursor-pointer"
                       >
                         <option value="untested">Untested</option>
                         <option value="checking">Checking</option>
@@ -471,7 +473,7 @@ export const TargetReconDropzone: React.FC<TargetReconDropzoneProps> = ({
                           setPortTriage(machine.id, triageKey, { note: e.target.value })
                         }
                         placeholder="Port notes..."
-                        className="w-full min-w-[120px] h-7 px-2 rounded-lg border border-subtle bg-surface-sunken text-xs text-primary placeholder:text-muted/60 focus:border-accent focus:outline-none"
+                        className="control-input min-w-[120px] h-7 px-2 text-xs placeholder:text-muted/60"
                       />
                     </td>
                     <td className="py-2.5 px-3">

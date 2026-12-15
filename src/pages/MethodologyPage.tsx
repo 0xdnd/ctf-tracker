@@ -46,6 +46,8 @@ import { PlatformIcon } from '../components/common/PlatformBadge';
 import { CyberSelect } from '../components/common/CyberSelect';
 import { PageHeader } from '../components/common/PageHeader';
 import { CyberButton } from '../components/common/CyberButton';
+import { CompactIconButton } from '../components/common/CompactIconButton';
+import { FilterChip } from '../components/common/FilterChip';
 import { ChecklistWorkspace } from '../components/checklist/ChecklistWorkspace';
 import { GlobalHudVarsBar } from '../components/methodology/GlobalHudVarsBar';
 import { FileTransferCheatsheet } from '../components/methodology/FileTransferCheatsheet';
@@ -332,7 +334,7 @@ export const MethodologyPage: React.FC = () => {
   };
 
   const chipBase =
-    'inline-flex min-h-11 flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border px-3 text-[13px] font-medium transition-[transform,background-color,border-color,color] active:scale-[0.97] sm:min-h-8 cursor-pointer';
+    'inline-flex min-h-11 flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border px-3 text-[13px] font-medium transition-[transform,background-color,border-color,color] active:scale-[0.97] sm:min-h-8 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface-base';
   const chipOn = 'border-accent bg-accent-muted text-primary';
   const chipOff = 'border-subtle bg-surface-card text-secondary hover:border-strong hover:text-primary';
 
@@ -385,7 +387,7 @@ export const MethodologyPage: React.FC = () => {
                     if (soundEnabled) playCyberSound('click');
                   }}
                   aria-pressed={selected}
-                  className={`-mb-px inline-flex min-h-11 flex-shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 text-[13px] font-medium transition-colors sm:min-h-9 cursor-pointer ${
+                  className={`-mb-px inline-flex min-h-11 flex-shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 text-[13px] font-medium transition-colors sm:min-h-9 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset ${
                     selected ? 'border-accent text-primary' : 'border-transparent text-muted hover:text-primary'
                   }`}
                 >
@@ -594,16 +596,16 @@ export const MethodologyPage: React.FC = () => {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search commands, techniques, tools (ffuf, linpeas, kerberoast…)"
-                  className="h-11 w-full rounded-lg border border-subtle bg-surface-card pl-10 pr-10 text-sm text-primary transition-colors placeholder:text-muted focus:border-accent focus:outline-none sm:h-9"
+                  className="control-input !h-11 !bg-surface-card pl-10 pr-10 text-sm sm:!h-9"
                 />
                 {searchQuery && (
-                  <button
+                  <CompactIconButton
                     onClick={() => setSearchQuery('')}
                     aria-label="Clear search"
-                    className="absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-muted hover:text-primary cursor-pointer"
+                    className="absolute right-2 top-1/2 -translate-y-1/2"
                   >
                     ✕
-                  </button>
+                  </CompactIconButton>
                 )}
               </div>
             </div>
@@ -634,27 +636,25 @@ export const MethodologyPage: React.FC = () => {
               <div className="min-w-0 flex-1 basis-full sm:basis-0">
                 <ScrollFade className="flex flex-nowrap items-center gap-1.5 py-1 pl-1">
                   <span className="mr-1 flex-shrink-0 text-xs text-muted">Branches</span>
-                  <button
-                    onClick={() => setSelectedBranch('all')}
-                    className={`${chipBase} ${selectedBranch === 'all' ? chipOn : chipOff}`}
-                  >
-                    All Branches
-                  </button>
+                  <FilterChip
+                    label="All Branches"
+                    selected={selectedBranch === 'all'}
+                    onToggle={() => setSelectedBranch('all')}
+                  />
 
                   {SERVICE_BRANCHES.map((b) => {
                     const isSelected = selectedBranch === b.type;
                     const { label } = splitBranchTitle(b.name);
                     const shortLabel = shortenBranchLabel(label);
                     return (
-                      <button
+                      <FilterChip
                         key={b.type}
-                        onClick={() => setSelectedBranch(b.type)}
+                        icon={getBranchIcon(b.type)}
+                        label={shortLabel}
                         title={b.name}
-                        className={`${chipBase} max-sm:max-w-[13rem] ${isSelected ? chipOn : chipOff}`}
-                      >
-                        {getBranchIcon(b.type)}
-                        <span className="line-clamp-2 whitespace-normal text-left leading-tight">{shortLabel}</span>
-                      </button>
+                        selected={isSelected}
+                        onToggle={() => setSelectedBranch(b.type)}
+                      />
                     );
                   })}
                 </ScrollFade>
@@ -764,13 +764,14 @@ export const MethodologyPage: React.FC = () => {
                                   </p>
                                 </div>
                               </div>
-                              <button
-                                type="button"
+                              <CyberButton
+                                variant="primary"
+                                size="sm"
                                 onClick={() => navigate('/privesc')}
-                                className="px-3 py-1.5 rounded-lg bg-accent text-on-accent text-xs font-semibold hover:brightness-110 flex-shrink-0 cursor-pointer"
+                                className="flex-shrink-0"
                               >
                                 Open PrivEsc &amp; PEAS
-                              </button>
+                              </CyberButton>
                             </div>
                           )}
                           {phase.subcategories.map((subcat) => (

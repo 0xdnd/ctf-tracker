@@ -108,7 +108,7 @@ const SwitcherDialog: React.FC = () => {
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onKeyDown}
             placeholder="Find a note…"
-            className="w-full bg-transparent text-sm text-primary placeholder:text-muted focus:outline-none"
+            className="w-full bg-transparent text-sm text-primary placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 rounded"
             // eslint-disable-next-line jsx-a11y/no-autofocus -- search field of a modal opened on demand
             autoFocus
           />

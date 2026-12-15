@@ -117,7 +117,7 @@ const GuideCenter: React.FC<GuideCenterProps> = ({ closing = false, handoff = fa
             <PressButton
               aria-label="Close full guide"
               onClick={close}
-              className={`-mr-2 -mt-1 inline-flex h-9 w-9 flex-shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted transition-colors hover:text-primary ${focusRing} [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11`}
+              className={`-mr-2 -mt-1 inline-flex h-9 w-9 flex-shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-hover hover:text-primary active:bg-surface-active ${focusRing} [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11`}
             >
               <X className="h-[18px] w-[18px]" aria-hidden="true" />
             </PressButton>
@@ -175,7 +175,7 @@ const GuideCenter: React.FC<GuideCenterProps> = ({ closing = false, handoff = fa
                           }}
                           className={`flex w-full items-center gap-3 px-5 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ${
                             availability.available
-                              ? 'cursor-pointer active:bg-surface-hover [@media(hover:hover)]:hover:bg-surface-hover'
+                              ? 'cursor-pointer active:bg-surface-active [@media(hover:hover)]:hover:bg-surface-hover'
                               : 'cursor-not-allowed'
                           }`}
                         >

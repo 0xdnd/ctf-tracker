@@ -331,12 +331,13 @@ export const CommandPalette: React.FC = () => {
                     return (
                       <button
                         key={action.id}
+                        type="button"
                         data-palette-index={itemIndex}
                         onClick={() => action.execute()}
-                        className={`flex items-center gap-2 p-2 rounded-lg text-left transition-[transform,background-color,border-color,color] active:scale-[0.97] group cursor-pointer ${
+                        className={`interactive-surface flex items-center gap-2 p-2 rounded-lg text-left transition-[transform,background-color,border-color,color] active:scale-[0.97] group cursor-pointer ${
                           isSelected
                             ? 'bg-surface-hover ring-1 ring-accent border-transparent'
-                            : 'bg-transparent border border-transparent hover:bg-surface-hover'
+                            : 'bg-transparent border border-transparent'
                         }`}
                       >
                         <Icon className="w-4 h-4 text-muted" />
@@ -367,6 +368,7 @@ export const CommandPalette: React.FC = () => {
                   return (
                     <button
                       key={m.id}
+                      type="button"
                       data-palette-index={itemIndex}
                       onClick={() => {
                         setSelectedMachineId(m.id);
@@ -374,10 +376,10 @@ export const CommandPalette: React.FC = () => {
                         setActiveTab('tracker');
                         navigate('/tracker');
                       }}
-                      className={`w-full flex items-center justify-between p-2 rounded-lg border transition-[transform,background-color,border-color,color] active:scale-[0.97] text-left group cursor-pointer ${
+                      className={`interactive-surface w-full flex items-center justify-between p-2 rounded-lg border transition-[transform,background-color,border-color,color] active:scale-[0.97] text-left group cursor-pointer ${
                         isSelected
                           ? 'bg-surface-hover ring-1 ring-accent border-transparent'
-                          : 'hover:bg-surface-hover border-transparent'
+                          : 'border-transparent'
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
@@ -416,12 +418,13 @@ export const CommandPalette: React.FC = () => {
                     return (
                       <button
                         key={h.doc.id}
+                        type="button"
                         data-palette-index={itemIndex}
                         onClick={() => executeHit(h)}
-                        className={`w-full p-2 rounded-lg border transition-[transform,background-color,border-color,color] active:scale-[0.97] text-left cursor-pointer ${
+                        className={`interactive-surface w-full p-2 rounded-lg border transition-[transform,background-color,border-color,color] active:scale-[0.97] text-left cursor-pointer ${
                           isSelected
                             ? 'bg-surface-hover ring-1 ring-accent border-transparent'
-                            : 'hover:bg-surface-hover border-transparent'
+                            : 'border-transparent'
                         }`}
                       >
                         <div className="font-medium text-primary truncate">
@@ -453,12 +456,13 @@ export const CommandPalette: React.FC = () => {
                   return (
                     <button
                       key={c.id}
+                      type="button"
                       data-palette-index={itemIndex}
                       onClick={() => openCheatInDock(c.id)}
-                      className={`w-full p-2 rounded-lg border transition-[transform,background-color,border-color,color] active:scale-[0.97] text-left group cursor-pointer ${
+                      className={`interactive-surface w-full p-2 rounded-lg border transition-[transform,background-color,border-color,color] active:scale-[0.97] text-left group cursor-pointer ${
                         isSelected
                           ? 'bg-surface-hover ring-1 ring-accent border-transparent'
-                          : 'hover:bg-surface-hover border-transparent'
+                          : 'border-transparent'
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">

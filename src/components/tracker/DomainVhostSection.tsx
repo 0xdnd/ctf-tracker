@@ -5,6 +5,8 @@ import { formatHostsLine } from '../../utils/hostsLine';
 import { shellQuote } from '../../utils/shellEncoders';
 import { safeCopyToClipboard, playCyberSound } from '../../utils/helpers';
 import { Machine } from '../../types';
+import { CyberButton } from '../common/CyberButton';
+import { CompactIconButton } from '../common/CompactIconButton';
 
 interface DomainVhostSectionProps {
   machine: Machine;
@@ -61,24 +63,24 @@ export const DomainVhostSection: React.FC<DomainVhostSectionProps> = ({ machine,
 
         {hostsLine ? (
           <div className="flex items-center gap-1.5 flex-wrap">
-            <button
-              type="button"
+            <CyberButton
+              variant="secondary"
+              size="sm"
+              iconLeft={copiedCmd ? <Check className="w-3.5 h-3.5 text-callout-success-fg" /> : <Copy className="w-3.5 h-3.5" />}
               onClick={handleCopyHostsCmd}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-sunken hover:bg-surface-hover border border-subtle text-xs font-medium text-secondary hover:text-accent transition-colors cursor-pointer active:scale-[0.97]"
               title="Copy sudo tee command to append to /etc/hosts"
             >
-              {copiedCmd ? <Check className="w-3.5 h-3.5 text-callout-success-fg" /> : <Copy className="w-3.5 h-3.5" />}
               <span className="font-mono text-[11px]">{copiedCmd ? 'Copied tee cmd' : 'Copy tee cmd'}</span>
-            </button>
-            <button
-              type="button"
+            </CyberButton>
+            <CyberButton
+              variant="secondary"
+              size="sm"
+              iconLeft={copiedHosts ? <Check className="w-3.5 h-3.5 text-callout-success-fg" /> : <Copy className="w-3.5 h-3.5" />}
               onClick={handleCopyHostsLine}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-sunken hover:bg-surface-hover border border-subtle text-xs font-medium text-secondary hover:text-primary transition-colors cursor-pointer active:scale-[0.97]"
               title="Copy raw /etc/hosts line to clipboard"
             >
-              {copiedHosts ? <Check className="w-3.5 h-3.5 text-callout-success-fg" /> : <Copy className="w-3.5 h-3.5" />}
               <span className="font-mono text-[11px]">{copiedHosts ? 'Copied line' : 'Copy /etc/hosts line'}</span>
-            </button>
+            </CyberButton>
           </div>
         ) : null}
       </div>
@@ -95,7 +97,7 @@ export const DomainVhostSection: React.FC<DomainVhostSectionProps> = ({ machine,
             value={machine.domain || ''}
             onChange={(e) => setMachineDomain(machine.id, e.target.value)}
             placeholder="e.g. inlanefreight.htb or corp.local"
-            className="w-full h-8 px-3 rounded-lg border border-subtle bg-surface-sunken text-xs font-mono text-primary placeholder:text-muted focus:border-accent focus:outline-none"
+            className="control-input font-mono"
           />
         </div>
 
@@ -121,37 +123,39 @@ export const DomainVhostSection: React.FC<DomainVhostSectionProps> = ({ machine,
           {(machine.vhosts || []).map((vhost) => (
             <span
               key={vhost}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-sunken border border-subtle text-xs font-mono text-secondary"
+              className="inline-flex h-7 items-center gap-1 pl-2.5 pr-1 rounded-md bg-surface-sunken border border-subtle text-xs font-mono text-secondary"
             >
               <span>{vhost}</span>
-              <button
-                type="button"
+              <CompactIconButton
+                tone="danger"
                 onClick={() => removeMachineVhost(machine.id, vhost)}
-                className="text-muted hover:text-callout-danger-fg transition-colors p-0.5 cursor-pointer"
                 title={`Remove ${vhost}`}
                 aria-label={`Remove vhost ${vhost}`}
               >
                 <X className="w-3 h-3" />
-              </button>
+              </CompactIconButton>
             </span>
           ))}
 
           <form onSubmit={handleAddVhost} className="inline-flex items-center gap-1">
             <input
               type="text"
+              aria-label="Add virtual host"
               value={newVhost}
               onChange={(e) => setNewVhost(e.target.value)}
               placeholder="Add vhost (e.g. dev.target.htb)"
-              className="h-7 px-2.5 rounded-md border border-subtle bg-surface-sunken text-xs font-mono text-primary placeholder:text-muted focus:border-accent focus:outline-none w-48"
+              className="control-input h-7 rounded-md font-mono w-48"
             />
-            <button
+            <CyberButton
               type="submit"
+              variant="secondary"
+              size="sm"
               disabled={!newVhost.trim()}
-              className="h-7 px-2 rounded-md bg-surface-card hover:bg-surface-hover border border-subtle text-xs font-medium text-secondary hover:text-primary transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              iconLeft={<Plus className="w-3 h-3" />}
               title="Add virtual host"
-            >
-              <Plus className="w-3 h-3" />
-            </button>
+              aria-label="Add virtual host"
+              className="px-2"
+            />
           </form>
         </div>
       </div>

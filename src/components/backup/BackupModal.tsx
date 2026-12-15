@@ -3,6 +3,9 @@ import { AlertTriangle, Database, Package, RotateCcw, Sparkles, X, Zap } from 'l
 import { useShallow } from 'zustand/react/shallow';
 import { useCtfStore } from '../../store/useCtfStore';
 import { Modal } from '../common/Modal';
+import { CyberButton } from '../common/CyberButton';
+import { IconButton } from '../common/IconButton';
+import { SegmentedControl } from '../common/SegmentedControl';
 import { confirmAction } from '../../store/useConfirmStore';
 import PreUpdateSnapshots from './PreUpdateSnapshots';
 import { playCyberSound, triggerRootCelebration } from '../../utils/helpers';
@@ -142,65 +145,56 @@ export const BackupModal: React.FC = () => {
       className="backdrop-blur-md !bg-surface-inverse/60 max-sm:!p-0"
       panelClassName="!shadow-2xl max-sm:!mx-0 max-sm:!rounded-none max-sm:!border-0 max-sm:!h-full max-sm:!max-h-none"
     >
-      {/* 2px less than the panel's 90dvh (its 1px border, top and bottom), so only the content area scrolls */}
-      <div className="flex flex-col max-sm:h-full sm:max-h-[calc(90dvh-2px)] min-h-0">
+      <div className="flex flex-col min-h-0">
         {/* Header */}
-        <div className="flex-shrink-0 flex items-center justify-between border-b border-subtle p-4 bg-surface-card">
+        <div className="modal-header-bar sticky top-0 z-10 flex-shrink-0">
           <div className="flex items-center gap-2.5">
             <Database className="w-5 h-5 text-secondary" />
             <h3 id="backup-modal-title" className="text-base font-semibold tracking-[-0.01em] text-primary">
               Backup and bulk import
             </h3>
           </div>
-          <button
+          <IconButton
             aria-label="Close backup modal"
             onClick={requestClose}
             disabled={snapshotRestoring}
             title={snapshotRestoring ? 'Restoring a snapshot…' : undefined}
-            className="p-1.5 max-sm:p-3 rounded bg-surface-card text-muted hover:text-primary border border-subtle transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <X className="w-4 h-4" />
-          </button>
+          </IconButton>
         </div>
 
         {/* Tab Navigation */}
         <div
           data-tour="backup-tabs"
-          className="flex items-center border-b border-subtle bg-surface-sunken px-4 pt-2 gap-2 flex-shrink-0 text-xs overflow-x-auto scrollbar-none"
+          className="border-b border-subtle bg-surface-sunken px-4 py-2 flex-shrink-0"
         >
-          <button
-            onClick={() => {
-              setActiveTab('backup');
+          <SegmentedControl<'backup' | 'bulk_pwn'>
+            ariaLabel="Backup sections"
+            mode="group"
+            size="md"
+            value={activeTab}
+            onChange={(tab) => {
+              setActiveTab(tab);
               if (soundEnabled) playCyberSound('click');
             }}
-            className={`px-3 py-2 max-sm:py-3 rounded-t-lg font-medium whitespace-nowrap flex-shrink-0 transition-colors flex items-center gap-1.5 border-t border-x ${
-              activeTab === 'backup'
-                ? 'bg-surface-card text-primary border-subtle border-b-transparent '
-                : 'text-muted hover:text-primary border-transparent'
-            }`}
-          >
-            <Package className="w-3.5 h-3.5" />
-            <span>Backup</span>
-          </button>
-
-          <button
-            onClick={() => {
-              setActiveTab('bulk_pwn');
-              if (soundEnabled) playCyberSound('click');
-            }}
-            className={`px-3 py-2 max-sm:py-3 rounded-t-lg font-medium whitespace-nowrap flex-shrink-0 transition-colors flex items-center gap-1.5 border-t border-x ${
-              activeTab === 'bulk_pwn'
-                ? 'bg-surface-card text-primary border-accent border-b-transparent '
-                : 'text-muted hover:text-primary border-transparent'
-            }`}
-          >
-            <Zap className="w-3.5 h-3.5" />
-            <span>Bulk import (HTB / THM / PG / VulnHub)</span>
-          </button>
+            options={[
+              {
+                value: 'backup',
+                label: 'Backup',
+                icon: <Package className="w-3.5 h-3.5" />,
+              },
+              {
+                value: 'bulk_pwn',
+                label: 'Bulk import (HTB / THM / PG / VulnHub)',
+                icon: <Zap className="w-3.5 h-3.5" />,
+              },
+            ]}
+          />
         </div>
 
         {/* Content */}
-        <div className="flex-1 overflow-y-auto p-5 max-sm:pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-5 text-xs scrollbar-thin">
+        <div className="p-5 max-sm:pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-5 text-xs">
           {activeTab === 'backup' ? (
             <>
               <BackupExportSection
@@ -250,14 +244,15 @@ export const BackupModal: React.FC = () => {
                         Clears solved flags and statuses so you start at 0% and track your own solves.
                       </p>
                     </div>
-                    <button
-                      type="button"
+                    <CyberButton
+                      variant="secondary"
+                      size="md"
+                      iconLeft={<RotateCcw className="w-3.5 h-3.5" />}
                       onClick={handleResetSolvesToZero}
-                      className="w-full py-1.5 max-sm:py-3 px-3 rounded-lg bg-surface-sunken hover:bg-surface-hover border border-subtle text-primary text-xs font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="w-full"
                     >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                      <span>Reset solves to 0%</span>
-                    </button>
+                      Reset solves to 0%
+                    </CyberButton>
                   </div>
 
                   <div className="p-3 rounded-lg bg-surface-card border border-subtle space-y-2 flex flex-col justify-between">
@@ -270,14 +265,15 @@ export const BackupModal: React.FC = () => {
                         Restores {SAMPLE_SOLVE_COUNT} sample solves with flags and timestamps.
                       </p>
                     </div>
-                    <button
-                      type="button"
+                    <CyberButton
+                      variant="secondary"
+                      size="md"
+                      iconLeft={<Sparkles className="w-3.5 h-3.5" />}
                       onClick={handleRestoreDanielSolves}
-                      className="w-full py-1.5 max-sm:py-3 px-3 rounded-lg bg-surface-sunken hover:bg-surface-hover border border-subtle text-primary text-xs font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="w-full"
                     >
-                      <Sparkles className="w-3.5 h-3.5" />
-                      <span>Restore sample solves ({SAMPLE_SOLVE_COUNT})</span>
-                    </button>
+                      Restore sample solves ({SAMPLE_SOLVE_COUNT})
+                    </CyberButton>
                   </div>
                 </div>
               </div>
@@ -296,13 +292,14 @@ export const BackupModal: React.FC = () => {
                 <p className="text-muted text-[11px]">
                   Clears flags and notes and resets every machine to its catalog default.
                 </p>
-                <button
+                <CyberButton
+                  variant="danger"
+                  size="md"
+                  iconLeft={<RotateCcw className="w-3.5 h-3.5" />}
                   onClick={handleResetProgress}
-                  className="px-3 py-1.5 max-sm:py-3 rounded-lg bg-callout-danger-bg border border-callout-danger-border text-callout-danger-fg hover:brightness-110 font-medium transition-colors flex items-center gap-1.5"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  <span>Reset all progress</span>
-                </button>
+                  Reset all progress
+                </CyberButton>
               </div>
             </>
           ) : (

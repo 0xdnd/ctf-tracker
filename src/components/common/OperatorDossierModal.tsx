@@ -20,11 +20,10 @@ import { PHASE_COUNT, countOwnerSolved } from '../../data/catalogStats';
 import { getLoadedMachinesCatalog, loadMachinesCatalog } from '../../data/loadMachinesCatalog';
 import { playCyberSound, safeCopyToClipboard, CREATOR_PROFILE_LINKS } from '../../utils/helpers';
 import { Modal } from './Modal';
+import { CyberButton } from './CyberButton';
+import { IconButton } from './IconButton';
 import { APP_VERSION } from "../../utils/appVersion";
 import { useDesktopUpdate } from "../../hooks/DesktopUpdateContext";
-
-const footerBtn =
-  "px-3 py-1.5 max-sm:py-3 rounded-lg text-xs font-medium bg-surface-card hover:bg-surface-hover text-secondary border border-subtle transition-colors flex items-center gap-1.5 disabled:opacity-60 disabled:cursor-default";
 
 /** Desktop-only update check with plain-text states. Renders nothing on the web build. */
 export const UpdateControl: React.FC = () => {
@@ -50,20 +49,21 @@ export const UpdateControl: React.FC = () => {
         </span>
       )}
       {status === 'downloaded' ? (
-        <button onClick={quitAndInstall} className={footerBtn}>
-          <span>Update and restart</span>
-        </button>
+        <CyberButton variant="secondary" size="md" onClick={quitAndInstall}>
+          Update and restart
+        </CyberButton>
       ) : (
-        <button
+        <CyberButton
+          variant="secondary"
+          size="md"
           disabled={busy}
           onClick={() => {
             setAsked(true);
             void checkForUpdates();
           }}
-          className={footerBtn}
         >
-          <span>Check for updates</span>
-        </button>
+          Check for updates
+        </CyberButton>
       )}
     </>
   );
@@ -116,25 +116,26 @@ export const OperatorDossierModal: React.FC = () => {
       className="!bg-surface-inverse/60"
       panelClassName="!max-w-3xl !shadow-2xl text-primary"
     >
-      <div className="flex flex-col max-h-[90dvh] min-h-0">
+      <div className="flex flex-col min-h-0">
         {/* Header */}
-        <div className="px-4 py-3 bg-surface-card border-b border-subtle flex items-center justify-between select-none">
+        <div className="modal-header-bar sticky top-0 z-10 !py-3 select-none">
           <h2 id="operator-dossier-title" className="text-sm font-semibold text-primary tracking-[-0.01em]">
             Creator dossier
           </h2>
 
-          <button
+          <IconButton
+            variant="ghost"
+            size="md"
             onClick={() => setOperatorModalOpen(false)}
-            className="p-1.5 max-sm:p-3 rounded-lg text-muted hover:text-primary hover:bg-surface-hover transition-colors cursor-pointer"
             aria-label="Close dossier"
             title="Close dossier (Esc)"
           >
             <X className="w-4 h-4" />
-          </button>
+          </IconButton>
         </div>
 
         {/* Scrollable Dossier Content */}
-        <div className="overflow-y-auto p-4 sm:p-5 space-y-5 font-sans text-xs scrollbar-thin">
+        <div className="p-4 sm:p-5 space-y-5 font-sans text-xs">
           
           {/* Hero Profile Banner */}
           <div className="p-4 sm:p-5 rounded-xl bg-surface-card border border-subtle relative overflow-hidden">
@@ -196,7 +197,7 @@ export const OperatorDossierModal: React.FC = () => {
                 href={links.portfolio}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-3.5 py-1.5 max-sm:py-3 rounded-lg font-medium text-xs bg-accent hover:brightness-110 text-on-accent transition-[transform,filter] active:scale-[0.97] flex items-center justify-center gap-1.5 flex-shrink-0"
+                className="w-full sm:w-auto px-3.5 py-1.5 [@media(pointer:coarse)]:min-h-11 rounded-lg font-medium text-xs bg-accent hover:bg-accent-hover active:bg-accent-active text-on-accent transition-[background-color,transform] active:scale-[0.97] flex items-center justify-center gap-1.5 flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base"
               >
                 <span>Open portfolio</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -230,14 +231,16 @@ export const OperatorDossierModal: React.FC = () => {
                     <div className="text-[11px] text-muted truncate">0xdnd.github.io</div>
                   </div>
                 </a>
-                <button
+                <IconButton
+                  variant="surface"
+                  size="md"
+                  tapTarget
                   onClick={(e) => handleCopyLink(e, links.portfolio, 'portfolio')}
-                  className="p-1.5 max-sm:p-3 rounded-lg bg-surface-card hover:bg-surface-hover text-muted hover:text-primary border border-subtle transition-colors flex-shrink-0"
                   aria-label="Copy portfolio URL"
                   title="Copy portfolio URL"
                 >
                   {copiedField === 'portfolio' ? <Check className="w-3.5 h-3.5 text-callout-success-fg" /> : <Copy className="w-3.5 h-3.5" />}
-                </button>
+                </IconButton>
               </div>
 
               {/* LinkedIn */}
@@ -259,14 +262,16 @@ export const OperatorDossierModal: React.FC = () => {
                     <div className="text-[11px] text-muted truncate">daniel-dayan-a66322352</div>
                   </div>
                 </a>
-                <button
+                <IconButton
+                  variant="surface"
+                  size="md"
+                  tapTarget
                   onClick={(e) => handleCopyLink(e, links.linkedin, 'linkedin')}
-                  className="p-1.5 max-sm:p-3 rounded-lg bg-surface-card hover:bg-surface-hover text-muted hover:text-primary border border-subtle transition-colors flex-shrink-0"
                   aria-label="Copy LinkedIn URL"
                   title="Copy LinkedIn URL"
                 >
                   {copiedField === 'linkedin' ? <Check className="w-3.5 h-3.5 text-callout-success-fg" /> : <Copy className="w-3.5 h-3.5" />}
-                </button>
+                </IconButton>
               </div>
 
               {/* GitHub */}
@@ -288,14 +293,16 @@ export const OperatorDossierModal: React.FC = () => {
                     <div className="text-[11px] text-muted truncate">github.com/0xdnd</div>
                   </div>
                 </a>
-                <button
+                <IconButton
+                  variant="surface"
+                  size="md"
+                  tapTarget
                   onClick={(e) => handleCopyLink(e, links.github, 'github')}
-                  className="p-1.5 max-sm:p-3 rounded-lg bg-surface-card hover:bg-surface-hover text-muted hover:text-primary border border-subtle transition-colors flex-shrink-0"
                   aria-label="Copy GitHub URL"
                   title="Copy GitHub URL"
                 >
                   {copiedField === 'github' ? <Check className="w-3.5 h-3.5 text-callout-success-fg" /> : <Copy className="w-3.5 h-3.5" />}
-                </button>
+                </IconButton>
               </div>
 
               {/* Sponsor card */}
@@ -318,14 +325,16 @@ export const OperatorDossierModal: React.FC = () => {
                   </div>
                 </a>
                 <div className="flex items-center gap-1.5 w-full sm:w-auto justify-end flex-shrink-0">
-                  <button
+                  <IconButton
+                    variant="surface"
+                    size="md"
+                    tapTarget
                     onClick={(e) => handleCopyLink(e, links.coffee, 'coffee')}
-                    className="p-1.5 max-sm:p-3 rounded-lg bg-surface-card hover:bg-surface-hover text-muted hover:text-primary border border-subtle transition-colors flex-shrink-0 cursor-pointer"
                     aria-label="Copy Buy Me a Coffee URL"
                     title="Copy Buy Me a Coffee URL"
                   >
                     {copiedField === 'coffee' ? <Check className="w-3.5 h-3.5 text-callout-success-fg" /> : <Copy className="w-3.5 h-3.5" />}
-                  </button>
+                  </IconButton>
                   <a
                     href={links.coffee}
                     target="_blank"
@@ -398,69 +407,69 @@ export const OperatorDossierModal: React.FC = () => {
               </div>
             </div>
 
-            <button
+            <CyberButton
+              variant="secondary"
+              size="md"
               onClick={() => {
                 setOperatorModalOpen(false);
                 setLicenseModalOpen(true);
                 if (soundEnabled) playCyberSound('click');
               }}
-              className="w-full sm:w-auto px-3.5 py-1.5 max-sm:py-3 rounded-lg text-xs font-medium bg-surface-sunken hover:bg-surface-hover text-primary border border-subtle transition-[transform,background-color] active:scale-[0.97] flex items-center justify-center gap-1.5 flex-shrink-0 cursor-pointer"
+              className="w-full sm:w-auto flex-shrink-0"
+              iconLeft={<Scale className="w-3.5 h-3.5" />}
             >
-              <Scale className="w-3.5 h-3.5" />
-              <span>View license</span>
-            </button>
+              View license
+            </CyberButton>
           </div>
 
         </div>
 
         {/* Footer Actions */}
-        <div className="px-5 py-3 border-t border-subtle flex flex-wrap items-center justify-between gap-2">
+        <div className="modal-footer-bar sticky bottom-0 z-10 !justify-between">
           <span className="text-[11px] text-muted">
             ZeroBox v{APP_VERSION}, designed and built by Daniel Dayan
           </span>
 
           <div className="flex flex-wrap items-center gap-2">
             <UpdateControl />
-            <button
-              type="button"
+            <CyberButton
+              variant="secondary"
+              size="md"
               onClick={() => {
                 setOperatorModalOpen(false);
                 void openManualWhatsNew(machines);
                 if (soundEnabled) playCyberSound('click');
               }}
-              className="px-3 py-1.5 max-sm:py-3 rounded-lg text-xs font-medium bg-surface-card hover:bg-surface-hover text-secondary border border-subtle transition-colors flex items-center gap-1.5 cursor-pointer"
+              iconLeft={<Sparkles className="w-3.5 h-3.5 text-accent" aria-hidden="true" />}
             >
-              <Sparkles className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
-              <span>What&apos;s new</span>
-            </button>
-            <button
+              What&apos;s new
+            </CyberButton>
+            <CyberButton
+              variant="secondary"
+              size="md"
               onClick={() => {
                 setOperatorModalOpen(false);
                 setLicenseModalOpen(true);
                 if (soundEnabled) playCyberSound('click');
               }}
-              className="px-3 py-1.5 max-sm:py-3 rounded-lg text-xs font-medium bg-surface-card hover:bg-surface-hover text-secondary border border-subtle transition-colors flex items-center gap-1.5"
+              iconLeft={<Scale className="w-3.5 h-3.5" />}
             >
-              <Scale className="w-3.5 h-3.5" />
-              <span>License</span>
-            </button>
+              License
+            </CyberButton>
 
             <a
               href={links.portfolio}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-1.5 max-sm:py-3 rounded-lg text-xs font-medium bg-surface-card hover:bg-surface-hover text-secondary border border-subtle transition-colors flex items-center gap-1.5"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-subtle bg-surface-card px-3 text-xs font-medium text-secondary transition-colors hover:border-strong hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11"
             >
               <Globe className="w-3.5 h-3.5" />
               <span>0xdnd.github.io</span>
             </a>
 
-            <button
-              onClick={() => setOperatorModalOpen(false)}
-              className="px-3 py-1.5 max-sm:py-3 rounded-lg text-xs font-medium bg-surface-card hover:bg-surface-hover text-primary border border-subtle transition-colors"
-            >
+            <CyberButton variant="primary" size="md" onClick={() => setOperatorModalOpen(false)}>
               Close
-            </button>
+            </CyberButton>
           </div>
         </div>
 

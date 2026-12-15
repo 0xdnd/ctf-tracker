@@ -25,6 +25,7 @@ import {
 import { getAvatarSvgDataUri } from '../../data/avatarPresets';
 import { evaluateOperatorGamification } from '../../utils/gamificationEngine';
 import { ImportLimitError, assertJsonFileWithinLimit } from '../../utils/importLimits';
+import { CyberButton } from '../common/CyberButton';
 
 export const UserMenu: React.FC = () => {
   const { 
@@ -213,8 +214,9 @@ export const UserMenu: React.FC = () => {
 
         {/* Profile / Local Operator Dropdown Trigger */}
         <button
+          type="button"
           onClick={() => setDropdownOpen(!dropdownOpen)}
-          className="flex items-center gap-1.5 px-2 py-0.5 rounded-lg hover:bg-surface-hover transition-colors group cursor-pointer"
+          className="flex items-center gap-1.5 px-2 py-0.5 [@media(pointer:coarse)]:min-h-11 rounded-lg hover:bg-surface-hover transition-colors group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           title={isAuthenticated && user ? `Operator: ${activeName} (${user.role || 'Tactical Operator'})` : 'Local Mode: Offline & Zero Cloud Egress'}
         >
           {user?.avatarId ? (
@@ -316,7 +318,7 @@ export const UserMenu: React.FC = () => {
               setDropdownOpen(false);
               useAuthStore.getState().setOperatorProfileModalOpen(true);
             }}
-            className="block w-full text-left p-2.5 rounded-xl bg-surface-inverse border border-inverse hover:border-strong cursor-pointer transition-colors group"
+            className="block w-full text-left p-2.5 rounded-xl bg-surface-inverse border border-inverse hover:border-strong cursor-pointer transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <div className="flex items-center justify-between text-xs mb-1">
               <span className="text-on-inverse-muted group-hover:text-on-inverse flex items-center gap-1 font-medium">
@@ -336,51 +338,50 @@ export const UserMenu: React.FC = () => {
           </button>
 
           {/* 1-Click Large Save Button */}
-          <button
+          <CyberButton
+            variant="primary"
+            size="md"
+            iconLeft={justSaved ? <Check className="w-4 h-4" /> : <Save className="w-4 h-4" />}
             onClick={handleQuickSave}
-            className={`w-full py-2.5 px-3 rounded-xl font-medium text-xs transition-[background-color,border-color,color,transform] active:scale-[0.97] flex items-center justify-center gap-2 bg-accent text-on-accent hover:brightness-105`}
+            className="w-full"
           >
-            {justSaved ? (
-              <>
-                <Check className="w-4 h-4" />
-                <span>Saved to browser storage</span>
-              </>
-            ) : (
-              <>
-                <Save className="w-4 h-4" />
-                <span>Save progress</span>
-              </>
-            )}
-          </button>
+            {justSaved ? 'Saved to browser storage' : 'Save progress'}
+          </CyberButton>
 
           {/* 1-Click Backup Export & Restore */}
           <div className="grid grid-cols-2 gap-2">
-            <button
+            <CyberButton
+              variant="secondary"
+              size="md"
+              iconLeft={<Download className="w-3.5 h-3.5" />}
               onClick={handleExportBackup}
-              className="p-2 max-sm:py-3 rounded-xl bg-surface-card hover:bg-surface-hover border border-subtle text-primary text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
+              className="w-full"
               title="Download backup file"
             >
-              <Download className="w-3.5 h-3.5" />
-              <span>Export backup</span>
-            </button>
+              Export backup
+            </CyberButton>
 
-            <button
+            <CyberButton
+              variant="secondary"
+              size="md"
+              iconLeft={<Upload className="w-3.5 h-3.5" />}
               onClick={handleImportBackup}
-              className="p-2 max-sm:py-3 rounded-xl bg-surface-card hover:bg-surface-hover border border-subtle text-primary text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
+              className="w-full"
               title="Upload backup file"
             >
-              <Upload className="w-3.5 h-3.5" />
-              <span>Import backup</span>
-            </button>
+              Import backup
+            </CyberButton>
 
-            <button
+            <CyberButton
+              variant="secondary"
+              size="md"
+              iconLeft={<Download className="w-3.5 h-3.5" />}
               onClick={handleExportCsv}
-              className="col-span-2 p-2 max-sm:py-3 rounded-xl bg-surface-card hover:bg-surface-hover border border-subtle text-primary text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
+              className="col-span-2 w-full"
               title="Download machine list as CSV"
             >
-              <Download className="w-3.5 h-3.5" />
-              <span>Export CSV</span>
-            </button>
+              Export CSV
+            </CyberButton>
           </div>
 
           {/* Operator & Creator Showcase */}
@@ -392,11 +393,12 @@ export const UserMenu: React.FC = () => {
                 </span>
               </div>
               <button
+                type="button"
                 onClick={() => {
                   setDropdownOpen(false);
                   setOperatorModalOpen(true);
                 }}
-                className="text-xs font-medium text-accent hover:underline"
+                className="text-xs font-medium text-accent hover:underline rounded px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 Dossier
               </button>
@@ -407,7 +409,7 @@ export const UserMenu: React.FC = () => {
                 href={CREATOR_PROFILE_LINKS.portfolio}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg bg-surface-card hover:bg-surface-hover text-secondary hover:text-primary border border-subtle transition-[background-color,border-color,color] text-xs font-medium"
+                className="flex items-center justify-center gap-1 py-1.5 px-1 [@media(pointer:coarse)]:min-h-11 rounded-lg bg-surface-card hover:bg-surface-hover text-secondary hover:text-primary border border-subtle transition-[background-color,border-color,color] text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 title="Daniel Dayan's Official Portfolio"
               >
                 <Globe className="w-3 h-3 flex-shrink-0" />
@@ -417,7 +419,7 @@ export const UserMenu: React.FC = () => {
                 href={CREATOR_PROFILE_LINKS.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg bg-surface-card hover:bg-surface-hover text-secondary hover:text-primary border border-subtle transition-[background-color,border-color,color] text-xs font-medium"
+                className="flex items-center justify-center gap-1 py-1.5 px-1 [@media(pointer:coarse)]:min-h-11 rounded-lg bg-surface-card hover:bg-surface-hover text-secondary hover:text-primary border border-subtle transition-[background-color,border-color,color] text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 title="Daniel Dayan LinkedIn Profile"
               >
                 <svg className="w-3 h-3 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.7a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg>
@@ -427,7 +429,7 @@ export const UserMenu: React.FC = () => {
                 href={CREATOR_PROFILE_LINKS.coffee}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg bg-surface-card hover:bg-surface-hover text-secondary hover:text-primary border border-subtle transition-[background-color,border-color,color] text-xs font-medium"
+                className="flex items-center justify-center gap-1 py-1.5 px-1 [@media(pointer:coarse)]:min-h-11 rounded-lg bg-surface-card hover:bg-surface-hover text-secondary hover:text-primary border border-subtle transition-[background-color,border-color,color] text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 title="Buy Daniel Dayan a Coffee (buymeacoffee.com/0xdnd)"
               >
                 <Coffee className="w-3 h-3 flex-shrink-0" />
@@ -443,55 +445,63 @@ export const UserMenu: React.FC = () => {
                 <span>Operator profile</span>
                 <span className="text-[11px] text-muted">Local, offline</span>
               </div>
-              <button
+              <CyberButton
+                variant="secondary"
+                size="md"
+                iconLeft={<User className="w-3.5 h-3.5" />}
                 onClick={() => {
                   setDropdownOpen(false);
                   useAuthStore.getState().setOperatorProfileModalOpen(true);
                   if (soundEnabled) playCyberSound('click');
                 }}
-                className="w-full flex items-center justify-center gap-2 py-2 max-sm:py-3 px-3 rounded-xl bg-surface-card hover:bg-surface-hover border border-subtle font-medium text-xs transition-[background-color,border-color,color] group text-primary"
+                className="w-full"
                 title="Switch or create local operator profiles"
               >
-                <User className="w-3.5 h-3.5" />
-                <span>Switch or manage profiles</span>
-              </button>
+                Switch or manage profiles
+              </CyberButton>
             </div>
 
             {isAuthenticated && (
-              <button
+              <CyberButton
+                variant="danger"
+                size="md"
+                iconLeft={<LogOut className="w-3.5 h-3.5" />}
                 onClick={() => {
                   logout();
                   setDropdownOpen(false);
                 }}
-                className="w-full py-2 max-sm:py-3 px-3 rounded-xl bg-callout-danger-bg hover:brightness-110 border border-callout-danger-border text-callout-danger-fg font-medium text-xs transition-colors flex items-center justify-center gap-2"
+                className="w-full"
               >
-                <LogOut className="w-3.5 h-3.5" />
-                <span>Sign out to guest</span>
-              </button>
+                Sign out to guest
+              </CyberButton>
             )}
 
             <div className="grid grid-cols-2 gap-2 pt-0.5">
-              <button
+              <CyberButton
+                variant="secondary"
+                size="sm"
+                iconLeft={<Settings className="w-3 h-3" />}
                 onClick={() => {
                   setDropdownOpen(false);
                   setSettingsModalOpen(true);
                   if (soundEnabled) playCyberSound('click');
                 }}
-                className="w-full py-1.5 max-sm:py-3 px-2 rounded-lg bg-surface-card hover:bg-surface-hover border border-subtle text-muted hover:text-primary text-xs font-medium transition-colors flex items-center justify-center gap-1.5"
+                className="w-full"
                 title="Open Operator Settings"
               >
-                <Settings className="w-3 h-3" />
-                <span>Settings</span>
-              </button>
+                Settings
+              </CyberButton>
 
-              <button
+              <CyberButton
+                variant="secondary"
+                size="sm"
+                iconLeft={<RotateCcw className="w-3 h-3" />}
                 onClick={handleReset}
-                className="w-full py-1.5 max-sm:py-3 px-2 rounded-lg bg-surface-card hover:bg-surface-hover border border-subtle text-muted hover:text-primary text-xs font-medium transition-colors flex items-center justify-center gap-1.5"
+                className="w-full"
                 title="Reset all target progress"
               >
-                <RotateCcw className="w-3 h-3" />
-                <span>Reset CTF</span>
-              </button>
+                Reset CTF
+              </CyberButton>
             </div>
           </div>
         </div>

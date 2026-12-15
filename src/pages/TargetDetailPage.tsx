@@ -34,6 +34,8 @@ import { BadgeOverflow } from '../components/common/BadgeOverflow';
 import { useMediaQuery, PHONE_QUERY } from '../hooks/useMediaQuery';
 import { TargetTypeBadge } from '../components/common/TargetTypeBadge';
 import { CyberButton } from '../components/common/CyberButton';
+import { IconButton } from '../components/common/IconButton';
+import { SegmentedControl, type SegmentedOption } from '../components/common/SegmentedControl';
 import { EmptyState } from '../components/common/EmptyState';
 import { Skeleton, SkeletonRegion, SkeletonText } from '../components/common/Skeleton';
 import { DomainVhostSection } from '../components/tracker/DomainVhostSection';
@@ -242,26 +244,28 @@ export const TargetDetailPage: React.FC = () => {
     >
       <div data-tour="machine-header" className="space-y-2">
         {isFocusMode ? (
-          <button
+          <CyberButton
+            variant="ghost"
+            size="md"
+            iconLeft={<ArrowLeft className="h-4 w-4" aria-hidden="true" />}
             aria-label="Exit focus, back to the full target page"
             onClick={() => navigate(`/target/${machine.id}`)}
             title="Exit focus mode"
             data-tour="machine-exit-focus"
-            className="inline-flex h-8 items-center gap-1.5 rounded-md px-1.5 text-[13px] font-medium text-secondary transition-colors hover:bg-surface-hover hover:text-primary active:scale-[0.97] [@media(pointer:coarse)]:h-11"
           >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Exit focus</span>
-          </button>
+            Exit focus
+          </CyberButton>
         ) : (
-          <button
+          <CyberButton
+            variant="ghost"
+            size="md"
+            iconLeft={<ArrowLeft className="h-4 w-4" aria-hidden="true" />}
             aria-label="Targets, back to target list"
             onClick={() => navigate('/tracker')}
             title="Back to Target List"
-            className="inline-flex h-8 items-center gap-1.5 rounded-md px-1.5 text-[13px] font-medium text-secondary transition-colors hover:bg-surface-hover hover:text-primary active:scale-[0.97] [@media(pointer:coarse)]:h-11"
           >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Targets</span>
-          </button>
+            Targets
+          </CyberButton>
         )}
 
         <PageHeader
@@ -296,17 +300,19 @@ export const TargetDetailPage: React.FC = () => {
           actions={
             <>
               {isActiveTarget && (
-                <button
+                <IconButton
+                  variant="danger"
+                  size="md"
+                  tapTarget
                   onClick={() => {
                     setActiveTarget(null);
                     if (soundEnabled) playCyberSound('click');
                   }}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-md text-secondary transition-colors hover:bg-surface-hover hover:text-callout-danger-fg active:scale-[0.97]"
                   title="Disengage Active Target"
                   aria-label="Disengage active target"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
-                </button>
+                </IconButton>
               )}
               {!machine.isActive && (
                 <>
@@ -319,14 +325,16 @@ export const TargetDetailPage: React.FC = () => {
                     Writeup Studio
                   </CyberButton>
                   {!isFocusMode && (
-                    <button
+                    <IconButton
+                      variant="ghost"
+                      size="md"
+                      tapTarget
                       aria-label="Enter focus mode"
                       onClick={() => navigate(`/target/${machine.id}/focus`)}
                       title="Enter Focus Mode"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-md text-secondary transition-colors hover:bg-surface-hover hover:text-primary active:scale-[0.97]"
                     >
                       <Crosshair className="h-4 w-4" aria-hidden="true" />
-                    </button>
+                    </IconButton>
                   )}
                 </>
               )}
@@ -410,31 +418,28 @@ export const TargetDetailPage: React.FC = () => {
           </div>
 
           {/* Navigation tabs: single line, horizontally scrollable */}
-          <ScrollFade data-tour="machine-tabs" fadeSize="3.5rem" className="-mx-4 border-b border-subtle px-4 sm:mx-0 sm:px-0 max-sm:pr-14">
-            <div className="flex min-w-max items-center gap-1">
-              {tabs.map((tab) => {
-                const selected = activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    onClick={() => setActiveTab(tab.id)}
-                    data-testid={tab.testId}
-                    className={`-mb-px inline-flex min-h-11 flex-shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 text-[13px] font-medium transition-colors sm:min-h-9 ${
-                      selected
-                        ? 'border-accent text-primary'
-                        : 'border-transparent text-muted hover:text-primary'
-                    }`}
-                  >
+          <ScrollFade data-tour="machine-tabs" fadeSize="3.5rem" className="-mx-4 px-4 sm:mx-0 sm:px-0 max-sm:pr-14">
+            <SegmentedControl<typeof activeTab>
+              mode="group"
+              size="md"
+              ariaLabel="Target workspace sections"
+              value={activeTab}
+              onChange={setActiveTab}
+              options={tabs.map((tab): SegmentedOption<typeof activeTab> => ({
+                value: tab.id,
+                testId: tab.testId,
+                label: (
+                  <span className="inline-flex items-center gap-1.5">
                     <span>{tab.label}</span>
                     {tab.count !== undefined && (
                       <span className="rounded px-1.5 text-xs font-medium tabular-nums bg-surface-sunken text-secondary">
                         {tab.count}
                       </span>
                     )}
-                  </button>
-                );
-              })}
-            </div>
+                  </span>
+                ),
+              }))}
+            />
           </ScrollFade>
 
       {/* Main tab stage */}
@@ -488,9 +493,10 @@ export const TargetDetailPage: React.FC = () => {
                 return (
                   <button
                     key={stage.id}
+                    type="button"
                     onClick={() => handleStatusChange(stage.id)}
                     aria-pressed={isSelected}
-                    className={`flex min-h-11 items-center justify-center gap-2 rounded-lg border px-2.5 py-2 text-center text-[13px] font-medium transition-[transform,background-color,border-color,color] active:scale-[0.97] sm:min-h-9 ${
+                    className={`interactive-surface flex min-h-11 items-center justify-center gap-2 rounded-lg border px-2.5 py-2 text-center text-[13px] font-medium active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:min-h-9 ${
                       isSelected
                         ? 'border-accent bg-accent-muted text-primary'
                         : 'border-subtle bg-surface-card text-muted hover:border-strong hover:text-primary'

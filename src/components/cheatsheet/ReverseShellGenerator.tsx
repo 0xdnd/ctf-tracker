@@ -14,6 +14,10 @@ import { playCyberSound, safeCopyToClipboard } from '../../utils/helpers';
 import { ALL_SHELL_ITEMS, availableShellItems, ShellCategory, ShellItem } from '../../data/revshellsData';
 import { SyntaxHighlightedCommand } from '../common/SyntaxHighlightedCommand';
 import { resolveTemplate, contextFromGlobalVars } from '../../utils/variableSubstitution';
+import { CyberButton } from '../common/CyberButton';
+import { IconButton } from '../common/IconButton';
+import { CompactIconButton } from '../common/CompactIconButton';
+import { FilterChip } from '../common/FilterChip';
 
 const SHELL_PAGE_SIZE = 20;
 
@@ -416,7 +420,7 @@ export const ReverseShellGenerator: React.FC<ReverseShellGeneratorProps> = () =>
 
   const segWrap = 'inline-flex items-center gap-0.5 rounded-lg border border-subtle bg-surface-sunken p-0.5';
   const segBtn =
-    'inline-flex h-7 flex-shrink-0 items-center justify-center whitespace-nowrap rounded-md px-2.5 text-xs font-medium transition-[transform,background-color,color] active:scale-[0.97] cursor-pointer [@media(pointer:coarse)]:h-9';
+    'inline-flex h-7 flex-shrink-0 items-center justify-center whitespace-nowrap rounded-md px-2.5 text-xs font-medium transition-[transform,background-color,color] active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11';
   const segOn = 'bg-surface-card text-primary shadow-xs';
   const segOff = 'text-muted hover:text-primary';
 
@@ -561,37 +565,31 @@ export const ReverseShellGenerator: React.FC<ReverseShellGeneratorProps> = () =>
                 </div>
 
                 {isUsable && (activeShell.isFullScript || activeShell.extension) && (
-                  <button
+                  <CyberButton
+                    variant="secondary"
+                    size="sm"
                     onClick={handleDownload}
-                    className="inline-flex h-8 flex-shrink-0 items-center gap-1.5 rounded-lg border border-subtle bg-surface-card px-2.5 text-xs font-medium text-primary transition-[transform,background-color] hover:bg-surface-hover active:scale-[0.97] [@media(pointer:coarse)]:h-11"
+                    iconLeft={<Download className="h-3.5 w-3.5 text-muted" />}
                     title={`Download as ${activeShell.extension || '.sh'} file`}
                   >
-                    <Download className="h-3.5 w-3.5 text-muted" />
                     <span className="hidden sm:inline">Save {activeShell.extension}</span>
-                  </button>
+                  </CyberButton>
                 )}
 
-                <button
+                <CyberButton
+                  variant={copiedPayload ? 'secondary' : 'primary'}
+                  size="sm"
                   onClick={handleCopyPayload}
                   disabled={!isUsable}
-                  className={`inline-flex h-8 flex-shrink-0 items-center gap-1.5 rounded-lg px-3 text-xs font-medium transition-[transform,background-color,color] active:scale-[0.97] disabled:opacity-40 disabled:cursor-not-allowed [@media(pointer:coarse)]:h-11 ${
+                  iconLeft={copiedPayload ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                  className={
                     copiedPayload
-                      ? 'border border-callout-success-border bg-callout-success-bg text-callout-success-fg'
-                      : 'border border-accent bg-accent text-on-accent hover:brightness-105'
-                  }`}
+                      ? '!border-callout-success-border !bg-callout-success-bg !text-callout-success-fg'
+                      : ''
+                  }
                 >
-                  {copiedPayload ? (
-                    <>
-                      <Check className="h-3.5 w-3.5" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>Copy payload</span>
-                    </>
-                  )}
-                </button>
+                  {copiedPayload ? 'Copied' : 'Copy payload'}
+                </CyberButton>
               </div>
             </div>
 
@@ -623,11 +621,13 @@ export const ReverseShellGenerator: React.FC<ReverseShellGeneratorProps> = () =>
                   {LISTENER_TYPES.map((l) => (
                     <button
                       key={l.id}
+                      type="button"
+                      aria-pressed={listenerType === l.id}
                       onClick={() => {
                         setListenerType(l.id);
                         if (soundEnabled) playCyberSound('toggle');
                       }}
-                      className={`inline-flex min-h-7 flex-shrink-0 items-center whitespace-nowrap rounded-md border px-2 font-mono text-xs transition-colors cursor-pointer [@media(pointer:coarse)]:min-h-11 ${
+                      className={`inline-flex min-h-7 flex-shrink-0 items-center whitespace-nowrap rounded-md border px-2 font-mono text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11 ${
                         listenerType === l.id
                           ? 'border-accent bg-accent-muted font-medium text-primary'
                           : 'border-subtle bg-surface-card text-secondary hover:bg-surface-hover hover:text-primary'
@@ -644,17 +644,20 @@ export const ReverseShellGenerator: React.FC<ReverseShellGeneratorProps> = () =>
               <code className="min-w-0 flex-1 overflow-x-auto rounded-md bg-surface-inverse px-3 py-2 text-xs text-on-inverse select-text">
                 <SyntaxHighlightedCommand command={listenerCommand} className="!bg-transparent !p-0" />
               </code>
-              <button aria-label="Copy listener command"
+              <IconButton
+                aria-label="Copy listener command"
                 onClick={handleCopyListener}
-                className={`inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg border transition-[transform,background-color,color] active:scale-[0.97] [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 ${
-                  copiedListener
-                    ? 'border-callout-success-border bg-callout-success-bg text-callout-success-fg'
-                    : 'border-subtle bg-surface-card text-secondary hover:bg-surface-hover hover:text-primary'
-                }`}
                 title="Copy listener command"
+                variant="surface"
+                size="md"
+                className={
+                  copiedListener
+                    ? '!border-callout-success-border !bg-callout-success-bg !text-callout-success-fg'
+                    : ''
+                }
               >
                 {copiedListener ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-              </button>
+              </IconButton>
             </div>
           </div>
         </div>
@@ -673,15 +676,16 @@ export const ReverseShellGenerator: React.FC<ReverseShellGeneratorProps> = () =>
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={`Filter ${availableFilteredCount} payloads...`}
-                className="h-8 w-full rounded-lg border border-subtle bg-surface-card pl-8 pr-8 text-xs text-primary placeholder:text-muted transition-colors focus:border-accent focus:outline-none [@media(pointer:coarse)]:h-11"
+                className="control-input !h-8 !bg-surface-card !pl-8 !pr-8 text-xs [@media(pointer:coarse)]:!h-11"
               />
               {searchQuery && (
-                <button aria-label="Clear filter"
+                <CompactIconButton
+                  aria-label="Clear filter"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-1 top-1/2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center text-muted hover:text-primary"
+                  className="absolute right-1 top-1/2 -translate-y-1/2"
                 >
                   <X className="h-3.5 w-3.5" />
-                </button>
+                </CompactIconButton>
               )}
             </div>
 
@@ -699,21 +703,24 @@ export const ReverseShellGenerator: React.FC<ReverseShellGeneratorProps> = () =>
                     { id: 'TTY', label: 'TTY' },
                   ] as const
                 ).map((tab) => (
-                  <button
+                  <FilterChip
                     key={tab.id}
-                    onClick={() => {
+                    selected={platformFilter === tab.id}
+                    label={
+                      'count' in tab ? (
+                        <>
+                          {tab.label} <span className="tabular-nums text-muted">({tab.count})</span>
+                        </>
+                      ) : (
+                        tab.label
+                      )
+                    }
+                    onToggle={() => {
                       setPlatformFilter(tab.id);
                       if (soundEnabled) playCyberSound('toggle');
                     }}
-                    className={`inline-flex min-h-8 flex-shrink-0 items-center whitespace-nowrap rounded-md border px-2.5 text-xs font-medium transition-colors active:scale-[0.97] cursor-pointer [@media(pointer:coarse)]:min-h-11 ${
-                      platformFilter === tab.id
-                        ? 'border-accent bg-accent-muted text-primary'
-                        : 'border-subtle bg-surface-card text-secondary hover:bg-surface-hover hover:text-primary'
-                    }`}
-                  >
-                    {tab.label}
-                    {'count' in tab && <span className="ml-1 tabular-nums text-muted">({tab.count})</span>}
-                  </button>
+                    className="whitespace-nowrap flex-shrink-0"
+                  />
                 ))}
               </div>
             </ScrollFade>
@@ -737,12 +744,13 @@ export const ReverseShellGenerator: React.FC<ReverseShellGeneratorProps> = () =>
                         return (
                           <button
                             key={shell.id}
+                            type="button"
                             onClick={() => {
                               handleSelectShell(shell);
                               if (soundEnabled) playCyberSound('click');
                             }}
                             aria-pressed={isSelected}
-                            className={`inline-flex min-h-8 items-center gap-1.5 rounded-md border px-2 text-xs transition-colors active:scale-[0.97] cursor-pointer [@media(pointer:coarse)]:min-h-11 ${
+                            className={`inline-flex min-h-8 items-center gap-1.5 rounded-md border px-2 text-xs transition-colors active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11 ${
                               isSelected
                                 ? 'border-accent bg-accent-muted font-medium text-primary'
                                 : 'border-subtle bg-surface-card text-secondary hover:bg-surface-hover hover:text-primary'
@@ -764,13 +772,13 @@ export const ReverseShellGenerator: React.FC<ReverseShellGeneratorProps> = () =>
                   </div>
                 ))}
                 {filteredShells.length > visibleShellCount && (
-                  <button
-                    type="button"
+                  <CyberButton
+                    variant="secondary"
+                    size="sm"
                     onClick={() => setVisibleShellCount((n) => n + SHELL_PAGE_SIZE)}
-                    className="inline-flex min-h-8 items-center rounded-md border border-subtle bg-surface-card px-3 text-xs font-medium text-secondary transition-colors hover:bg-surface-hover hover:text-primary cursor-pointer [@media(pointer:coarse)]:min-h-11"
                   >
                     Show more ({filteredShells.length - visibleShellCount} left)
-                  </button>
+                  </CyberButton>
                 )}
               </>
             )}

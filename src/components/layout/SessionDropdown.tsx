@@ -123,15 +123,13 @@ export const SessionDropdown: React.FC<SessionDropdownProps> = ({ open, onOpenCh
           onOpenChange(!open);
           if (soundEnabled) playCyberSound('click');
         }}
-        className={`relative inline-flex h-8 min-w-8 cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-2 text-xs font-medium transition-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-[0.97] [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:min-w-11 ${
+        className={`ui-control-states relative inline-flex h-8 min-w-8 items-center justify-center gap-1.5 rounded-lg border px-2 text-xs font-medium [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:min-w-11 ${
           open
             ? 'border-strong bg-surface-hover text-primary'
-            : `bg-surface-sunken text-secondary hover:border-strong hover:bg-surface-hover hover:text-primary ${
-                tacticalUnset ? 'border-dashed border-callout-warn-border/60' : 'border-subtle'
-              }`
+            : 'border-subtle bg-surface-card text-secondary hover:border-strong hover:bg-surface-hover hover:text-primary active:bg-surface-active'
         }`}
       >
-        <Radio className="h-3.5 w-3.5 flex-shrink-0" aria-hidden="true" />
+        <Radio className={`h-3.5 w-3.5 flex-shrink-0 ${tacticalUnset ? 'text-accent' : ''}`} aria-hidden="true" />
         <span className="min-w-0 truncate max-sm:hidden">Session</span>
         {isTimerRunning && (
           <span aria-hidden="true" className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-accent ring-2 ring-surface-base" />

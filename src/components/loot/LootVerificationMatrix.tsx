@@ -228,7 +228,7 @@ export const LootVerificationMatrix: React.FC<LootVerificationMatrixProps> = ({
                           <button
                             type="button"
                             onClick={() => handleCycleStatus(cred.id, lab.id, status)}
-                            className={`w-full min-h-6 py-1 px-1.5 rounded-lg border text-[11px] font-medium transition-colors inline-flex items-center justify-center gap-1 cursor-pointer active:scale-[0.96] ${config.bg} ${config.text} ${config.border}`}
+                            className={`w-full min-h-6 py-1 px-1.5 rounded-lg border text-[11px] font-medium transition-colors inline-flex items-center justify-center gap-1 cursor-pointer active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface-card [@media(pointer:coarse)]:min-h-11 ${config.bg} ${config.text} ${config.border}`}
                             title={`Click to cycle status for ${lab.name} (Current: ${config.label})`}
                           >
                             <Icon className="w-3 h-3 flex-shrink-0" />

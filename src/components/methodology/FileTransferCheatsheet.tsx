@@ -4,6 +4,8 @@ import { useCtfStore } from '../../store/useCtfStore';
 import { useEffectiveGlobalVars } from '../../hooks/useActiveTargetIp';
 import { safeCopyToClipboard, playCyberSound } from '../../utils/helpers';
 import { toast } from '../../store/useToastStore';
+import { FilterChip } from '../common/FilterChip';
+import { IconButton } from '../common/IconButton';
 import {
   COMMON_TRANSFER_TOOLS,
   generateFileTransferMethods,
@@ -70,22 +72,17 @@ export const FileTransferCheatsheet: React.FC = () => {
           {COMMON_TRANSFER_TOOLS.map((tool) => {
             const isSelected = selectedTool === tool && !customFile.trim();
             return (
-              <button
+              <FilterChip
                 key={tool}
-                type="button"
-                onClick={() => {
+                label={tool}
+                selected={isSelected}
+                className="font-mono"
+                onToggle={() => {
                   setSelectedTool(tool);
                   setCustomFile('');
                   if (soundEnabled) playCyberSound('click');
                 }}
-                className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-colors cursor-pointer active:scale-[0.97] border ${
-                  isSelected
-                    ? 'bg-accent text-on-accent border-accent font-semibold shadow-xs'
-                    : 'bg-surface-sunken hover:bg-surface-hover border-subtle text-secondary'
-                }`}
-              >
-                {tool}
-              </button>
+              />
             );
           })}
 
@@ -94,7 +91,7 @@ export const FileTransferCheatsheet: React.FC = () => {
             value={customFile}
             onChange={(e) => setCustomFile(e.target.value)}
             placeholder="Or custom filename..."
-            className="h-7 px-2.5 rounded-lg border border-subtle bg-surface-sunken text-xs font-mono text-primary placeholder:text-muted focus:border-accent focus:outline-none w-44"
+            className="control-input !h-7 !w-44 font-mono"
           />
         </div>
       </div>
@@ -102,50 +99,26 @@ export const FileTransferCheatsheet: React.FC = () => {
       {/* OS Filter Chips */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1.5 flex-wrap">
-          <button
-            type="button"
-            onClick={() => setFilterOs('all')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
-              filterOs === 'all'
-                ? 'bg-accent text-on-accent'
-                : 'bg-surface-card border border-subtle text-secondary hover:text-primary'
-            }`}
-          >
-            All Methods ({transfers.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setFilterOs('server')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
-              filterOs === 'server'
-                ? 'bg-accent text-on-accent'
-                : 'bg-surface-card border border-subtle text-secondary hover:text-primary'
-            }`}
-          >
-            Attacker Servers (Listeners)
-          </button>
-          <button
-            type="button"
-            onClick={() => setFilterOs('windows')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
-              filterOs === 'windows'
-                ? 'bg-accent text-on-accent'
-                : 'bg-surface-card border border-subtle text-secondary hover:text-primary'
-            }`}
-          >
-            Windows Target Downloads
-          </button>
-          <button
-            type="button"
-            onClick={() => setFilterOs('linux')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
-              filterOs === 'linux'
-                ? 'bg-accent text-on-accent'
-                : 'bg-surface-card border border-subtle text-secondary hover:text-primary'
-            }`}
-          >
-            Linux Target Downloads
-          </button>
+          <FilterChip
+            label={`All Methods (${transfers.length})`}
+            selected={filterOs === 'all'}
+            onToggle={() => setFilterOs('all')}
+          />
+          <FilterChip
+            label="Attacker Servers (Listeners)"
+            selected={filterOs === 'server'}
+            onToggle={() => setFilterOs('server')}
+          />
+          <FilterChip
+            label="Windows Target Downloads"
+            selected={filterOs === 'windows'}
+            onToggle={() => setFilterOs('windows')}
+          />
+          <FilterChip
+            label="Linux Target Downloads"
+            selected={filterOs === 'linux'}
+            onToggle={() => setFilterOs('linux')}
+          />
         </div>
 
         <div className="text-xs text-muted font-mono">
@@ -183,18 +156,21 @@ export const FileTransferCheatsheet: React.FC = () => {
                   <pre className="p-2.5 rounded-lg bg-surface-sunken border border-subtle text-xs font-mono text-primary overflow-x-auto whitespace-pre-wrap break-all select-text">
                     {item.commandTemplate}
                   </pre>
-                  <button
-                    type="button"
+                  <IconButton
+                    variant="surface"
+                    size="sm"
+                    tapTarget
+                    aria-label={`Copy ${item.title} command`}
                     onClick={() => handleCopy(item.commandTemplate, item.id)}
-                    className={`absolute right-2 top-2 p-1.5 rounded-md border text-xs transition-colors cursor-pointer active:scale-95 ${
+                    className={`absolute right-2 top-2 ${
                       isCopied
-                        ? 'bg-callout-success-bg text-callout-success-fg border-callout-success-border'
-                        : 'bg-surface-card border-subtle text-secondary hover:text-accent hover:border-accent shadow-xs'
+                        ? '!bg-callout-success-bg !text-callout-success-fg !border-callout-success-border'
+                        : ''
                     }`}
                     title="Copy command to clipboard"
                   >
                     {isCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  </button>
+                  </IconButton>
                 </div>
               </div>
             </div>

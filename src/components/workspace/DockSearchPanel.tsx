@@ -69,7 +69,7 @@ export const DockSearchPanel: React.FC<DockSearchPanelProps> = ({ onOpenNote, on
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search all text..."
-            className="w-full min-w-0 bg-transparent text-xs text-primary placeholder:text-muted focus:outline-none"
+            className="w-full min-w-0 bg-transparent text-xs text-primary placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 rounded"
           />
         </div>
       </div>

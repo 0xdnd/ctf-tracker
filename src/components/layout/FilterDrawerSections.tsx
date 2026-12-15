@@ -21,6 +21,9 @@ import type { FilterState } from '../../store/useCtfStore';
 import { VULN_DOMAINS, type VulnCategoryDef, type VulnDomainId } from '../../utils/categoryUtils';
 import { playCyberSound } from '../../utils/helpers';
 import { CyberSelect, type CyberSelectOption } from '../common/CyberSelect';
+import { CyberButton } from '../common/CyberButton';
+import { CompactIconButton } from '../common/CompactIconButton';
+import { FilterChip as CommonFilterChip } from '../common/FilterChip';
 import {
   AREA_OF_INTEREST_OPTIONS,
   LANGUAGE_OPTIONS,
@@ -31,20 +34,7 @@ export const FilterChip: React.FC<{ active: boolean; onClick: () => void; childr
   active,
   onClick,
   children,
-}) => (
-  <button
-    type="button"
-    onClick={onClick}
-    aria-pressed={active}
-    className={`h-7 px-2.5 rounded-lg text-xs font-medium border transition-colors active:scale-[0.97] cursor-pointer [@media(pointer:coarse)]:h-11 ${
-      active
-        ? 'border-accent bg-accent-muted text-accent'
-        : 'border-subtle bg-surface-card text-secondary hover:bg-surface-hover hover:text-primary'
-    }`}
-  >
-    {children}
-  </button>
-);
+}) => <CommonFilterChip label={children} selected={active} onToggle={onClick} />;
 
 export const AccordionSection: React.FC<{
   title: string;
@@ -134,35 +124,43 @@ export const FilterTracksSection: React.FC<FilterTracksSectionProps> = ({
   >
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-2">
-        <button
-          type="button"
+        <CyberButton
+          variant="secondary"
+          size="sm"
           onClick={onSelectAllTracks}
-          className="flex-1 px-2.5 py-1.5 rounded-lg border border-subtle text-xs font-semibold text-muted hover:text-primary hover:border-strong transition-colors text-center"
+          className="flex-1"
         >
           Select All
-        </button>
-        <button
-          type="button"
+        </CyberButton>
+        <CyberButton
+          variant="secondary"
+          size="sm"
           onClick={onClearTracks}
-          className="flex-1 px-2.5 py-1.5 rounded-lg border border-subtle text-xs font-semibold text-muted hover:text-primary hover:border-strong transition-colors text-center"
+          className="flex-1"
         >
           Clear Tracks
-        </button>
+        </CyberButton>
       </div>
 
       <div className="relative">
-        <Search className="absolute left-2.5 top-2 w-3.5 h-3.5 text-tertiary" />
+        <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-tertiary pointer-events-none" />
         <input
           type="text"
+          aria-label="Search curated tracks"
           placeholder="Search curated tracks..."
           value={trackSearchTerm}
           onChange={(e) => onTrackSearchChange(e.target.value)}
-          className="w-full pl-8 pr-7 py-1.5 bg-surface-sunken border border-subtle rounded-lg text-xs text-secondary focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
+          className="control-input pl-8 pr-8"
         />
         {trackSearchTerm && (
-          <button aria-label="Clear track search" onClick={() => onTrackSearchChange('')} className="absolute right-2 top-2">
-            <X className="w-3.5 h-3.5 text-tertiary hover:text-muted" />
-          </button>
+          <CompactIconButton
+            tone="muted"
+            aria-label="Clear track search"
+            onClick={() => onTrackSearchChange('')}
+            className="absolute right-1 top-1/2 -translate-y-1/2"
+          >
+            <X className="w-3.5 h-3.5" />
+          </CompactIconButton>
         )}
       </div>
 
@@ -175,7 +173,7 @@ export const FilterTracksSection: React.FC<FilterTracksSectionProps> = ({
               key={track.id}
               type="button"
               onClick={() => onToggleTrack(track.id)}
-              className={`w-full px-3 py-2 rounded-lg border text-left flex items-center justify-between transition-colors ${
+              className={`interactive-surface w-full px-3 py-2 rounded-lg border text-left flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 isSelected
                   ? 'border-accent/50 bg-accent-muted text-accent font-semibold shadow-sm'
                   : 'border-transparent hover:bg-surface-sunken text-muted hover:text-primary'
@@ -246,19 +244,13 @@ export const FilterDomainsSection: React.FC<FilterDomainsSectionProps> = ({
                     ? Shield
                     : Filter;
           return (
-            <button
+            <CommonFilterChip
               key={domain.id}
-              type="button"
-              onClick={() => onSelectDomain(domain.id as VulnDomainId)}
-              className={`px-2.5 py-1 rounded-lg text-xs font-semibold border flex items-center gap-1.5 transition-colors ${
-                isActive
-                  ? 'bg-accent-muted border-accent text-accent shadow-sm'
-                  : 'bg-surface-sunken border-subtle text-muted hover:border-strong'
-              }`}
-            >
-              <Icon className="w-3.5 h-3.5" />
-              {domain.label}
-            </button>
+              label={domain.label}
+              icon={<Icon className="w-3.5 h-3.5" />}
+              selected={isActive}
+              onToggle={() => onSelectDomain(domain.id as VulnDomainId)}
+            />
           );
         })}
       </div>
@@ -267,7 +259,7 @@ export const FilterDomainsSection: React.FC<FilterDomainsSectionProps> = ({
         <button
           type="button"
           onClick={() => onSelectVulnCategory('ALL')}
-          className={`px-2.5 py-1.5 rounded-lg text-xs border transition-colors text-left flex items-center justify-between ${
+          className={`interactive-surface px-2.5 py-1.5 rounded-lg text-xs border text-left flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
             !selectedVulnCategory || selectedVulnCategory === 'ALL'
               ? 'bg-accent-muted border-accent text-accent font-semibold'
               : 'border-subtle text-muted hover:text-primary'
@@ -284,7 +276,7 @@ export const FilterDomainsSection: React.FC<FilterDomainsSectionProps> = ({
               key={cat.id}
               type="button"
               onClick={() => onSelectVulnCategory(cat.id)}
-              className={`px-2.5 py-1.5 rounded-lg text-xs border transition-colors text-left flex items-center justify-between ${
+              className={`interactive-surface px-2.5 py-1.5 rounded-lg text-xs border text-left flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 isActive
                   ? 'bg-accent-muted border-accent text-accent font-semibold shadow-sm'
                   : 'border-subtle text-muted hover:text-primary'
@@ -446,36 +438,39 @@ export const FilterTagsSection: React.FC<FilterTagsSectionProps> = ({
   >
     <div className="space-y-3">
       <div className="relative">
-        <Search className="absolute left-2.5 top-2 w-3.5 h-3.5 text-tertiary" />
+        <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-tertiary pointer-events-none" />
         <input
           type="text"
+          aria-label="Search tags"
           placeholder="Search tags (sqli, cve, privesc)..."
           value={tagSearchTerm}
           onChange={(e) => onTagSearchChange(e.target.value)}
-          className="w-full pl-8 pr-7 py-1.5 bg-surface-sunken border border-subtle rounded-lg text-xs text-secondary focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
+          className="control-input pl-8 pr-8"
         />
         {tagSearchTerm && (
-          <button aria-label="Clear tag search" onClick={() => onTagSearchChange('')} className="absolute right-2 top-2">
-            <X className="w-3.5 h-3.5 text-tertiary hover:text-muted" />
-          </button>
+          <CompactIconButton
+            tone="muted"
+            aria-label="Clear tag search"
+            onClick={() => onTagSearchChange('')}
+            className="absolute right-1 top-1/2 -translate-y-1/2"
+          >
+            <X className="w-3.5 h-3.5" />
+          </CompactIconButton>
         )}
       </div>
 
       {selectedTags.length > 0 && (
         <div className="space-y-1">
           <span className="text-xs font-semibold text-tertiary">Selected Tags</span>
-          <div className="flex flex-wrap gap-1">
+          <div className="flex flex-wrap gap-1.5">
             {selectedTags.map((tag) => (
-              <button
+              <CommonFilterChip
                 key={tag}
-                type="button"
-                onClick={() => onToggleTag(tag)}
-                className="px-2 py-0.5 rounded-md text-xs font-medium bg-accent-muted text-accent border border-accent/40 flex items-center gap-1 transition-colors hover:bg-callout-danger-bg hover:text-callout-danger-fg hover:border-callout-danger-border group"
+                label={`#${tag}`}
+                removeLabel={`Remove tag #${tag}`}
                 title="Click to remove tag"
-              >
-                <span>#{tag}</span>
-                <X className="w-2.5 h-2.5 opacity-60 group-hover:opacity-100" />
-              </button>
+                onRemove={() => onToggleTag(tag)}
+              />
             ))}
           </div>
         </div>
@@ -492,8 +487,9 @@ export const FilterTagsSection: React.FC<FilterTagsSectionProps> = ({
               <button
                 key={t}
                 type="button"
+                aria-pressed={isSelected}
                 onClick={() => onToggleTag(t)}
-                className={`px-2 py-0.5 rounded-md text-xs transition-colors border flex items-center gap-1 ${
+                className={`interactive-surface px-2 py-1 rounded-md text-xs border flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-[0.97] ${
                   isSelected
                     ? 'bg-accent-muted border-accent/60 text-accent font-semibold shadow-sm'
                     : 'bg-surface-sunken border-subtle text-muted hover:border-strong hover:text-primary'

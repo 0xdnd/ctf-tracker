@@ -36,6 +36,9 @@ import {
   generateExamReportHtml,
   ExamReportOptions,
 } from '../../utils/examReportGenerator';
+import { CyberButton } from '../common/CyberButton';
+import { IconButton } from '../common/IconButton';
+import { SegmentedControl } from '../common/SegmentedControl';
 
 const REPORT_TRACK_LABELS: Record<ExamTrack, { title: string; subtitle: string }> = {
   OSCP: { title: 'OffSec OSCP', subtitle: 'PEN-200 (70 pts)' },
@@ -325,7 +328,7 @@ export const ExamReportModal: React.FC<ExamReportModalProps> = ({
         exit={{ opacity: 0, scale: 0.98, y: 4, transition: { duration: 0.14, ease: [0.22, 1, 0.36, 1] } }}
       >
         {/* Header */}
-        <div className="px-5 py-4 border-b border-subtle bg-surface-sunken flex flex-wrap items-center justify-between gap-3">
+        <div className="modal-header-bar flex-wrap">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-lg bg-accent-muted border border-subtle text-accent">
               <FileText className="w-5 h-5" />
@@ -371,15 +374,15 @@ export const ExamReportModal: React.FC<ExamReportModalProps> = ({
               </span>
             </div>
 
-            <button
-              type="button"
+            <IconButton
+              variant="ghost"
+              size="md"
               data-testid="report-modal-close"
               onClick={onClose}
-              className="p-1.5 rounded-lg text-muted hover:text-primary hover:bg-surface-hover transition-[transform,background-color,border-color,color] active:scale-[0.97]"
               aria-label="Close report modal"
             >
               <X className="w-5 h-5" />
-            </button>
+            </IconButton>
           </div>
         </div>
 
@@ -418,10 +421,10 @@ export const ExamReportModal: React.FC<ExamReportModalProps> = ({
                     type="button"
                     data-testid={`report-track-select-${t.toLowerCase()}`}
                     onClick={() => setSelectedTrack(t)}
-                    className={`py-2 px-3 rounded-lg border text-xs font-semibold text-center transition-[transform,background-color,border-color,color] active:scale-[0.97] ${
+                    className={`py-2 px-3 rounded-lg border text-xs font-semibold text-center transition-[transform,background-color,border-color,color] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-sunken cursor-pointer ${
  isSelected
  ? 'bg-accent-muted border-accent text-accent'
- : 'bg-surface-card border-subtle text-muted hover:text-primary hover:border-strong'
+ : 'bg-surface-card border-subtle text-muted hover:text-primary hover:border-strong hover:bg-surface-hover'
  }`}
                   >
                     <div>{REPORT_TRACK_LABELS[t].title}</div>
@@ -451,7 +454,7 @@ export const ExamReportModal: React.FC<ExamReportModalProps> = ({
                     setCandidateName(e.target.value);
                     saveHeader({ candidateName: e.target.value });
                   }}
-                  className="w-full bg-surface-card border border-subtle rounded-lg px-2.5 py-1.5 text-primary focus:outline-none focus:border-accent text-xs"
+                  className="control-input !bg-surface-card"
                   placeholder="Your name"
                 />
               </div>
@@ -472,7 +475,7 @@ export const ExamReportModal: React.FC<ExamReportModalProps> = ({
                     setCandidateCallsign(e.target.value);
                     saveHeader({ candidateCallsign: e.target.value });
                   }}
-                  className="w-full bg-surface-card border border-subtle rounded-lg px-2.5 py-1.5 text-primary focus:outline-none focus:border-accent text-xs"
+                  className="control-input !bg-surface-card"
                   placeholder="Your callsign"
                 />
               </div>
@@ -493,7 +496,7 @@ export const ExamReportModal: React.FC<ExamReportModalProps> = ({
                     setOsid(e.target.value);
                     saveHeader({ osid: e.target.value });
                   }}
-                  className="w-full bg-surface-card border border-subtle rounded-lg px-2.5 py-1.5 text-primary focus:outline-none focus:border-accent text-xs"
+                  className="control-input !bg-surface-card"
                   placeholder="Your ID"
                 />
               </div>
@@ -514,7 +517,7 @@ export const ExamReportModal: React.FC<ExamReportModalProps> = ({
                     setExamDate(e.target.value);
                     saveHeader({ reportExamDate: e.target.value || null });
                   }}
-                  className="w-full bg-surface-card border border-subtle rounded-lg px-2.5 py-1.5 text-primary focus:outline-none focus:border-accent text-xs"
+                  className="control-input !bg-surface-card"
                 />
               </div>
             </div>
@@ -550,36 +553,27 @@ export const ExamReportModal: React.FC<ExamReportModalProps> = ({
 
           {/* Live Report Preview & Mode Tabs */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  data-testid="report-tab-preview"
-                  onClick={() => setActiveTab('preview')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-[background-color,border-color,color] ${
- activeTab === 'preview'
- ? 'bg-accent-muted text-accent border border-accent'
- : 'text-muted hover:text-primary border border-transparent'
- }`}
-                >
-                  <Eye className="w-3.5 h-3.5" />
-                  <span>Formatted preview</span>
-                </button>
-
-                <button
-                  type="button"
-                  data-testid="report-tab-raw"
-                  onClick={() => setActiveTab('raw')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-[background-color,border-color,color] ${
- activeTab === 'raw'
- ? 'bg-accent-muted text-accent border border-accent'
- : 'text-muted hover:text-primary border border-transparent'
- }`}
-                >
-                  <FileCode className="w-3.5 h-3.5" />
-                  <span>Raw Markdown</span>
-                </button>
-              </div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <SegmentedControl
+                mode="tablist"
+                ariaLabel="Report preview format"
+                value={activeTab}
+                onChange={setActiveTab}
+                options={[
+                  {
+                    value: 'preview',
+                    testId: 'report-tab-preview',
+                    icon: <Eye className="w-3.5 h-3.5" />,
+                    label: 'Formatted preview',
+                  },
+                  {
+                    value: 'raw',
+                    testId: 'report-tab-raw',
+                    icon: <FileCode className="w-3.5 h-3.5" />,
+                    label: 'Raw Markdown',
+                  },
+                ]}
+              />
 
               <span className="text-[11px] text-muted font-mono tabular-nums">
                 {generatedMarkdown.length} characters • {generatedMarkdown.split('\n').length} lines
@@ -612,7 +606,7 @@ export const ExamReportModal: React.FC<ExamReportModalProps> = ({
         </div>
 
         {/* 1-Click Action Footer */}
-        <div className="px-5 py-3.5 border-t border-subtle bg-surface-sunken flex flex-wrap items-center justify-between gap-3">
+        <div className="modal-footer-bar !justify-between gap-3">
           <div className="flex items-center gap-2 text-xs text-muted">
             <span className="w-2 h-2 rounded-full bg-callout-success-fg motion-safe:animate-pulse" />
             <span className="text-[11px]">
@@ -620,58 +614,52 @@ export const ExamReportModal: React.FC<ExamReportModalProps> = ({
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
-            {/* Copy Markdown Button */}
-            <button
-              type="button"
+          <div className="flex flex-wrap items-center gap-2">
+            <CyberButton
+              variant="secondary"
+              size="md"
               data-testid="report-copy-markdown-btn"
               onClick={handleCopyMarkdown}
               disabled={resolvingProofImages}
-              className={`px-3 py-2 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-[transform,background-color,border-color,color] active:scale-[0.97] disabled:opacity-60 disabled:cursor-wait ${
- copied
- ? 'bg-callout-success-bg border-callout-success-border text-callout-success-fg'
- : 'bg-surface-card hover:bg-surface-hover border-subtle text-primary'
- }`}
+              className={copied ? '!bg-callout-success-bg !border-callout-success-border !text-callout-success-fg' : ''}
+              iconLeft={copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
             >
-              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copied ? 'Copied!' : 'Copy Markdown'}</span>
-            </button>
+              {copied ? 'Copied!' : 'Copy Markdown'}
+            </CyberButton>
 
-            {/* Download Markdown Button */}
-            <button
-              type="button"
+            <CyberButton
+              variant="secondary"
+              size="md"
               data-testid="report-download-md-btn"
               onClick={handleDownloadMarkdown}
               disabled={resolvingProofImages}
-              className="px-3.5 py-2 rounded-lg bg-surface-card hover:bg-surface-hover border border-subtle hover:border-strong text-primary text-xs font-semibold flex items-center gap-1.5 transition-[transform,background-color,border-color,color] active:scale-[0.97] disabled:opacity-60 disabled:cursor-wait"
+              iconLeft={<Download className="w-3.5 h-3.5 text-accent" />}
             >
-              <Download className="w-3.5 h-3.5 text-accent" />
-              <span>Download (.md)</span>
-            </button>
+              Download (.md)
+            </CyberButton>
 
-            {/* Export Standalone HTML Button */}
-            <button
-              type="button"
+            <CyberButton
+              variant="secondary"
+              size="md"
               data-testid="report-export-html-btn"
               onClick={handleExportHtml}
               disabled={resolvingProofImages}
-              className="px-3.5 py-2 rounded-lg bg-surface-card hover:bg-surface-hover border border-subtle hover:border-strong text-primary text-xs font-semibold flex items-center gap-1.5 transition-[transform,background-color,border-color,color] active:scale-[0.97] disabled:opacity-60 disabled:cursor-wait"
+              iconLeft={<FileCode className="w-3.5 h-3.5 text-accent" />}
             >
-              <FileCode className="w-3.5 h-3.5 text-accent" />
-              <span>Export HTML (.html)</span>
-            </button>
+              Export HTML (.html)
+            </CyberButton>
 
-            {/* Download Submission Bundle (.zip) */}
-            <button
-              type="button"
+            <CyberButton
+              variant="primary"
+              size="md"
               data-testid="report-download-bundle-btn"
               onClick={handleDownloadBundle}
-              disabled={resolvingProofImages || bundling}
-              className="px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-on-accent text-xs font-semibold flex items-center gap-1.5 transition-[transform,background-color,border-color,color] active:scale-[0.97] disabled:opacity-60 disabled:cursor-wait"
+              disabled={resolvingProofImages}
+              isLoading={bundling}
+              iconLeft={<Archive className="w-3.5 h-3.5" />}
             >
-              <Archive className="w-3.5 h-3.5" />
-              <span>{bundling ? 'Building bundle...' : 'Download submission bundle (.zip)'}</span>
-            </button>
+              {bundling ? 'Building bundle...' : 'Download submission bundle (.zip)'}
+            </CyberButton>
           </div>
         </div>
       </m.div>

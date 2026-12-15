@@ -64,8 +64,8 @@ export const MobileNav: React.FC = () => {
   };
 
   const tabBase =
-    'flex flex-col items-center justify-center min-w-[44px] min-h-[44px] px-1 rounded-lg transition-colors relative cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
-  const tabState = (active: boolean) => (active ? 'text-primary font-medium' : 'text-muted hover:text-primary');
+    'ui-focus-tight flex flex-col items-center justify-center min-w-[44px] min-h-[44px] px-1 rounded-lg transition-colors relative cursor-pointer active:bg-surface-active active:scale-[0.97] focus-visible:ring-offset-surface-card';
+  const tabState = (active: boolean) => (active ? 'text-primary font-medium' : 'text-muted hover:text-primary hover:bg-surface-hover/50');
   const currentPath = stripTrailingSlash(location.pathname);
   const isTracker = currentPath === '/tracker' || currentPath === '/' || location.pathname.startsWith('/target');
 
@@ -76,28 +76,31 @@ export const MobileNav: React.FC = () => {
         <div className="flex items-center justify-around">
           {/* Targets */}
           <button
+            type="button"
             onClick={() => handleNavClick('/tracker', 'tracker')}
             aria-current={isTracker ? 'page' : undefined}
             className={`${tabBase} ${tabState(isTracker)}`}
           >
-            <Crosshair className="w-4 h-4" />
+            <Crosshair className={`w-4 h-4 ${isTracker ? 'text-accent' : ''}`} />
             <span className="text-[11px] mt-0.5">Tracker</span>
             {isTracker && <span className="absolute top-0 h-0.5 w-5 rounded-full bg-accent" aria-hidden="true" />}
           </button>
 
           {/* Methodology */}
           <button
+            type="button"
             onClick={() => handleNavClick('/methodology', 'methodology')}
             aria-current={location.pathname.startsWith('/methodology') ? 'page' : undefined}
             className={`${tabBase} ${tabState(location.pathname.startsWith('/methodology'))}`}
           >
-            <Route className="w-4 h-4" />
+            <Route className={`w-4 h-4 ${location.pathname.startsWith('/methodology') ? 'text-accent' : ''}`} />
             <span className="text-[11px] mt-0.5">Playbook</span>
             {location.pathname.startsWith('/methodology') && <span className="absolute top-0 h-0.5 w-5 rounded-full bg-accent" aria-hidden="true" />}
           </button>
 
           {/* Automations */}
           <m.button
+            type="button"
             whileTap={{ scale: 0.95 }}
             onClick={() => {
               setReconAutomationModalOpen(true);
@@ -105,23 +108,25 @@ export const MobileNav: React.FC = () => {
             }}
             className={`${tabBase} ${tabState(reconAutomationModalOpen)}`}
           >
-            <Zap className="w-4 h-4" />
+            <Zap className={`w-4 h-4 ${reconAutomationModalOpen ? 'text-accent' : ''}`} />
             <span className="text-[11px] mt-0.5">Recon</span>
           </m.button>
 
           {/* Cheatsheets */}
           <button
+            type="button"
             onClick={() => handleNavClick('/cheatsheets', 'cheatsheet')}
             aria-current={location.pathname.startsWith('/cheatsheet') ? 'page' : undefined}
             className={`${tabBase} ${tabState(location.pathname.startsWith('/cheatsheet'))}`}
           >
-            <Code className="w-4 h-4" />
+            <Code className={`w-4 h-4 ${location.pathname.startsWith('/cheatsheet') ? 'text-accent' : ''}`} />
             <span className="text-[11px] mt-0.5">Snippets</span>
             {location.pathname.startsWith('/cheatsheet') && <span className="absolute top-0 h-0.5 w-5 rounded-full bg-accent" aria-hidden="true" />}
           </button>
 
           {/* Notes workspace */}
           <button
+            type="button"
             onClick={() => {
               toggleNotesWorkspace();
               if (soundEnabled) playCyberSound('click');
@@ -129,7 +134,7 @@ export const MobileNav: React.FC = () => {
             className={`${tabBase} ${tabState(isNotesOpen)}`}
           >
             <div className="relative">
-              <NotebookText className="w-4 h-4" />
+              <NotebookText className={`w-4 h-4 ${isNotesOpen ? 'text-accent' : ''}`} />
               {openNotesCount > 0 && (
                 <span aria-label={`${openNotesCount} open`} className="absolute -top-1.5 -right-2.5 min-w-[16px] text-center text-[11px] leading-[16px] px-1 rounded-full bg-accent text-on-accent font-medium tabular-nums">
                   {openNotesCount}
@@ -141,6 +146,7 @@ export const MobileNav: React.FC = () => {
 
           {/* More */}
           <button
+            type="button"
             onClick={() => {
               setMobileMenuOpen(!mobileMenuOpen);
               if (soundEnabled) playCyberSound('toggle');
@@ -148,7 +154,7 @@ export const MobileNav: React.FC = () => {
             aria-expanded={mobileMenuOpen}
             className={`${tabBase} ${tabState(mobileMenuOpen)}`}
           >
-            <Menu className="w-4 h-4" />
+            <Menu className={`w-4 h-4 ${mobileMenuOpen ? 'text-accent' : ''}`} />
             <span className="text-[11px] mt-0.5">More</span>
           </button>
         </div>

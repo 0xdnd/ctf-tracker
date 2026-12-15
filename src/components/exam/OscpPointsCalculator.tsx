@@ -14,6 +14,7 @@ import {
   type OscpCalculatorInput,
   type OscpScoringMode,
 } from '../../utils/oscpPointsCalculator';
+import { CyberButton } from '../common/CyberButton';
 
 // Official sources for the rules encoded in src/utils/oscpPointsCalculator.ts (checked 2026-11-05).
 const SOURCES: [string, string][] = [
@@ -159,14 +160,14 @@ export const OscpPointsCalculator: React.FC<OscpPointsCalculatorProps> = ({ init
           <h2 id={`${uid}-result`} className={legendClass}>
             Result
           </h2>
-          <button
-            type="button"
+          <CyberButton
+            variant="secondary"
+            size="md"
             onClick={() => setState(emptyOscpInput())}
-            className="min-h-[44px] rounded-lg border border-subtle px-3 text-xs font-medium text-secondary hover:text-primary hover:border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             data-testid="oscp-calc-reset"
           >
             Clear all
-          </button>
+          </CyberButton>
         </div>
 
         <p className="mt-2 flex flex-wrap items-baseline gap-x-2">

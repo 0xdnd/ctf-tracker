@@ -126,7 +126,7 @@ export const BadgeOverflow: React.FC<BadgeOverflowProps> = ({
             title={!expanded && restNames ? `Also: ${restNames}` : undefined}
             aria-expanded={expanded}
             onClick={() => setOpen((o) => !o)}
-            className={`inline-flex h-6 select-none items-center rounded border border-subtle bg-surface-sunken px-1.5 font-sans text-xs font-medium tabular-nums text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${dense ? 'min-w-6 justify-center' : '[@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:min-w-11 [@media(pointer:coarse)]:justify-center'}`}
+            className={`inline-flex h-6 select-none items-center rounded border border-subtle bg-surface-sunken px-1.5 font-sans text-xs font-medium tabular-nums text-secondary transition-colors hover:bg-surface-hover active:bg-surface-active hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface-base active:scale-[0.97] cursor-pointer ${dense ? 'min-w-6 justify-center' : '[@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:min-w-11 [@media(pointer:coarse)]:justify-center'}`}
           >
             {expanded ? 'Less' : moreWord ? `+${rest.length} ${moreWord}` : `+${rest.length}`}
           </button>
@@ -157,7 +157,7 @@ export const BadgeOverflow: React.FC<BadgeOverflowProps> = ({
             aria-describedby={open ? popoverId : undefined}
             aria-expanded={open}
             onClick={openNow}
-            className="inline-flex h-6 -my-0.5 select-none items-center rounded border border-subtle bg-surface-sunken px-1.5 font-sans text-xs font-medium tabular-nums text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-w-8 [@media(pointer:coarse)]:justify-center"
+            className="inline-flex h-6 -my-0.5 select-none items-center rounded border border-subtle bg-surface-sunken px-1.5 font-sans text-xs font-medium tabular-nums text-secondary transition-colors hover:bg-surface-hover active:bg-surface-active hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface-base active:scale-[0.97] cursor-pointer [@media(pointer:coarse)]:min-w-8 [@media(pointer:coarse)]:justify-center"
           >
             +{rest.length}
           </button>

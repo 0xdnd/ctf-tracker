@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { m } from 'framer-motion';
 import { X, BookOpen, Plus, Terminal, Folder } from 'lucide-react';
 import { CptsNoteEntry } from '../../utils/obsidianManualUtils';
 import { CyberSelect, CyberSelectOption } from '../common/CyberSelect';
 import { Modal } from '../common/Modal';
+import { CyberButton } from '../common/CyberButton';
+import { IconButton } from '../common/IconButton';
 import { NOTE_TEMPLATES } from '../../data/noteTemplates';
 import { Sparkles } from 'lucide-react';
 
@@ -114,9 +115,9 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
       className="!bg-surface-inverse/80 backdrop-blur-sm"
       panelClassName="!rounded-xl !shadow-2xl"
     >
-      <div className="flex flex-col max-h-[90dvh] min-h-0">
+      <div className="flex flex-col min-h-0">
         {/* Header */}
-        <div className="flex-shrink-0 flex items-center justify-between border-b border-subtle p-4 bg-surface-sunken">
+        <div className="modal-header-bar sticky top-0 z-10 flex-shrink-0 !bg-surface-sunken">
           <div className="flex items-center gap-2.5">
             <BookOpen className="w-5 h-5 text-muted" />
             <div>
@@ -131,18 +132,16 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
               </p>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
+          <IconButton
             aria-label="Close new note modal"
-            className="active:scale-[0.97] p-1.5 rounded bg-surface-sunken text-muted hover:text-primary border border-subtle transition-interactive"
+            onClick={onClose}
           >
             <X className="w-4 h-4" />
-          </button>
+          </IconButton>
         </div>
 
         {/* Form Body */}
-        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs scrollbar-thin">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-5 space-y-4 text-xs">
           {/* Quick Offensive Template Selector */}
           <div className="space-y-1.5 p-2.5 rounded-xl bg-surface-sunken border border-subtle">
             <div className="flex items-center gap-1.5 text-[11px] font-semibold text-secondary">
@@ -162,7 +161,7 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
                     else if (tmpl.category === 'privesc') setStage('3 — PrivEsc');
                     else if (tmpl.category === 'loot') setStage('2 — Foothold');
                   }}
-                  className="px-2 py-1 rounded-md text-[11px] font-medium bg-surface-card hover:bg-surface-hover text-secondary hover:text-accent border border-subtle hover:border-accent transition-colors cursor-pointer"
+                  className="px-2 py-1 [@media(pointer:coarse)]:min-h-11 rounded-md text-[11px] font-medium bg-surface-card hover:bg-surface-hover text-secondary hover:text-accent border border-subtle hover:border-accent transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   title={tmpl.description}
                 >
                   {tmpl.title}
@@ -186,7 +185,7 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
                 value={titleEn}
                 onChange={(e) => setTitleEn(e.target.value)}
                 placeholder="e.g. Kerberoasting via Rubeus & Impacket"
-                className="w-full bg-surface-sunken px-3 py-2 rounded-lg border border-subtle text-primary focus:outline-none focus:border-accent transition-colors"
+                className="control-input !bg-surface-sunken"
               />
             </div>
 
@@ -203,7 +202,7 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
                 value={titleHe}
                 onChange={(e) => setTitleHe(e.target.value)}
                 placeholder="למשל: מתקפת קרברוסטינג ופיצוח טיקטים"
-                className="w-full bg-surface-sunken px-3 py-2 rounded-lg border border-subtle text-primary focus:outline-none focus:border-accent font-sans transition-colors"
+                className="control-input !bg-surface-sunken font-sans"
               />
             </div>
           </div>
@@ -218,7 +217,7 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
               <button
                 type="button"
                 onClick={() => setUseCustomDir(!useCustomDir)}
-                className="transition-transform active:scale-[0.97] text-[11px] text-callout-info-fg hover:text-callout-info-fg underline font-semibold"
+                className="transition-transform active:scale-[0.97] text-[11px] text-callout-info-fg hover:text-callout-info-fg underline font-semibold rounded px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 {useCustomDir ? '← Choose Existing Directory' : '+ Create New Sub-directory'}
               </button>
@@ -234,7 +233,7 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
                   value={customDir}
                   onChange={(e) => setCustomDir(e.target.value)}
                   placeholder="e.g. 03 Offensive Exploitation/01 Linux Exploitation/05 Kernel Exploits"
-                  className="w-full bg-surface-card px-3 py-2 rounded-lg border border-subtle text-primary text-xs focus:outline-none focus:border-accent font-mono"
+                  className="control-input text-xs font-mono"
                 />
                 <span className="text-[11px] text-muted block mt-1">
                   Use slashes (/) to create nested sub-folders and sub-sub-folders.
@@ -289,7 +288,7 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
                 value={tools}
                 onChange={(e) => setTools(e.target.value)}
                 placeholder="e.g. impacket, mimikatz, hashcat"
-                className="w-full bg-surface-sunken px-2.5 py-1.5 rounded-lg border border-subtle text-primary text-xs focus:outline-none focus:border-accent"
+                className="control-input !h-8 !bg-surface-sunken text-xs"
               />
             </div>
 
@@ -305,7 +304,7 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
                 value={tags}
                 onChange={(e) => setTags(e.target.value)}
                 placeholder="e.g. kerberos, tgs, offline-crack"
-                className="w-full bg-surface-sunken px-2.5 py-1.5 rounded-lg border border-subtle text-primary text-xs focus:outline-none focus:border-accent"
+                className="control-input !h-8 !bg-surface-sunken text-xs"
               />
             </div>
           </div>
@@ -329,7 +328,7 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
               value={rawCommands}
               onChange={(e) => setRawCommands(e.target.value)}
               placeholder="impacket-GetUserSPNs {DOMAIN}/{USER}:{PASSWORD} -dc-ip {TARGET_IP} -request&#10;hashcat -m 13100 hashes.txt /usr/share/wordlists/rockyou.txt"
-              className="w-full bg-surface-inverse text-on-inverse p-3 rounded-lg border border-subtle text-secondary text-xs font-mono focus:outline-none focus:border-accent resize-y"
+              className="control-textarea !bg-surface-inverse !text-on-inverse text-xs font-mono resize-y"
             />
           </div>
 
@@ -347,7 +346,7 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
                 value={enSummary}
                 onChange={(e) => setEnSummary(e.target.value)}
                 placeholder="Brief explanation of what this technique does and key flags..."
-                className="w-full bg-surface-sunken p-2 rounded-lg border border-subtle text-primary text-xs focus:outline-none focus:border-accent resize-none"
+                className="control-textarea !bg-surface-sunken text-xs resize-none"
               />
             </div>
 
@@ -364,7 +363,7 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
                 value={heSummary}
                 onChange={(e) => setHeSummary(e.target.value)}
                 placeholder="הסבר קצר על הטכניקה, אופן השימוש ודגשים מעשיים..."
-                className="w-full bg-surface-sunken p-2 rounded-lg border border-subtle text-primary text-xs focus:outline-none focus:border-accent font-sans resize-none"
+                className="control-textarea !bg-surface-sunken text-xs font-sans resize-none"
               />
             </div>
           </div>
@@ -382,27 +381,18 @@ export const NewCptsNoteModal: React.FC<NewCptsNoteModalProps> = ({
               value={markdownContent}
               onChange={(e) => setMarkdownContent(e.target.value)}
               placeholder="Detailed methodology notes, markdown tables, code walkthroughs, etc."
-              className="w-full bg-surface-sunken p-2.5 rounded-lg border border-subtle text-primary text-xs font-mono focus:outline-none focus:border-accent resize-y"
+              className="control-textarea !bg-surface-sunken text-xs font-mono resize-y"
             />
           </div>
 
           {/* Actions Footer */}
-          <div className="pt-3 flex items-center justify-end gap-2.5 border-t border-subtle">
-            <button
-              type="button"
-              onClick={onClose}
-              className="active:scale-[0.97] px-4 py-2 rounded-lg bg-surface-sunken border border-subtle text-muted hover:text-primary transition-interactive"
-            >
+          <div className="modal-footer-bar !px-0 !pb-0 !bg-transparent">
+            <CyberButton type="button" variant="secondary" size="md" onClick={onClose}>
               Cancel
-            </button>
-            <m.button
-              whileTap={{ scale: 0.98 }}
-              type="submit"
-              className="px-5 py-2 rounded-lg bg-accent hover:brightness-105 text-on-accent font-semibold transition-[box-shadow,background-color,border-color,color] flex items-center gap-1.5 cursor-pointer"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Save Field Note</span>
-            </m.button>
+            </CyberButton>
+            <CyberButton type="submit" variant="primary" size="md" iconLeft={<Plus className="w-4 h-4" />}>
+              Save Field Note
+            </CyberButton>
           </div>
         </form>
       </div>

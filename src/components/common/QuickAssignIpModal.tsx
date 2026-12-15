@@ -13,6 +13,8 @@ import {
 import { PlatformBadge } from './PlatformBadge';
 import { OsBadge } from './OsBadge';
 import { Modal } from './Modal';
+import { CyberButton } from './CyberButton';
+import { IconButton } from './IconButton';
 
 export const QuickAssignIpModal: React.FC = () => {
   const {
@@ -134,7 +136,7 @@ export const QuickAssignIpModal: React.FC = () => {
     >
       <form data-testid="quick-assign-ip-modal" onSubmit={handleSubmit} noValidate>
         {/* Header Strip */}
-        <div className="flex items-center justify-between border-b border-subtle p-4 bg-surface-card">
+        <div className="modal-header-bar">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-surface-card border border-subtle flex items-center justify-center text-secondary">
               <Crosshair className="w-4 h-4" />
@@ -152,15 +154,15 @@ export const QuickAssignIpModal: React.FC = () => {
             </div>
           </div>
 
-          <button
-            type="button"
+          <IconButton
+            variant="ghost"
+            size="md"
             onClick={handleClose}
-            className="p-1.5 rounded-md text-muted hover:text-primary hover:bg-surface-hover transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 flex items-center justify-center"
             title="Close (Esc)"
             aria-label="Close"
           >
             <X className="w-4 h-4" />
-          </button>
+          </IconButton>
         </div>
 
         {/* Target Profile Card */}
@@ -217,7 +219,7 @@ export const QuickAssignIpModal: React.FC = () => {
                   if (errorMsg) setErrorMsg('');
                 }}
                 placeholder={machine.platform === 'HTB' ? 'e.g. 10.10.11.234 or 10.129.42.18' : 'e.g. 10.10.185.92'}
-                className="w-full bg-surface-sunken px-3.5 py-2.5 rounded-xl border border-subtle focus:border-accent text-primary text-base font-mono tabular-nums font-semibold focus:outline-none pr-10"
+                className="control-input !h-10 !text-base font-mono tabular-nums font-semibold pr-10"
               />
               <div className="absolute right-3 top-1/2 -translate-y-1/2 text-muted text-xs">
                 <Globe className="w-4 h-4 text-muted" />
@@ -285,12 +287,8 @@ export const QuickAssignIpModal: React.FC = () => {
         </div>
 
         {/* Footer Actions */}
-        <div className="border-t border-subtle p-3 sm:p-3.5 bg-surface-card flex flex-wrap items-center justify-between gap-2">
-          <button
-            type="button"
-            onClick={handleClose}
-            className="px-3.5 py-1.5 rounded-lg border border-subtle text-secondary hover:text-primary hover:bg-surface-hover text-xs transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer [@media(pointer:coarse)]:min-h-11"
-          >
+        <div className="modal-footer-bar !justify-between">
+          <CyberButton variant="secondary" size="md" onClick={handleClose}>
             {trimmedMachineIp ? (
               <>
                 Keep <span className="font-mono tabular-nums">{trimmedMachineIp}</span>
@@ -298,17 +296,16 @@ export const QuickAssignIpModal: React.FC = () => {
             ) : (
               'Skip for now'
             )}
-          </button>
+          </CyberButton>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="submit"
-              className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-accent text-on-accent font-medium text-xs hover:bg-accent-hover transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer [@media(pointer:coarse)]:min-h-11"
-            >
-              <span>{isAlreadyActive ? 'Save target IP' : 'Save and engage target'}</span>
-              <ArrowRight className="w-3.5 h-3.5 stroke-[3]" />
-            </button>
-          </div>
+          <CyberButton
+            type="submit"
+            variant="primary"
+            size="md"
+            iconRight={<ArrowRight className="w-3.5 h-3.5 stroke-[3]" />}
+          >
+            {isAlreadyActive ? 'Save target IP' : 'Save and engage target'}
+          </CyberButton>
         </div>
       </form>
     </Modal>

@@ -20,6 +20,8 @@ import {
 } from '../../utils/noteIpTemplating';
 import { playCyberSound } from '../../utils/helpers';
 import { IpTemplatePreview, countSelectedReplacements } from './IpTemplatePreview';
+import { CyberButton } from '../common/CyberButton';
+import { IconButton } from '../common/IconButton';
 
 export interface TemplatizeNotesModalProps {
   open: boolean;
@@ -170,8 +172,8 @@ export const TemplatizeNotesModal: React.FC<TemplatizeNotesModalProps> = ({ open
 
   return (
     <Modal open onClose={onClose} labelledBy="templatize-notes-title" size="2xl" zIndex="modalNested">
-      <div className="flex flex-col max-h-[85dvh] min-h-0">
-        <div className="px-5 py-3 border-b border-subtle flex items-center gap-3">
+      <div className="flex flex-col min-h-0">
+        <div className="modal-header-bar sticky top-0 z-10 !py-3">
           <Wand2 size={18} className="text-accent shrink-0" />
           <div className="min-w-0">
             <h2 id="templatize-notes-title" className="text-sm font-semibold text-primary truncate">
@@ -182,17 +184,16 @@ export const TemplatizeNotesModal: React.FC<TemplatizeNotesModalProps> = ({ open
               <code className="font-mono">{'{LHOST}'}</code> so commands follow the current target.
             </p>
           </div>
-          <button
-            type="button"
+          <IconButton
             aria-label="Close"
             onClick={onClose}
-            className="ml-auto min-h-11 min-w-11 md:min-h-0 md:min-w-0 p-1.5 rounded-md text-muted hover:text-primary hover:bg-surface-hover transition-interactive flex items-center justify-center"
+            className="ml-auto"
           >
             <X size={16} />
-          </button>
+          </IconButton>
         </div>
 
-        <div className="p-5 overflow-y-auto flex-1 space-y-3">
+        <div className="p-5 space-y-3">
           {feedback && (
             <div
               role="status"
@@ -209,35 +210,31 @@ export const TemplatizeNotesModal: React.FC<TemplatizeNotesModalProps> = ({ open
           <IpTemplatePreview plans={plans} selections={selections} onChange={setSelections} disabled={busy} />
         </div>
 
-        <div className="px-5 py-3 border-t border-subtle flex items-center gap-2 flex-wrap">
+        <div className="modal-footer-bar sticky bottom-0 z-10 flex-wrap">
           {lastBatch && (
-            <button
-              type="button"
+            <CyberButton
+              variant="secondary"
+              size="sm"
               onClick={handleUndo}
               disabled={busy}
-              className="min-h-11 md:min-h-0 px-3 py-1.5 rounded-lg border border-subtle text-xs text-secondary hover:text-primary hover:bg-surface-hover transition-interactive flex items-center gap-1.5 disabled:opacity-40"
+              iconLeft={<Undo2 size={13} />}
               title={`Templated ${lastBatch.entries.length} note(s) on ${new Date(lastBatch.createdAt).toLocaleString()}`}
             >
-              <Undo2 size={13} />
-              <span>Undo last replacement ({lastBatch.entries.length})</span>
-            </button>
+              Undo last replacement ({lastBatch.entries.length})
+            </CyberButton>
           )}
-          <button
-            type="button"
-            onClick={onClose}
-            className="ml-auto min-h-11 md:min-h-0 px-3 py-1.5 rounded-lg text-xs text-secondary hover:text-primary hover:bg-surface-hover transition-interactive"
-          >
+          <CyberButton variant="secondary" size="sm" onClick={onClose} className="ml-auto">
             Close
-          </button>
-          <button
-            type="button"
+          </CyberButton>
+          <CyberButton
+            variant="primary"
+            size="sm"
             onClick={handleApply}
             disabled={busy || occurrences === 0}
-            className="min-h-11 md:min-h-0 px-3 py-1.5 rounded-lg bg-accent text-on-accent text-xs font-semibold hover:brightness-105 transition-interactive flex items-center gap-1.5 disabled:opacity-40"
+            iconLeft={busy ? <RefreshCw size={13} className="animate-spin" /> : <Wand2 size={13} />}
           >
-            {busy ? <RefreshCw size={13} className="animate-spin" /> : <Wand2 size={13} />}
-            <span>Replace {occurrences > 0 ? occurrences : ''} IP{occurrences === 1 ? '' : 's'}</span>
-          </button>
+            Replace {occurrences > 0 ? occurrences : ''} IP{occurrences === 1 ? '' : 's'}
+          </CyberButton>
         </div>
       </div>
     </Modal>

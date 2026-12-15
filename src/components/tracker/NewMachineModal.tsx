@@ -7,6 +7,8 @@ import { OsIcon } from '../common/OsBadge';
 import { PlatformIcon } from '../common/PlatformBadge';
 import { CyberSelect, CyberSelectOption } from '../common/CyberSelect';
 import { Modal } from '../common/Modal';
+import { CyberButton } from '../common/CyberButton';
+import { IconButton } from '../common/IconButton';
 import { TARGET_TYPE_LABELS, TARGET_TYPE_TAGS, type TargetType } from '../../utils/targetType';
 import { OFFICIAL_HTB_PRO_LABS } from '../../data/proLabsData';
 
@@ -111,30 +113,35 @@ export const NewMachineModal: React.FC = () => {
       className="backdrop-blur-md !bg-surface-inverse/85"
       panelClassName="!shadow-2xl"
     >
-      <div className="flex flex-col max-h-[90dvh] min-h-0">
-        <div className="flex-shrink-0 flex items-center justify-between border-b border-subtle p-4 bg-surface-sunken/95">
-          <div className="flex items-center gap-2">
-            <Server className="w-5 h-5 text-callout-success-fg" />
-            <h2 id="new-machine-title" className="text-base font-semibold text-primary">Add new target</h2>
-          </div>
-          <button aria-label="Close dialog"
-            onClick={() => setNewMachineModalOpen(false)}
-            className="p-1.5 rounded-lg bg-surface-sunken text-muted hover:text-primary border border-subtle transition-[transform,background-color,border-color,color] active:scale-[0.98]"
-          >
-            <X className="w-4 h-4" />
-          </button>
+      <div className="modal-header-bar sticky top-0 z-10">
+        <div className="flex items-center gap-2">
+          <Server className="w-5 h-5 text-callout-success-fg" />
+          <h2 id="new-machine-title" className="text-base font-semibold text-primary">Add new target</h2>
         </div>
+        <IconButton
+          aria-label="Close dialog"
+          variant="ghost"
+          size="md"
+          tapTarget
+          onClick={() => setNewMachineModalOpen(false)}
+          title="Close (Esc)"
+        >
+          <X className="w-4 h-4" />
+        </IconButton>
+      </div>
 
-        <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col text-xs">
-          <div className="flex-1 space-y-4 overflow-y-auto p-5 scrollbar-thin">
+      <form onSubmit={handleSubmit} className="text-xs">
+        <div className="space-y-4 p-5">
           <fieldset data-tour="new-machine-type">
             <legend className="block text-muted mb-1 font-semibold">Target type</legend>
-            <div className="inline-flex rounded-lg border border-subtle bg-surface-sunken p-0.5">
+            <div className="inline-flex rounded-lg border border-subtle bg-surface-sunken p-0.5 gap-0.5">
               {TARGET_TYPES.map((t) => (
                 <label
                   key={t}
-                  className={`cursor-pointer rounded-md px-3 py-1.5 font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent ${
-                    targetType === t ? 'bg-surface-card text-primary shadow-xs' : 'text-muted hover:text-primary'
+                  className={`cursor-pointer rounded-md px-3 py-1.5 font-medium transition-colors active:scale-[0.97] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent [@media(pointer:coarse)]:min-h-11 inline-flex items-center ${
+                    targetType === t
+                      ? 'bg-surface-card text-primary font-semibold border border-strong/70 shadow-xs'
+                      : 'text-muted hover:text-primary hover:bg-surface-hover/60 border border-transparent'
                   }`}
                 >
                   <input
@@ -172,7 +179,7 @@ export const NewMachineModal: React.FC = () => {
                         setTags(preset.tags.join(', '));
                         if (soundEnabled) playCyberSound('click');
                       }}
-                      className={`px-2.5 py-1 rounded text-xs font-mono border transition-all ${
+                      className={`interactive-surface px-2.5 py-1 rounded-md text-xs font-mono border cursor-pointer active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                         name.toLowerCase() === preset.name.toLowerCase()
                           ? 'border-callout-success-border bg-callout-success-bg text-callout-success-fg font-semibold shadow-xs'
                           : 'border-subtle bg-surface-card text-secondary hover:text-primary hover:border-strong'
@@ -201,7 +208,7 @@ export const NewMachineModal: React.FC = () => {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder={isPersonal ? 'Type your own name for it' : 'e.g. Blackfield, Lame, Kioptrix'}
-              className="w-full bg-surface-base px-3 py-2 rounded-lg border border-strong text-primary focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
+              className="control-input text-sm h-9"
             />
           </div>
 
@@ -254,7 +261,7 @@ export const NewMachineModal: React.FC = () => {
               value={roomUrl}
               onChange={(e) => setRoomUrl(e.target.value)}
               placeholder="https://app.hackthebox.com/machines/..."
-              className="w-full bg-surface-base px-3 py-2 rounded-lg border border-strong text-primary focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
+              className="control-input h-9"
             />
           </div>
 
@@ -273,7 +280,7 @@ export const NewMachineModal: React.FC = () => {
                     value={ip}
                     onChange={(e) => setIp(e.target.value)}
                     placeholder="10.10.10.x"
-                    className="font-mono tabular-nums w-full bg-surface-base px-3 py-2 rounded-lg border border-strong text-primary focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
+                    className="control-input h-9 font-mono tabular-nums"
                   />
                 </div>
 
@@ -343,7 +350,7 @@ export const NewMachineModal: React.FC = () => {
                   value={tags}
                   onChange={(e) => setTags(e.target.value)}
                   placeholder="Comma-separated, e.g. SQLi, SUID, Kerberoasting"
-                  className="w-full bg-surface-base px-3 py-2 rounded-lg border border-strong text-primary focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
+                  className="control-input h-9"
                 />
               </div>
 
@@ -359,32 +366,35 @@ export const NewMachineModal: React.FC = () => {
                   value={hint}
                   onChange={(e) => setHint(e.target.value)}
                   placeholder="Optional hint for when you get stuck..."
-                  className="w-full bg-surface-base px-3 py-2 rounded-lg border border-strong text-primary focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40 resize-none"
+                  className="control-textarea resize-none"
                 />
               </div>
             </>
           )}
 
-          </div>
+        </div>
 
-          <div className="flex-shrink-0 flex items-center justify-end gap-2 border-t border-subtle bg-surface-card px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-            <button
-              type="button"
-              onClick={() => setNewMachineModalOpen(false)}
-              className="px-3.5 py-1.5 rounded-lg bg-surface-sunken border border-subtle text-muted hover:text-primary text-xs transition-[transform,background-color,border-color,color] active:scale-[0.98]"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              data-tour="new-machine-submit"
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-callout-success-fg text-surface-base font-semibold text-xs hover:bg-callout-success-fg transition-[transform,box-shadow,background-color,border-color,color] active:scale-[0.98] shadow-xs"
-            >
-              <Plus className="w-4 h-4" /> Add target
-            </button>
-          </div>
-        </form>
-      </div>
+        <div className="modal-footer-bar sticky bottom-0 z-10 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
+          <CyberButton
+            variant="secondary"
+            size="md"
+            soundEnabled={soundEnabled}
+            onClick={() => setNewMachineModalOpen(false)}
+          >
+            Cancel
+          </CyberButton>
+          <CyberButton
+            type="submit"
+            variant="primary"
+            size="md"
+            soundEnabled={soundEnabled}
+            iconLeft={<Plus className="w-4 h-4" />}
+            data-tour="new-machine-submit"
+          >
+            Add target
+          </CyberButton>
+        </div>
+      </form>
     </Modal>
   );
 };

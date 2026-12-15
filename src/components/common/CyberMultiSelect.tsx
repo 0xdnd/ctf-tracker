@@ -126,20 +126,20 @@ export function CyberMultiSelect<T extends string = string>({
   };
 
   const sizeClasses = {
-    xs: 'h-6 px-2 text-xs gap-1.5 rounded-sm',
-    sm: 'h-7 px-2.5 text-xs gap-2 rounded-md',
-    md: 'h-8 px-3 text-[13px] gap-2 rounded-md',
+    xs: 'h-6 px-2 text-xs gap-1.5 rounded-sm [@media(pointer:coarse)]:min-h-11',
+    sm: 'h-7 px-2.5 text-xs gap-2 rounded-md [@media(pointer:coarse)]:min-h-11',
+    md: 'h-8 px-3 text-[13px] gap-2 rounded-md [@media(pointer:coarse)]:min-h-11',
   }[size];
 
   const variantClasses = {
-    default: 'bg-surface-base border-subtle text-primary hover:border-strong hover:bg-surface-hover focus:border-accent',
-    card: 'bg-surface-card border-subtle text-primary hover:border-strong hover:bg-surface-hover focus:border-accent',
-    emerald: 'bg-surface-base border-subtle text-callout-success-fg hover:border-callout-success-border focus:border-callout-success-fg',
-    cyan: 'bg-surface-base border-subtle text-accent hover:border-accent focus:border-accent',
-    amber: 'bg-surface-base border-subtle text-callout-warn-fg hover:border-callout-warn-border focus:border-callout-warn-fg',
-    transparent: 'bg-transparent border-transparent text-primary hover:bg-surface-hover focus:border-accent',
+    default: 'bg-surface-base border-subtle text-primary hover:border-strong hover:bg-surface-hover active:bg-surface-active focus-visible:border-accent',
+    card: 'bg-surface-card border-subtle text-primary hover:border-strong hover:bg-surface-hover active:bg-surface-active focus-visible:border-accent',
+    emerald: 'bg-surface-base border-subtle text-callout-success-fg hover:border-callout-success-border active:bg-surface-active focus-visible:border-callout-success-fg',
+    cyan: 'bg-surface-base border-subtle text-accent hover:border-accent active:bg-surface-active focus-visible:border-accent',
+    amber: 'bg-surface-base border-subtle text-callout-warn-fg hover:border-callout-warn-border active:bg-surface-active focus-visible:border-callout-warn-fg',
+    transparent: 'bg-transparent border-transparent text-primary hover:bg-surface-hover active:bg-surface-active focus-visible:border-accent',
     hardware:
-      'bg-surface-sunken border-subtle text-secondary hover:border-strong focus:border-accent focus:ring-1 focus:ring-accent/30 active:scale-[0.97]',
+      'bg-surface-sunken border-subtle text-secondary hover:border-strong hover:bg-surface-hover active:bg-surface-active focus-visible:border-accent machined-edge',
   }[variant];
 
   return (
@@ -195,9 +195,9 @@ export function CyberMultiSelect<T extends string = string>({
                 if (soundEnabled) playCyberSound('click');
               }
             }}
-            className={`w-full flex items-center justify-between border font-medium transition-[box-shadow,background-color,border-color,color] duration-150 focus:outline-none focus:ring-1 focus:ring-accent/40 active:scale-[0.97] select-none ${sizeClasses} ${variantClasses} ${
-              isOpen ? 'border-accent ring-1 ring-accent/40' : ''
-            } ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'} ${triggerClassName}`}
+            className={`w-full flex items-center justify-between border font-medium transition-[background-color,border-color,color,opacity,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base active:scale-[0.97] select-none ${sizeClasses} ${variantClasses} ${
+              isOpen ? 'border-accent ring-2 ring-accent/30' : ''
+            } disabled:opacity-45 disabled:pointer-events-none disabled:cursor-not-allowed ${disabled ? 'opacity-45 cursor-not-allowed' : 'cursor-pointer'} ${triggerClassName}`}
           >
             <span className="flex items-center gap-1.5 truncate">
               <span className="truncate">
@@ -269,7 +269,7 @@ export function CyberMultiSelect<T extends string = string>({
                       setSearchQuery('');
                       searchInputRef.current?.focus();
                     }}
-                    className="absolute right-1.5 text-tertiary hover:text-primary p-0.5"
+                    className="absolute right-1.5 rounded-sm text-tertiary hover:text-primary p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     <X className="w-3 h-3" />
                   </button>
@@ -302,9 +302,12 @@ export function CyberMultiSelect<T extends string = string>({
                       key={opt.value}
                       type="button"
                       role="option"
+                      disabled={opt.disabled}
                       aria-selected={isSelected}
-                      onClick={() => toggleOption(opt.value)}
-                      className={`w-full px-2.5 py-1.5 rounded-md flex items-center justify-between text-left transition-colors duration-100 cursor-pointer ${
+                      onClick={() => {
+                        if (!opt.disabled) toggleOption(opt.value);
+                      }}
+                      className={`ui-focus-tight w-full px-2.5 py-1.5 rounded-md flex items-center justify-between text-left transition-colors duration-100 cursor-pointer active:bg-surface-active disabled:opacity-45 disabled:pointer-events-none disabled:cursor-not-allowed ${
                         isSelected
                           ? 'bg-accent-muted text-primary font-medium'
                           : 'text-secondary hover:bg-surface-hover hover:text-primary'

@@ -143,7 +143,7 @@ export const DockQuickSwitcher: React.FC<DockQuickSwitcherProps> = ({ variant, o
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={onKeyDown}
           placeholder="Open a note or cheatsheet..."
-          className="w-full bg-transparent text-xs text-primary placeholder:text-muted focus:outline-none"
+          className="w-full bg-transparent text-xs text-primary placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 rounded"
         />
         {variant === 'popover' && (
           <kbd className="px-1.5 py-0.5 rounded text-[11px] bg-surface-card text-muted border border-subtle font-mono flex-shrink-0">

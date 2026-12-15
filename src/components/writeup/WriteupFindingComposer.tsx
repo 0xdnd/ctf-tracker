@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ShieldAlert, X } from 'lucide-react';
 import type { FindingSeverityOption, StructuredFindingInput } from '../../utils/writeupTemplates';
+import { CyberButton } from '../common/CyberButton';
 
 const SEVERITIES: readonly { value: FindingSeverityOption; activeClass: string }[] = [
   { value: 'Critical', activeClass: 'bg-callout-danger-bg border-callout-danger-border text-callout-danger-fg' },
@@ -12,8 +13,7 @@ const SEVERITIES: readonly { value: FindingSeverityOption; activeClass: string }
 
 const POC_LANGS = ['bash', 'python', 'powershell', 'http', 'sql', 'text'] as const;
 
-const INPUT_CLS =
-  'w-full rounded-md border border-subtle bg-surface-sunken px-2.5 py-1.5 text-xs text-primary placeholder:text-muted focus:outline-none focus:border-accent';
+const INPUT_CLS = 'control-input !h-8 !bg-surface-sunken text-xs';
 
 interface WriteupFindingComposerProps {
   defaultAsset?: string;
@@ -150,7 +150,7 @@ export const WriteupFindingComposer: React.FC<WriteupFindingComposerProps> = ({
               value={pocLang}
               onChange={(e) => setPocLang(e.target.value)}
               aria-label="PoC language"
-              className="rounded border border-subtle bg-surface-sunken px-1.5 py-0.5 text-[11px] font-mono text-secondary focus:outline-none focus:border-accent"
+              className="control-input !h-7 !w-auto !px-1.5 !bg-surface-sunken text-[11px] font-mono text-secondary"
             >
               {POC_LANGS.map((lang) => (
                 <option key={lang} value={lang}>
@@ -165,7 +165,7 @@ export const WriteupFindingComposer: React.FC<WriteupFindingComposerProps> = ({
             rows={2}
             placeholder="curl -s http://10.10.10.1/api/reports/1"
             aria-label="PoC command"
-            className={`${INPUT_CLS} font-mono resize-y`}
+            className="control-textarea !bg-surface-sunken text-xs font-mono resize-y"
             spellCheck={false}
           />
         </div>
@@ -180,21 +180,13 @@ export const WriteupFindingComposer: React.FC<WriteupFindingComposerProps> = ({
         />
       </div>
 
-      <div className="flex items-center justify-end gap-1.5 pt-1 border-t border-subtle">
-        <button
-          type="button"
-          onClick={onCancel}
-          className="px-2.5 py-1 rounded-md border border-subtle bg-surface-card text-secondary hover:text-primary text-[11px] font-medium cursor-pointer"
-        >
+      <div className="flex items-center justify-end gap-1.5 pt-2 border-t border-subtle">
+        <CyberButton type="button" variant="secondary" size="xs" onClick={onCancel}>
           Cancel
-        </button>
-        <button
-          type="submit"
-          data-testid="finding-composer-submit"
-          className="px-3 py-1 rounded-md bg-accent text-on-accent text-[11px] font-semibold hover:opacity-90 cursor-pointer"
-        >
+        </CyberButton>
+        <CyberButton type="submit" variant="primary" size="xs" data-testid="finding-composer-submit">
           Insert Finding
-        </button>
+        </CyberButton>
       </div>
     </form>
   );

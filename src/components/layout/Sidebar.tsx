@@ -5,6 +5,8 @@ import { stripTrailingSlash } from '../../utils/pathUtils';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { m } from 'framer-motion';
 import { CoffeeLink } from '../common/CoffeeLink';
+import { CompactIconButton } from '../common/CompactIconButton';
+import { SegmentedControl } from '../common/SegmentedControl';
 import {
   Crosshair,
   Terminal,
@@ -162,12 +164,24 @@ export const Sidebar: React.FC = () => {
     if (soundEnabled) playCyberSound('click');
   };
 
-  const layoutModes = [
-    { id: 'kanban', label: 'Kanban', title: 'Kanban Board View', Icon: Kanban },
-    { id: 'table', label: 'Table', title: 'Data Table View', Icon: Table },
-    { id: 'grid', label: 'Cards', title: 'Cards view', Icon: LayoutGrid },
-    { id: 'graph', label: 'Graph', title: 'Attack Topology Network Graph', Icon: Radio },
-  ] as const;
+  const layoutOptions = useMemo(
+    () =>
+      (
+        [
+          { id: 'kanban', label: 'Kanban', title: 'Kanban Board View', Icon: Kanban },
+          { id: 'table', label: 'Table', title: 'Data Table View', Icon: Table },
+          { id: 'grid', label: 'Cards', title: 'Cards view', Icon: LayoutGrid },
+          { id: 'graph', label: 'Graph', title: 'Attack Topology Network Graph', Icon: Radio },
+        ] as const
+      ).map(({ id, label, title, Icon }) => ({
+        value: id,
+        label: collapsed ? <Icon className="w-3.5 h-3.5" /> : <span className="flex flex-col items-center gap-0.5"><Icon className="w-3.5 h-3.5" /><span>{label}</span></span>,
+        ariaLabel: collapsed ? title : label,
+        title,
+        testId: `view-${id}`,
+      })),
+    [collapsed],
+  );
 
   return (
     <aside
@@ -176,21 +190,23 @@ export const Sidebar: React.FC = () => {
         collapsed ? 'w-16' : 'w-72'
       }`}
     >
-      {/* Collapse toggle */}
-      <button
+      {/* Collapse Toggle */}
+      <CompactIconButton
         onClick={() => setCollapsed(!collapsed)}
-        className="absolute -right-3 top-5 z-40 flex h-6 w-6 items-center justify-center rounded-full border border-strong bg-surface-elevated text-secondary hover:text-primary transition-colors cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="absolute -right-3 top-4 z-40 rounded-full bg-surface-card border border-subtle text-secondary hover:border-strong shadow-sm"
         title={collapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
         aria-label={collapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
       >
-        {collapsed ? <ChevronRight className="h-3.5 w-3.5 stroke-[2.5]" /> : <ChevronLeft className="h-3.5 w-3.5 stroke-[2.5]" />}
-      </button>
+        {collapsed ? <ChevronRight className="h-3.5 w-3.5" /> : <ChevronLeft className="h-3.5 w-3.5" />}
+      </CompactIconButton>
 
       {/* Navigation */}
       <div data-tour="sidebar-nav" className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden scrollbar-thin px-2.5 py-3 space-y-0.5">
-        <div className={`px-2 text-[11px] font-medium text-muted mb-1.5 ${collapsed ? 'hidden' : 'block'}`}>
-          Modules
-        </div>
+        {!collapsed && (
+          <div className="px-2 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted">
+            Modules
+          </div>
+        )}
 
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -203,19 +219,17 @@ export const Sidebar: React.FC = () => {
           return (
             <m.button
               key={item.id}
+              type="button"
               whileTap={{ scale: 0.97 }}
               onClick={() => handleTabClick(item)}
-              className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors relative group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+              className={`interactive-surface w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm border relative group cursor-pointer ${
                 isActive
-                  ? 'bg-surface-hover text-primary font-medium'
-                  : 'text-secondary hover:text-primary hover:bg-surface-hover/70'
+                  ? 'bg-surface-hover/85 border-subtle text-primary font-semibold'
+                  : 'border-transparent text-secondary hover:text-primary'
               }`}
             >
-              {isActive && (
-                <span className="absolute left-0 top-2 bottom-2 w-0.5 bg-accent rounded-r" />
-              )}
               <div className="flex-shrink-0">
-                <Icon className={`w-4 h-4 ${isActive ? 'text-primary' : 'text-muted group-hover:text-secondary'}`} />
+                <Icon className={`w-4 h-4 ${isActive ? 'text-accent' : 'text-muted group-hover:text-secondary'}`} />
               </div>
 
               {!collapsed && (
@@ -267,20 +281,17 @@ export const Sidebar: React.FC = () => {
               navigate('/field-manual');
               if (soundEnabled) playCyberSound('click');
             }}
-            className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors relative group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+            className={`interactive-surface w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm border relative group cursor-pointer ${
               collapsed ? '' : 'pr-9'
             } ${
               isNotesPage
-                ? 'bg-surface-hover text-primary font-medium'
-                : 'text-secondary hover:text-primary hover:bg-surface-hover/70'
+                ? 'bg-surface-hover/85 border-subtle text-primary font-semibold'
+                : 'border-transparent text-secondary hover:text-primary'
             }`}
             title="Open Notes"
             aria-label="Notes"
             aria-current={isNotesPage ? 'page' : undefined}
           >
-            {isNotesPage && (
-              <span className="absolute left-0 top-2 bottom-2 w-0.5 bg-accent rounded-r" />
-            )}
             <div className="flex-shrink-0 relative">
               <NotebookText className={`w-4 h-4 ${isNotesPage ? 'text-accent' : 'text-muted group-hover:text-secondary'}`} />
             </div>
@@ -292,50 +303,41 @@ export const Sidebar: React.FC = () => {
             )}
           </m.a>
           {!collapsed && (
-            <button
-              type="button"
+            <CompactIconButton
               onClick={() => openInNewTab('/field-manual')}
               title="Open notes in new tab"
               aria-label="Open notes in new tab"
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 flex h-6 w-6 items-center justify-center rounded-md text-muted hover:text-primary hover:bg-surface-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2"
             >
               <ExternalLink className="h-3.5 w-3.5" aria-hidden={true} />
-            </button>
+            </CompactIconButton>
           )}
         </div>
 
         {/* View switcher when in Tracker view */}
         {activeTab === 'tracker' && !isTargetPage && (
           <div className="mt-3 pt-2.5 border-t border-subtle">
-            {!collapsed && <div className="px-2 text-[11px] font-medium text-muted mb-1.5">Layout</div>}
-            <div data-tour="layout-switcher" className={`grid ${collapsed ? 'grid-cols-1' : 'grid-cols-4'} gap-1 bg-surface-sunken p-1 rounded-lg border border-subtle`}>
-              {layoutModes.map(({ id, label, title, Icon }) => (
-                <button
-                  key={id}
-                  type="button"
-                  aria-label={collapsed ? title : undefined}
-                  data-testid={`view-${id}`}
-                  aria-pressed={viewMode === id}
-                  onPointerEnter={() => {
-                    if (id === 'table') void import('../tracker/TableView');
-                    else if (id === 'grid') void import('../tracker/GridView');
-                    else if (id === 'graph') void import('../tracker/GraphView');
-                  }}
-                  onClick={() => {
-                    setViewMode(id);
-                    if (soundEnabled) playCyberSound('click');
-                  }}
-                  className={`flex flex-col items-center justify-center py-1.5 rounded-md text-[11px] transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                    viewMode === id
-                      ? 'bg-surface-card text-primary font-medium border border-strong shadow-xs'
-                      : 'text-muted hover:text-primary border border-transparent'
-                  }`}
-                  title={title}
-                >
-                  <Icon className="w-3.5 h-3.5 mb-0.5" />
-                  {!collapsed && <span>{label}</span>}
-                </button>
-              ))}
+            {!collapsed && <div className="px-2 text-[11px] font-semibold uppercase tracking-wider text-muted mb-1.5">Layout</div>}
+            <div
+              data-tour="layout-switcher"
+              onPointerEnter={() => {
+                void import('../tracker/TableView');
+                void import('../tracker/GridView');
+                void import('../tracker/GraphView');
+              }}
+            >
+              <SegmentedControl
+                ariaLabel="Tracker layout"
+                options={layoutOptions}
+                value={viewMode}
+                onChange={(id) => {
+                  setViewMode(id);
+                  if (soundEnabled) playCyberSound('click');
+                }}
+                fullWidth
+                className={collapsed ? 'flex-col' : 'grid grid-cols-4'}
+                itemClassName="!h-auto py-1.5 px-1 text-[11px]"
+              />
             </div>
           </div>
         )}
@@ -384,7 +386,7 @@ export const Sidebar: React.FC = () => {
               setOperatorModalOpen(true);
               if (soundEnabled) playCyberSound('click');
             }}
-            className="w-full flex items-center justify-between px-2 py-1.5 rounded-lg hover:bg-surface-hover text-secondary transition-[transform,background-color,color] active:scale-[0.97] group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="interactive-surface w-full flex items-center justify-between px-2 py-1.5 rounded-lg text-secondary hover:text-primary transition-[transform,background-color,color] active:scale-[0.97] group cursor-pointer"
             title="About ZeroBox & Credits"
           >
             <div className="flex items-center gap-2 min-w-0">
@@ -401,7 +403,7 @@ export const Sidebar: React.FC = () => {
               href={isTauriTarget() ? 'https://ctftracker.com/privacy/' : '/privacy/'}
               target={isTauriTarget() ? '_blank' : undefined}
               rel={isTauriTarget() ? 'noopener noreferrer' : undefined}
-              className="inline-flex min-h-6 items-center hover:text-primary underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+              className="ui-focus-tight inline-flex min-h-6 items-center hover:text-primary underline-offset-2 hover:underline rounded"
             >
               Privacy
             </a>
@@ -409,7 +411,7 @@ export const Sidebar: React.FC = () => {
               href={isTauriTarget() ? 'https://ctftracker.com/terms/' : '/terms/'}
               target={isTauriTarget() ? '_blank' : undefined}
               rel={isTauriTarget() ? 'noopener noreferrer' : undefined}
-              className="inline-flex min-h-6 items-center hover:text-primary underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+              className="ui-focus-tight inline-flex min-h-6 items-center hover:text-primary underline-offset-2 hover:underline rounded"
             >
               Terms
             </a>
@@ -424,7 +426,7 @@ export const Sidebar: React.FC = () => {
               setOperatorModalOpen(true);
               if (soundEnabled) playCyberSound('click');
             }}
-            className="w-8 h-8 rounded-lg bg-surface-hover border border-subtle flex items-center justify-center text-[11px] font-semibold text-primary hover:bg-surface-sunken transition-interactive active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="interactive-surface w-8 h-8 rounded-lg bg-surface-sunken border border-subtle hover:border-strong flex items-center justify-center text-[11px] font-semibold text-primary transition-interactive active:scale-[0.97] cursor-pointer"
             title="About ZeroBox & Credits"
             aria-label="About ZeroBox & Credits"
           >

@@ -35,7 +35,7 @@ const ConfirmCard: React.FC = () => {
 
   return (
     <m.div
-      className="fixed inset-0 z-[300] flex items-center justify-center p-4 bg-surface-inverse/60"
+      className="fixed inset-0 z-[300] flex items-center justify-center p-4 bg-surface-inverse/65 backdrop-blur-[2px]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.12 } }}
@@ -46,20 +46,21 @@ const ConfirmCard: React.FC = () => {
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={body ? bodyId : undefined}
-        className="w-full max-w-md rounded-2xl border border-subtle bg-surface-elevated p-5 shadow-xl"
+        className="w-full max-w-md rounded-2xl border border-subtle bg-surface-elevated p-5 surface-elevated-depth"
         initial={{ opacity: 0, scale: 0.96, y: 8 }}
         animate={{ opacity: 1, scale: 1, y: 0, transition: TACTICAL_SPRING }}
         exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.12 } }}
       >
         <h2 id={titleId} className="text-base font-semibold text-primary">{title}</h2>
-        {body && <p id={bodyId} className="mt-2 text-sm text-secondary">{body}</p>}
-        <div className="mt-5 flex justify-end gap-2">
-          <CyberButton ref={cancelRef} variant="secondary" className="rounded-lg" onClick={() => settle(false)}>
+        {body && <p id={bodyId} className="mt-2 text-sm text-secondary leading-relaxed">{body}</p>}
+        <div className="mt-5 pt-3 border-t border-subtle flex justify-end gap-2">
+          <CyberButton ref={cancelRef} variant="secondary" size="md" className="rounded-lg" onClick={() => settle(false)}>
             {cancelLabel}
           </CyberButton>
           <CyberButton
             ref={confirmRef}
             variant={danger ? 'danger' : 'primary'}
+            size="md"
             className="rounded-lg"
             onClick={() => settle(true)}
           >

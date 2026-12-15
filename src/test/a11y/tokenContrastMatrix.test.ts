@@ -7,7 +7,7 @@ type RGB = [number, number, number];
 const css = readFileSync(resolve(__dirname, '../../index.css'), 'utf8').replace(/\r\n/g, '\n');
 
 const TEXT_TOKENS = ['text-primary', 'text-secondary', 'text-muted', 'text-tertiary', 'text-dim'] as const;
-const SURFACE_TOKENS = ['surface-base', 'surface-card', 'surface-elevated', 'surface-sunken', 'surface-hover'] as const;
+const SURFACE_TOKENS = ['surface-base', 'surface-card', 'surface-elevated', 'surface-sunken', 'surface-hover', 'surface-active'] as const;
 
 // Selector fragment that uniquely identifies each preset x mode block's selector list.
 const BLOCKS: Record<string, string> = {
@@ -85,7 +85,7 @@ describe('Token contrast matrix: every text token on every surface token (WCAG A
     const tokens = parseBlock(needle);
 
     it(`[${combo}] defines all text and surface tokens`, () => {
-      for (const t of [...TEXT_TOKENS, ...SURFACE_TOKENS, 'accent-fg', 'border-accent']) {
+      for (const t of [...TEXT_TOKENS, ...SURFACE_TOKENS, 'accent-fg', 'border-accent', 'accent-hover', 'accent-active']) {
         expect(tokens[t], `${combo} missing --${t}`).toBeDefined();
       }
     });
@@ -102,6 +102,16 @@ describe('Token contrast matrix: every text token on every surface token (WCAG A
     it(`[${combo}] accent-fg on accent >= 4.5:1`, () => {
       const r = ratio(tokens['accent-fg'], tokens['border-accent']);
       expect(r, `${combo}: accent-fg on border-accent = ${r.toFixed(2)}`).toBeGreaterThanOrEqual(4.5);
+    });
+
+    it(`[${combo}] accent-fg on accent-hover >= 4.5:1`, () => {
+      const r = ratio(tokens['accent-fg'], tokens['accent-hover']);
+      expect(r, `${combo}: accent-fg on accent-hover = ${r.toFixed(2)}`).toBeGreaterThanOrEqual(4.5);
+    });
+
+    it(`[${combo}] accent-fg on accent-active >= 4.5:1`, () => {
+      const r = ratio(tokens['accent-fg'], tokens['accent-active']);
+      expect(r, `${combo}: accent-fg on accent-active = ${r.toFixed(2)}`).toBeGreaterThanOrEqual(4.5);
     });
 
     for (const surface of SURFACE_TOKENS) {

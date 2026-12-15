@@ -50,7 +50,7 @@ export const ToastContainer: React.FC = () => {
                     t.action!.onClick();
                     removeToast(t.id);
                   }}
-                  className="active:scale-[0.97] mt-2 px-2.5 py-1 rounded-md bg-accent text-on-accent text-[11px] font-semibold hover:opacity-90 transition-opacity cursor-pointer"
+                  className="ui-control-states mt-2 px-2.5 py-1 rounded-md bg-accent hover:bg-accent-hover active:bg-accent-active text-on-accent text-[11px] font-semibold focus-visible:ring-offset-surface-card"
                 >
                   {t.action.label}
                 </button>
@@ -60,7 +60,7 @@ export const ToastContainer: React.FC = () => {
             <button
               type="button"
               onClick={() => removeToast(t.id)}
-              className="active:scale-[0.97] p-1 rounded-md text-muted hover:text-primary transition-interactive flex-shrink-0 cursor-pointer inline-flex items-center justify-center [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11"
+              className="ui-focus-tight active:scale-[0.97] p-1 rounded-md text-muted hover:text-primary hover:bg-surface-hover active:bg-surface-active flex-shrink-0 cursor-pointer inline-flex items-center justify-center [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11"
               aria-label="Dismiss notification"
             >
               <X className="w-3.5 h-3.5" />

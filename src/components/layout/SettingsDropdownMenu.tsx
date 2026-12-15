@@ -50,13 +50,13 @@ const SCALE_PERCENT: Record<string, string> = {
 const COARSE_BTN = '[@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:min-w-11';
 const INSET_BG = 'border border-subtle bg-surface-sunken/70 dark:bg-surface-base';
 const ROW_BASE =
-  'group w-full px-2 flex items-center justify-between gap-2 text-left transition-interactive active:scale-[0.985] cursor-pointer [@media(pointer:coarse)]:min-h-11';
-const ITEM_CLS = `${ROW_BASE} py-1.5 rounded-md hover:bg-surface-hover text-secondary hover:text-primary`;
+  'interactive-surface group w-full px-2 flex items-center justify-between gap-2 text-left transition-interactive active:scale-[0.985] cursor-pointer [@media(pointer:coarse)]:min-h-11';
+const ITEM_CLS = `${ROW_BASE} py-1.5 rounded-md text-secondary hover:text-primary`;
 const ICON_CLS = 'w-3.5 h-3.5 text-muted group-hover:text-primary transition-colors shrink-0';
 const CHIP_CLS = `inline-flex items-center justify-center rounded-xs px-1.5 font-mono text-[11px] font-medium text-secondary dark:text-muted ${INSET_BG}`;
 const KBD_CLS = `${CHIP_CLS} h-5 min-w-[20px] shadow-xs [@media(pointer:coarse)]:hidden`;
-const STEP_BTN_CLS = `inline-flex h-6 w-6 ${COARSE_BTN} items-center justify-center rounded-xs text-secondary hover:bg-surface-card hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed transition-interactive active:scale-[0.95] cursor-pointer`;
-const LINK_CLS = 'inline-flex min-h-6 items-center hover:text-primary underline-offset-2 hover:underline';
+const STEP_BTN_CLS = `inline-flex h-6 w-6 ${COARSE_BTN} items-center justify-center rounded-xs text-secondary hover:bg-surface-card active:bg-surface-active hover:text-primary disabled:opacity-45 disabled:pointer-events-none disabled:cursor-not-allowed transition-interactive active:scale-[0.95] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent`;
+const LINK_CLS = 'inline-flex min-h-6 items-center rounded hover:text-primary underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 const DOT_CLS = 'w-1.5 h-1.5 rounded-full shrink-0';
 const FLEX_LABEL_CLS = 'flex items-center gap-2 min-w-0';
 
@@ -216,7 +216,7 @@ const SettingsDropdownMenu: React.FC<SettingsDropdownMenuProps> = ({ onClose, on
             <button
               type="button"
               onClick={() => { ctf.setUiScale('normal'); click(); }}
-              className={`inline-flex h-6 min-w-[44px] ${COARSE_BTN} items-center justify-center rounded-xs px-1.5 hover:bg-surface-card text-[11px] font-mono tabular-nums transition-colors cursor-pointer ${
+              className={`inline-flex h-6 min-w-[44px] ${COARSE_BTN} items-center justify-center rounded-xs px-1.5 hover:bg-surface-card active:bg-surface-active text-[11px] font-mono tabular-nums transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 isCustomScale ? 'font-semibold text-accent' : 'font-medium text-primary'
               }`}
               title="Reset zoom to 100%"

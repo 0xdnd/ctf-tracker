@@ -3,6 +3,8 @@ import { AlertOctagon, Plus, Edit2, Trash2, ChevronDown, ChevronRight } from 'lu
 import { useCtfStore } from '../../store/useCtfStore';
 import { Machine, LabFinding, NewLabFindingInput, FindingSeverity } from '../../types';
 import { playCyberSound } from '../../utils/helpers';
+import { CyberButton } from '../common/CyberButton';
+import { CompactIconButton } from '../common/CompactIconButton';
 
 interface LabFindingsPanelProps {
   machine: Machine;
@@ -101,14 +103,14 @@ export const LabFindingsPanel: React.FC<LabFindingsPanelProps> = ({ machine, cla
         </div>
 
         {!isAdding && !editingId && (
-          <button
-            type="button"
+          <CyberButton
+            variant="primary"
+            size="sm"
+            iconLeft={<Plus className="w-3.5 h-3.5" />}
             onClick={() => setIsAdding(true)}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-accent text-on-accent hover:bg-accent-hover text-xs font-medium transition-colors cursor-pointer active:scale-[0.97]"
           >
-            <Plus className="w-3.5 h-3.5" />
-            <span>Add Finding</span>
-          </button>
+            Add Finding
+          </CyberButton>
         )}
       </div>
 
@@ -128,7 +130,7 @@ export const LabFindingsPanel: React.FC<LabFindingsPanelProps> = ({ machine, cla
                 value={formTitle}
                 onChange={(e) => setFormTitle(e.target.value)}
                 placeholder="e.g. Remote Code Execution via Log4Shell"
-                className="w-full h-8 px-2.5 rounded-lg border border-subtle bg-surface-card text-xs text-primary focus:border-accent focus:outline-none"
+                className="control-input"
               />
             </div>
 
@@ -138,7 +140,7 @@ export const LabFindingsPanel: React.FC<LabFindingsPanelProps> = ({ machine, cla
                 <select id={`${uid}-136`}
                   value={formSeverity}
                   onChange={(e) => setFormSeverity(e.target.value as FindingSeverity)}
-                  className="w-full h-8 px-2 rounded-lg border border-subtle bg-surface-card text-xs text-primary focus:border-accent focus:outline-none"
+                  className="control-input px-2 cursor-pointer"
                 >
                   <option value="critical">Critical</option>
                   <option value="high">High</option>
@@ -158,7 +160,7 @@ export const LabFindingsPanel: React.FC<LabFindingsPanelProps> = ({ machine, cla
                   value={formCvss}
                   onChange={(e) => setFormCvss(e.target.value)}
                   placeholder="8.8"
-                  className="w-full h-8 px-2.5 rounded-lg border border-subtle bg-surface-card text-xs text-primary focus:border-accent focus:outline-none"
+                  className="control-input font-mono tabular-nums"
                 />
               </div>
             </div>
@@ -172,7 +174,7 @@ export const LabFindingsPanel: React.FC<LabFindingsPanelProps> = ({ machine, cla
                 value={formCweCve}
                 onChange={(e) => setFormCweCve(e.target.value)}
                 placeholder="CVE-2021-44228 / CWE-78"
-                className="w-full h-8 px-2.5 rounded-lg border border-subtle bg-surface-card text-xs text-primary focus:border-accent focus:outline-none"
+                className="control-input font-mono"
               />
             </div>
 
@@ -183,7 +185,7 @@ export const LabFindingsPanel: React.FC<LabFindingsPanelProps> = ({ machine, cla
                 value={formService}
                 onChange={(e) => setFormService(e.target.value)}
                 placeholder="Apache Solr (port 8983)"
-                className="w-full h-8 px-2.5 rounded-lg border border-subtle bg-surface-card text-xs text-primary focus:border-accent focus:outline-none"
+                className="control-input"
               />
             </div>
           </div>
@@ -195,7 +197,7 @@ export const LabFindingsPanel: React.FC<LabFindingsPanelProps> = ({ machine, cla
               value={formRepro}
               onChange={(e) => setFormRepro(e.target.value)}
               placeholder="Detailed commands, HTTP requests, or exploitation payload..."
-              className="w-full p-2 rounded-lg border border-subtle bg-surface-card text-xs font-mono text-primary focus:border-accent focus:outline-none resize-y"
+              className="control-textarea font-mono resize-y"
             />
           </div>
 
@@ -206,24 +208,25 @@ export const LabFindingsPanel: React.FC<LabFindingsPanelProps> = ({ machine, cla
               value={formRemediation}
               onChange={(e) => setFormRemediation(e.target.value)}
               placeholder="Recommended fix, patch, configuration change, or firewall rule..."
-              className="w-full p-2 rounded-lg border border-subtle bg-surface-card text-xs text-primary focus:border-accent focus:outline-none resize-y"
+              className="control-textarea resize-y"
             />
           </div>
 
           <div className="flex items-center justify-end gap-2 pt-1">
-            <button
-              type="button"
+            <CyberButton
+              variant="ghost"
+              size="sm"
               onClick={resetForm}
-              className="px-3 py-1.5 rounded-lg border border-subtle text-xs text-muted hover:text-primary transition-colors cursor-pointer"
             >
               Cancel
-            </button>
-            <button
+            </CyberButton>
+            <CyberButton
               type="submit"
-              className="px-3 py-1.5 rounded-lg bg-accent text-on-accent text-xs font-medium hover:bg-accent-hover transition-colors cursor-pointer"
+              variant="primary"
+              size="sm"
             >
               {editingId ? 'Update Finding' : 'Save Finding'}
-            </button>
+            </CyberButton>
           </div>
         </form>
       )}
@@ -272,22 +275,22 @@ export const LabFindingsPanel: React.FC<LabFindingsPanelProps> = ({ machine, cla
                   </button>
 
                   <div className="flex items-center gap-1">
-                    <button
-                      type="button"
+                    <CompactIconButton
+                      tone="muted"
                       onClick={() => startEdit(f)}
-                      className="p-1 rounded text-muted hover:text-primary transition-colors cursor-pointer"
                       title="Edit finding"
+                      aria-label={`Edit finding ${f.title}`}
                     >
                       <Edit2 className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      type="button"
+                    </CompactIconButton>
+                    <CompactIconButton
+                      tone="danger"
                       onClick={() => removeFinding(machine.id, f.id)}
-                      className="p-1 rounded text-muted hover:text-callout-danger-fg transition-colors cursor-pointer"
                       title="Delete finding"
+                      aria-label={`Delete finding ${f.title}`}
                     >
                       <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                    </CompactIconButton>
                   </div>
                 </div>
 

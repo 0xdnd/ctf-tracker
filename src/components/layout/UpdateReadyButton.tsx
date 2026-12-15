@@ -22,7 +22,7 @@ export const UpdateReadyButton: React.FC = () => {
       onClick={openUpdateAvailable}
       title={label}
       aria-label={label}
-      className="relative h-8 w-8 p-0 rounded-lg bg-transparent hover:bg-surface-hover border border-subtle hover:border-strong text-accent flex items-center justify-center transition-interactive active:scale-[0.97] flex-shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
+      className="ui-control-states relative h-8 w-8 p-0 rounded-lg bg-surface-card hover:bg-surface-hover active:bg-surface-active border border-subtle hover:border-strong text-accent flex items-center justify-center flex-shrink-0 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
     >
       <ArrowDownCircle className="w-4 h-4" aria-hidden="true" />
       <span aria-hidden="true" className="absolute -top-1 -right-1 h-2 w-2">

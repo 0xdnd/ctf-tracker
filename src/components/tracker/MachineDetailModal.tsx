@@ -49,6 +49,9 @@ import { LabTimelineAndIndependence } from './LabTimelineAndIndependence';
 import { isTauriTarget } from '../../utils/runtimeTarget';
 import { useMediaQuery, PHONE_QUERY } from '../../hooks/useMediaQuery';
 import { OverflowMenu, type OverflowItem } from '../common/OverflowMenu';
+import { CyberButton } from '../common/CyberButton';
+import { IconButton } from '../common/IconButton';
+import { SegmentedControl, type SegmentedOption } from '../common/SegmentedControl';
 import { copyShareLink } from '../../utils/shareLink';
 import {
   applyMachineStatusChange,
@@ -68,16 +71,8 @@ import {
   TargetWalkthroughTab,
 } from './TargetDrawerTabs';
 
-const SEC_BTN = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-transparent border border-strong text-secondary hover:text-primary hover:bg-surface-hover font-medium text-xs transition-colors active:scale-[0.97] cursor-pointer";
-const HEADER_ICON_BTN =
-  'inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted hover:text-primary hover:bg-surface-hover transition-colors active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11';
-
-const FOOTER_PRIMARY_PHONE =
-  'flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-accent px-4 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover active:scale-[0.97] cursor-pointer [@media(pointer:coarse)]:min-h-11';
-const FOOTER_PRIMARY_DESKTOP =
-  'flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-accent text-on-accent hover:bg-accent-hover font-semibold text-xs transition-colors active:scale-[0.97] cursor-pointer';
-const FOOTER_DONE_DESKTOP =
-  'px-3 py-1.5 rounded-lg text-xs bg-transparent text-secondary hover:text-primary hover:bg-surface-hover transition-colors active:scale-[0.97] font-medium';
+const HEADER_SHARE_BTN =
+  'h-8 w-8 tap-target !border-transparent !bg-transparent text-muted hover:!bg-surface-hover hover:!text-primary';
 
 /** One header or footer action: rendered inline on desktop and as a menu item on phones. */
 interface ModalAction {
@@ -333,11 +328,11 @@ export const MachineDetailModal: React.FC = () => {
         role="dialog"
         aria-modal="true"
         aria-label={`Machine details for ${machine.name}`}
-        className="focus:outline-none fixed inset-y-0 right-0 w-full sm:max-w-3xl md:max-w-4xl h-full flex flex-col sm:rounded-l-2xl border-l border-subtle shadow-2xl bg-surface-base surface-elevated-depth machined-edge overflow-hidden"
+        className="focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent fixed inset-y-0 right-0 w-full sm:max-w-3xl md:max-w-4xl h-full flex flex-col sm:rounded-l-2xl border-l border-subtle shadow-2xl bg-surface-base surface-elevated-depth machined-edge overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header (Pinned at Top) */}
-        <div className="flex-shrink-0 flex items-start justify-between gap-3 border-b border-subtle p-4 sm:p-5 bg-surface-card sm:rounded-tl-2xl">
+        <div className="modal-header-bar items-start sm:rounded-tl-2xl">
           <div className="min-w-0 max-sm:flex max-sm:flex-1 max-sm:flex-wrap max-sm:items-center max-sm:gap-x-2 max-sm:gap-y-1.5">
             <div className="flex items-center gap-2.5 flex-wrap max-sm:contents">
               <h2 className="text-xl font-semibold text-primary tracking-tight font-sans max-sm:w-full max-sm:truncate">{machine.name}</h2>
@@ -413,19 +408,22 @@ export const MachineDetailModal: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-1 flex-shrink-0">
-            {/* One primary action */}
+            {/* Secondary scan import action in header */}
             {!machine.isActive && (
-              <button
+              <CyberButton
+                variant="secondary"
+                size="sm"
+                soundEnabled={soundEnabled}
+                iconLeft={<Zap className="w-3.5 h-3.5" />}
                 onClick={() => {
                   setSelectedMachineId(machine.id);
                   setReconAutomationModalOpen(true);
                 }}
-                className={`${SEC_BTN} mr-1 [@media(pointer:coarse)]:h-11`}
+                className="mr-1"
                 title="Open Multi-Format Scan Importer & Payload Crafter for this target"
               >
-                <Zap className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Import scan &amp; payloads</span>
-              </button>
+              </CyberButton>
             )}
 
             {isPhone ? (
@@ -434,83 +432,93 @@ export const MachineDetailModal: React.FC = () => {
                 items={headerOverflowItems}
                 label="More actions"
                 triggerContent={<MoreHorizontal className="w-4 h-4" aria-hidden="true" />}
-                triggerClassName={HEADER_ICON_BTN}
+                triggerClassName="tap-target inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted hover:text-primary hover:bg-surface-hover active:bg-surface-active transition-colors active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               />
             ) : (
               inlineHeaderActions.map((a) =>
                 a.id === 'share' ? (
-                  <ShareLinkButton key={a.id} path={`/target/${machine.id}`} title={machine.name} iconOnly className={HEADER_ICON_BTN} />
+                  <ShareLinkButton key={a.id} path={`/target/${machine.id}`} title={machine.name} iconOnly className={HEADER_SHARE_BTN} />
                 ) : a.id === 'full' ? (
                   // The tour spotlights this one, so its anchor stays a literal attribute.
-                  <button key={a.id} data-tour="quick-full" onClick={a.onSelect} className={HEADER_ICON_BTN} title={a.title} aria-label={a.ariaLabel}>
-                    <a.Icon className="w-4 h-4" />
-                  </button>
-                ) : (
-                  <button
+                  <IconButton
                     key={a.id}
+                    data-tour="quick-full"
+                    variant="ghost"
+                    size="md"
+                    tapTarget
                     onClick={a.onSelect}
-                    className={a.danger ? `${HEADER_ICON_BTN} hover:text-callout-danger-fg` : HEADER_ICON_BTN}
                     title={a.title}
                     aria-label={a.ariaLabel}
                   >
                     <a.Icon className="w-4 h-4" />
-                  </button>
+                  </IconButton>
+                ) : (
+                  <IconButton
+                    key={a.id}
+                    variant={a.danger ? 'danger' : 'ghost'}
+                    size="md"
+                    tapTarget
+                    onClick={a.onSelect}
+                    title={a.title}
+                    aria-label={a.ariaLabel}
+                  >
+                    <a.Icon className="w-4 h-4" />
+                  </IconButton>
                 )
               )
             )}
-            <button aria-label="Close machine details" title="Close (Esc)"
+            <IconButton
+              aria-label="Close machine details"
+              title="Close (Esc)"
+              variant="ghost"
+              size="md"
+              tapTarget
               onClick={() => setSelectedMachineId(null)}
-              className={HEADER_ICON_BTN}
             >
               <X className="w-4 h-4" />
-            </button>
+            </IconButton>
           </div>
         </div>
 
         {/* Modal Navigation Tabs (pinned below header, single-line, scrollable) */}
         {!machine.isActive && (
           <ScrollFade
-            role="tablist"
             data-tour="quick-tabs"
-            aria-label="Machine detail sections"
             fadeSize="2.5rem"
-            className="flex-shrink-0 flex items-center border-b border-subtle bg-surface-card px-2 sm:px-4 max-sm:pr-10"
+            className="flex-shrink-0 flex items-center justify-between gap-3 border-b border-subtle bg-surface-card px-4 py-2 max-sm:pr-10"
           >
-            {([
-              { id: 'overview', label: 'Overview', icon: <Crosshair className="w-3.5 h-3.5" /> },
-              { id: 'commands', label: 'Commands', icon: <Zap className="w-3.5 h-3.5" /> },
-              {
-                id: 'checklist',
-                label: 'Checklist',
-                icon: <ListChecks className="w-3.5 h-3.5" />,
-                extra: checklistCompletedCount > 0 ? (
-                  <span className="text-xs px-1.5 h-5 inline-flex items-center rounded bg-accent-muted text-accent font-medium tabular-nums">
-                    {checklistCompletedCount} done
-                  </span>
-                ) : null,
-              },
-              { id: 'report', label: 'Report', icon: <FileText className="w-3.5 h-3.5" /> },
-              ...(!machine.isActive && Boolean(machine.officialSynopsis || (machine.skillsLearned && machine.skillsLearned.length > 0) || machine.officialPdf)
-                ? [{ id: 'walkthrough', label: isPhone ? 'Intel' : 'Official intel', icon: <BookOpen className="w-3.5 h-3.5" /> }]
-                : []),
-            ] as { id: typeof activeModalTab; label: string; icon: React.ReactNode; extra?: React.ReactNode }[]).map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={activeModalTab === tab.id}
-                onClick={() => setActiveModalTab(tab.id)}
-                className={`flex items-center gap-1.5 py-2.5 px-3 max-sm:gap-1 max-sm:px-2 max-sm:[&>svg]:hidden sm:px-4 min-h-[44px] sm:min-h-0 font-sans font-medium text-sm border-b-2 whitespace-nowrap transition-colors cursor-pointer ${
-                  activeModalTab === tab.id
-                    ? 'border-accent text-primary'
-                    : 'border-transparent text-muted hover:text-primary'
-                }`}
-              >
-                {tab.icon}
-                <span>{tab.label}</span>
-                {tab.extra}
-              </button>
-            ))}
+            <SegmentedControl<typeof activeModalTab>
+              mode="tablist"
+              size="md"
+              ariaLabel="Machine detail sections"
+              value={activeModalTab}
+              onChange={setActiveModalTab}
+              options={([
+                { value: 'overview', label: 'Overview', icon: <Crosshair className="w-3.5 h-3.5" /> },
+                { value: 'commands', label: 'Commands', icon: <Zap className="w-3.5 h-3.5" /> },
+                {
+                  value: 'checklist',
+                  label: (
+                    <span className="inline-flex items-center gap-1.5">
+                      <span>Checklist</span>
+                      {checklistCompletedCount > 0 && (
+                        <span className="text-[11px] px-1.5 h-4 inline-flex items-center rounded bg-accent-muted text-accent font-medium tabular-nums">
+                          {checklistCompletedCount} done
+                        </span>
+                      )}
+                    </span>
+                  ),
+                  icon: <ListChecks className="w-3.5 h-3.5" />,
+                },
+                { value: 'report', label: 'Report', icon: <FileText className="w-3.5 h-3.5" /> },
+                ...(!machine.isActive && Boolean(machine.officialSynopsis || (machine.skillsLearned && machine.skillsLearned.length > 0) || machine.officialPdf)
+                  ? [{ value: 'walkthrough' as const, label: isPhone ? 'Intel' : 'Official intel', icon: <BookOpen className="w-3.5 h-3.5" /> }]
+                  : []),
+              ] satisfies SegmentedOption<typeof activeModalTab>[])}
+            />
+            <span className="hidden md:inline text-xs font-mono text-muted tabular-nums shrink-0">
+              Stage {Math.max(1, pipelineStages.findIndex((s) => s.id === machine.status) + 1)} of 5 · {pipelineStages.find((s) => s.id === machine.status)?.label ?? machine.status}
+            </span>
           </ScrollFade>
         )}
 
@@ -521,25 +529,27 @@ export const MachineDetailModal: React.FC = () => {
             variant="drawer"
             actions={
               isActiveTarget ? (
-                <button
-                  type="button"
+                <CyberButton
+                  variant="default"
+                  size="md"
+                  soundEnabled={soundEnabled}
+                  iconLeft={isTimerRunning ? <Pause className="w-3.5 h-3.5 text-callout-warn-fg" /> : <Play className="w-3.5 h-3.5 text-callout-success-fg" />}
                   onClick={isTimerRunning ? pauseTimer : startTimer}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-elevated hover:bg-surface-hover border border-subtle text-primary font-medium text-xs transition-colors"
                 >
-                  {isTimerRunning ? <Pause className="w-3.5 h-3.5 text-callout-warn-fg" /> : <Play className="w-3.5 h-3.5 text-callout-success-fg" />}
-                  <span>{isTimerRunning ? 'Pause Session Timer' : 'Resume Session Timer'}</span>
-                </button>
+                  {isTimerRunning ? 'Pause Session Timer' : 'Resume Session Timer'}
+                </CyberButton>
               ) : (
-                <button
-                  type="button"
+                <CyberButton
+                  variant="primary"
+                  size="md"
+                  soundEnabled={soundEnabled}
+                  iconLeft={<Play className="w-3.5 h-3.5" />}
                   onClick={() => {
                     engage(machine.id, { sound: 'engage', beforeNavigate: () => setSelectedMachineId(null) });
                   }}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-accent text-on-accent hover:opacity-90 font-medium text-xs transition-opacity"
                 >
-                  <Play className="w-3.5 h-3.5" />
-                  <span>Engage &amp; Start Timer</span>
-                </button>
+                  Engage &amp; Start Timer
+                </CyberButton>
               )
             }
           />
@@ -714,7 +724,7 @@ export const MachineDetailModal: React.FC = () => {
   )}
 
         {/* Modal Footer (Pinned at Bottom) */}
-        <div className="flex-shrink-0 border-t border-subtle p-3 sm:p-3.5 bg-surface-sunken/95 backdrop-blur-sm flex items-center justify-between">
+        <div className="modal-footer-bar justify-between">
           <div className="text-xs text-tertiary max-sm:hidden">
             Created: {new Date(machine.createdAt).toLocaleDateString()}
           </div>
@@ -727,31 +737,45 @@ export const MachineDetailModal: React.FC = () => {
                 items={footerOverflowItems}
                 label="More actions"
                 triggerContent={<MoreHorizontal className="w-4 h-4" aria-hidden="true" />}
-                triggerClassName="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-strong text-secondary transition-colors hover:bg-surface-hover hover:text-primary active:scale-[0.97] cursor-pointer [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
+                triggerClassName="tap-target inline-flex h-9 w-9 items-center justify-center rounded-lg border border-strong text-secondary transition-colors hover:bg-surface-hover hover:text-primary active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               />
             ) : (
               footerActions.map((a) => (
-                <button key={a.id} onClick={a.onSelect} className={SEC_BTN} title={a.title}>
-                  <a.Icon className="w-3.5 h-3.5" />
-                  <span>{a.label}</span>
-                </button>
+                <CyberButton
+                  key={a.id}
+                  variant={a.id === 'writeup' ? 'ghost' : 'secondary'}
+                  size="sm"
+                  soundEnabled={soundEnabled}
+                  iconLeft={<a.Icon className="w-3.5 h-3.5" />}
+                  onClick={a.onSelect}
+                  title={a.title}
+                >
+                  {a.label}
+                </CyberButton>
               ))
             )}
-            {nextStep && (
-              <button
-                onClick={() => handleStatusChange(nextStep[0])}
-                className={isPhone ? FOOTER_PRIMARY_PHONE : FOOTER_PRIMARY_DESKTOP}
-              >
-                {nextStep[1]}
-              </button>
-            )}
             {(!isPhone || !nextStep) && (
-              <button
+              <CyberButton
+                variant={isPhone && !nextStep ? 'primary' : 'secondary'}
+                size={isPhone ? 'md' : 'sm'}
+                soundEnabled={soundEnabled}
                 onClick={() => setSelectedMachineId(null)}
-                className={isPhone ? FOOTER_PRIMARY_PHONE : FOOTER_DONE_DESKTOP}
+                className={isPhone ? 'flex-1' : ''}
               >
                 Done
-              </button>
+              </CyberButton>
+            )}
+            {nextStep && (
+              <CyberButton
+                variant="primary"
+                size={isPhone ? 'md' : 'sm'}
+                soundEnabled={soundEnabled}
+                iconLeft={<Play className="w-3.5 h-3.5" />}
+                onClick={() => handleStatusChange(nextStep[0])}
+                className={isPhone ? 'flex-1' : ''}
+              >
+                {nextStep[1]}
+              </CyberButton>
             )}
           </div>
         </div>

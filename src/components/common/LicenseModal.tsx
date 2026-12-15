@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import { useCtfStore } from '../../store/useCtfStore';
 import { playCyberSound, safeCopyToClipboard, CREATOR_PROFILE_LINKS } from '../../utils/helpers';
+import { CyberButton } from './CyberButton';
+import { IconButton } from './IconButton';
 
 const FULL_LICENSE_TEXT = `ZEROBOX SOURCE-AVAILABLE NON-COMMERCIAL & EDUCATIONAL LICENSE (ZNSL 1.0)
 ========================================================================
@@ -110,9 +112,9 @@ export const LicenseModal: React.FC = () => {
       className="!bg-surface-inverse/70"
       panelClassName="!max-w-3xl text-primary text-xs"
     >
-      <div className="flex flex-col max-h-[90dvh] min-h-0">
+      <div className="flex flex-col min-h-0">
         {/* Header */}
-        <div className="px-4 py-3 bg-surface-card border-b border-subtle flex items-center justify-between select-none">
+        <div className="modal-header-bar sticky top-0 z-10 !py-3 select-none">
           <div className="flex items-center gap-2">
             <Scale className="w-4 h-4 text-muted" />
             <span id="license-modal-title" className="font-semibold text-primary text-sm tracking-tight">License and attribution</span>
@@ -121,18 +123,19 @@ export const LicenseModal: React.FC = () => {
             </span>
           </div>
 
-          <button
+          <IconButton
+            variant="ghost"
+            size="md"
             onClick={() => setLicenseModalOpen(false)}
-            className="p-1.5 rounded-lg text-muted hover:text-primary hover:bg-surface-hover active:scale-[0.97] transition-[transform,background-color,border-color,color] cursor-pointer [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 flex items-center justify-center"
             title="Close License (ESC)"
             aria-label="Close license"
           >
             <X className="w-4 h-4" />
-          </button>
+          </IconButton>
         </div>
 
         {/* Scrollable content */}
-        <div className="overflow-y-auto p-5 sm:p-6 space-y-5">
+        <div className="p-5 sm:p-6 space-y-5">
           {/* Summary */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="space-y-1.5">
@@ -151,14 +154,16 @@ export const LicenseModal: React.FC = () => {
               </p>
             </div>
 
-            <button
+            <CyberButton
+              variant="secondary"
+              size="md"
               onClick={handleOpenCreatorDossier}
-              className="px-3 py-2 rounded-lg bg-surface-card hover:bg-surface-hover border border-subtle hover:border-strong text-primary transition-colors font-medium flex items-center gap-2 flex-shrink-0 cursor-pointer active:scale-[0.97] [@media(pointer:coarse)]:min-h-11"
               title="View Author Dossier & Verified Links"
+              iconLeft={<UserCheck className="w-3.5 h-3.5 text-muted" />}
+              className="flex-shrink-0"
             >
-              <UserCheck className="w-3.5 h-3.5 text-muted" />
-              <span>Daniel Dayan</span>
-            </button>
+              Daniel Dayan
+            </CyberButton>
           </div>
 
           {/* Permissions matrix */}
@@ -202,23 +207,15 @@ export const LicenseModal: React.FC = () => {
                 <span>Complete license text</span>
               </div>
 
-              <button
+              <CyberButton
+                variant="secondary"
+                size="sm"
                 onClick={handleCopyLicense}
-                className="flex items-center gap-1 px-2.5 py-1 rounded bg-surface-card border border-subtle hover:border-strong text-muted hover:text-primary transition-colors cursor-pointer"
                 title="Copy complete license text to clipboard"
+                iconLeft={copied ? <Check className="w-3 h-3 text-callout-success-fg" /> : <Copy className="w-3 h-3" />}
               >
-                {copied ? (
-                  <>
-                    <Check className="w-3 h-3 text-callout-success-fg" />
-                    <span className="text-callout-success-fg font-medium">Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3 h-3" />
-                    <span>Copy text</span>
-                  </>
-                )}
-              </button>
+                {copied ? 'Copied' : 'Copy text'}
+              </CyberButton>
             </div>
 
             <div
@@ -276,26 +273,24 @@ export const LicenseModal: React.FC = () => {
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-3 bg-surface-card border-t border-subtle flex items-center justify-between gap-3">
+        <div className="modal-footer-bar sticky bottom-0 z-10 !justify-between gap-3">
           <span className="text-[11px] text-muted">
             Enforced by applicable national and international copyright law.
           </span>
 
           <div className="flex items-center gap-2">
-            <button
+            <CyberButton
+              variant="secondary"
+              size="md"
               onClick={handleCopyLicense}
-              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-card hover:bg-surface-hover text-primary border border-subtle active:scale-[0.97] transition-[transform,background-color,border-color,color] flex items-center gap-1.5 cursor-pointer"
+              iconLeft={copied ? <Check className="w-3.5 h-3.5 text-callout-success-fg" /> : <Copy className="w-3.5 h-3.5" />}
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-callout-success-fg" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copied ? 'Copied' : 'Copy License'}</span>
-            </button>
+              {copied ? 'Copied' : 'Copy License'}
+            </CyberButton>
 
-            <button
-              onClick={() => setLicenseModalOpen(false)}
-              className="px-4 py-1.5 rounded-lg text-xs font-medium bg-accent hover:bg-accent-hover text-on-accent active:scale-[0.97] transition-[transform,background-color,border-color,color] cursor-pointer"
-            >
+            <CyberButton variant="primary" size="md" onClick={() => setLicenseModalOpen(false)}>
               Understood & Agree
-            </button>
+            </CyberButton>
           </div>
         </div>
       </div>

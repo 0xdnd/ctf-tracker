@@ -37,6 +37,10 @@ import { resolveMachineTargetIp } from '../../hooks/useActiveTargetIp';
 import { phaseSectionId } from '../methodology/PhaseNav';
 import { NextUpCard } from '../methodology/NextUpCard';
 import { splitBranchTitle } from '../../utils/methodologyDisplay';
+import { CyberButton } from '../common/CyberButton';
+import { IconButton } from '../common/IconButton';
+import { CompactIconButton } from '../common/CompactIconButton';
+import { FilterChip } from '../common/FilterChip';
 
 interface ChecklistWorkspaceProps {
   machine: Machine;
@@ -295,34 +299,30 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
           )}
 
           {/* Quick Export / Reset Actions */}
-          <div className="flex items-center gap-2">
-            <button
+          <div className="flex items-center gap-1.5">
+            <CyberButton
+              variant="secondary"
+              size="xs"
+              iconLeft={copiedMarkdown ? <Check className="w-3 h-3 text-callout-success-fg" /> : <Copy className="w-3 h-3 text-muted" />}
               onClick={handleExportMarkdown}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-card border border-subtle hover:border-strong text-secondary text-[11px] transition-[transform,background-color,border-color,color] active:scale-[0.98]"
               title="Copy Obsidian / GitBook formatted Markdown checklist"
             >
-              {copiedMarkdown ? (
-                <>
-                  <Check className="w-3 h-3 text-callout-success-fg" />
-                  <span className="text-callout-success-fg font-semibold">Copied!</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3 h-3 text-muted " />
-                  <span>Copy Markdown</span>
-                </>
-              )}
-            </button>
+              {copiedMarkdown ? 'Copied!' : 'Copy Markdown'}
+            </CyberButton>
 
-            <button
+            <IconButton
+              variant="surface"
+              size="sm"
               onClick={handleDownloadMarkdown}
-              className="p-1 rounded-lg bg-surface-card border border-subtle hover:border-callout-success-border text-muted hover:text-callout-success-fg transition-[transform,background-color,border-color,color] active:scale-[0.98]"
               title="Download .md checklist file"
+              aria-label="Download .md checklist file"
             >
               <Download className="w-3.5 h-3.5" />
-            </button>
+            </IconButton>
 
-            <button
+            <IconButton
+              variant="danger"
+              size="sm"
               onClick={async () => {
                 const ok = await confirmAction({
                   title: `Reset checklist for ${machine.name}?`,
@@ -335,11 +335,11 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
                   if (soundEnabled) playCyberSound('root');
                 }
               }}
-              className="p-1 rounded-lg bg-surface-card border border-subtle text-muted hover:text-callout-danger-fg transition-[transform,background-color,border-color,color] active:scale-[0.98]"
               title="Reset Checklist Progress"
+              aria-label="Reset Checklist Progress"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-            </button>
+            </IconButton>
           </div>
         </div>
 
@@ -440,13 +440,14 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
           </div>
 
           {/* Import Nmap Scan Button */}
-          <button
+          <CyberButton
+            variant="secondary"
+            size="sm"
+            iconLeft={<FileCode className="w-3.5 h-3.5" />}
             onClick={() => setNmapModalOpen(true)}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-card border border-subtle text-secondary hover:bg-accent hover:text-on-accent text-xs font-semibold transition-[transform,box-shadow,background-color,border-color,color] active:scale-[0.98]"
           >
-            <FileCode className="w-3.5 h-3.5" />
-            <span>Import Nmap Scan</span>
-          </button>
+            Import Nmap Scan
+          </CyberButton>
         </div>
 
         {/* Quick Port Presets Chips */}
@@ -457,28 +458,21 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
           {commonPortPresets.map((preset) => {
             const hasAny = preset.ports.some((p) => openPorts.includes(p));
             return (
-              <button
+              <FilterChip
                 key={preset.label}
-                onClick={() => {
+                label={preset.label}
+                selected={hasAny}
+                onToggle={() => {
                   if (hasAny) {
-                    // Remove
                     const updated = openPorts.filter((p) => !preset.ports.includes(p));
                     setMachineOpenPorts(machine.id, updated);
                   } else {
-                    // Add
                     const updated = Array.from(new Set([...openPorts, ...preset.ports])).sort((a, b) => a - b);
                     setMachineOpenPorts(machine.id, updated);
                   }
                   if (soundEnabled) playCyberSound('toggle');
                 }}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-[transform,background-color,border-color,color] active:scale-[0.98] ${
-                  hasAny
-                    ? 'bg-surface-sunken text-secondary border-subtle'
-                    : 'bg-surface-card border-subtle text-muted hover:text-primary'
-                }`}
-              >
-                {preset.label}
-              </button>
+              />
             );
           })}
         </div>
@@ -493,18 +487,17 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
             openPorts.map((p) => (
               <span
                 key={p}
-                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-card border border-subtle text-callout-success-fg font-semibold text-xs group"
+                className="inline-flex h-7 items-center gap-1 pl-2.5 pr-1 rounded-md bg-surface-card border border-subtle text-callout-success-fg font-semibold text-xs"
               >
-                <span>Port {p}</span>
-                <button
-                  type="button"
+                <span className="font-mono tabular-nums">Port {p}</span>
+                <CompactIconButton
+                  tone="danger"
                   onClick={() => handleTogglePort(p)}
-                  className="text-muted hover:text-callout-danger-fg ml-0.5"
                   title="Remove port"
                   aria-label={`Remove port ${p}`}
                 >
                   ✕
-                </button>
+                </CompactIconButton>
               </span>
             ))
           )}
@@ -521,15 +514,17 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
               value={customPortInput}
               onChange={(e) => setCustomPortInput(e.target.value)}
               placeholder="+ Port..."
-              className="font-mono tabular-nums w-28 bg-surface-card px-2.5 py-1 rounded-lg border border-subtle text-primary text-xs focus:outline-none focus:border-accent"
+              className="control-input font-mono tabular-nums w-28"
             />
-            <button
+            <IconButton
               type="submit"
-              className="p-1.5 rounded-lg bg-surface-card border border-subtle text-muted hover:text-primary transition-[transform,background-color,border-color,color] active:scale-[0.98]"
+              variant="surface"
+              size="md"
               title="Add Port"
+              aria-label="Add Port"
             >
               <Plus className="w-3.5 h-3.5" />
-            </button>
+            </IconButton>
           </form>
         </div>
       </div>
@@ -793,23 +788,16 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
                                     <span className={`text-primary select-text ${interpolatedSnippet.includes('\n') ? 'whitespace-pre-wrap break-all' : 'truncate'}`}>
                                       {interpolatedSnippet}
                                     </span>
-                                    <button
+                                    <CyberButton
+                                      variant="secondary"
+                                      size="xs"
+                                      iconLeft={copiedItemId === copyKey ? <Check className="w-3 h-3 text-callout-success-fg" /> : <Copy className="w-3 h-3" />}
                                       onClick={() => handleCopySnippet(snippet, copyKey)}
-                                      className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-card hover:bg-surface-elevated border border-subtle text-muted hover:text-primary flex-shrink-0 transition-[transform,box-shadow,background-color,border-color,color] active:scale-[0.98]"
+                                      className="flex-shrink-0"
                                       title="Copy interpolated command"
                                     >
-                                      {copiedItemId === copyKey ? (
-                                        <>
-                                          <Check className="w-3 h-3 text-callout-success-fg" />
-                                          <span className="text-callout-success-fg font-semibold">Copied</span>
-                                        </>
-                                      ) : (
-                                        <>
-                                          <Copy className="w-3 h-3" />
-                                          <span>Copy</span>
-                                        </>
-                                      )}
-                                    </button>
+                                      {copiedItemId === copyKey ? 'Copied' : 'Copy'}
+                                    </CyberButton>
                                   </div>
                                   );
                                 })}
@@ -827,7 +815,7 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
                                         setChecklistItemNotes(machine.id, item.id, e.target.value)
                                       }
                                       placeholder="Record discovered credentials, parameters, or scan snippets for this task..."
-                                      className="w-full bg-surface-card p-2.5 rounded-lg border border-subtle text-primary text-[11px] focus:outline-none focus:border-accent resize-none"
+                                      className="control-textarea p-2.5 text-[11px] resize-none"
                                     />
                                   </div>
                                 )}
@@ -858,23 +846,25 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
         className="!bg-surface-inverse/80"
         panelClassName="!max-w-xl !shadow-2xl"
       >
-          <div className="p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-subtle pb-2.5">
-              <div className="flex items-center gap-2">
-                <FileCode className="w-4 h-4 text-muted " />
-                <h3 id="nmap-import-title" className="font-semibold text-primary text-sm">Import Nmap scan output</h3>
-              </div>
-              <button
-                aria-label="Close Nmap import"
-                onClick={() => setNmapModalOpen(false)}
-                className="p-1 rounded-lg text-muted hover:text-primary transition-[transform,background-color,border-color,color] active:scale-[0.98]"
-              >
-                ✕
-              </button>
+          <div className="modal-header-bar sticky top-0 z-10">
+            <div className="flex items-center gap-2">
+              <FileCode className="w-4 h-4 text-muted" />
+              <h3 id="nmap-import-title" className="font-semibold text-primary text-sm">Import Nmap scan output</h3>
             </div>
+            <IconButton
+              aria-label="Close Nmap import"
+              variant="ghost"
+              size="sm"
+              tapTarget
+              onClick={() => setNmapModalOpen(false)}
+            >
+              ✕
+            </IconButton>
+          </div>
 
+          <div className="p-5 space-y-4">
             <p className="text-xs text-muted">
-              Paste the stdout of your Nmap scan (e.g. <code className="text-primary ">nmap -sC -sV</code>). The parser will extract all open TCP/UDP ports and dynamically inject the corresponding methodology branches!
+              Paste the stdout of your Nmap scan (e.g. <code className="text-primary">nmap -sC -sV</code>). The parser will extract all open TCP/UDP ports and dynamically inject the corresponding methodology branches!
             </p>
 
             <textarea
@@ -885,24 +875,26 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
               value={nmapInputText}
               onChange={(e) => setNmapInputText(e.target.value)}
               placeholder={`22/tcp   open  ssh     OpenSSH 8.2p1\n80/tcp    http    Apache httpd 2.4.41\n445/tcp   microsoft-ds\n1433/tcp  ms-sql-s`}
-              className="w-full bg-surface-card p-3 rounded-lg border border-subtle text-primary text-xs font-mono focus:outline-none focus:border-accent resize-none"
+              className="control-textarea p-3 font-mono resize-none"
             />
+          </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-subtle">
-              <button
-                onClick={() => setNmapModalOpen(false)}
-                className="px-4 py-2 rounded-lg bg-surface-elevated border border-subtle text-muted hover:text-primary text-xs transition-[transform,background-color,border-color,color] active:scale-[0.98]"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleApplyNmapScan}
-                disabled={!nmapInputText.trim()}
-                className="px-4 py-2 rounded-lg bg-accent text-on-accent font-semibold text-xs transition-[transform,box-shadow,background-color,border-color,color] active:scale-[0.98] disabled:opacity-50"
-              >
-                Extract Ports & Update Checklist
-              </button>
-            </div>
+          <div className="modal-footer-bar sticky bottom-0 z-10">
+            <CyberButton
+              variant="ghost"
+              size="sm"
+              onClick={() => setNmapModalOpen(false)}
+            >
+              Cancel
+            </CyberButton>
+            <CyberButton
+              variant="primary"
+              size="sm"
+              onClick={handleApplyNmapScan}
+              disabled={!nmapInputText.trim()}
+            >
+              Extract Ports &amp; Update Checklist
+            </CyberButton>
           </div>
       </Modal>
 

@@ -5,6 +5,7 @@ import type { Machine } from '../../types';
 import type { Credential, CredService } from '../../types/loot';
 import type { HostCredEntry, HostCredLevel, MachineLoot } from '../../utils/machineLoot';
 import { CyberBadge } from '../common/CyberBadge';
+import { IconButton } from '../common/IconButton';
 import { safeCopyToClipboard } from '../../utils/helpers';
 
 interface HostLootPanelProps {
@@ -19,9 +20,6 @@ const LEVEL_LABELS: Record<HostCredLevel, string> = {
   user: 'User',
   unknown: 'Valid, level unknown',
 };
-
-const iconBtn =
-  'inline-flex h-8 w-8 items-center justify-center rounded-lg border border-subtle bg-surface-card text-muted transition-[transform,background-color,color] hover:text-primary active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11';
 
 interface CredRowProps {
   credential: Credential;
@@ -58,18 +56,24 @@ const CredRow: React.FC<CredRowProps> = ({ credential, level, services = [], pro
         <span className="min-w-0 break-all font-mono text-xs tabular-nums text-secondary" data-testid="loot-secret">
           {redacted ? 'Redacted' : revealed ? credential.secret : MASK}
         </span>
-        <button
-          type="button"
+        <IconButton
+          variant="surface"
+          size="md"
           aria-label={`${revealed ? 'Hide' : 'Reveal'} secret for ${name}`}
           disabled={redacted}
           onClick={() => setRevealed((v) => !v)}
-          className={iconBtn}
         >
           {revealed ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-        </button>
-        <button type="button" aria-label={`Copy secret for ${name}`} disabled={redacted} onClick={handleCopy} className={iconBtn}>
+        </IconButton>
+        <IconButton
+          variant="surface"
+          size="md"
+          aria-label={`Copy secret for ${name}`}
+          disabled={redacted}
+          onClick={handleCopy}
+        >
           {copied ? <Check className="h-3.5 w-3.5 text-callout-success-fg" /> : <Copy className="h-3.5 w-3.5" />}
-        </button>
+        </IconButton>
       </span>
     </li>
   );

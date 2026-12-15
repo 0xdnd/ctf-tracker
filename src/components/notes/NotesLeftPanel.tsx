@@ -218,7 +218,7 @@ export const NotesLeftPanel: React.FC<NotesLeftPanelProps> = (props) => {
                   type="button"
                   aria-label="Clear search"
                   onClick={() => onQueryChange('')}
-                  className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded cursor-pointer text-xs text-muted hover:text-primary"
+                  className="tap-target-sm absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded cursor-pointer text-xs text-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   ✕
                 </button>

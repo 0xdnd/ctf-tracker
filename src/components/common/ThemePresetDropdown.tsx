@@ -4,6 +4,8 @@ import { Palette, ChevronDown, Check, Zap, Terminal, Moon, Sun, Crosshair } from
 import { useCtfStore, ThemePreset, normalizeThemePreset } from '../../store/useCtfStore';
 import { useTheme } from '../../hooks/useTheme';
 import { playCyberSound } from '../../utils/helpers';
+import { CyberButton } from './CyberButton';
+import { SegmentedControl } from './SegmentedControl';
 
 interface ThemeOption {
   id: ThemePreset;
@@ -94,8 +96,7 @@ export const ThemePresetDropdown: React.FC<ThemePresetDropdownProps> = ({ compac
     if (soundEnabled) playCyberSound('click');
   };
 
-  const handleModeChange = (mode: 'dark' | 'light', e: React.MouseEvent) => {
-    e.stopPropagation();
+  const handleModeChange = (mode: 'dark' | 'light') => {
     setTheme(mode);
     if (soundEnabled) playCyberSound('toggle');
   };
@@ -108,10 +109,10 @@ export const ThemePresetDropdown: React.FC<ThemePresetDropdownProps> = ({ compac
           setIsOpen(!isOpen);
           if (soundEnabled) playCyberSound('toggle');
         }}
-        className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs transition-[transform,background-color,border-color,color] active:scale-[0.98] cursor-pointer ${
+        className={`flex h-8 items-center gap-1.5 px-2.5 rounded-lg border text-xs transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base [@media(pointer:coarse)]:min-h-11 ${
           isOpen
             ? 'bg-surface-card border-accent text-primary'
-            : 'bg-surface-card border-subtle text-primary hover:border-strong'
+            : 'bg-surface-card border-subtle text-primary hover:border-strong hover:bg-surface-hover active:bg-surface-active'
         }`}
         title={`Active Theme: ${activeTheme.name} (${isDark ? 'Dark Mode' : 'Light Mode'})`}
         aria-label={activeTheme.name}
@@ -150,10 +151,10 @@ export const ThemePresetDropdown: React.FC<ThemePresetDropdownProps> = ({ compac
                   key={opt.id}
                   type="button"
                   onClick={() => handleSelect(opt.id)}
-                  className={`w-full px-3 py-2 rounded-lg flex items-center justify-between text-left transition-[transform,background-color,border-color,color] active:scale-[0.98] cursor-pointer ${
+                  className={`w-full px-3 py-2 rounded-lg flex items-center justify-between text-left interactive-surface active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface-card [@media(pointer:coarse)]:min-h-11 ${
                     isSelected
                       ? 'bg-surface-hover border border-strong text-primary'
-                      : 'hover:bg-surface-hover text-muted hover:text-primary border border-transparent'
+                      : 'text-muted hover:text-primary border border-transparent'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -195,49 +196,35 @@ export const ThemePresetDropdown: React.FC<ThemePresetDropdownProps> = ({ compac
               <span className="text-secondary font-medium">{isDark ? 'Dark active' : 'Light active'}</span>
             </div>
 
-            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-surface-sunken border border-subtle">
-              <button
-                type="button"
-                onClick={(e) => handleModeChange('dark', e)}
-                className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md font-semibold text-xs transition-[transform,background-color,border-color,color] active:scale-[0.98] cursor-pointer ${
-                  isDark
-                    ? 'bg-surface-card text-primary border border-strong shadow-sm'
-                    : 'text-tertiary hover:text-primary'
-                }`}
-              >
-                <Moon className="w-3.5 h-3.5" />
-                <span>Dark</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={(e) => handleModeChange('light', e)}
-                className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md font-semibold text-xs transition-[transform,background-color,border-color,color] active:scale-[0.98] cursor-pointer ${
-                  !isDark
-                    ? 'bg-surface-card text-primary border border-strong shadow-sm'
-                    : 'text-tertiary hover:text-primary'
-                }`}
-              >
-                <Sun className="w-3.5 h-3.5" />
-                <span>Light</span>
-              </button>
-            </div>
+            <SegmentedControl
+              ariaLabel="Color mode"
+              mode="group"
+              size="md"
+              fullWidth
+              value={isDark ? 'dark' : 'light'}
+              onChange={(mode) => handleModeChange(mode)}
+              options={[
+                { value: 'dark', label: 'Dark', icon: <Moon className="w-3.5 h-3.5" /> },
+                { value: 'light', label: 'Light', icon: <Sun className="w-3.5 h-3.5" /> },
+              ]}
+            />
           </div>
 
           {/* Quick link to Full Theme & Color Matrix */}
           <div className="pt-1.5 border-t border-subtle">
-            <button
-              type="button"
+            <CyberButton
+              variant="secondary"
+              size="sm"
+              className="w-full"
+              iconLeft={<Palette className="w-3.5 h-3.5 text-muted" />}
               onClick={() => {
                 setIsOpen(false);
                 navigate('/theme');
                 if (soundEnabled) playCyberSound('click');
               }}
-              className="w-full py-1.5 px-2 rounded-lg bg-surface-sunken hover:bg-surface-hover border border-subtle hover:border-strong text-secondary hover:text-primary font-medium text-[11px] flex items-center justify-center gap-1.5 transition-[transform,box-shadow,background-color,border-color,color] active:scale-[0.98] cursor-pointer group"
             >
-              <Palette className="w-3.5 h-3.5 text-muted" />
-              <span>Full Color & Theme Matrix</span>
-            </button>
+              Full Color & Theme Matrix
+            </CyberButton>
           </div>
         </div>
       )}

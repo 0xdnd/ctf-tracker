@@ -1,8 +1,9 @@
 import React, { Suspense, lazy, useEffect, useId, useState } from 'react';
-import { ClipboardPaste, FileSpreadsheet } from 'lucide-react';
+import { ClipboardPaste, FileSpreadsheet, Upload } from 'lucide-react';
 import { useOnboardingStore } from '../../onboarding/useOnboardingStore';
 import { PasteImportPanel } from './PasteImportPanel';
 import { Skeleton, SkeletonRegion } from '../common/Skeleton';
+import { CyberButton } from '../common/CyberButton';
 
 // The CSV importer and its parser load only when the visitor opens it.
 const CsvImportPanel = lazy(() => import('./CsvImportPanel').then((m) => ({ default: m.CsvImportPanel })));
@@ -44,25 +45,27 @@ export const ImportPanels: React.FC<ImportPanelsProps> = ({ csvRequested, focusO
         <ClipboardPaste className="w-5 h-5 flex-shrink-0 text-muted" aria-hidden="true" />
         <h2 id={`${uid}-title`} className="text-sm font-semibold text-primary mr-auto">Import your solved boxes</h2>
         {paste.onSkip && (
-          <button
-            type="button"
+          <CyberButton
+            variant="ghost"
+            size="sm"
             onClick={paste.onSkip}
-            className="text-xs text-secondary underline underline-offset-2 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded min-h-6 px-1 [@media(pointer:coarse)]:min-h-11"
+            className="text-secondary"
           >
             Skip, I&apos;m starting fresh
-          </button>
+          </CyberButton>
         )}
-        <button
-          type="button"
+        <CyberButton
+          variant="secondary"
+          size="md"
           aria-expanded={false}
+          iconLeft={<Upload className="w-3.5 h-3.5" aria-hidden="true" />}
           onClick={() => {
             setClicked(true);
             setOpen(true);
           }}
-          className="inline-flex items-center justify-center px-4 h-9 rounded-xl text-sm font-medium bg-accent hover:brightness-110 text-on-accent transition-[filter,transform] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:h-11"
         >
           Import
-        </button>
+        </CyberButton>
       </section>
     );
   }

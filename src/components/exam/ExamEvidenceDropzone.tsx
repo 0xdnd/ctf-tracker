@@ -26,6 +26,9 @@ import {
   isDomainControllerBox
 } from '../../utils/examComplianceUtils';
 import { Modal } from '../common/Modal';
+import { IconButton } from '../common/IconButton';
+import { CompactIconButton } from '../common/CompactIconButton';
+import { CyberButton } from '../common/CyberButton';
 import { createScreenshotProof } from '../../utils/examProofImages';
 
 export interface ExamEvidenceDropzoneProps {
@@ -148,7 +151,7 @@ const ProofThumbnail: React.FC<{ screenshot: ScreenshotProof; onExpand: (src: st
           <button
             type="button"
             onClick={() => onExpand(src)}
-            className="absolute inset-0 bg-surface-inverse/60 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 touch:opacity-100 flex items-center justify-center text-on-inverse transition-opacity font-semibold text-[11px] gap-1"
+            className="absolute inset-0 bg-surface-inverse/60 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 touch:opacity-100 flex items-center justify-center text-on-inverse transition-opacity font-semibold text-[11px] gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset cursor-pointer"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             <span>Expand preview</span>
@@ -448,7 +451,7 @@ export const ExamEvidenceDropzone: React.FC<ExamEvidenceDropzoneProps> = ({
             value={proof.flagText || ''}
             onChange={(e) => handleFlagChange(e.target.value)}
             placeholder="e.g. 7c4a8d09ca3762af61e59520943dc264"
-            className="w-full bg-surface-card border border-subtle rounded-lg px-2.5 py-1.5 text-xs font-mono text-primary placeholder:text-muted focus:outline-none focus:border-accent"
+            className="control-input font-mono !bg-surface-card"
           />
         </div>
 
@@ -475,7 +478,7 @@ export const ExamEvidenceDropzone: React.FC<ExamEvidenceDropzoneProps> = ({
             value={proof.whoamiOutput || ''}
             onChange={(e) => handleWhoamiChange(e.target.value)}
             placeholder={isUser ? 'e.g. offsec\\alice' : 'e.g. root / nt authority\\system'}
-            className="w-full bg-surface-card border border-subtle rounded-lg px-2.5 py-1.5 text-xs font-mono text-primary placeholder:text-muted focus:outline-none focus:border-accent"
+            className="control-input font-mono !bg-surface-card"
           />
         </div>
 
@@ -502,7 +505,7 @@ export const ExamEvidenceDropzone: React.FC<ExamEvidenceDropzoneProps> = ({
             value={proof.ipconfigOutput || ''}
             onChange={(e) => handleIpconfigChange(e.target.value)}
             placeholder={`e.g. inet ${box.ip}/24 or IPv4 Address`}
-            className="w-full bg-surface-card border border-subtle rounded-lg px-2.5 py-1.5 text-xs font-mono text-primary placeholder:text-muted focus:outline-none focus:border-accent"
+            className="control-input font-mono !bg-surface-card"
           />
         </div>
       </div>
@@ -534,7 +537,7 @@ export const ExamEvidenceDropzone: React.FC<ExamEvidenceDropzoneProps> = ({
               fileInputRef.current?.click();
             }
           }}
-          className={`cursor-pointer border-2 border-dashed rounded-xl p-4 sm:p-6 text-center transition-[background-color,border-color] ${
+          className={`cursor-pointer border-2 border-dashed rounded-xl p-4 sm:p-6 text-center transition-[background-color,border-color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card ${
  isDragOver
  ? 'border-accent bg-accent-muted'
  : 'border-strong hover:border-accent bg-surface-sunken hover:bg-surface-hover'
@@ -588,38 +591,38 @@ export const ExamEvidenceDropzone: React.FC<ExamEvidenceDropzoneProps> = ({
                 {/* Caption / Metadata */}
                 <div>
                   {editingCaptionId === sc.id ? (
-                    <div className="flex gap-1 mt-1">
+                    <div className="flex gap-1 mt-1 items-center">
                       <input
                         data-testid={`screenshot-caption-input-${sc.id}`}
                         type="text"
                         value={captionText}
                         onChange={(e) => setCaptionText(e.target.value)}
-                        className="flex-1 bg-surface-card border border-accent rounded px-2 py-0.5 text-[11px] text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+                        className="control-input !h-6 !text-[11px] !bg-surface-card"
                       />
-                      <button
-                        type="button"
+                      <IconButton
+                        variant="accent"
+                        size="sm"
+                        tapTarget
                         onClick={() => handleSaveCaption(sc.id)}
-                        className="inline-flex min-h-6 min-w-6 items-center justify-center p-1 rounded bg-accent text-on-accent hover:bg-accent-hover cursor-pointer"
                         title="Save caption"
                         aria-label="Save caption"
                       >
                         <Check className="w-3.5 h-3.5" />
-                      </button>
+                      </IconButton>
                     </div>
                   ) : (
                     <div className="flex items-center justify-between gap-1 mt-1">
                       <span className="text-[11px] text-primary truncate flex-1 font-sans">
                         {sc.caption}
                       </span>
-                      <button
-                        type="button"
+                      <CompactIconButton
+                        tone="muted"
                         onClick={() => handleStartCaptionEdit(sc)}
-                        className="inline-flex min-h-6 min-w-6 items-center justify-center rounded text-muted hover:text-accent hover:bg-surface-hover cursor-pointer"
                         title="Edit caption"
                         aria-label="Edit caption"
                       >
                         <Edit2 className="w-3 h-3" />
-                      </button>
+                      </CompactIconButton>
                     </div>
                   )}
 
@@ -628,16 +631,17 @@ export const ExamEvidenceDropzone: React.FC<ExamEvidenceDropzoneProps> = ({
                       {sc.timestamp ? new Date(sc.timestamp).toLocaleTimeString() : 'Logged'}
                       {sc.sizeBytes ? ` • ${(sc.sizeBytes / 1024).toFixed(0)} KB` : ''}
                     </span>
-                    <button
-                      type="button"
+                    <CyberButton
+                      variant="ghost"
+                      size="xs"
                       data-testid={`screenshot-delete-btn-${sc.id}`}
                       onClick={() => handleDeleteScreenshot(sc.id)}
-                      className="text-callout-danger-fg hover:opacity-80 flex items-center gap-1 transition-[transform,background-color,border-color,color] active:scale-[0.97]"
+                      className="!text-callout-danger-fg hover:!bg-callout-danger-bg"
+                      iconLeft={<Trash2 className="w-3 h-3" />}
                       title="Delete screenshot proof"
                     >
-                      <Trash2 className="w-3 h-3" />
-                      <span>Delete</span>
-                    </button>
+                      Delete
+                    </CyberButton>
                   </div>
                 </div>
               </div>
@@ -655,13 +659,15 @@ export const ExamEvidenceDropzone: React.FC<ExamEvidenceDropzoneProps> = ({
         className="!bg-surface-inverse/60 backdrop-blur-md"
         panelClassName="!w-auto p-2"
       >
-            <button aria-label="Close screenshot preview"
-              type="button"
+            <IconButton
+              aria-label="Close screenshot preview"
+              variant="default"
+              size="md"
               onClick={() => setPreviewImage(null)}
-              className="absolute top-3 right-3 p-1.5 rounded-full bg-surface-elevated text-primary hover:bg-surface-hover"
+              className="absolute top-3 right-3 !rounded-full"
             >
               <X className="w-4 h-4" />
-            </button>
+            </IconButton>
             <img
               src={previewImage ?? undefined}
               alt="Expanded proof preview"

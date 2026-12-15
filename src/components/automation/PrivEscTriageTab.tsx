@@ -30,6 +30,9 @@ import {
 } from './privescSamples';
 import { PrivEscBinaryReferenceView } from './PrivEscBinaryReferenceView';
 import { playCyberSound, safeCopyToClipboard } from '../../utils/helpers';
+import { CyberButton } from '../common/CyberButton';
+import { SegmentedControl } from '../common/SegmentedControl';
+import { FilterChip } from '../common/FilterChip';
 
 interface PrivEscTriageTabProps {
   rawText: string;
@@ -218,14 +221,14 @@ export const PrivEscTriageTab: React.FC<PrivEscTriageTabProps> = ({
             )}
             <span className="text-[11px] font-semibold text-secondary truncate">{cmd.label}</span>
           </div>
-          <button
-            type="button"
+          <CyberButton
+            variant="secondary"
+            size="xs"
             onClick={() => handleCopy(cmd.command, key)}
-            className="px-2 py-0.5 rounded bg-surface-card border border-subtle text-[11px] text-secondary hover:text-primary inline-flex items-center gap-1"
+            iconLeft={copiedKey === key ? <Check className="w-3 h-3 text-callout-success-fg" /> : <Copy className="w-3 h-3" />}
           >
-            {copiedKey === key ? <Check className="w-3 h-3 text-callout-success-fg" /> : <Copy className="w-3 h-3" />}
-            <span>{copiedKey === key ? 'Copied' : 'Copy'}</span>
-          </button>
+            {copiedKey === key ? 'Copied' : 'Copy'}
+          </CyberButton>
         </div>
         <pre className="text-[11px] font-mono text-primary overflow-x-auto whitespace-pre-wrap break-all">
           {cmd.command}
@@ -239,67 +242,60 @@ export const PrivEscTriageTab: React.FC<PrivEscTriageTabProps> = ({
     <div className="space-y-4">
       {/* Sub-mode Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex rounded-lg border border-subtle bg-surface-sunken p-0.5">
-          <button
-            type="button"
-            onClick={() => setSubMode('triage')}
-            className={`px-3 py-1.5 rounded-md text-xs font-semibold inline-flex items-center gap-1.5 transition-colors ${
-              subMode === 'triage'
-                ? 'bg-surface-card text-primary shadow-sm'
-                : 'text-muted hover:text-primary'
-            }`}
-          >
-            <ShieldAlert className="w-3.5 h-3.5" />
-            <span>PEAS &amp; PrivEsc Paste Triage</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setSubMode('reference')}
-            className={`px-3 py-1.5 rounded-md text-xs font-semibold inline-flex items-center gap-1.5 transition-colors ${
-              subMode === 'reference'
-                ? 'bg-surface-card text-primary shadow-sm'
-                : 'text-muted hover:text-primary'
-            }`}
-          >
-            <FolderSearch className="w-3.5 h-3.5" />
-            <span>Full-Path Binary Reference ({TOTAL_INDEXED_UNIX_BINARIES})</span>
-          </button>
-        </div>
+        <SegmentedControl
+          ariaLabel="Privilege escalation workspace mode"
+          mode="group"
+          size="md"
+          value={subMode}
+          onChange={setSubMode}
+          options={[
+            {
+              value: 'triage',
+              label: 'PEAS & PrivEsc Paste Triage',
+              icon: <ShieldAlert className="w-3.5 h-3.5" />,
+            },
+            {
+              value: 'reference',
+              label: `Full-Path Binary Reference (${TOTAL_INDEXED_UNIX_BINARIES})`,
+              icon: <FolderSearch className="w-3.5 h-3.5" />,
+            },
+          ]}
+        />
 
         {subMode === 'triage' && (
           <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
+            <CyberButton
+              variant="secondary"
+              size="sm"
               onClick={() => onRawTextChange(SAMPLE_LINPEAS_ANSI)}
-              className="px-2.5 py-1 rounded-md border border-subtle bg-surface-card text-[11px] font-semibold text-secondary hover:text-primary inline-flex items-center gap-1"
+              iconLeft={<Sparkles className="w-3 h-3" />}
             >
-              <Sparkles className="w-3 h-3" />
-              <span>Sample LinPEAS</span>
-            </button>
-            <button
-              type="button"
+              Sample LinPEAS
+            </CyberButton>
+            <CyberButton
+              variant="secondary"
+              size="sm"
               onClick={() => onRawTextChange(SAMPLE_SUDO_SUID_QUICK)}
-              className="px-2.5 py-1 rounded-md border border-subtle bg-surface-card text-[11px] font-semibold text-secondary hover:text-primary"
             >
               Sample sudo/SUID/Caps
-            </button>
-            <button
-              type="button"
+            </CyberButton>
+            <CyberButton
+              variant="secondary"
+              size="sm"
               onClick={() => onRawTextChange(SAMPLE_WINPEAS_WHOAMI)}
-              className="px-2.5 py-1 rounded-md border border-subtle bg-surface-card text-[11px] font-semibold text-secondary hover:text-primary"
             >
               Sample WinPEAS
-            </button>
+            </CyberButton>
             {rawText && (
-              <button
-                type="button"
+              <CyberButton
+                variant="ghost"
+                size="sm"
                 onClick={() => onRawTextChange('')}
-                className="px-2 py-1 rounded-md border border-subtle bg-surface-sunken text-[11px] text-muted hover:text-primary inline-flex items-center gap-1"
+                iconLeft={<Trash2 className="w-3 h-3" />}
                 aria-label="Clear pasted audit output"
               >
-                <Trash2 className="w-3 h-3" />
-                <span>Clear</span>
-              </button>
+                Clear
+              </CyberButton>
             )}
           </div>
         )}
@@ -345,14 +341,14 @@ export const PrivEscTriageTab: React.FC<PrivEscTriageTabProps> = ({
                     if (fileInputRef.current) fileInputRef.current.value = '';
                   }}
                 />
-                <button
-                  type="button"
+                <CyberButton
+                  variant="secondary"
+                  size="sm"
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-2.5 py-1 rounded-md border border-subtle bg-surface-card text-[11px] font-semibold text-secondary hover:text-primary inline-flex items-center gap-1"
+                  iconLeft={<Upload className="w-3 h-3" />}
                 >
-                  <Upload className="w-3 h-3" />
-                  <span>Load .txt / .log</span>
-                </button>
+                  Load .txt / .log
+                </CyberButton>
               </div>
             </div>
 
@@ -363,7 +359,7 @@ export const PrivEscTriageTab: React.FC<PrivEscTriageTabProps> = ({
               spellCheck={false}
               placeholder="Paste raw LinPEAS/WinPEAS output (ANSI colors preserved for 95% severity detection), sudo -l, find / -perm -4000, getcap -r /, or whoami /all..."
               aria-label="Paste privilege escalation audit output"
-              className="w-full rounded-lg bg-surface-card border border-subtle p-2.5 text-xs font-mono text-primary placeholder:text-muted focus:outline-none focus:border-accent resize-y"
+              className="control-textarea !bg-surface-card p-2.5 font-mono resize-y"
             />
 
             <div className="text-[11px] text-muted flex flex-wrap items-center justify-between gap-2">
@@ -400,18 +396,12 @@ export const PrivEscTriageTab: React.FC<PrivEscTriageTabProps> = ({
                   {(['all', 'critical', 'high', 'medium', 'info'] as const).map((sev) => {
                     const count = sev === 'all' ? parsed.findings.length : parsed.counts[sev];
                     return (
-                      <button
+                      <FilterChip
                         key={sev}
-                        type="button"
-                        onClick={() => setSeverityFilter(sev)}
-                        className={`px-2 py-0.5 rounded text-[11px] font-semibold border transition-colors ${
-                          severityFilter === sev
-                            ? 'bg-accent text-on-accent border-accent'
-                            : 'bg-surface-sunken text-secondary border-subtle hover:text-primary'
-                        }`}
-                      >
-                        {sev.toUpperCase()} ({count})
-                      </button>
+                        label={`${sev.toUpperCase()} (${count})`}
+                        selected={severityFilter === sev}
+                        onToggle={() => setSeverityFilter(sev)}
+                      />
                     );
                   })}
                 </div>
@@ -459,21 +449,19 @@ export const PrivEscTriageTab: React.FC<PrivEscTriageTabProps> = ({
                     </label>
                   </div>
 
-                  <button
-                    type="button"
+                  <CyberButton
+                    variant="primary"
+                    size="md"
                     disabled={isTargetProtected || (!optFindings && !optCreds && !optPorts && !optSummaryNote)}
                     onClick={handleApplySelected}
-                    className="px-3 py-1.5 rounded-lg bg-accent text-on-accent text-xs font-semibold hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1.5"
+                    iconLeft={isTargetProtected ? <Lock className="w-3.5 h-3.5" /> : undefined}
                   >
-                    {isTargetProtected && <Lock className="w-3.5 h-3.5" />}
-                    <span>
-                      {isTargetProtected
-                        ? targetMachine?.isActive
-                          ? 'Active Box Protected (AUP)'
-                          : 'Target Frozen'
-                        : `Apply Checked to ${targetMachine?.name}`}
-                    </span>
-                  </button>
+                    {isTargetProtected
+                      ? targetMachine?.isActive
+                        ? 'Active Box Protected (AUP)'
+                        : 'Target Frozen'
+                      : `Apply Checked to ${targetMachine?.name}`}
+                  </CyberButton>
                 </div>
 
                 {applyFeedback && (

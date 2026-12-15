@@ -27,6 +27,8 @@ import { BadgeOverflow } from '../common/BadgeOverflow';
 import { ShareLinkButton } from '../common/ShareLinkButton';
 import { TargetTypeBadge } from '../common/TargetTypeBadge';
 import { EmptyState } from '../common/EmptyState';
+import { CyberButton } from '../common/CyberButton';
+import { CompactIconButton } from '../common/CompactIconButton';
 import { useMediaQuery, matchesQuery, LG_QUERY, PHONE_QUERY } from '../../hooks/useMediaQuery';
 import { GridView } from './GridView';
 import { machineChips } from './machineChips';
@@ -118,8 +120,8 @@ const LANE_DOT_BY_STATUS: Record<string, string> = Object.fromEntries(LANES.map(
 const REVEAL =
   'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 transition-opacity duration-150';
 
-const ICON_BTN =
-  'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-muted hover:bg-surface-hover hover:text-primary transition-colors duration-150 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:h-8 [@media(pointer:coarse)]:w-8 tap-target-sm';
+const SHARE_ICON_BTN =
+  'h-6 w-6 tap-target-sm !border-transparent !bg-transparent hover:!bg-surface-hover hover:!text-accent';
 
 interface KanbanCardProps {
   machine: Machine;
@@ -223,48 +225,47 @@ const KanbanCard = React.memo<KanbanCardProps>(({
             e.stopPropagation();
             onSelect(m.id);
           }}
-          className={`line-clamp-2 min-h-6 min-w-0 flex-1 cursor-pointer break-words rounded-xs ${isActiveTarget ? 'lg:pr-6' : ''} border-0 bg-transparent p-0 text-left font-sans text-sm font-semibold leading-snug text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent`}
+          className={`line-clamp-2 min-h-6 min-w-0 flex-1 cursor-pointer break-words rounded-xs ${isActiveTarget ? 'xl:pr-6' : ''} border-0 bg-transparent p-0 text-left font-sans text-sm font-semibold leading-snug text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent`}
         >
           {m.name}
         </button>
         <TargetTypeBadge machine={m} />
 
-        {/* From lg the stage and engage controls float over the card corner so they never squeeze the name. */}
-        <div className="flex shrink-0 items-center gap-0.5 lg:absolute lg:right-1.5 lg:top-2 lg:rounded-md lg:group-hover:bg-surface-card lg:group-focus-within:bg-surface-card">
+        {/* From xl (>= 1280px) the stage and engage controls float over the card corner so they never overlap narrow 1024px card titles. */}
+        <div className="flex shrink-0 items-center gap-0.5 xl:absolute xl:right-1.5 xl:top-2 xl:rounded-md xl:group-hover:bg-surface-card xl:group-focus-within:bg-surface-card">
         <div className={`flex shrink-0 items-center gap-0.5 [@media(pointer:coarse)]:gap-3 ${REVEAL}`}>
           {prevLane && (
-            <button
-              type="button"
+            <CompactIconButton
+              tone="muted"
               onClick={(e) => onRetreat(e, m, prevLane)}
-              className={ICON_BTN}
               title={`Move back to ${prevLane}`}
               aria-label={`Move ${m.name} back to ${prevLane}`}
             >
               <ChevronLeft className="h-3.5 w-3.5" />
-            </button>
+            </CompactIconButton>
           )}
           {nextLane && (
-            <button
-              type="button"
+            <CompactIconButton
+              tone="muted"
               onClick={(e) => onAdvance(e, m, nextLane)}
-              className={`${ICON_BTN} hover:text-accent`}
+              className="hover:text-accent"
               title={`Advance stage to ${nextLane}`}
               aria-label={`Advance ${m.name} to ${nextLane}`}
             >
               <ChevronRight className="h-3.5 w-3.5" />
-            </button>
+            </CompactIconButton>
           )}
         </div>
 
-        <button
-          type="button"
+        <CompactIconButton
+          tone="muted"
           onClick={(e) => onSetTarget(e, m.id)}
-          className={`${ICON_BTN} ${isActiveTarget ? 'text-accent' : REVEAL}`}
+          className={isActiveTarget ? '!text-accent' : REVEAL}
           title={isActiveTarget ? 'Currently engaged target' : 'Engage target and start timer'}
           aria-label={isActiveTarget ? `Currently engaged target: ${m.name}` : `Engage target ${m.name} and start timer`}
         >
           <Crosshair className="h-4 w-4" />
-        </button>
+        </CompactIconButton>
         </div>
       </div>
 
@@ -316,20 +317,20 @@ const KanbanCard = React.memo<KanbanCardProps>(({
                 path={`/target/${m.id}`}
                 title={m.name}
                 iconOnly
-                className={`${ICON_BTN} hover:text-accent`}
+                className={SHARE_ICON_BTN}
               />
-              <button
-                type="button"
+              <CompactIconButton
+                tone="muted"
                 onClick={(e) => {
                   e.stopPropagation();
                   onOpenReport(m.id);
                 }}
-                className={`${ICON_BTN} hover:text-accent`}
+                className="hover:text-accent"
                 title="Open pentest pre-report"
                 aria-label={`Open pentest pre-report for ${m.name}`}
               >
                 <FileText className="h-3 w-3" />
-              </button>
+              </CompactIconButton>
             </div>
           </div>
         </>
@@ -412,13 +413,15 @@ const KanbanLane = React.memo<KanbanLaneProps>(({
             </h2>
             <div className={`text-xs text-muted truncate font-sans ${laneMachines.length === 0 ? 'lg:hidden' : 'lg:hidden xl:block'}`} title={lane.subtitle}>{lane.subtitle}</div>
             {laneMachines.length > limit && (
-                <button
+                <CyberButton
+                  variant="secondary"
+                  size="xs"
                   onClick={() => setLaneLimits(prev => ({ ...prev, [lane.id]: laneMachines.length }))}
-                  className="mt-1 min-h-6 text-xs px-2 py-1 rounded bg-accent-muted text-accent border border-accent/30 font-medium hover:bg-accent/20 transition-colors active:scale-[0.97] cursor-pointer font-sans whitespace-nowrap"
+                  className="mt-1 border-accent/30 bg-accent-muted text-accent hover:bg-accent/20"
                   title="Render all targets in this lane immediately"
                 >
                   Show all
-                </button>
+                </CyberButton>
             )}
           </div>
         </div>
@@ -466,20 +469,24 @@ const KanbanLane = React.memo<KanbanLaneProps>(({
               Showing <span className="font-mono text-primary font-medium tabular-nums">{displayedMachines.length}</span> of <span className="font-mono text-primary font-medium tabular-nums">{laneMachines.length}</span> targets
             </div>
             <div className="flex items-center gap-2 w-full">
-              <button
+              <CyberButton
+                variant="secondary"
+                size="sm"
+                iconLeft={<Sparkles className="w-3.5 h-3.5" />}
                 onClick={() => setLaneLimits(prev => ({ ...prev, [lane.id]: Math.min(laneMachines.length, limit + LANE_PAGE_SIZE) }))}
-                className="flex-1 py-1.5 px-2 rounded-lg bg-surface-card hover:bg-surface-hover border border-subtle hover:border-accent text-accent text-xs font-medium transition-colors flex items-center justify-center gap-1 active:scale-[0.97] cursor-pointer"
+                className="flex-1 text-accent hover:border-accent"
               >
-                <Sparkles className="w-3.5 h-3.5" /> Load +{LANE_PAGE_SIZE} More
-              </button>
+                Load +{LANE_PAGE_SIZE} More
+              </CyberButton>
               {laneMachines.length > limit + LANE_PAGE_SIZE && (
-                <button
+                <CyberButton
+                  variant="secondary"
+                  size="sm"
                   onClick={() => setLaneLimits(prev => ({ ...prev, [lane.id]: laneMachines.length }))}
-                  className="py-1.5 px-3 rounded-lg bg-surface-card hover:bg-surface-hover border border-subtle text-secondary text-xs transition-colors font-medium active:scale-[0.97] cursor-pointer"
                   title="Render all remaining targets in this lane"
                 >
                   Show all
-                </button>
+                </CyberButton>
               )}
             </div>
           </div>
@@ -525,7 +532,7 @@ const MobileLaneTab = React.memo<MobileLaneTabProps>(({
       type="button"
       aria-pressed={isSelected}
       onClick={() => onSelect(lane.id)}
-      className={`px-3 py-1.5 min-h-[44px] rounded-lg text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition-colors active:scale-[0.97] cursor-pointer ${
+      className={`interactive-surface px-3 py-1.5 min-h-[44px] rounded-lg text-sm font-medium whitespace-nowrap flex items-center gap-1.5 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
         isOver
           ? 'bg-accent/15 border border-accent text-accent ring-2 ring-accent/50'
           : isSelected

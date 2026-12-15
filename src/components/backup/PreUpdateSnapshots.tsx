@@ -6,6 +6,7 @@ import {
   restorePreMigrationBackup,
   type PreMigrationBackupSummary,
 } from '../../store/preMigrationBackup';
+import { CyberButton } from '../common/CyberButton';
 
 const formatSize = (chars: number) =>
   chars >= 1024 * 1024 ? `${(chars / (1024 * 1024)).toFixed(1)} MB` : `${Math.max(1, Math.round(chars / 1024))} KB`;
@@ -85,14 +86,14 @@ export default function PreUpdateSnapshots({ onBusyChange }: PreUpdateSnapshotsP
               {new Date(snap.createdAt).toLocaleString()}
               {snap.reason === 'pre-sync' ? '' : ` · v${snap.fromVersion}`} · {formatSize(snap.bytes)}
             </span>
-            <button
-              type="button"
+            <CyberButton
+              variant="secondary"
+              size="sm"
               onClick={() => handleRestore(snap)}
               disabled={busyKey !== null}
-              className="px-2.5 py-1 max-sm:py-2.5 rounded-lg bg-surface-card hover:bg-surface-hover border border-subtle text-primary font-medium transition-colors disabled:opacity-50"
             >
               {busyKey === snap.key ? 'Restoring…' : 'Restore'}
-            </button>
+            </CyberButton>
           </li>
         ))}
       </ul>

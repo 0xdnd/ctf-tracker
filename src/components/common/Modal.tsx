@@ -106,14 +106,14 @@ const ModalSurface: React.FC<SurfaceProps> = ({
   }, [isPresent, initialFocusRef]);
 
   const backdropClass = [
-    'fixed inset-0 flex justify-center pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] bg-surface-inverse/70 font-sans',
+    'fixed inset-0 flex justify-center pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] bg-surface-inverse/70 backdrop-blur-[2px] font-sans',
     placement === 'top' ? 'items-start pt-[12dvh]' : 'items-center',
     Z_CLASS[zIndex],
     className,
   ].join(' ');
 
   const panelClass = [
-    'relative w-full mx-3 bg-surface-card border border-subtle rounded-2xl shadow-xl',
+    'relative w-full mx-3 bg-surface-card border border-subtle rounded-2xl surface-elevated-depth',
     'overflow-hidden flex flex-col max-h-[90dvh]',
     SIZE_CLASS[size],
     panelClassName,

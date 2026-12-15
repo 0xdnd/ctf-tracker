@@ -3,6 +3,7 @@ import { Radio, X } from 'lucide-react';
 import { AttackNodePosition, AttackGraphEdge, ATTACK_EDGE_META } from '../../../types/graph';
 import type { GraphNode, ClusterDef, CanvasThemeTokens } from './types';
 import { getClusterHub } from './layout';
+import { CompactIconButton } from '../../common/CompactIconButton';
 
 // ---------------------------------------------------------------------------
 // Minimap static layers (memoized: unaffected by pan/zoom commits)
@@ -163,15 +164,15 @@ export const MinimapPanel: React.FC<MinimapPanelProps> = ({
           <Radio className="w-3 h-3 text-accent" />
           Minimap
         </span>
-        <button
+        <CompactIconButton
           data-testid="graph-minimap-toggle"
+          tone="muted"
           onClick={() => setIsMinimapOpen(false)}
-          className="inline-flex h-6 w-6 items-center justify-center rounded hover:bg-surface-hover text-muted hover:text-primary active:scale-[0.97] cursor-pointer"
           title="Hide minimap"
           aria-label="Hide minimap"
         >
           <X className="w-3 h-3" />
-        </button>
+        </CompactIconButton>
       </div>
 
       <div className="w-full aspect-[4/3] rounded-lg bg-surface-sunken border border-subtle overflow-hidden relative">

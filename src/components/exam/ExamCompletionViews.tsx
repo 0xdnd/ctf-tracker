@@ -3,6 +3,8 @@ import { m, AnimatePresence } from 'framer-motion';
 import { FileDown, FileText, Trophy, X } from 'lucide-react';
 import { TACTICAL_SPRING } from '../../utils/motionTokens';
 import type { ExamScoreResult, ExamTrack } from '../../utils/examComplianceUtils';
+import { CyberButton } from '../common/CyberButton';
+import { IconButton } from '../common/IconButton';
 
 interface ExamVictoryBannerProps {
   visible: boolean;
@@ -53,22 +55,22 @@ export const ExamVictoryBanner: React.FC<ExamVictoryBannerProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
+            <CyberButton
+              variant="primary"
+              size="md"
               onClick={onExportMarkdown}
-              className="px-4 py-2 max-sm:py-3 rounded-lg bg-accent hover:bg-accent-hover text-on-accent font-medium text-xs flex items-center gap-1.5 active:scale-[0.97] transition-interactive"
+              iconLeft={<FileDown className="w-4 h-4" />}
             >
-              <FileDown className="w-4 h-4" />
-              <span>Export report (.md)</span>
-            </button>
-            <button
-              type="button"
+              Export report (.md)
+            </CyberButton>
+            <IconButton
+              variant="surface"
+              size="md"
               onClick={onDismiss}
-              className="p-2 max-sm:p-3 rounded-lg bg-surface-sunken hover:bg-surface-hover text-muted hover:text-primary border border-subtle active:scale-[0.97] transition-interactive"
               aria-label="Dismiss victory banner"
             >
               <X className="w-4 h-4" />
-            </button>
+            </IconButton>
           </div>
         </div>
       </m.div>
@@ -126,29 +128,29 @@ export const ExamCompletionView: React.FC<ExamCompletionViewProps> = ({
     </div>
 
     <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
-      <button
-        type="button"
+      <CyberButton
+        variant="primary"
+        size="lg"
         onClick={onOpenReportPreview}
-        className="px-5 py-2.5 max-sm:py-3.5 rounded-lg bg-accent hover:bg-accent-hover text-on-accent font-medium text-xs flex items-center gap-1.5 transition-interactive active:scale-[0.97]"
+        iconLeft={<FileText className="w-4 h-4" />}
       >
-        <FileText className="w-4 h-4" />
-        <span>Open report preview</span>
-      </button>
-      <button
-        type="button"
+        Open report preview
+      </CyberButton>
+      <CyberButton
+        variant="secondary"
+        size="lg"
         onClick={onExportMarkdown}
-        className="px-5 py-2.5 max-sm:py-3.5 rounded-lg bg-surface-sunken hover:bg-surface-hover text-primary border border-subtle font-medium text-xs flex items-center gap-1.5 transition-interactive active:scale-[0.97]"
+        iconLeft={<FileDown className="w-4 h-4" />}
       >
-        <FileDown className="w-4 h-4" />
-        <span>Export submission report (.md)</span>
-      </button>
-      <button
-        type="button"
+        Export submission report (.md)
+      </CyberButton>
+      <CyberButton
+        variant="secondary"
+        size="lg"
         onClick={onResetExam}
-        className="px-5 py-2.5 max-sm:py-3.5 rounded-lg bg-surface-sunken hover:bg-surface-hover text-secondary border border-subtle font-medium text-xs transition-interactive active:scale-[0.97]"
       >
         Start new simulation
-      </button>
+      </CyberButton>
     </div>
   </div>
 );

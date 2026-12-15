@@ -4,6 +4,7 @@ import { useCtfStore } from '../../store/useCtfStore';
 import { Machine, SolveIndependence } from '../../types';
 import { isDueForReview } from '../../utils/spacedRepetition';
 import { playCyberSound } from '../../utils/helpers';
+import { CyberButton } from '../common/CyberButton';
 
 interface LabTimelineAndIndependenceProps {
   machine: Machine;
@@ -76,14 +77,14 @@ export const LabTimelineAndIndependence: React.FC<LabTimelineAndIndependenceProp
               >
                 {isDue ? 'Review Due' : `Next review: ${formatReviewDate(machine.nextReviewAt)}`}
               </span>
-              <button
-                type="button"
+              <CyberButton
+                variant="secondary"
+                size="xs"
                 onClick={handleMarkReviewed}
-                className="px-2 py-0.5 rounded bg-surface-sunken hover:bg-surface-hover border border-subtle text-xs font-medium text-secondary hover:text-primary transition-colors cursor-pointer"
                 title="Mark reviewed now and advance spaced repetition interval"
               >
                 Complete Review ({reviewCount} done)
-              </button>
+              </CyberButton>
             </div>
           )}
         </div>
@@ -97,7 +98,7 @@ export const LabTimelineAndIndependence: React.FC<LabTimelineAndIndependenceProp
                 key={mode.value}
                 type="button"
                 onClick={() => handleSelectIndependence(mode.value)}
-                className={`p-2.5 rounded-lg border text-left transition-colors cursor-pointer ${
+                className={`interactive-surface p-2.5 rounded-lg border text-left cursor-pointer active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                   isSelected
                     ? 'border-accent bg-accent-muted ring-1 ring-accent/30'
                     : 'border-subtle bg-surface-sunken/60 hover:bg-surface-hover hover:border-strong'

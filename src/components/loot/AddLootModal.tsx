@@ -7,6 +7,8 @@ import { identifyHash, getCrackingCommands } from '../../utils/hashIdentifier';
 import { toast } from '../../store/useToastStore';
 import { CyberSelect } from '../common/CyberSelect';
 import { Modal } from '../common/Modal';
+import { CyberButton } from '../common/CyberButton';
+import { IconButton } from '../common/IconButton';
 
 // A real catalog can list over a thousand machines; render a page of matches and ask for more typing.
 const TARGET_OPTIONS_MAX_RENDERED = 50;
@@ -119,25 +121,26 @@ export const AddLootModal: React.FC<AddLootModalProps> = ({
       size="lg"
       panelClassName="bg-surface-elevated machined-edge"
     >
-      <div className="p-6 space-y-4">
+      <div className="flex flex-col">
         {/* Header */}
-            <div className="flex items-center justify-between border-b border-subtle pb-3">
-              <div className="flex items-center gap-2 font-semibold text-primary text-base tracking-[-0.01em]" id="add-loot-title">
-                <Database className="w-4 h-4 text-accent" />
-                <span>Log new evidence</span>
-              </div>
-              <button
-                type="button"
-                onClick={onClose}
-                className="p-2 rounded-md text-muted hover:text-primary active:scale-[0.97] transition-colors cursor-pointer"
-                aria-label="Close modal"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
+        <div className="modal-header-bar">
+          <div className="flex items-center gap-2 font-semibold text-primary text-base tracking-[-0.01em]" id="add-loot-title">
+            <Database className="w-4 h-4 text-accent" />
+            <span>Log new evidence</span>
+          </div>
+          <IconButton
+            variant="ghost"
+            size="md"
+            onClick={onClose}
+            aria-label="Close modal"
+          >
+            <X className="w-4 h-4" />
+          </IconButton>
+        </div>
 
-            {/* Form Body */}
-            <form onSubmit={handleSubmit} className="space-y-4 text-sm">
+        {/* Form Body */}
+        <form onSubmit={handleSubmit} className="text-sm">
+          <div className="p-5 space-y-4">
               {/* Target Selector */}
               <div>
                 <label htmlFor={targetFieldId} className="block text-xs font-medium text-secondary mb-1">
@@ -171,7 +174,7 @@ export const AddLootModal: React.FC<AddLootModalProps> = ({
                     id={categoryFieldId}
                     value={category}
                     onChange={(e) => setCategory(e.target.value as EvidenceCategory)}
-                    className="w-full px-3 py-2 rounded-lg bg-surface-base border border-subtle text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 font-sans"
+                    className="control-input font-sans"
                   >
                     <option value="password">Password (plaintext)</option>
                     <option value="hash">Hash (NTLM, SHA, bcrypt)</option>
@@ -191,7 +194,7 @@ export const AddLootModal: React.FC<AddLootModalProps> = ({
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder="e.g. Administrator, root"
-                    className="w-full px-3 py-2 rounded-lg bg-surface-base border border-subtle text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 font-sans"
+                    className="control-input font-sans"
                   />
                 </div>
               </div>
@@ -207,7 +210,7 @@ export const AddLootModal: React.FC<AddLootModalProps> = ({
                   value={secret}
                   onChange={(e) => setSecret(e.target.value)}
                   placeholder="Paste password, hash string, or SSH private key..."
-                  className="w-full p-2.5 rounded-lg bg-surface-base border border-subtle text-primary font-mono text-xs tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 resize-none"
+                  className="control-textarea font-mono tabular-nums resize-none"
                 />
                 {hashCandidates.length > 0 && (
                   <div className="mt-2 p-2.5 rounded-lg bg-surface-base border border-subtle space-y-1.5 text-xs">
@@ -260,27 +263,21 @@ export const AddLootModal: React.FC<AddLootModalProps> = ({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="e.g. Dumped via Mimikatz sekurlsa::logonpasswords"
-                  className="w-full px-3 py-2 rounded-lg bg-surface-base border border-subtle text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 font-sans"
+                  className="control-input font-sans"
                 />
               </div>
+          </div>
 
-              {/* Actions */}
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-subtle">
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="px-4 py-2 max-sm:py-3 rounded-lg border border-subtle text-secondary font-medium hover:bg-surface-hover active:scale-[0.97] transition-interactive cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-4 py-2 max-sm:py-3 rounded-lg bg-accent text-on-accent font-medium hover:brightness-105 active:scale-[0.97] transition-interactive cursor-pointer shadow-xs"
-                >
-                  Save to Vault
-                </button>
-              </div>
-            </form>
+          {/* Actions */}
+          <div className="modal-footer-bar">
+            <CyberButton variant="secondary" size="md" onClick={onClose}>
+              Cancel
+            </CyberButton>
+            <CyberButton type="submit" variant="primary" size="md">
+              Save to Vault
+            </CyberButton>
+          </div>
+        </form>
       </div>
     </Modal>
   );

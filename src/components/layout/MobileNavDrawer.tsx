@@ -118,11 +118,11 @@ const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ onNavigate }) => {
   };
 
   const rowBase =
-    'w-full min-h-[44px] px-3 rounded-lg flex items-center justify-between text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+    'interactive-surface w-full min-h-[44px] px-3 rounded-lg flex items-center justify-between text-left transition-colors cursor-pointer';
   const rowState = (active: boolean) =>
     active
       ? 'bg-surface-hover text-primary font-medium'
-      : 'text-secondary hover:bg-surface-hover hover:text-primary';
+      : 'text-secondary hover:text-primary';
   const sectionLabel = 'text-[11px] font-medium text-muted px-1 mb-1';
   const iconCls = 'w-4 h-4 text-muted flex-shrink-0';
 
@@ -166,9 +166,10 @@ const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ onNavigate }) => {
                 </div>
 
                 <button
+                  type="button"
                   aria-label="Close menu"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-11 h-11 flex items-center justify-center rounded-lg text-muted hover:text-primary hover:bg-surface-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="w-11 h-11 flex items-center justify-center rounded-lg text-muted hover:text-primary hover:bg-surface-hover active:bg-surface-active active:scale-[0.97] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -188,23 +189,25 @@ const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ onNavigate }) => {
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <button
+                      type="button"
                       onClick={handleMobileQuickSave}
-                      className={`min-h-[44px] px-2 rounded-lg font-medium text-sm transition-colors flex items-center justify-center gap-1.5 border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                      className={`min-h-[44px] px-2 rounded-lg font-medium text-sm transition-colors flex items-center justify-center gap-1.5 border cursor-pointer active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                         justSavedMobile
                           ? 'bg-callout-success-bg border-callout-success-border text-callout-success-fg'
-                          : 'bg-surface-base border-subtle text-primary hover:bg-surface-hover'
+                          : 'bg-surface-base border-subtle text-primary hover:bg-surface-hover active:bg-surface-active'
                       }`}
                     >
                       {justSavedMobile ? <Check className="w-3.5 h-3.5" /> : <Save className="w-3.5 h-3.5" />}
                       <span>{justSavedMobile ? 'Saved' : 'Save data'}</span>
                     </button>
                     <button
+                      type="button"
                       onClick={() => {
                         setMobileMenuOpen(false);
                         useAuthStore.getState().setOperatorProfileModalOpen(true);
                         if (soundEnabled) playCyberSound('click');
                       }}
-                      className="min-h-[44px] px-2 rounded-lg font-medium text-sm bg-accent text-on-accent hover:bg-accent-hover transition-colors flex items-center justify-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card"
+                      className="min-h-[44px] px-2 rounded-lg font-medium text-sm bg-accent text-on-accent hover:bg-accent-hover active:bg-accent-active active:scale-[0.97] transition-colors flex items-center justify-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card"
                     >
                       <User className="w-3.5 h-3.5" />
                       <span>Profiles</span>
@@ -233,9 +236,10 @@ const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ onNavigate }) => {
                           className="h-11 w-full bg-transparent text-primary font-mono tabular-nums text-xs focus:outline-none"
                         />
                         <button
+                          type="button"
                           aria-label="Copy LHOST"
                           onClick={() => handleCopyVar(globalVars.lhost, 'lhost')}
-                          className="p-1.5 rounded transition-colors flex items-center gap-0.5 text-muted hover:text-primary cursor-pointer"
+                          className="p-2 rounded-md transition-colors flex items-center gap-0.5 text-muted hover:text-primary hover:bg-surface-hover active:bg-surface-active cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                           title="Copy LHOST"
                         >
                           {copiedVar === 'lhost' ? (
@@ -262,9 +266,10 @@ const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ onNavigate }) => {
                           className="h-11 w-full bg-transparent text-primary font-mono tabular-nums text-xs focus:outline-none"
                         />
                         <button
+                          type="button"
                           aria-label="Copy LPORT"
                           onClick={() => handleCopyVar(globalVars.lport, 'lport')}
-                          className="p-1.5 rounded transition-colors flex items-center gap-0.5 text-muted hover:text-primary cursor-pointer"
+                          className="p-2 rounded-md transition-colors flex items-center gap-0.5 text-muted hover:text-primary hover:bg-surface-hover active:bg-surface-active cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                           title="Copy LPORT"
                         >
                           {copiedVar === 'lport' ? (
@@ -475,11 +480,12 @@ const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ onNavigate }) => {
                       </div>
                     </div>
                     <button
+                      type="button"
                       onClick={() => {
                         setMobileMenuOpen(false);
                         setOperatorModalOpen(true);
                       }}
-                      className="min-h-[44px] px-2 text-xs text-accent hover:underline font-medium cursor-pointer"
+                      className="min-h-[44px] px-2 rounded-md text-xs text-accent hover:underline font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       Dossier
                     </button>
@@ -490,17 +496,18 @@ const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ onNavigate }) => {
                       href={CREATOR_PROFILE_LINKS.coffee}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="min-h-[44px] rounded-lg bg-surface-base hover:bg-surface-hover border border-subtle text-secondary hover:text-primary flex items-center justify-center gap-1.5 font-medium text-xs transition-colors"
+                      className="min-h-[44px] rounded-lg bg-surface-base hover:bg-surface-hover active:bg-surface-active border border-subtle text-secondary hover:text-primary flex items-center justify-center gap-1.5 font-medium text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       <Coffee className="w-3.5 h-3.5" />
                       <span>Buy a Coffee</span>
                     </a>
                     <button
+                      type="button"
                       onClick={() => {
                         setMobileMenuOpen(false);
                         setLicenseModalOpen(true);
                       }}
-                      className="min-h-[44px] rounded-lg bg-surface-base hover:bg-surface-hover border border-subtle text-secondary hover:text-primary flex items-center justify-center gap-1.5 text-xs font-medium transition-colors cursor-pointer"
+                      className="min-h-[44px] rounded-lg bg-surface-base hover:bg-surface-hover active:bg-surface-active border border-subtle text-secondary hover:text-primary flex items-center justify-center gap-1.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       <Scale className="w-3.5 h-3.5" />
                       <span>License</span>
@@ -514,7 +521,7 @@ const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ onNavigate }) => {
                   type="button"
                   aria-label="Scroll the menu down"
                   onClick={() => bodyRef.current?.scrollBy({ top: 320, behavior: "smooth" })}
-                  className="absolute bottom-14 left-1/2 z-10 inline-flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full border border-subtle bg-surface-card text-muted shadow-md transition-[transform,color] duration-150 hover:text-primary active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="absolute bottom-14 left-1/2 z-10 inline-flex h-8 w-8 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 -translate-x-1/2 items-center justify-center rounded-full border border-subtle bg-surface-card text-muted shadow-md transition-[transform,color] duration-150 hover:text-primary active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <ChevronDown className="h-4 w-4" aria-hidden="true" />
                 </button>

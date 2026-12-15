@@ -59,16 +59,16 @@ const STATUS_OPTIONS: CyberSelectOption<PipelineStatus>[] = [
   { value: 'completed', label: 'Completed' },
 ];
 
-const ICON_BTN =
-  'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-muted hover:bg-surface-hover hover:text-primary transition-colors duration-150 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:h-8 [@media(pointer:coarse)]:w-8 tap-target-sm';
+const OVERFLOW_TRIGGER_BTN =
+  'tap-target-sm inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-muted hover:bg-surface-hover active:bg-surface-active hover:text-primary transition-colors duration-150 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent aria-expanded:bg-surface-hover aria-expanded:text-primary';
 
 const flagBtnClass = (captured: boolean, tone: 'warn' | 'success') =>
-  `inline-flex h-6 items-center gap-1 rounded-md border px-2 font-mono text-xs font-medium tabular-nums transition-colors duration-150 active:scale-[0.97] cursor-pointer [@media(pointer:coarse)]:h-11 ${
+  `inline-flex h-6 items-center gap-1 rounded-md border px-2 font-mono text-xs font-medium tabular-nums transition-colors duration-150 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:h-11 ${
     captured
       ? tone === 'warn'
         ? 'bg-callout-warn-bg border-callout-warn-border text-callout-warn-fg'
         : 'bg-callout-success-bg border-callout-success-border text-callout-success-fg'
-      : 'bg-surface-sunken border-subtle text-muted hover:text-primary'
+      : 'bg-surface-sunken border-subtle text-muted hover:border-strong hover:text-primary active:bg-surface-active'
   }`;
 
 interface TableRowProps {
@@ -152,7 +152,7 @@ const RowActions: React.FC<Pick<TableRowProps, 'machine' | 'isActiveTarget' | 'o
       <button
         type="button"
         onClick={() => onEngageTarget(m.id)}
-        className={`inline-flex h-6 items-center gap-1 rounded-md border px-2 text-xs font-medium transition-colors duration-150 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+        className={`tap-target-sm inline-flex h-6 items-center gap-1 rounded-md border px-2 text-xs font-medium transition-colors duration-150 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11 ${
           isActiveTarget ? 'border-accent bg-accent-muted text-accent' : 'border-subtle bg-surface-sunken text-secondary hover:border-strong hover:text-primary'
         }`}
         title={isActiveTarget ? 'Currently engaged target' : 'Engage target and start timer'}
@@ -166,7 +166,7 @@ const RowActions: React.FC<Pick<TableRowProps, 'machine' | 'isActiveTarget' | 'o
         items={items}
         label={`More actions for ${m.name}`}
         triggerContent={<MoreHorizontal className="h-4 w-4" aria-hidden="true" />}
-        triggerClassName={`${ICON_BTN} aria-expanded:bg-surface-hover aria-expanded:text-primary`}
+        triggerClassName={OVERFLOW_TRIGGER_BTN}
       />
     </div>
   );
@@ -641,7 +641,7 @@ export const TableView: React.FC<TableViewProps> = ({ filteredMachines }) => {
             maxLength={40}
             placeholder="New tag"
             aria-label="Tag to add to selected targets"
-            className="h-6 w-28 rounded-sm border border-subtle bg-surface-sunken px-2 text-xs text-primary placeholder:text-muted focus:border-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/40 [@media(pointer:coarse)]:h-11"
+            className="control-input h-6 w-28 rounded-sm px-2 text-xs [@media(pointer:coarse)]:h-11"
           />
           <CyberButton type="submit" size="xs" variant="secondary" iconLeft={<Plus className="h-3 w-3" />} disabled={!tagDraft.trim()} aria-label="Add tag to selected targets">
             Add tag
@@ -772,7 +772,7 @@ export const TableView: React.FC<TableViewProps> = ({ filteredMachines }) => {
                       onClick={(e) => handleSort(field, e.shiftKey)}
                       title="Click to sort. Shift+click to add or change a secondary sort."
                       aria-label={`Sort by ${h.label}${state}`}
-                      className={`group flex min-h-6 cursor-pointer items-center gap-1.5 rounded-sm font-semibold hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${key ? 'text-primary' : ''}`}
+                      className={`tap-target-sm group flex min-h-6 cursor-pointer items-center gap-1.5 rounded-sm font-semibold hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${key ? 'text-primary' : ''}`}
                     >
                       <span>{h.label}</span>
                       <Icon className={`w-3 h-3 transition-colors group-hover:text-primary ${key ? 'text-accent' : 'text-tertiary'}`} aria-hidden="true" />

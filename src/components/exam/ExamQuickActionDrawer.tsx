@@ -24,6 +24,8 @@ import { formatSecondsToHms } from '../../utils/examPacingUtils';
 import { validateFlagFormat } from '../../utils/examComplianceUtils';
 import { ExamReportModal } from './ExamReportModal';
 import { DRAWER_SLIDE_TRANSITION } from '../../utils/motionTokens';
+import { CyberButton } from '../common/CyberButton';
+import { IconButton } from '../common/IconButton';
 
 export const ExamQuickActionDrawer: React.FC = () => {
   const navigate = useNavigate();
@@ -238,34 +240,39 @@ export const ExamQuickActionDrawer: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-1.5 flex-shrink-0">
-              <button
+              <CyberButton
+                variant="secondary"
+                size="sm"
                 data-testid="exam-drawer-export-report"
                 onClick={() => setIsReportModalOpen(true)}
-                className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-callout-success-bg hover:opacity-90 text-callout-success-fg border border-callout-success-border flex items-center gap-1 transition-[transform,background-color,border-color,color] active:scale-[0.97]"
+                className="!bg-callout-success-bg !text-callout-success-fg !border-callout-success-border"
+                iconLeft={<FileDown className="w-3 h-3" />}
                 title="1-Click Submission-Ready Exam Report Generator"
               >
-                <FileDown className="w-3 h-3" />
-                <span>Report</span>
-              </button>
+                Report
+              </CyberButton>
 
-              <button
+              <CyberButton
+                variant="secondary"
+                size="sm"
                 data-testid="exam-drawer-open-cockpit"
                 onClick={handleNavigateToExam}
-                className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-accent-muted hover:bg-surface-hover text-accent border border-accent flex items-center gap-1 transition-[transform,background-color,border-color,color] active:scale-[0.97]"
+                iconRight={<ExternalLink className="w-3 h-3" />}
                 title="Navigate to full Certification Exam Simulator"
               >
-                <span>Cockpit</span>
-                <ExternalLink className="w-3 h-3" />
-              </button>
+                Cockpit
+              </CyberButton>
 
-              <button
+              <IconButton
+                variant="ghost"
+                size="md"
+                tapTarget
                 data-testid="exam-drawer-close"
                 onClick={() => setQuickDrawerOpen(false)}
-                className="p-1.5 rounded-lg hover:bg-surface-hover text-muted hover:text-primary transition-[transform,background-color,border-color,color] active:scale-[0.97]"
                 aria-label="Close drawer"
               >
                 <X className="w-4 h-4" />
-              </button>
+              </IconButton>
             </div>
           </div>
 
@@ -312,7 +319,7 @@ export const ExamQuickActionDrawer: React.FC = () => {
                     data-testid="exam-drawer-box-select"
                     value={selectedBoxId}
                     onChange={(e) => setSelectedBoxId(e.target.value)}
-                    className="w-full bg-surface-card border border-subtle rounded-lg px-2.5 py-1.5 text-xs font-mono text-primary focus:outline-none focus:border-accent"
+                    className="control-input !bg-surface-card font-mono"
                   >
                     {boxes.map((b) => (
                       <option key={b.id} value={b.id}>
@@ -328,10 +335,10 @@ export const ExamQuickActionDrawer: React.FC = () => {
                     type="button"
                     data-testid="exam-drawer-flag-type-user"
                     onClick={() => setSelectedFlagType('user')}
-                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold border transition-[background-color,border-color,color] flex items-center justify-center gap-1.5 ${
+                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold border transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-sunken cursor-pointer flex items-center justify-center gap-1.5 ${
  selectedFlagType === 'user'
  ? 'bg-callout-warn-bg text-callout-warn-fg border-callout-warn-border'
- : 'bg-surface-card text-muted border-subtle hover:border-strong'
+ : 'bg-surface-card text-muted border-subtle hover:border-strong hover:text-primary'
  }`}
                   >
                     <Flag className="w-3 h-3" />
@@ -343,10 +350,10 @@ export const ExamQuickActionDrawer: React.FC = () => {
                     type="button"
                     data-testid="exam-drawer-flag-type-root"
                     onClick={() => setSelectedFlagType('root')}
-                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold border transition-[background-color,border-color,color] flex items-center justify-center gap-1.5 ${
+                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold border transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-sunken cursor-pointer flex items-center justify-center gap-1.5 ${
  selectedFlagType === 'root'
  ? 'bg-callout-success-bg text-callout-success-fg border-callout-success-border'
- : 'bg-surface-card text-muted border-subtle hover:border-strong'
+ : 'bg-surface-card text-muted border-subtle hover:border-strong hover:text-primary'
  }`}
                   >
                     <Shield className="w-3 h-3" />
@@ -382,19 +389,21 @@ export const ExamQuickActionDrawer: React.FC = () => {
                     value={flagInput}
                     onChange={(e) => setFlagInput(e.target.value)}
                     placeholder="e.g. 7c4a8d09ca3762af61e59520943dc264 or HTB{...}"
-                    className="w-full bg-surface-card border border-subtle rounded-lg px-3 py-2 text-xs font-mono text-primary placeholder:text-muted focus:outline-none focus:border-accent"
+                    className="control-input !bg-surface-card font-mono"
                   />
                 </div>
 
                 {/* Submit Button */}
-                <button
+                <CyberButton
                   type="submit"
+                  variant="primary"
+                  size="md"
                   data-testid="exam-drawer-submit-flag"
                   disabled={!flagInput.trim() || !flagValidation.valid}
-                  className="w-full py-2 px-3 rounded-lg text-xs font-semibold bg-accent hover:bg-accent-hover disabled:bg-surface-sunken disabled:text-muted disabled:cursor-not-allowed text-on-accent transition-[transform,background-color,border-color,color] active:scale-[0.97]"
+                  className="w-full"
                 >
                   Submit & Register Flag
-                </button>
+                </CyberButton>
               </form>
             </div>
 
@@ -427,15 +436,16 @@ export const ExamQuickActionDrawer: React.FC = () => {
                   <p className="text-[11px] text-muted">
                     Dual exam clock continues. Audio cyber alarm will sound upon conclusion.
                   </p>
-                  <button
-                    type="button"
+                  <CyberButton
+                    variant="secondary"
+                    size="md"
                     data-testid="exam-drawer-cancel-break"
                     onClick={cancelBreak}
-                    className="w-full py-1.5 px-3 rounded-lg text-xs font-semibold bg-surface-card hover:bg-surface-hover text-callout-warn-fg border border-callout-warn-border transition-[transform,background-color,border-color,color] active:scale-[0.97] flex items-center justify-center gap-1.5"
+                    className="w-full !text-callout-warn-fg !border-callout-warn-border"
+                    iconLeft={<RotateCcw className="w-3 h-3" />}
                   >
-                    <RotateCcw className="w-3 h-3" />
-                    <span>End or cancel break</span>
-                  </button>
+                    End or cancel break
+                  </CyberButton>
                 </div>
               ) : (
                 <div className="grid grid-cols-3 gap-2">
@@ -443,7 +453,7 @@ export const ExamQuickActionDrawer: React.FC = () => {
                     type="button"
                     data-testid="exam-drawer-start-bio-15"
                     onClick={() => startBreak('bio')}
-                    className="p-2 rounded-lg bg-surface-card border border-subtle hover:border-accent hover:bg-surface-hover text-center transition-[transform,background-color,border-color,color] active:scale-[0.97] group"
+                    className="p-2 rounded-lg bg-surface-card border border-subtle hover:border-accent hover:bg-surface-hover active:bg-surface-active text-center transition-[transform,background-color,border-color,color] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-sunken cursor-pointer group"
                   >
                     <div className="text-[11px] text-muted group-hover:text-accent font-medium">15m Quick</div>
                     <div className="text-xs font-semibold text-primary mt-0.5">Bio break</div>
@@ -453,7 +463,7 @@ export const ExamQuickActionDrawer: React.FC = () => {
                     type="button"
                     data-testid="exam-drawer-start-food-30"
                     onClick={() => startBreak('food')}
-                    className="p-2 rounded-lg bg-surface-card border border-subtle hover:border-accent hover:bg-surface-hover text-center transition-[transform,background-color,border-color,color] active:scale-[0.97] group"
+                    className="p-2 rounded-lg bg-surface-card border border-subtle hover:border-accent hover:bg-surface-hover active:bg-surface-active text-center transition-[transform,background-color,border-color,color] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-sunken cursor-pointer group"
                   >
                     <div className="text-[11px] text-muted group-hover:text-accent font-medium">30m Meal</div>
                     <div className="text-xs font-semibold text-primary mt-0.5">Food break</div>
@@ -463,7 +473,7 @@ export const ExamQuickActionDrawer: React.FC = () => {
                     type="button"
                     data-testid="exam-drawer-start-rest-120"
                     onClick={() => startBreak('rest')}
-                    className="p-2 rounded-lg bg-surface-card border border-subtle hover:border-accent hover:bg-surface-hover text-center transition-[transform,background-color,border-color,color] active:scale-[0.97] group"
+                    className="p-2 rounded-lg bg-surface-card border border-subtle hover:border-accent hover:bg-surface-hover active:bg-surface-active text-center transition-[transform,background-color,border-color,color] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-sunken cursor-pointer group"
                   >
                     <div className="text-[11px] text-muted group-hover:text-accent font-medium">2h Rest</div>
                     <div className="text-xs font-semibold text-primary mt-0.5">Sleep block</div>
@@ -484,7 +494,7 @@ export const ExamQuickActionDrawer: React.FC = () => {
                   type="button"
                   data-testid="exam-drawer-milestone-foothold"
                   onClick={() => handleQuickMilestone('initial_access', 'Foothold Shell')}
-                  className="py-1.5 px-2.5 rounded-lg bg-surface-card border border-subtle hover:border-accent text-[11px] text-secondary hover:text-primary text-left transition-[transform,background-color,border-color,color] active:scale-[0.97] flex items-center gap-1"
+                  className="py-1.5 px-2.5 rounded-lg bg-surface-card border border-subtle hover:border-accent hover:bg-surface-hover text-[11px] text-secondary hover:text-primary text-left transition-[transform,background-color,border-color,color] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent flex items-center gap-1 cursor-pointer"
                 >
                   <Plus className="w-2.5 h-2.5 text-accent" />
                   <span className="truncate">+ Foothold Shell</span>
@@ -494,7 +504,7 @@ export const ExamQuickActionDrawer: React.FC = () => {
                   type="button"
                   data-testid="exam-drawer-milestone-privesc"
                   onClick={() => handleQuickMilestone('priv_esc', 'Lateral Pivot / PrivEsc')}
-                  className="py-1.5 px-2.5 rounded-lg bg-surface-card border border-subtle hover:border-accent text-[11px] text-secondary hover:text-primary text-left transition-[transform,background-color,border-color,color] active:scale-[0.97] flex items-center gap-1"
+                  className="py-1.5 px-2.5 rounded-lg bg-surface-card border border-subtle hover:border-accent hover:bg-surface-hover text-[11px] text-secondary hover:text-primary text-left transition-[transform,background-color,border-color,color] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent flex items-center gap-1 cursor-pointer"
                 >
                   <Plus className="w-2.5 h-2.5 text-accent" />
                   <span className="truncate">+ Lateral Pivot</span>
@@ -504,7 +514,7 @@ export const ExamQuickActionDrawer: React.FC = () => {
                   type="button"
                   data-testid="exam-drawer-milestone-da"
                   onClick={() => handleQuickMilestone('domain_admin', 'Domain Admin Compromise')}
-                  className="py-1.5 px-2.5 rounded-lg bg-surface-card border border-subtle hover:border-accent text-[11px] text-secondary hover:text-primary text-left transition-[transform,background-color,border-color,color] active:scale-[0.97] flex items-center gap-1"
+                  className="py-1.5 px-2.5 rounded-lg bg-surface-card border border-subtle hover:border-accent hover:bg-surface-hover text-[11px] text-secondary hover:text-primary text-left transition-[transform,background-color,border-color,color] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent flex items-center gap-1 cursor-pointer"
                 >
                   <Plus className="w-2.5 h-2.5 text-accent" />
                   <span className="truncate">+ Domain Admin</span>
@@ -514,7 +524,7 @@ export const ExamQuickActionDrawer: React.FC = () => {
                   type="button"
                   data-testid="exam-drawer-milestone-root"
                   onClick={() => handleQuickMilestone('priv_esc', 'Root Hash Dumped')}
-                  className="py-1.5 px-2.5 rounded-lg bg-surface-card border border-subtle hover:border-accent text-[11px] text-secondary hover:text-primary text-left transition-[transform,background-color,border-color,color] active:scale-[0.97] flex items-center gap-1"
+                  className="py-1.5 px-2.5 rounded-lg bg-surface-card border border-subtle hover:border-accent hover:bg-surface-hover text-[11px] text-secondary hover:text-primary text-left transition-[transform,background-color,border-color,color] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent flex items-center gap-1 cursor-pointer"
                 >
                   <Plus className="w-2.5 h-2.5 text-accent" />
                   <span className="truncate">+ Root Hash Dump</span>
@@ -529,16 +539,17 @@ export const ExamQuickActionDrawer: React.FC = () => {
                   value={customMilestoneNote}
                   onChange={(e) => setCustomMilestoneNote(e.target.value)}
                   placeholder="Custom milestone note..."
-                  className="flex-1 bg-surface-card border border-subtle rounded-lg px-2.5 py-1 text-xs text-primary placeholder:text-muted focus:outline-none focus:border-accent"
+                  className="control-input flex-1 !bg-surface-card"
                 />
-                <button
+                <CyberButton
                   type="submit"
+                  variant="primary"
+                  size="md"
                   data-testid="exam-drawer-custom-milestone-submit"
                   disabled={!customMilestoneNote.trim()}
-                  className="px-2.5 py-1 rounded-lg bg-accent hover:bg-accent-hover disabled:bg-surface-sunken disabled:text-muted text-on-accent text-xs font-semibold transition-[transform,background-color,border-color,color] active:scale-[0.97]"
                 >
                   Log
-                </button>
+                </CyberButton>
               </form>
 
               {/* Recent Milestones Timeline List */}
@@ -629,14 +640,15 @@ export const ExamQuickActionDrawer: React.FC = () => {
               Press <kbd className="px-1 py-0.5 rounded bg-surface-card border border-subtle text-secondary font-mono">Alt+E</kbd> or <kbd className="px-1 py-0.5 rounded bg-surface-card border border-subtle text-secondary font-mono">Esc</kbd> to toggle
             </span>
 
-            <button
-              type="button"
+            <CyberButton
+              variant="ghost"
+              size="sm"
               onClick={handleNavigateToExam}
-              className="text-xs font-semibold text-accent hover:text-primary flex items-center gap-1 transition-colors"
+              className="!text-accent"
+              iconRight={<ExternalLink className="w-3 h-3" />}
             >
-              <span>Full simulator</span>
-              <ExternalLink className="w-3 h-3" />
-            </button>
+              Full simulator
+            </CyberButton>
           </div>
         </m.div>
       </div>

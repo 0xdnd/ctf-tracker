@@ -94,7 +94,7 @@ export const ExamSetupView: React.FC<ExamSetupViewProps> = ({
               aria-pressed={isSelected}
               data-testid={`exam-track-select-${t.toLowerCase()}`}
               onClick={() => onSelectTrack(t)}
-              className={`flex h-full w-full cursor-pointer flex-col p-4 rounded-2xl border text-left transition-interactive active:scale-[0.97] machined-edge focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+              className={`flex h-full w-full cursor-pointer flex-col p-4 rounded-2xl border text-left interactive-surface active:scale-[0.97] machined-edge focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base ${
                 isSelected ? 'bg-accent-muted border-accent ring-1 ring-accent' : 'bg-surface-card border-strong hover:border-accent'
               }`}
             >
@@ -163,7 +163,7 @@ export const ExamSetupView: React.FC<ExamSetupViewProps> = ({
             type="text"
             value={candidateName}
             onChange={(e) => onUpdateCandidateInfo({ candidateName: e.target.value })}
-            className="w-full bg-surface-sunken border border-subtle rounded-lg px-3 py-1.5 text-primary text-xs focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40 transition-colors"
+            className="control-input"
             placeholder="Your name"
           />
         </div>
@@ -178,7 +178,7 @@ export const ExamSetupView: React.FC<ExamSetupViewProps> = ({
             type="text"
             value={candidateCallsign}
             onChange={(e) => onUpdateCandidateInfo({ candidateCallsign: e.target.value })}
-            className="w-full bg-surface-sunken border border-subtle rounded-lg px-3 py-1.5 text-primary text-xs focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40 transition-colors"
+            className="control-input"
             placeholder="Your callsign"
           />
         </div>
@@ -193,7 +193,7 @@ export const ExamSetupView: React.FC<ExamSetupViewProps> = ({
             type="text"
             value={osid}
             onChange={(e) => onUpdateCandidateInfo({ osid: e.target.value })}
-            className="w-full bg-surface-sunken border border-subtle rounded-lg px-3 py-1.5 text-primary text-xs focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40 transition-colors"
+            className="control-input"
             placeholder="Your ID"
           />
         </div>
@@ -212,7 +212,7 @@ export const ExamSetupView: React.FC<ExamSetupViewProps> = ({
                 data-testid="exam-weighted-toggle"
                 checked={scoringMode === 'weighted'}
                 onChange={(e) => onSetScoringMode(e.target.checked ? 'weighted' : 'official')}
-                className="rounded border-strong bg-surface-sunken text-accent focus-visible:ring-2 focus-visible:ring-accent h-6 w-6"
+                className="rounded border-strong bg-surface-sunken text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface-base h-6 w-6"
               />
               <span className="font-medium text-secondary">Weight points by difficulty</span>
             </label>
@@ -245,15 +245,15 @@ export const ExamSetupView: React.FC<ExamSetupViewProps> = ({
           <Target className="w-4 h-4 text-muted" />
           <span>3. Mock target set ({boxes.length} machines)</span>
         </h2>
-        <button
-          type="button"
+        <CyberButton
+          variant="secondary"
+          size="sm"
           data-testid="exam-reroll-btn"
           onClick={onRerollTargets}
-          className="px-2.5 py-1 max-sm:py-3 rounded-lg bg-surface-sunken hover:bg-surface-hover text-secondary text-xs font-medium border border-subtle flex items-center gap-1 active:scale-[0.97] transition-interactive"
+          iconLeft={<Shuffle className="w-3.5 h-3.5" />}
         >
-          <Shuffle className="w-3.5 h-3.5" />
-          <span>Re-roll targets</span>
-        </button>
+          Re-roll targets
+        </CyberButton>
       </div>
 
       <div className="flex flex-wrap items-end gap-2 text-xs">
@@ -273,18 +273,18 @@ export const ExamSetupView: React.FC<ExamSetupViewProps> = ({
             onKeyDown={(e) => {
               if (e.key === 'Enter') onApplySeedDraft();
             }}
-            className="w-40 bg-surface-sunken border border-subtle rounded-lg px-3 py-1.5 text-primary text-xs font-mono tracking-wider focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40 transition-colors"
+            className="control-input !w-40 font-mono tracking-wider"
           />
         </div>
-        <button
-          type="button"
+        <CyberButton
+          variant="secondary"
+          size="sm"
           data-testid="exam-seed-apply-btn"
           onClick={onApplySeedDraft}
           disabled={normalizeExamSeed(seedDraft) === seed}
-          className="px-2.5 py-1.5 max-sm:py-3 rounded-lg bg-surface-sunken hover:bg-surface-hover text-secondary text-xs font-medium border border-subtle disabled:opacity-50 active:scale-[0.97] transition-interactive"
         >
           Use seed
-        </button>
+        </CyberButton>
         <span className="text-[11px] text-muted pb-2">
           Current seed: <strong data-testid="exam-seed-display" className="font-mono text-primary tracking-wider">{seed}</strong>
         </span>

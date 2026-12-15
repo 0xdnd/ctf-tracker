@@ -31,7 +31,7 @@ const stillNeededLabel = (item: StillNeededItem): string => {
 };
 
 const chipClass =
-  'inline-flex min-h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-subtle bg-surface-card px-2.5 py-1 text-xs text-secondary transition-[transform,background-color,border-color,color] hover:border-strong hover:text-primary active:scale-[0.97] [@media(pointer:coarse)]:min-h-11';
+  'interactive-surface inline-flex min-h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-subtle bg-surface-card px-2.5 py-1 text-xs text-secondary hover:border-strong hover:text-primary active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11';
 
 export const MachineSummaryStrip: React.FC<MachineSummaryStripProps> = ({ machine, machineLoot, onNavigate }) => {
   const portCount = getPortCount(machine);

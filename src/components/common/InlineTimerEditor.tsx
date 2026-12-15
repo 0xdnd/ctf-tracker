@@ -10,7 +10,7 @@ interface InlineTimerEditorProps {
   showReset?: boolean;
 }
 
-const BTN = 'inline-flex h-6 w-6 items-center justify-center rounded cursor-pointer hover:bg-surface-hover';
+const BTN = 'inline-flex h-6 w-6 items-center justify-center rounded cursor-pointer hover:bg-surface-hover active:bg-surface-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent tap-target-sm';
 const FORM_BTN = `${BTN} border border-subtle bg-surface-card`;
 const ICO = { className: 'h-3 w-3', 'aria-hidden': true as const };
 
@@ -117,8 +117,8 @@ export const InlineTimerEditor: React.FC<InlineTimerEditorProps> = ({
           }}
           placeholder="70 or 1h 10m"
           aria-label="Set elapsed time (minutes or 1h 10m)"
-          className={`h-6 w-28 rounded border bg-surface-sunken px-1.5 font-mono text-[11px] text-primary focus:outline-none focus:ring-1 ${
-            invalid ? 'border-callout-danger-border focus:ring-callout-danger-border' : 'border-accent/50 focus:ring-accent'
+          className={`h-6 w-28 rounded border bg-surface-sunken px-1.5 font-mono text-[11px] text-primary focus-visible:outline-none focus-visible:ring-2 ${
+            invalid ? 'border-callout-danger-border focus-visible:ring-callout-danger-border' : 'border-accent/50 focus-visible:ring-accent'
           }`}
         />
         <button type="submit" aria-label="Apply elapsed time" title="Set time" className={`${FORM_BTN} text-callout-success-fg`}>

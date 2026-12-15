@@ -217,7 +217,7 @@ export const OverflowMenu: React.FC<OverflowMenuProps> = ({
         className={
           triggerContent
             ? triggerClassName
-            : 'inline-flex h-8 w-8 items-center justify-center rounded-md border border-transparent text-secondary transition-[background-color,color,transform] duration-150 hover:bg-surface-hover hover:text-primary active:scale-[0.97] aria-expanded:bg-surface-hover aria-expanded:text-primary [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11'
+            : 'ui-control-states inline-flex h-8 w-8 items-center justify-center rounded-lg border border-transparent text-secondary hover:border-subtle hover:bg-surface-hover hover:text-primary active:bg-surface-active aria-expanded:bg-surface-hover aria-expanded:text-primary [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11'
         }
       >
         {triggerContent ?? <MoreHorizontal className="h-4 w-4" aria-hidden="true" />}
@@ -255,10 +255,10 @@ export const OverflowMenu: React.FC<OverflowMenuProps> = ({
                   triggerRef.current?.focus();
                   item.onSelect();
                 }}
-                className={`flex h-8 w-full items-center gap-2 rounded-md px-2 text-left text-[13px] font-medium transition-colors duration-100 focus:bg-surface-hover disabled:cursor-not-allowed disabled:opacity-50 [@media(pointer:coarse)]:h-11 ${
+                className={`ui-focus-tight flex h-8 w-full items-center gap-2 rounded-md px-2 text-left text-[13px] font-medium transition-colors duration-100 focus:bg-surface-hover disabled:cursor-not-allowed disabled:opacity-45 disabled:pointer-events-none [@media(pointer:coarse)]:h-11 ${
                   item.danger
                     ? 'text-callout-danger-fg hover:bg-callout-danger-bg focus:bg-callout-danger-bg'
-                    : 'text-secondary hover:bg-surface-hover hover:text-primary focus:text-primary'
+                    : 'text-secondary hover:bg-surface-hover hover:text-primary active:bg-surface-active focus:text-primary'
                 }`}
               >
                 {item.icon && (

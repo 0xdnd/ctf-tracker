@@ -137,7 +137,7 @@ export const FieldManualHeader: React.FC<FieldManualHeaderProps> = ({
                     value={jumpSearchQuery}
                     onChange={(e) => setJumpSearchQuery(e.target.value)}
                     placeholder="Type note name, tag, or tool..."
-                    className="w-full bg-surface-card px-2.5 py-1.5 rounded-lg border border-accent/40 text-primary text-xs focus:outline-none focus:border-accent"
+                    className="control-input !h-8 !bg-surface-card text-xs"
                   />
                   <div className="max-h-72 overflow-y-auto space-y-1 divide-y divide-subtle/30">
                     {(jumpSearchQuery.trim() ? allActiveNotes : filteredCptsNotes)

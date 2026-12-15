@@ -39,11 +39,9 @@ export const CyberButton = React.forwardRef<HTMLButtonElement, CyberButtonProps>
   type = 'button',
   ...props
 }, ref) => {
-  const storeSoundEnabled = useCtfStore((s) => s.soundEnabled);
-  const soundEnabled = explicitSound ?? storeSoundEnabled;
-
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (disabled || isLoading) return;
+    const soundEnabled = explicitSound ?? Boolean(useCtfStore.getState?.()?.soundEnabled);
     if (soundEnabled && soundType) {
       playCyberSound(soundType);
     }
@@ -57,9 +55,9 @@ export const CyberButton = React.forwardRef<HTMLButtonElement, CyberButtonProps>
   // lg: 40px height, 10px radius (rounded-lg)
   const sizeClasses: Record<CyberButtonSize, string> = {
     xs: 'h-6 px-2 text-xs gap-1 rounded-sm',
-    sm: 'h-7 px-2.5 text-xs gap-1.5 rounded-md',
-    md: 'h-8 px-3 text-[13px] gap-1.5 rounded-md',
-    lg: 'h-10 px-4 text-sm gap-2 rounded-lg',
+    sm: 'h-7 px-2.5 text-xs gap-1.5 rounded-md [@media(pointer:coarse)]:min-h-11',
+    md: 'h-8 px-3 text-[13px] gap-1.5 rounded-md [@media(pointer:coarse)]:min-h-11',
+    lg: 'h-10 px-4 text-sm gap-2 rounded-lg [@media(pointer:coarse)]:min-h-11',
   };
 
   const iconSizes: Record<CyberButtonSize, string> = {
@@ -69,44 +67,44 @@ export const CyberButton = React.forwardRef<HTMLButtonElement, CyberButtonProps>
     lg: 'w-4 h-4',
   };
 
-  // Semantic Token Variant Matrix (WCAG AAA in both Dark and Light modes):
+  // Semantic Token Variant Matrix (WCAG AA+ in both Dark and Light modes):
   const variantClasses: Record<CyberButtonVariant, string> = {
     default:
-      'bg-surface-elevated hover:bg-surface-hover ' +
+      'bg-surface-elevated hover:bg-surface-hover active:bg-surface-active ' +
       'border border-subtle hover:border-strong ' +
       'text-primary ' +
       'shadow-xs dark:shadow-none machined-edge',
 
     primary:
-      'bg-accent hover:brightness-105 active:brightness-95 ' +
-      'text-on-accent font-medium ' +
+      'bg-accent hover:bg-accent-hover active:bg-accent-active ' +
+      'text-on-accent font-semibold ' +
       'border border-accent shadow-xs',
 
     secondary:
-      'bg-surface-card hover:bg-surface-hover ' +
+      'bg-surface-card hover:bg-surface-hover active:bg-surface-active ' +
       'border border-subtle hover:border-strong ' +
-      'text-primary ' +
+      'text-secondary hover:text-primary ' +
       'shadow-xs',
 
     danger:
-      'bg-callout-danger-bg hover:brightness-95 active:brightness-90 ' +
+      'bg-callout-danger-bg hover:bg-callout-danger-border/25 active:bg-callout-danger-border/35 ' +
       'border border-callout-danger-border ' +
       'text-callout-danger-fg font-medium',
 
     ghost:
-      'bg-transparent hover:bg-surface-hover ' +
+      'bg-transparent hover:bg-surface-hover active:bg-surface-active ' +
       'border border-transparent ' +
       'text-secondary hover:text-primary',
 
     outline:
-      'bg-transparent hover:bg-surface-card ' +
-      'border border-subtle hover:border-strong ' +
+      'bg-transparent hover:bg-surface-hover active:bg-surface-active ' +
+      'border border-strong ' +
       'text-primary',
 
     hardware:
-      'bg-surface-sunken hover:bg-surface-hover ' +
+      'bg-surface-sunken hover:bg-surface-hover active:bg-surface-active ' +
       'border border-subtle hover:border-strong ' +
-      'text-secondary ' +
+      'text-secondary hover:text-primary ' +
       'machined-edge',
   };
 
@@ -120,7 +118,7 @@ export const CyberButton = React.forwardRef<HTMLButtonElement, CyberButtonProps>
       className={`inline-flex items-center justify-center font-medium select-none cursor-pointer transition-[background-color,border-color,color,opacity,transform] duration-150 ` +
         `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base ` +
         `active:scale-[0.97] ` +
-        `disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed ` +
+        `disabled:opacity-45 disabled:pointer-events-none disabled:cursor-not-allowed disabled:shadow-none ` +
         `${sizeClasses[size]} ${variantClasses[variant]} ${className}`}
       {...props}
     >

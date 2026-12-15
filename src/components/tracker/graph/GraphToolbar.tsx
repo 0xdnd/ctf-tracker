@@ -15,6 +15,7 @@ import {
   Workflow,
   MoreHorizontal
 } from 'lucide-react';
+import { IconButton } from '../../common/IconButton';
 
 interface GraphToolbarProps {
   scale: number;
@@ -79,92 +80,102 @@ export const GraphToolbar: React.FC<GraphToolbarProps> = ({
         {Math.round(scale * 100)}%
       </span>
 
-      <button
-        type="button"
+      <IconButton
+        variant="ghost"
+        size="sm"
+        tapTarget
+        pressed={moreOpen}
         onClick={() => setMoreOpen((o) => !o)}
         aria-expanded={moreOpen}
         aria-label={moreOpen ? 'Fewer tools' : 'More tools'}
         title={moreOpen ? 'Fewer tools' : 'More tools'}
-        className="sm:hidden p-1.5 rounded-md hover:bg-surface-hover text-muted hover:text-primary active:scale-[0.97] cursor-pointer"
+        className="sm:hidden"
       >
         <MoreHorizontal className="w-4 h-4" />
-      </button>
+      </IconButton>
 
       <div className={secondary}>
       {/* Interactive Pivot Vector Connection Mode Button */}
-      <button
+      <IconButton
         data-testid="graph-connect-vector"
+        variant={isConnectingMode ? 'accent' : 'ghost'}
+        size="sm"
+        tapTarget
+        pressed={isConnectingMode}
         onClick={onToggleConnecting}
-        className={`px-2.5 py-1 rounded-md text-xs font-semibold font-mono transition-[transform,background-color,border-color,color] active:scale-[0.97] flex items-center gap-1.5 cursor-pointer ${
-          isConnectingMode
-            ? 'bg-accent text-on-accent font-semibold shadow-xs'
-            : 'hover:bg-surface-hover text-accent border border-transparent hover:border-subtle'
-        }`}
+        className={isConnectingMode ? '' : 'text-accent hover:text-accent'}
         title={isConnectingMode ? 'Stop linking (Alt+C)' : 'Link two machines (Alt+C)'}
         aria-label={isConnectingMode ? 'Stop linking' : 'Add link'}
       >
-        <Network className="w-3.5 h-3.5" />
-        <span className="hidden text-xs">
-          {isConnectingMode ? 'Linking...' : 'Add link'}
-        </span>
-      </button>
+        <Network className="w-4 h-4" />
+        <span className="hidden text-xs">{isConnectingMode ? 'Linking...' : 'Add link'}</span>
+      </IconButton>
 
       {/* Export Obsidian Canvas */}
-      <button
+      <IconButton
         data-testid="graph-export-canvas"
+        variant="ghost"
+        size="sm"
+        tapTarget
         onClick={handleExportObsidian}
-        className="p-1.5 rounded-md hover:bg-surface-hover text-callout-tip-fg hover:text-callout-tip-fg transition-[transform,background-color,border-color,color] active:scale-[0.97] flex items-center gap-1 cursor-pointer"
+        className="text-callout-tip-fg hover:text-callout-tip-fg"
         title="Export as an Obsidian canvas file (.canvas)"
         aria-label="Export canvas file"
       >
         <Download className="w-4 h-4" />
-        <span className="text-xs font-semibold hidden">Canvas file</span>
-      </button>
+        <span className="hidden text-xs">Canvas file</span>
+      </IconButton>
 
       {/* Export SVG */}
-      <button
+      <IconButton
         data-testid="graph-export-svg"
+        variant="ghost"
+        size="sm"
+        tapTarget
         onClick={handleExportSvg}
-        className="p-1.5 rounded-md hover:bg-surface-hover text-accent hover:text-callout-info-fg transition-[transform,background-color,border-color,color] active:scale-[0.97] flex items-center gap-1 cursor-pointer"
+        className="text-accent hover:text-callout-info-fg"
         title="Export as an SVG image (.svg)"
         aria-label="Export SVG"
       >
         <Share2 className="w-4 h-4" />
-        <span className="text-xs font-semibold hidden">SVG</span>
-      </button>
+        <span className="hidden text-xs font-semibold">SVG</span>
+      </IconButton>
 
       <div className="h-px w-4 bg-border-subtle my-0.5" />
 
-      <button
-        type="button"
+      <IconButton
         data-testid="graph-undo"
+        variant="ghost"
+        size="sm"
+        tapTarget
         onClick={() => { undo(); }}
         disabled={!canUndo}
         aria-label="Undo"
-        className="p-1.5 rounded-md hover:bg-surface-hover text-muted hover:text-primary transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-muted disabled:active:scale-100"
         title={undoLabel ? `Undo ${undoLabel} (Ctrl/Cmd+Z)` : 'Undo (Ctrl/Cmd+Z)'}
       >
         <Undo2 className="w-4 h-4" />
-      </button>
-      <button
-        type="button"
+      </IconButton>
+      <IconButton
         data-testid="graph-redo"
+        variant="ghost"
+        size="sm"
+        tapTarget
         onClick={() => { redo(); }}
         disabled={!canRedo}
         aria-label="Redo"
-        className="p-1.5 rounded-md hover:bg-surface-hover text-muted hover:text-primary transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-muted disabled:active:scale-100"
         title={redoLabel ? `Redo ${redoLabel} (Ctrl/Cmd+Shift+Z)` : 'Redo (Ctrl/Cmd+Shift+Z)'}
       >
         <Redo2 className="w-4 h-4" />
-      </button>
-      <button
-        type="button"
+      </IconButton>
+      <IconButton
         data-testid="graph-auto-layout"
+        variant="ghost"
+        size="sm"
+        tapTarget
         onClick={handleAutoLayout}
         disabled={autoLayoutDisabled}
         aria-disabled={autoLayoutDisabled ? true : undefined}
         aria-label="Auto layout"
-        className="p-1.5 rounded-md hover:bg-surface-hover text-muted hover:text-primary transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-muted disabled:active:scale-100"
         title={
           showAllNodes
             ? 'Auto layout is available in scoped view'
@@ -174,77 +185,82 @@ export const GraphToolbar: React.FC<GraphToolbarProps> = ({
         }
       >
         <Workflow className="w-4 h-4" />
-      </button>
+      </IconButton>
 
       </div>
 
       <div className="h-px w-4 bg-border-subtle my-0.5" />
 
-      <button
-        type="button"
+      <IconButton
         data-testid="graph-zoom-in"
+        variant="ghost"
+        size="sm"
+        tapTarget
         onClick={handleZoomIn}
         aria-label="Zoom In"
-        className="p-1.5 rounded-md hover:bg-surface-hover text-muted hover:text-primary transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer"
         title="Zoom In (+)"
       >
         <ZoomIn className="w-4 h-4" />
-      </button>
-      <button
-        type="button"
+      </IconButton>
+      <IconButton
         data-testid="graph-zoom-out"
+        variant="ghost"
+        size="sm"
+        tapTarget
         onClick={handleZoomOut}
         aria-label="Zoom Out"
-        className="p-1.5 rounded-md hover:bg-surface-hover text-muted hover:text-primary transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer"
         title="Zoom Out (-)"
       >
         <ZoomOut className="w-4 h-4" />
-      </button>
+      </IconButton>
       <div className={secondary}>
-      <button
-        type="button"
+      <IconButton
         data-testid="graph-reset-view"
+        variant="ghost"
+        size="sm"
+        tapTarget
         onClick={handleResetView}
         aria-label="Reset View"
-        className="p-1.5 rounded-md hover:bg-surface-hover text-muted hover:text-primary transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer"
         title="Reset View (1:1)"
       >
         <RotateCcw className="w-4 h-4" />
-      </button>
+      </IconButton>
       </div>
-      <button
-        type="button"
+      <IconButton
         data-testid="graph-fit-screen"
+        variant="ghost"
+        size="sm"
+        tapTarget
         onClick={handleFitToScreen}
         aria-label="Fit to Screen"
-        className="p-1.5 rounded-md hover:bg-surface-hover text-muted hover:text-primary transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer"
         title="Fit to Screen (Framing)"
       >
         <Focus className="w-4 h-4" />
-      </button>
+      </IconButton>
       <div className={secondary}>
-      <button
-        type="button"
+      <IconButton
         data-testid="graph-center-selection"
+        variant="ghost"
+        size="sm"
+        tapTarget
         onClick={handleCenterSelection}
         aria-label="Center on selected machine"
-        className="p-1.5 rounded-md hover:bg-surface-hover text-muted hover:text-primary transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer"
         title="Center on the selected machine, or the middle of the graph if none is selected"
       >
         <Crosshair className="w-4 h-4" />
-      </button>
-      <button
-        type="button"
+      </IconButton>
+      <IconButton
         data-testid="graph-fullscreen-toggle"
+        variant={isFullscreen ? 'accent' : 'ghost'}
+        size="sm"
+        tapTarget
+        pressed={isFullscreen}
         onClick={() => setIsFullscreen(!isFullscreen)}
         aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-        className={`p-1.5 rounded-md transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer ${
-          isFullscreen ? 'bg-accent text-on-accent font-semibold' : 'hover:bg-surface-hover text-muted hover:text-primary'
-        }`}
         title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
       >
         {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
-      </button>
+      </IconButton>
       </div>
     </div>
   );

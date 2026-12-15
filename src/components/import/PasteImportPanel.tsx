@@ -1,4 +1,5 @@
 import { CyberSelect } from '../common/CyberSelect';
+import { CyberButton } from '../common/CyberButton';
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Check, ClipboardPaste, Plus } from 'lucide-react';
 import { useShallow } from 'zustand/react/shallow';
@@ -178,7 +179,7 @@ export const PasteImportPanel: React.FC<PasteImportPanelProps> = ({ onApplied, f
               if (!preview) updateText(e.target.value);
             }}
             placeholder={'e.g.\nLame\nForest\nSauna'}
-            className="w-full p-3 rounded-xl bg-surface-sunken border border-subtle text-sm text-primary placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent resize-y font-mono"
+            className="control-textarea p-3 rounded-xl text-sm resize-y font-mono"
           />
         </div>
         <div className="space-y-1">
@@ -194,22 +195,26 @@ export const PasteImportPanel: React.FC<PasteImportPanelProps> = ({ onApplied, f
             triggerClassName="w-full"
           />
           {preview ? (
-            <button
+            <CyberButton
               ref={backRef}
-              type="button"
+              variant="ghost"
+              size="xs"
+              soundEnabled={false}
               onClick={() => togglePreview(false)}
-              className="text-xs text-secondary underline underline-offset-2 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded min-h-6 [@media(pointer:coarse)]:min-h-11"
+              className="underline underline-offset-2"
             >
               Back to my list
-            </button>
+            </CyberButton>
           ) : (
-            <button
-              type="button"
+            <CyberButton
+              variant="ghost"
+              size="xs"
+              soundEnabled={false}
               onClick={() => togglePreview(true)}
-              className="text-xs text-secondary underline underline-offset-2 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded min-h-6 [@media(pointer:coarse)]:min-h-11"
+              className="underline underline-offset-2"
             >
               Preview with an example
-            </button>
+            </CyberButton>
           )}
         </div>
       </div>
@@ -253,7 +258,7 @@ export const PasteImportPanel: React.FC<PasteImportPanelProps> = ({ onApplied, f
                           disabled={preview}
                           onClick={() => setPicked((p) => ({ ...p, [raw]: o.id }))}
                           aria-label={`Add ${o.name} (${o.platform}) in place of ${raw}`}
-                          className="inline-flex items-center gap-1 px-2 min-h-7 rounded-md border border-subtle bg-surface-card text-primary hover:bg-surface-hover disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11"
+                          className="inline-flex items-center gap-1 px-2 min-h-7 rounded-md border border-subtle bg-surface-card text-primary hover:bg-surface-hover active:bg-surface-active active:scale-[0.97] disabled:opacity-45 disabled:pointer-events-none disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11"
                         >
                           <Plus className="w-3 h-3" aria-hidden="true" />
                           <span>{o.name}</span>
@@ -283,31 +288,33 @@ export const PasteImportPanel: React.FC<PasteImportPanelProps> = ({ onApplied, f
         </p>
         <div className="flex flex-wrap items-center gap-2 max-sm:w-full max-sm:flex-col-reverse">
         {onSkip && (
-          <button
-            type="button"
+          <CyberButton
+            variant="ghost"
+            size="sm"
+            soundEnabled={false}
             onClick={onSkip}
-            className="text-xs text-secondary underline underline-offset-2 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded min-h-6 px-1 [@media(pointer:coarse)]:min-h-11"
+            className="max-sm:w-full"
           >
             Skip, I&apos;m starting fresh
-          </button>
+          </CyberButton>
         )}
-        <button
-          type="button"
+        <CyberButton
+          variant="primary"
+          size="lg"
+          soundEnabled={false}
           onClick={apply}
           disabled={preview || newRows.length === 0}
-          className="inline-flex items-center justify-center gap-2 px-4 h-10 rounded-xl text-sm font-medium bg-accent hover:brightness-110 text-on-accent disabled:opacity-40 disabled:cursor-not-allowed transition-[filter,transform] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent max-sm:w-full [@media(pointer:coarse)]:h-11"
+          iconLeft={<Check className="w-4 h-4" aria-hidden="true" />}
+          className="max-sm:w-full"
         >
-          <Check className="w-4 h-4" aria-hidden="true" />
-          <span>
-              {preview
-                ? 'Preview only: nothing is saved'
-                : !catalogReady && text.trim()
-                  ? 'Loading the machine catalog...'
-                  : text.trim()
-                    ? `Apply: ${countsLabel}`
-                    : 'Apply import'}
-            </span>
-        </button>
+          {preview
+            ? 'Preview only: nothing is saved'
+            : !catalogReady && text.trim()
+              ? 'Loading the machine catalog...'
+              : text.trim()
+                ? `Apply: ${countsLabel}`
+                : 'Apply import'}
+        </CyberButton>
         </div>
       </div>
     </section>
