@@ -356,53 +356,56 @@ export const MethodologyPage: React.FC = () => {
             size="md"
             title={`Copy entire ${phaseCount}-Phase Playbook to Obsidian / GitBook Markdown`}
             onClick={handleExportFullMarkdown}
-            iconLeft={copiedAllMd ? <Check className="h-3.5 w-3.5 text-callout-success-fg" /> : <Download className="h-3.5 w-3.5" />}
+            iconLeft={copiedAllMd ? <Check className="h-3.5 w-3.5 text-callout-success-fg copy-pop" /> : <Download className="h-3.5 w-3.5" />}
             className="[@media(pointer:coarse)]:h-11"
           >
             {copiedAllMd ? 'Copied playbook' : 'Export playbook (.md)'}
           </CyberButton>
         }
       >
-        {!activeTargetMachine && (
-          <div className="mb-2">
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-subtle bg-surface-sunken px-2.5 py-1 text-xs font-medium text-secondary">
-              Global scratchpad · Engage a target to save progress per box
-            </span>
-          </div>
-        )}
-        {/* View mode: reference playbook vs live target checklist vs transfers vs tty vs encoder */}
-        <ScrollFade data-tour="methodology-tabs" fadeSize="3.5rem" className="-mx-4 px-4 sm:mx-0 sm:px-0 max-sm:pr-14">
-          <SegmentedControl<typeof viewMode>
-            mode="tablist"
-            size="md"
-            ariaLabel="Methodology views"
-            value={viewMode}
-            onChange={(next) => {
-              setViewMode(next);
-              if (soundEnabled) playCyberSound('click');
-            }}
-            options={([
-              { value: 'playbook', label: 'Playbook', icon: <BookOpen className="h-3.5 w-3.5" /> },
-              {
-                value: 'checklist',
-                label: activeTargetMachine ? (
-                  <span className="inline-flex items-center gap-1.5">
-                    <span>Live checklist</span>
-                    <span className="rounded bg-surface-sunken px-1.5 text-xs font-medium text-secondary">
-                      {activeTargetMachine.name}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          {/* View mode: reference playbook vs live target checklist vs transfers vs tty vs encoder */}
+          <ScrollFade data-tour="methodology-tabs" fadeSize="3.5rem" className="-mx-4 px-4 sm:mx-0 sm:px-0 max-sm:pr-14">
+            <SegmentedControl<typeof viewMode>
+              mode="tablist"
+              size="md"
+              ariaLabel="Methodology views"
+              value={viewMode}
+              onChange={(next) => {
+                setViewMode(next);
+                if (soundEnabled) playCyberSound('click');
+              }}
+              options={([
+                { value: 'playbook', label: 'Playbook', icon: <BookOpen className="h-3.5 w-3.5" /> },
+                {
+                  value: 'checklist',
+                  label: activeTargetMachine ? (
+                    <span className="inline-flex items-center gap-1.5">
+                      <span>Live checklist</span>
+                      <span className="rounded bg-surface-sunken px-1.5 text-xs font-medium text-secondary">
+                        {activeTargetMachine.name}
+                      </span>
                     </span>
-                  </span>
-                ) : (
-                  'Live checklist'
-                ),
-                icon: <CheckCircle2 className="h-3.5 w-3.5" />,
-              },
-              { value: 'transfers', label: 'File Transfers', icon: <Download className="h-3.5 w-3.5" /> },
-              { value: 'tty', label: 'TTY Stabilization', icon: <Terminal className="h-3.5 w-3.5" /> },
-              { value: 'encoder', label: 'PowerShell Encoder', icon: <Cpu className="h-3.5 w-3.5" /> },
-            ] satisfies SegmentedOption<typeof viewMode>[])}
-          />
-        </ScrollFade>
+                  ) : (
+                    'Live checklist'
+                  ),
+                  icon: <CheckCircle2 className="h-3.5 w-3.5" />,
+                },
+                { value: 'transfers', label: 'File Transfers', icon: <Download className="h-3.5 w-3.5" /> },
+                { value: 'tty', label: 'TTY Stabilization', icon: <Terminal className="h-3.5 w-3.5" /> },
+                { value: 'encoder', label: 'PowerShell Encoder', icon: <Cpu className="h-3.5 w-3.5" /> },
+              ] satisfies SegmentedOption<typeof viewMode>[])}
+            />
+          </ScrollFade>
+          {!activeTargetMachine && (
+            <span
+              className="inline-flex items-center gap-1.5 rounded-md border border-subtle bg-surface-sunken px-2 py-1 text-[11px] font-medium text-secondary whitespace-nowrap"
+              title="Engage a target in Tracker to save checklist progress per box"
+            >
+              Global scratchpad
+            </span>
+          )}
+        </div>
       </PageHeader>
 
       {/* Your details (global variables) */}
@@ -634,7 +637,7 @@ export const MethodologyPage: React.FC = () => {
             {/* Service branch chips */}
             <div id="methodology-filter-panel" className={`flex-wrap items-center justify-between gap-x-3 gap-y-2 ${filtersOpen ? 'flex' : 'max-sm:hidden sm:flex'}`}>
               <div className="min-w-0 flex-1 basis-full sm:basis-0">
-                <ScrollFade className="flex flex-nowrap items-center gap-1.5 py-1 pl-1">
+                <ScrollFade fadeSize="3rem" className="flex flex-nowrap items-center gap-1.5 py-1 pl-1 pr-8">
                   <span className="mr-1 flex-shrink-0 text-xs text-muted">Branches</span>
                   <FilterChip
                     label="All Branches"
@@ -816,7 +819,7 @@ export const MethodologyPage: React.FC = () => {
                                             >
                                               {copiedPsId === snippetKey ? (
                                                 <>
-                                                  <Check className="h-3.5 w-3.5 text-syntax-string" />
+                                                  <Check className="h-3.5 w-3.5 text-syntax-string copy-pop" />
                                                   <span className="text-syntax-string">Copied PS</span>
                                                 </>
                                               ) : (
@@ -835,7 +838,7 @@ export const MethodologyPage: React.FC = () => {
                                             >
                                               {isCopied ? (
                                                 <>
-                                                  <Check className="h-3.5 w-3.5 text-syntax-string" />
+                                                  <Check className="h-3.5 w-3.5 text-syntax-string copy-pop" />
                                                   <span className="text-syntax-string">Copied</span>
                                                 </>
                                               ) : (

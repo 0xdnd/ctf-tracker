@@ -119,7 +119,7 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
     >
       <defs>
         <pattern id="graph-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-          <circle cx="12" cy="12" r="1" fill={tokens.gridColor} opacity="0.24" />
+          <circle cx="12" cy="12" r={isDark ? '1' : '1.15'} fill={tokens.gridColor} opacity={isDark ? '0.24' : '0.42'} />
         </pattern>
         <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="#10B981" stopOpacity="0.45" />

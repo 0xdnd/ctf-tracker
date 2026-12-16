@@ -1,6 +1,8 @@
 import { createPortal } from 'react-dom';
 import React, { useMemo, useState } from 'react';
+import { AnimatePresence, m } from 'framer-motion';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
+import { DRAWER_SLIDE_TRANSITION, MOTION_TRANSITIONS } from '../../utils/motionTokens';
 import {
   X,
   RotateCcw,
@@ -347,26 +349,33 @@ export const FilterDrawer: React.FC = () => {
     return `${filters.selectedTags.length} tag${filters.selectedTags.length > 1 ? 's' : ''} applied`;
   }, [filters.selectedTags]);
 
-  if (!filterDrawerOpen) return null;
-
   return createPortal(
-    <div className="fixed inset-0 z-[100]">
-      {/* Backdrop */}
-      <div 
-        role="presentation"
-        className="absolute inset-0 bg-surface-inverse/70 backdrop-blur-sm transition-opacity animate-in fade-in duration-200"
-        onClick={() => setFilterDrawerOpen(false)}
-      />
-      
-      {/* Slide-out Drawer */}
-      <div 
-        ref={trapRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Advanced filters drawer"
-        className="absolute inset-y-0 right-0 w-full max-w-[420px] sm:max-w-[460px] bg-surface-card border-l border-subtle shadow-2xl flex flex-col will-change-transform animate-in slide-in-from-right duration-200"
-        style={{ transform: 'translate3d(0, 0, 0)', contain: 'layout paint' }}
-      >
+    <AnimatePresence>
+      {filterDrawerOpen && (
+        <div className="fixed inset-0 z-[100]">
+          {/* Backdrop */}
+          <m.div
+            role="presentation"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={MOTION_TRANSITIONS.fastFade}
+            className="absolute inset-0 bg-surface-inverse/70 backdrop-blur-sm"
+            onClick={() => setFilterDrawerOpen(false)}
+          />
+
+          {/* Slide-out Drawer */}
+          <m.div
+            ref={trapRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Advanced filters drawer"
+            initial={{ x: '100%' }}
+            animate={{ x: 0, transition: DRAWER_SLIDE_TRANSITION.enter }}
+            exit={{ x: '100%', transition: DRAWER_SLIDE_TRANSITION.exit }}
+            className="absolute inset-y-0 right-0 w-full max-w-[420px] sm:max-w-[460px] bg-surface-card border-l border-subtle shadow-2xl flex flex-col will-change-transform"
+            style={{ contain: 'layout paint' }}
+          >
         
         {/* Drawer Header */}
         <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-subtle bg-surface-card">
@@ -776,8 +785,10 @@ export const FilterDrawer: React.FC = () => {
             Show {matchingMachinesCount} Targets
           </CyberButton>
         </div>
-      </div>
-    </div>,
+          </m.div>
+        </div>
+      )}
+    </AnimatePresence>,
     document.body
   );
 };

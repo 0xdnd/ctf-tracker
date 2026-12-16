@@ -109,10 +109,11 @@ describe('GridCardCompact flags and chips', () => {
     expect(screen.queryByRole('menuitem', { name: /flag/i })).toBeNull();
   });
 
-  it('writes the overflow count out as "+N more" with the hidden names in the label', () => {
-    mount('recon', undefined, { tags: ['smb', 'samba'] });
-    const pill = screen.getByRole('button', { name: /more: / });
-    expect(pill).toHaveTextContent(/^\+\d+ more$/);
-    expect(pill).toHaveAttribute('aria-label', expect.stringContaining('smb'));
+  it('keeps compact phone rows uncluttered by showing platform, OS, and difficulty without tag overflow pills', () => {
+    mount('recon', undefined, { tags: ['smb', 'samba', 'ad', 'kerberos'] });
+    expect(screen.getByLabelText('Platform: Hack The Box')).toBeInTheDocument();
+    expect(screen.getByText('Linux')).toBeInTheDocument();
+    expect(screen.getByText('Easy')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /more: / })).toBeNull();
   });
 });

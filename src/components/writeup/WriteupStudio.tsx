@@ -557,7 +557,7 @@ export const WriteupStudio: React.FC = () => {
                 items={exportItems}
                 label="Export writeup"
                 align="right"
-                triggerClassName="ui-control-states inline-flex items-center justify-center gap-1.5 h-7 px-2.5 rounded-md bg-accent hover:bg-accent-hover active:bg-accent-active text-on-accent text-xs font-semibold border border-accent btn-primary-surface [@media(pointer:coarse)]:min-h-11"
+                triggerClassName="ui-control-states inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-md bg-accent hover:bg-accent-hover active:bg-accent-active text-on-accent text-xs font-semibold border border-accent btn-primary-surface [@media(pointer:coarse)]:min-h-11"
                 triggerContent={
                   <>
                     <Download className="w-3.5 h-3.5" aria-hidden="true" />

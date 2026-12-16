@@ -499,35 +499,31 @@ export const ReverseShellGenerator: React.FC<ReverseShellGeneratorProps> = () =>
         <div className="order-first flex flex-col gap-3 lg:order-2 lg:col-span-7 lg:sticky lg:top-4">
           {/* 4. Payload terminal: the one intentionally dark panel */}
           <div data-tour="rs-payload-box" className="overflow-hidden rounded-xl border border-subtle bg-surface-card shadow-lg">
-            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-subtle bg-surface-sunken px-3.5 py-2.5">
-              <div className="flex min-w-0 items-center gap-2">
-                <span className="truncate text-xs font-semibold text-primary">{activeShell.name}</span>
-                <span
-                  className="rounded border border-subtle bg-surface-card px-1.5 text-[11px] font-medium text-secondary"
-                  title={activeShell.platform === 'Both' ? 'Works on both Linux and Windows targets' : undefined}
-                >
-                  {activeShell.platform === 'Both' ? 'Linux + Windows' : activeShell.platform}
-                </span>
-                <span className="rounded border border-subtle bg-surface-card px-1.5 text-[11px] font-medium text-secondary">
-                  {activeShell.language}
-                </span>
-                {activeShell.notes && (
-                  <span className="hidden truncate text-[11px] text-muted xl:inline">
-                    ({activeShell.notes})
-                  </span>
-                )}
-                {unresolvedVars.length > 0 && (
+            <div className="flex flex-col gap-2 border-b border-subtle bg-surface-sunken px-3.5 py-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                <div className="flex min-w-0 flex-wrap items-center gap-2">
+                  <span className="shrink-0 text-xs font-semibold text-primary">{activeShell.name}</span>
                   <span
-                    className="text-[11px] px-1.5 py-0.5 rounded border border-syntax-number/50 text-syntax-number font-medium flex items-center gap-1"
-                    title={`Unresolved variable: ${unresolvedVars.join(', ')} — check LHOST/Target IP in cockpit header`}
+                    className="shrink-0 rounded border border-subtle bg-surface-card px-1.5 text-[11px] font-medium text-secondary"
+                    title={activeShell.platform === 'Both' ? 'Works on both Linux and Windows targets' : undefined}
                   >
-                    <AlertTriangle className="w-2.5 h-2.5 flex-shrink-0" />
-                    <span>Missing: <span className="font-mono">{unresolvedVars.join(', ')}</span></span>
+                    {activeShell.platform === 'Both' ? 'Linux + Windows' : activeShell.platform}
                   </span>
-                )}
-              </div>
+                  <span className="shrink-0 rounded border border-subtle bg-surface-card px-1.5 text-[11px] font-medium text-secondary">
+                    {activeShell.language}
+                  </span>
+                  {unresolvedVars.length > 0 && (
+                    <span
+                      className="text-[11px] px-1.5 py-0.5 rounded border border-syntax-number/50 text-syntax-number font-medium flex items-center gap-1"
+                      title={`Unresolved variable: ${unresolvedVars.join(', ')} — check LHOST/Target IP in cockpit header`}
+                    >
+                      <AlertTriangle className="w-2.5 h-2.5 flex-shrink-0" />
+                      <span>Missing: <span className="font-mono">{unresolvedVars.join(', ')}</span></span>
+                    </span>
+                  )}
+                </div>
 
-              <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
+                <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
                 <div className="max-w-full overflow-x-auto no-scrollbar">
                   <div className={segWrap}>
                     <span className="hidden select-none px-1 text-[11px] text-muted sm:inline">Encoding</span>
@@ -581,7 +577,7 @@ export const ReverseShellGenerator: React.FC<ReverseShellGeneratorProps> = () =>
                   size="sm"
                   onClick={handleCopyPayload}
                   disabled={!isUsable}
-                  iconLeft={copiedPayload ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                  iconLeft={copiedPayload ? <Check className="h-3.5 w-3.5 copy-pop" /> : <Copy className="h-3.5 w-3.5" />}
                   className={
                     copiedPayload
                       ? '!border-callout-success-border !bg-callout-success-bg !text-callout-success-fg'
@@ -590,7 +586,13 @@ export const ReverseShellGenerator: React.FC<ReverseShellGeneratorProps> = () =>
                 >
                   {copiedPayload ? 'Copied' : 'Copy payload'}
                 </CyberButton>
+                </div>
               </div>
+              {activeShell.notes && (
+                <p className="text-[11px] text-muted leading-snug">
+                  {activeShell.notes}
+                </p>
+              )}
             </div>
 
             <div className="max-h-36 overflow-x-auto overflow-y-auto bg-surface-inverse p-3.5 font-mono md:max-h-60 text-xs text-on-inverse scrollbar-thin">
@@ -656,7 +658,7 @@ export const ReverseShellGenerator: React.FC<ReverseShellGeneratorProps> = () =>
                     : ''
                 }
               >
-                {copiedListener ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                {copiedListener ? <Check className="h-3.5 w-3.5 copy-pop" /> : <Copy className="h-3.5 w-3.5" />}
               </IconButton>
             </div>
           </div>

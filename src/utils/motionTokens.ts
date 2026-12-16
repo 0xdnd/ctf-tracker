@@ -1,4 +1,5 @@
 import type { Transition, Variants } from 'framer-motion';
+import { EASE_OUT } from './motion';
 
 /**
  * Tactical Spring Configuration (Emil Kowalski Physics)
@@ -17,14 +18,14 @@ export const TACTICAL_SPRING = {
  */
 export const MODAL_ASYMMETRIC_TRANSITION = {
   enter: {
-    opacity: { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
+    opacity: { duration: 0.2, ease: EASE_OUT },
     scale: { type: 'spring' as const, bounce: 0, duration: 0.28 },
     y: { type: 'spring' as const, bounce: 0, duration: 0.28 },
   },
   exit: {
-    opacity: { duration: 0.12, ease: 'easeOut' as const },
-    scale: { duration: 0.14, ease: [0.22, 1, 0.36, 1] },
-    y: { duration: 0.14, ease: [0.22, 1, 0.36, 1] },
+    opacity: { duration: 0.12, ease: EASE_OUT },
+    scale: { duration: 0.14, ease: EASE_OUT },
+    y: { duration: 0.14, ease: EASE_OUT },
   },
 };
 
@@ -41,7 +42,7 @@ export const DRAWER_SLIDE_TRANSITION = {
   },
   exit: {
     duration: 0.15,
-    ease: [0.22, 1, 0.36, 1],
+    ease: EASE_OUT,
   },
 };
 
@@ -71,7 +72,7 @@ export const TACTILE_WHILE_TAP = {
  */
 export const MOTION_TRANSITIONS: Record<string, Transition> = {
   tacticalSpring: TACTICAL_SPRING,
-  fastFade: { duration: 0.15, ease: [0.22, 1, 0.36, 1] },
+  fastFade: { duration: 0.15, ease: EASE_OUT },
   drawerSlideEnter: DRAWER_SLIDE_TRANSITION.enter,
   drawerSlideExit: DRAWER_SLIDE_TRANSITION.exit,
 };

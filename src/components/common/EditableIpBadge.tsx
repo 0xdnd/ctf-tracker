@@ -254,9 +254,9 @@ export const EditableIpBadge: React.FC<EditableIpBadgeProps> = React.memo(({
 
         {/* Copy confirmation or icon */}
         {copied ? (
-          <CheckCheck className={`${sizeClasses.icon} text-callout-success-fg stroke-[2.5]`} />
+          <CheckCheck className={`${sizeClasses.icon} copy-pop text-callout-success-fg stroke-[2.5]`} />
         ) : justSaved ? (
-          <Check className={`${sizeClasses.icon} text-callout-success-fg stroke-[2.5]`} />
+          <Check className={`${sizeClasses.icon} copy-pop text-callout-success-fg stroke-[2.5]`} />
         ) : (
           <button
             type="button"

@@ -373,7 +373,7 @@ export const TrackerToolbar: React.FC<TrackerToolbarProps> = ({
                 (e.target as HTMLInputElement).blur();
               }
             }}
-            placeholder="Search targets, IP"
+            placeholder="Search…"
             className="control-input h-8 pl-8 pr-9"
           />
           {filters.searchQuery ? (

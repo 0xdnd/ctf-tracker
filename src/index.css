@@ -27,7 +27,7 @@
   --surface-base: 244 244 245;          /* #f4f4f5 - Clean Zinc Foundation */
   --surface-card: 255 255 255;          /* #ffffff - Pure White Surface */
   --surface-elevated: 255 255 255;      /* #ffffff - Elevated Popover */
-  --surface-sunken: 228 228 231;        /* #e4e4e7 - Zinc-200 Recessed Input/Code */
+  --surface-sunken: 241 241 244;        /* #f1f1f4 - Crisp Light Recessed Input/Chip */
   --surface-hover: 228 228 231;         /* #e4e4e7 - Visible hover on white cards */
   --surface-active: 222 222 227;        /* #dedee3 - Tactile active press (WCAG AA on 15% accent-muted) */
 
@@ -647,7 +647,22 @@
   }
 
   .seg-well {
-    @apply inline-flex items-center gap-0.5 rounded-lg border border-subtle bg-surface-sunken p-0.5 shadow-[inset_0_1px_2px_rgba(0,0,0,0.08)] dark:shadow-[inset_0_1px_3px_rgba(0,0,0,0.45)];
+    @apply relative inline-flex items-center gap-0.5 rounded-lg border border-subtle bg-surface-sunken p-0.5 shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_1px_3px_rgba(0,0,0,0.45)];
+  }
+
+  .seg-glide-pill {
+    @apply pointer-events-none absolute left-0 top-0 z-0 rounded-md border border-subtle bg-surface-card;
+    transition: transform 180ms var(--ease-out), width 180ms var(--ease-out), height 180ms var(--ease-out);
+    box-shadow: inset 0 1px 0 var(--hairline-sheen), 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+  .dark .seg-glide-pill {
+    border-color: rgb(var(--border-strong) / 0.8);
+    box-shadow: inset 0 1px 0 var(--hairline-sheen), 0 1px 2px rgba(0, 0, 0, 0.45);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .seg-glide-pill {
+      transition: none;
+    }
   }
 
   .seg-item {
@@ -766,6 +781,74 @@ output,
 /* Figma-inspired 1px hairline border + subtle top inner highlight */
 .surface-hairline {
   box-shadow: inset 0 1px 0 var(--hairline-sheen), 0 0 0 1px var(--hairline);
+}
+
+/* Floating dashboard card elevation with gentle hover lift */
+.dashboard-float {
+  box-shadow: 0 2px 8px -3px rgba(9, 9, 11, 0.07), 0 1px 2px rgba(9, 9, 11, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  transition: transform 180ms var(--ease-out), border-color 150ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+.dark .dashboard-float {
+  box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dashboard-float-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -10px rgba(9, 9, 11, 0.12), 0 2px 6px -2px rgba(9, 9, 11, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+  .dark .dashboard-float-hover:hover {
+    box-shadow: 0 16px 34px -12px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  }
+}
+
+/* Tactile Copy -> Check icon pop */
+@keyframes copy-pop {
+  0% { opacity: 0; transform: scale(0.6) rotate(-12deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+.copy-pop {
+  animation: copy-pop 160ms var(--ease-out) both;
+}
+
+/* Toast auto-dismiss progress bar */
+@keyframes toast-countdown {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+.toast-progress-bar {
+  transform-origin: left center;
+  animation-name: toast-countdown;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+/* Smooth in-app <details> accordion disclosure matching landing FAQ */
+@supports (interpolate-size: allow-keywords) {
+  details.smooth-disclosure {
+    interpolate-size: allow-keywords;
+  }
+  details.smooth-disclosure::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 200ms var(--ease-out), content-visibility 200ms allow-discrete;
+  }
+  details.smooth-disclosure[open]::details-content {
+    block-size: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-float,
+  .dashboard-float-hover:hover {
+    transform: none;
+    transition: border-color 150ms, background-color 150ms;
+  }
+  .copy-pop {
+    animation: none;
+  }
+  .toast-progress-bar {
+    display: none;
+  }
 }
 
 /* Tabular Numbers for Zero Horizontal Jitter */

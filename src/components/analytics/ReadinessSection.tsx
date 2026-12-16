@@ -6,7 +6,9 @@ import { computeReadiness } from '../../utils/readiness';
 import { playCyberSound } from '../../utils/helpers';
 import { CyberButton } from '../common/CyberButton';
 
-const CARD = 'p-5 rounded-2xl border border-subtle bg-surface-card machined-edge';
+const CARD = 'p-5 rounded-2xl border border-subtle bg-surface-card machined-edge dashboard-float';
+const GAUGE_R = 20;
+const GAUGE_CIRC = 2 * Math.PI * GAUGE_R;
 
 /** Readiness score, weakest tags, suggested next machines and the spaced-repetition review queue. */
 export const ReadinessSection: React.FC = () => {
@@ -29,49 +31,94 @@ export const ReadinessSection: React.FC = () => {
     navigate('/tracker');
   };
 
-  return (
-    <section aria-labelledby="readiness-heading" className={`${CARD} space-y-3`}>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-subtle pb-3">
-        <div className="flex items-center gap-2">
-          <Target className="w-4 h-4 text-muted" aria-hidden="true" />
-          <h2 id="readiness-heading" className="font-semibold text-primary text-sm">Readiness</h2>
-        </div>
-        <span className="text-xs text-muted">Solve rate, reduced by overdue reviews</span>
-      </div>
+  const clampedScore = Math.max(0, Math.min(100, readiness.score));
+  const dashOffset = GAUGE_CIRC * (1 - clampedScore / 100);
 
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-        <div>
-          <div className="text-xl font-semibold font-mono text-primary tabular-nums tracking-tight" data-testid="readiness-score">
-            {readiness.score}%
-            <span className="ml-2 text-xs font-sans font-normal text-muted">
-              {readiness.solved} of {readiness.attempted} boxes you started
+  return (
+    <section aria-labelledby="readiness-heading" className={`${CARD} space-y-3 h-full flex flex-col justify-between`}>
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-subtle pb-3">
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg border bg-accent/15 border-accent/30 text-accent shrink-0" aria-hidden="true">
+              <Target className="w-3.5 h-3.5" />
             </span>
+            <h2 id="readiness-heading" className="font-semibold text-primary text-sm">Readiness</h2>
           </div>
-          {readiness.weakestTags.length > 0 && (
-            <div className="text-xs text-secondary mt-1">
-              Weakest:{' '}
-              <span className="text-primary font-mono">
-                {readiness.weakestTags.map((t) => `${t.tag} (${t.solved}/${t.attempted})`).join(', ')}
+          <span className="text-xs text-muted">Solve rate, reduced by overdue reviews</span>
+        </div>
+
+        <div className="flex items-center gap-4">
+          {/* Circular arc gauge */}
+          <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true" className="shrink-0">
+            <circle
+              cx="26"
+              cy="26"
+              r={GAUGE_R}
+              fill="none"
+              stroke="rgb(var(--border-subtle))"
+              strokeWidth="4.5"
+            />
+            <circle
+              cx="26"
+              cy="26"
+              r={GAUGE_R}
+              fill="none"
+              stroke="rgb(var(--border-accent))"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+              strokeDasharray={GAUGE_CIRC}
+              strokeDashoffset={dashOffset}
+              transform="rotate(-90 26 26)"
+              className="transition-[stroke-dashoffset] duration-300"
+            />
+            <text
+              x="26"
+              y="26"
+              textAnchor="middle"
+              dominantBaseline="central"
+              style={{ fill: 'rgb(var(--text-primary))' }}
+              className="font-mono text-[11px] font-semibold"
+            >
+              {clampedScore}%
+            </text>
+          </svg>
+
+          <div className="min-w-0 flex-1 space-y-1.5">
+            <div className="text-xl font-semibold font-mono text-primary tabular-nums tracking-tight" data-testid="readiness-score">
+              {readiness.score}%
+              <span className="ml-2 text-xs font-sans font-normal text-muted">
+                {readiness.solved} of {readiness.attempted} boxes you started
               </span>
             </div>
-          )}
-          {readiness.nextSuggested.length > 0 && (
-            <div className="text-xs text-secondary mt-1">
-              Next:{' '}
-              {readiness.nextSuggested.map((m, i) => (
-                <React.Fragment key={m.id}>
-                  {i > 0 && ', '}
+            {readiness.weakestTags.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 text-xs text-secondary">
+                <span className="text-muted">Weakest:</span>
+                {readiness.weakestTags.map((t) => (
+                  <span
+                    key={t.tag}
+                    className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-surface-sunken border border-subtle text-[11px] font-mono text-primary"
+                  >
+                    {t.tag} ({t.solved}/{t.attempted})
+                  </span>
+                ))}
+              </div>
+            )}
+            {readiness.nextSuggested.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 text-xs text-secondary">
+                <span className="text-muted">Next:</span>
+                {readiness.nextSuggested.map((m) => (
                   <button
+                    key={m.id}
                     type="button"
                     onClick={() => setSelectedMachineId(m.id)}
-                    className="text-accent hover:underline cursor-pointer font-medium max-md:inline-block max-md:min-h-6 max-md:py-1 max-md:-my-1"
+                    className="inline-flex items-center px-2 py-0.5 rounded-md border border-accent/30 bg-accent/10 text-accent hover:bg-accent/20 text-[11px] font-medium transition-colors cursor-pointer max-md:min-h-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     {m.name}
                   </button>
-                </React.Fragment>
-              ))}
-            </div>
-          )}
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
 

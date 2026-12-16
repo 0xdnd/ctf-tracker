@@ -1,7 +1,9 @@
 import React, { useEffect, useState, useMemo, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
+import { AnimatePresence, m } from 'framer-motion';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
+import { EASE_OUT } from '../../utils/motion';
 import { ChevronRight, Search, ShieldAlert, Sliders, Terminal, X } from 'lucide-react';
 import { useCtfStore } from '../../store/useCtfStore';
 import { useNotesWorkspaceStore } from '../../store/useNotesWorkspaceStore';
@@ -270,22 +272,32 @@ export const CommandPalette: React.FC = () => {
     }
   }, [selectedIndex, commandPaletteOpen, trapRef]);
 
-  const palette = commandPaletteOpen ? (
-    <div
-      data-command-palette-backdrop
-      role="presentation"
-      className="fixed inset-0 z-popover flex items-start justify-center pt-20 p-4 bg-surface-inverse/70 font-sans"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) closePalette();
-      }}
-    >
-      <div
-        ref={trapRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Command palette"
-        className="w-full max-w-2xl rounded-xl border border-subtle bg-surface-elevated shadow-xl overflow-hidden machined-edge"
-      >
+  const palette = (
+    <AnimatePresence>
+      {commandPaletteOpen && (
+        <m.div
+          key="command-palette-backdrop"
+          data-command-palette-backdrop
+          role="presentation"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.12, ease: EASE_OUT }}
+          className="fixed inset-0 z-popover flex items-start justify-center pt-20 p-4 bg-surface-inverse/70 backdrop-blur-[2px] font-sans"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closePalette();
+          }}
+        >
+          <m.div
+            ref={trapRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Command palette"
+            initial={{ opacity: 0, scale: 0.98, y: -6 }}
+            animate={{ opacity: 1, scale: 1, y: 0, transition: { duration: 0.12, ease: EASE_OUT } }}
+            exit={{ opacity: 0, scale: 0.98, y: -4, transition: { duration: 0.09, ease: EASE_OUT } }}
+            className="w-full max-w-2xl rounded-xl border border-subtle bg-surface-elevated shadow-xl overflow-hidden machined-edge will-change-transform"
+          >
         <div className="flex items-center gap-3 border-b border-subtle px-4 py-3 bg-surface-card focus-within:ring-2 focus-within:ring-inset focus-within:ring-accent/60">
           <Search className="w-5 h-5 text-muted flex-shrink-0" />
           <input
@@ -492,9 +504,11 @@ export const CommandPalette: React.FC = () => {
           </div>
           <span>ZeroBox command palette</span>
         </div>
-      </div>
-    </div>
-  ) : null;
+          </m.div>
+        </m.div>
+      )}
+    </AnimatePresence>
+  );
 
   return typeof document !== 'undefined' ? createPortal(palette, document.body) : palette;
 };

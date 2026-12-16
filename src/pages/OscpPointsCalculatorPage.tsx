@@ -40,7 +40,7 @@ export const OscpPointsCalculatorPage: React.FC = () => (
           <details
             key={item.q}
             open={idx === 0}
-            className="rounded-lg border border-subtle bg-surface-base/60 px-3.5 py-2.5 text-xs sm:text-sm"
+            className="smooth-disclosure rounded-lg border border-subtle bg-surface-base/60 px-3.5 py-2.5 text-xs sm:text-sm"
           >
             <summary className="cursor-pointer font-medium text-primary">{item.q}</summary>
             <p className="mt-2 text-secondary leading-relaxed">{item.a}</p>

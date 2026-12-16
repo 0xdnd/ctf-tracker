@@ -3,7 +3,7 @@
     "name": "hero-app",
     "alt": "ZeroBox CTF tracker kanban board of Hack The Box and TryHackMe machines, with the sidebar collapsed to an icon rail, the filter bar, and the Foothold and Completed lanes.",
     "width": 1578,
-    "height": 2211,
+    "height": 2223,
     "cssWidth": 526,
     "srcset": [
       {
@@ -68,7 +68,7 @@
     "name": "exam",
     "alt": "ZeroBox OSCP exam simulator three hours in: the OSCP track, total score, countdown clock and the first Active Directory targets.",
     "width": 2412,
-    "height": 2580,
+    "height": 2568,
     "cssWidth": 804,
     "srcset": [
       {

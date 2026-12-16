@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 
 export interface SegmentedOption<T extends string = string> {
   value: T;
@@ -39,13 +39,41 @@ export function SegmentedControl<T extends string = string>({
   itemClassName = '',
 }: SegmentedControlProps<T>) {
   const isTabs = mode === 'tablist';
+  const wellRef = useRef<HTMLDivElement>(null);
+  const [pill, setPill] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
+
+  useLayoutEffect(() => {
+    const well = wellRef.current;
+    if (!well) return;
+    const sync = () => {
+      const activeEl = well.querySelector<HTMLElement>('[data-seg-active="true"]');
+      if (!activeEl || activeEl.offsetWidth === 0) {
+        setPill(null);
+        return;
+      }
+      setPill({ x: activeEl.offsetLeft, y: activeEl.offsetTop, w: activeEl.offsetWidth, h: activeEl.offsetHeight });
+    };
+    sync();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(sync);
+    ro.observe(well);
+    return () => ro.disconnect();
+  }, [value, options.length, fullWidth, className]);
 
   return (
     <div
+      ref={wellRef}
       role={isTabs ? 'tablist' : 'group'}
       aria-label={ariaLabel}
       className={`seg-well ${fullWidth ? 'w-full' : 'shrink-0'} ${className}`}
     >
+      {pill && (
+        <span
+          aria-hidden="true"
+          className="seg-glide-pill"
+          style={{ width: pill.w, height: pill.h, transform: `translate3d(${pill.x}px,${pill.y}px,0)` }}
+        />
+      )}
       {options.map((opt) => {
         const active = opt.value === value;
         return (
@@ -58,15 +86,18 @@ export function SegmentedControl<T extends string = string>({
             aria-label={opt.ariaLabel}
             title={opt.title}
             data-testid={opt.testId}
+            data-seg-active={active ? 'true' : undefined}
             disabled={opt.disabled}
             onClick={() => {
               if (!opt.disabled) onChange(opt.value);
             }}
-            className={`seg-item ${
+            className={`seg-item relative z-[1] ${
               fullWidth ? 'flex-1 min-w-0' : ''
             } ${SIZE_CLASSES[size]} ${
               active
-                ? 'bg-surface-card text-primary font-semibold border border-subtle seg-item-active'
+                ? pill
+                  ? 'text-primary font-semibold border border-transparent'
+                  : 'bg-surface-card text-primary font-semibold border border-subtle seg-item-active'
                 : 'text-muted hover:text-primary hover:bg-surface-hover/70 active:bg-surface-active border border-transparent'
             } ${itemClassName}`}
           >

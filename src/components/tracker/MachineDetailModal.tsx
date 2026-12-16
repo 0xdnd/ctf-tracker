@@ -223,10 +223,8 @@ export const MachineDetailModal: React.FC = () => {
   ];
 
   // One list drives the header actions: inline icon buttons on desktop, the "More actions" menu on phones.
+  // Pre-Report PDF lives in the modal footer bar so the header stays uncluttered (Share, Full page, Delete).
   const headerActions: ModalAction[] = [
-    ...(!machine.isActive
-      ? [{ id: 'report', label: 'Pre-report', title: 'Open Executive Pentest Pre-Report', ariaLabel: 'Open pre-report', Icon: FileText, onSelect: () => setReportMachineId(machine.id) }]
-      : []),
     {
       id: 'share',
       label: 'Share link',

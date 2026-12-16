@@ -79,7 +79,7 @@ export const ExamSetupView: React.FC<ExamSetupViewProps> = ({
     {/* Track Selection Cards */}
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-1">
-        <h2 className="text-sm font-semibold text-primary">Select certification ruleset</h2>
+        <h2 className="text-sm font-semibold text-primary">1. Select certification ruleset</h2>
         <span className="text-[11px] text-muted">Matches the official syllabus scoring</span>
       </div>
 
@@ -94,7 +94,7 @@ export const ExamSetupView: React.FC<ExamSetupViewProps> = ({
               aria-pressed={isSelected}
               data-testid={`exam-track-select-${t.toLowerCase()}`}
               onClick={() => onSelectTrack(t)}
-              className={`flex h-full w-full cursor-pointer flex-col p-4 rounded-2xl border text-left interactive-surface active:scale-[0.97] machined-edge focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base ${
+              className={`flex h-full w-full cursor-pointer flex-col p-4 rounded-2xl border text-left interactive-surface machined-edge focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base ${
                 isSelected ? 'bg-accent-muted border-accent ring-1 ring-accent' : 'bg-surface-card border-strong hover:border-accent'
               }`}
             >

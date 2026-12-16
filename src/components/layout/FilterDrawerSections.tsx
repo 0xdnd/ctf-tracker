@@ -1,8 +1,6 @@
 import React from 'react';
-import { m, AnimatePresence } from 'framer-motion';
 import {
   Check,
-  ChevronDown,
   ChevronRight,
   Filter,
   Globe,
@@ -67,22 +65,22 @@ export const AccordionSection: React.FC<{
         {subtitle && <div className="text-xs text-tertiary truncate font-sans mt-0.5">{subtitle}</div>}
       </div>
       <div className="text-tertiary group-hover:text-primary transition-colors">
-        {isOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+        <ChevronRight
+          className={`w-4 h-4 transition-transform duration-150 motion-reduce:transition-none ${isOpen ? 'rotate-90' : ''}`}
+          aria-hidden="true"
+        />
       </div>
     </button>
-    <AnimatePresence initial={false}>
-      {isOpen && (
-        <m.div
-          initial={{ height: 0, opacity: 0 }}
-          animate={{ height: 'auto', opacity: 1 }}
-          exit={{ height: 0, opacity: 0, transition: { duration: 0.12, ease: 'easeOut' } }}
-          transition={{ duration: 0.2, ease: 'easeOut' }}
-          className="overflow-hidden"
-        >
-          <div className="pt-3 pb-1 space-y-3.5 font-sans text-xs">{children}</div>
-        </m.div>
-      )}
-    </AnimatePresence>
+    <div
+      className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${
+        isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+      }`}
+      aria-hidden={!isOpen}
+    >
+      <div className="overflow-hidden min-h-0">
+        {isOpen && <div className="pt-3 pb-1 space-y-3.5 font-sans text-xs">{children}</div>}
+      </div>
+    </div>
   </div>
 );
 

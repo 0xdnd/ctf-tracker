@@ -26,7 +26,6 @@ import { CardIpBadge } from './CardIpBadge';
 import { BadgeOverflow } from '../common/BadgeOverflow';
 import { ShareLinkButton } from '../common/ShareLinkButton';
 import { TargetTypeBadge } from '../common/TargetTypeBadge';
-import { EmptyState } from '../common/EmptyState';
 import { CyberButton } from '../common/CyberButton';
 import { CompactIconButton } from '../common/CompactIconButton';
 import { useMediaQuery, matchesQuery, LG_QUERY, PHONE_QUERY } from '../../hooks/useMediaQuery';
@@ -95,7 +94,7 @@ const LANES: LaneConfig[] = [
   },
   {
     id: 'root',
-    title: STAGE_LABEL.root,
+    title: 'Rooted',
     subtitle: 'Root flag captured',
     dotClass: 'bg-callout-success-fg',
     icon: Zap,
@@ -492,12 +491,46 @@ const KanbanLane = React.memo<KanbanLaneProps>(({
         )}
 
         {laneMachines.length === 0 && (
-          <EmptyState
-            compact
-            title={lane.emptyLine}
-            className="min-h-[120px] rounded-lg border border-dashed border-subtle"
-            action={lane.id === 'backlog' ? { label: 'Add machine', icon: Plus, onClick: () => setNewMachineModalOpen(true) } : undefined}
-          />
+          <div
+            className={`min-h-[144px] rounded-xl border border-dashed p-3 flex flex-col items-center justify-center gap-2.5 text-center transition-colors duration-150 ${
+              isOver
+                ? 'border-accent bg-accent/10'
+                : 'border-subtle bg-surface-card/40'
+            }`}
+          >
+            {/* Ghost wireframe card silhouette so empty lanes read as crisp drop targets */}
+            <div
+              aria-hidden="true"
+              className={`w-full max-w-[136px] rounded-lg border border-dashed p-2 space-y-1.5 transition-colors duration-150 ${
+                isOver
+                  ? 'border-accent/60 bg-surface-card/90'
+                  : 'border-subtle/80 bg-surface-card/70 opacity-75'
+              }`}
+            >
+              <div className="flex items-center gap-1.5">
+                <span className={`h-2 w-2 rounded-full shrink-0 ${lane.dotClass}`} />
+                <span className="h-2 flex-1 rounded bg-surface-sunken" />
+              </div>
+              <div className="h-1.5 w-3/4 rounded bg-surface-sunken/90" />
+              <div className="flex gap-1 pt-0.5">
+                <span className="h-2.5 w-8 rounded bg-surface-sunken/80" />
+                <span className="h-2.5 w-10 rounded bg-surface-sunken/80" />
+              </div>
+            </div>
+            <p className={`text-xs leading-snug max-w-[16ch] font-sans ${isOver ? 'text-accent font-medium' : 'text-muted'}`}>
+              {isOver ? `Drop into ${lane.title}` : lane.emptyLine}
+            </p>
+            {lane.id === 'backlog' && (
+              <CyberButton
+                variant="secondary"
+                size="xs"
+                iconLeft={<Plus className="w-3 h-3" />}
+                onClick={() => setNewMachineModalOpen(true)}
+              >
+                Add machine
+              </CyberButton>
+            )}
+          </div>
         )}
       </div>
     </div>
@@ -780,7 +813,11 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({ filteredMachines }) =>
         })}
       </ScrollFade>
       </div>
-      <DragOverlay>
+      <DragOverlay
+        className="pointer-events-none"
+        style={{ pointerEvents: 'none' }}
+        dropAnimation={{ duration: 150, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }}
+      >
         {activeDragMachine ? (
           <div aria-hidden="true" className="rotate-2 scale-105 rounded-lg surface-elevated-depth shadow-2xl ring-1 ring-accent/30 opacity-90 cursor-grabbing pointer-events-none">
             <KanbanCard

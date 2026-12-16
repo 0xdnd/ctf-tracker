@@ -22,10 +22,6 @@ body.landing::before{content:"";position:fixed;inset:0 0 auto 0;z-index:60;heigh
 }
 .lb[open]{animation:lb-in 220ms var(--ease)}
 .lb[open]::backdrop{animation:fade 220ms ease-out}
-@media(hover:hover) and (pointer:fine){
-/* Pointer depth: the script sets --hx/--hy (-1..1) on the hero media. */
-.hero-media .pace{transform:translate3d(calc(var(--hx,0)*13px),calc(var(--hy,0)*10px),0)}
-}
 @supports (interpolate-size:allow-keywords) and selector(::details-content){
 .faq details{interpolate-size:allow-keywords}
 .faq details::details-content{block-size:0;overflow:hidden;transition:block-size 220ms var(--ease),content-visibility 220ms allow-discrete}

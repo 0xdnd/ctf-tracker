@@ -23,7 +23,7 @@ export const useToastStore = create<ToastStore>((set) => ({
     const duration = toast.durationMs ?? 3500;
 
     set((state) => ({
-      toasts: [...state.toasts.slice(-4), { ...toast, id }],
+      toasts: [...state.toasts.slice(-4), { ...toast, id, durationMs: duration }],
     }));
 
     if (duration > 0) {

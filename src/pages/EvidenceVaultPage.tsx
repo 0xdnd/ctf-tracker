@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Database, Download, FileText, Lock, Plus, Unlock } from 'lucide-react';
+import { Database, Download, FileText, Flag, Hash, KeyRound, Lock, Plus, Radar, Terminal, Unlock } from 'lucide-react';
 import { useShallow } from 'zustand/react/shallow';
 import { useCtfStore } from '../store/useCtfStore';
 import { PageHeader } from '../components/common/PageHeader';
@@ -281,14 +281,23 @@ export const EvidenceVaultPage: React.FC = () => {
     ...(['HTB', 'THM', 'PG', 'VulnHub', 'Custom'] as Platform[]).map((p) => ({ value: p, label: p })),
   ];
 
-  const statTiles: { label: string; value: number; category: EvidenceCategory }[] = [
-    { label: 'Total artifacts', value: metrics.total, category: 'all' },
-    { label: 'Flags captured', value: metrics.flags, category: 'flag' },
-    { label: 'Passwords', value: metrics.passwords, category: 'password' },
-    { label: 'Hashes', value: metrics.hashes, category: 'hash' },
-    { label: 'SSH keys', value: metrics.keys, category: 'ssh_key' },
-    { label: 'Recon services', value: metrics.services, category: 'service' },
+  const statTiles: {
+    label: string;
+    value: number;
+    category: EvidenceCategory;
+    icon: React.ComponentType<{ className?: string }>;
+    tone: string;
+    barClass: string;
+  }[] = [
+    { label: 'Total artifacts', value: metrics.total, category: 'all', icon: Database, tone: 'bg-accent/15 border-accent/30 text-accent', barClass: 'bg-accent' },
+    { label: 'Flags captured', value: metrics.flags, category: 'flag', icon: Flag, tone: 'bg-callout-success-bg border-callout-success-border text-callout-success-fg', barClass: 'bg-callout-success-fg' },
+    { label: 'Passwords', value: metrics.passwords, category: 'password', icon: KeyRound, tone: 'bg-callout-warn-bg border-callout-warn-border text-callout-warn-fg', barClass: 'bg-callout-warn-fg' },
+    { label: 'Hashes', value: metrics.hashes, category: 'hash', icon: Hash, tone: 'bg-callout-tip-bg border-callout-tip-border text-callout-tip-fg', barClass: 'bg-callout-tip-fg' },
+    { label: 'SSH keys', value: metrics.keys, category: 'ssh_key', icon: Terminal, tone: 'bg-accent/15 border-accent/30 text-accent', barClass: 'bg-accent' },
+    { label: 'Recon services', value: metrics.services, category: 'service', icon: Radar, tone: 'bg-surface-sunken border-subtle text-secondary', barClass: 'bg-secondary' },
   ];
+  const categoryBreakdown = statTiles.filter((t) => t.category !== 'all' && t.value > 0);
+  const breakdownTotal = categoryBreakdown.reduce((sum, t) => sum + t.value, 0);
 
   const filterKey = `${searchQuery}|${selectedCategory}|${selectedPlatform}|${selectedTargetId}`;
   const shownLimit = pageShown.key === filterKey ? pageShown.n : PAGE_SIZE;
@@ -389,12 +398,13 @@ export const EvidenceVaultPage: React.FC = () => {
         />
       ) : (
         <>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            {statTiles
-              .filter((tile) => tile.value > 0)
-              .map((tile) => {
+          <div className="space-y-2.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+              {statTiles.map((tile) => {
+                const Icon = tile.icon;
                 const isSelected = selectedCategory === tile.category;
                 const isFilteredSelection = isSelected && tile.category !== 'all';
+                const isEmptyTile = tile.value === 0 && tile.category !== 'all';
                 return (
                   <button
                     key={tile.label}
@@ -404,21 +414,52 @@ export const EvidenceVaultPage: React.FC = () => {
                       setSelectedCategory(tile.category);
                       if (soundEnabled) playCyberSound('click');
                     }}
-                    className={`px-4 py-3 rounded-xl border text-left interactive-surface active:scale-[0.97] cursor-pointer machined-edge focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base ${
+                    className={`px-3 py-2.5 rounded-xl border text-left interactive-surface active:scale-[0.97] cursor-pointer machined-edge dashboard-float dashboard-float-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base ${
                       isFilteredSelection
                         ? 'border-accent bg-accent-muted shadow-xs'
-                        : 'border-subtle bg-surface-card hover:border-strong'
+                        : isEmptyTile
+                          ? 'border-subtle/70 bg-surface-card/70 hover:bg-surface-card hover:border-strong'
+                          : 'border-subtle bg-surface-card hover:border-strong'
                     }`}
                   >
-                    <div className={`text-xs ${isFilteredSelection ? 'text-primary font-medium' : 'text-muted'}`}>{tile.label}</div>
-                    <div
-                      className={`mt-1 text-xl font-semibold font-mono tabular-nums ${isFilteredSelection ? 'text-accent' : 'text-primary'}`}
-                    >
-                      {tile.value}
+                    <div className="flex items-start justify-between gap-1.5">
+                      <div className="min-w-0">
+                        <div className={`text-[11px] truncate ${isFilteredSelection ? 'text-primary font-medium' : 'text-muted'}`}>{tile.label}</div>
+                        <div
+                          className={`mt-1 text-xl font-semibold font-mono tabular-nums ${
+                            isFilteredSelection ? 'text-accent' : isEmptyTile ? 'text-muted' : 'text-primary'
+                          }`}
+                        >
+                          {tile.value}
+                        </div>
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className={`inline-flex items-center justify-center w-6 h-6 rounded-md border shrink-0 ${
+                          isEmptyTile ? 'bg-surface-sunken border-subtle text-muted' : tile.tone
+                        }`}
+                      >
+                        <Icon className="w-3.5 h-3.5" />
+                      </span>
                     </div>
                   </button>
                 );
               })}
+            </div>
+            {breakdownTotal > 0 && (
+              <div
+                aria-hidden="true"
+                className="flex h-1.5 w-full overflow-hidden rounded-full bg-surface-sunken border border-subtle/60 gap-px"
+              >
+                {categoryBreakdown.map((seg) => (
+                  <div
+                    key={seg.category}
+                    className={`h-full transition-[width] duration-300 ${seg.barClass}`}
+                    style={{ width: `${(seg.value / breakdownTotal) * 100}%` }}
+                  />
+                ))}
+              </div>
+            )}
           </div>
 
           <EvidenceVaultToolbar

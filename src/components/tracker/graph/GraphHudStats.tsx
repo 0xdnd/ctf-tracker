@@ -26,7 +26,7 @@ interface GraphHudStatsProps {
   onCollapseHub: () => void;
 }
 
-const CHIP = 'text-xs font-semibold font-mono tabular-nums px-2 py-0.5 rounded-md bg-surface-sunken border border-subtle';
+const CHIP = 'text-[11px] font-semibold font-mono tabular-nums px-1.5 py-0.5 rounded-md bg-surface-sunken border border-subtle';
 
 /**
  * Stats row of the top HUD. Wide canvases show the full chip bar; phones show a one-line summary pill
@@ -66,7 +66,7 @@ export const GraphHudStats: React.FC<GraphHudStatsProps> = ({
         <button
           type="button"
           onClick={onToggleShowAll}
-          className={`tap-target-sm interactive-surface inline-flex min-h-6 items-center text-xs font-semibold font-mono px-2 py-0.5 rounded-md border active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11 ${
+          className={`tap-target-sm interactive-surface inline-flex min-h-6 items-center text-[11px] font-semibold font-mono px-1.5 py-0.5 rounded-md border active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11 ${
             showAllNodes
               ? 'bg-accent text-on-accent border-accent shadow-xs'
               : 'bg-surface-sunken text-accent border-subtle hover:border-accent/40'
@@ -88,7 +88,7 @@ export const GraphHudStats: React.FC<GraphHudStatsProps> = ({
           type="button"
           data-testid="graph-grid-overflow"
           onClick={onShowAll}
-          className="tap-target-sm interactive-surface inline-flex min-h-6 items-center text-xs font-semibold font-mono tabular-nums px-2 py-0.5 rounded-md border border-subtle bg-surface-sunken text-accent hover:border-accent/40 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11"
+          className="tap-target-sm interactive-surface inline-flex min-h-6 items-center text-[11px] font-semibold font-mono tabular-nums px-1.5 py-0.5 rounded-md border border-subtle bg-surface-sunken text-accent hover:border-accent/40 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11"
           title="Only the first machines are drawn here. Show all places every machine in its subnet group."
         >
           {formatShowMoreLabel(hiddenCount, filterActive)}
@@ -102,15 +102,16 @@ export const GraphHudStats: React.FC<GraphHudStatsProps> = ({
           type="button"
           data-testid="graph-personal-only-btn"
           aria-pressed={personalOnly}
+          aria-label={personalOnly ? 'Showing personal and engaged targets only' : 'Filter to personal and engaged targets only'}
           onClick={onTogglePersonalOnly}
-          className={`tap-target-sm inline-flex min-h-6 items-center gap-1 text-xs font-semibold font-mono px-2 py-0.5 rounded-md border transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11 ${
+          className={`tap-target-sm inline-flex min-h-6 items-center gap-1 text-[11px] font-semibold font-mono px-1.5 py-0.5 rounded-md border transition-[transform,background-color,border-color,color] active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [@media(pointer:coarse)]:min-h-11 ${
             personalOnly
               ? 'bg-accent text-on-accent border-accent shadow-xs'
               : 'bg-surface-sunken text-secondary border-subtle hover:border-accent/40 hover:text-primary'
           }`}
           title="Filter the graph to your custom, active, in-progress, and linked targets only"
         >
-          <span>{personalOnly ? 'Personal only' : 'Personal / Engaged'}</span>
+          <span>{personalOnly ? 'Personal only' : 'Personal'}</span>
           {typeof personalCount === 'number' && (
             <span className="tabular-nums">({personalCount})</span>
           )}
@@ -157,8 +158,8 @@ export const GraphHudStats: React.FC<GraphHudStatsProps> = ({
           </div>
         )}
       </div>
-      <div className="hidden sm:flex flex-wrap px-3 py-1.5 rounded-xl bg-surface-elevated/95 border border-subtle backdrop-blur-sm shadow-xs items-center gap-2 machined-edge [&>*]:whitespace-nowrap">
-        <Share2 className="w-3.5 h-3.5 text-accent" />
+      <div className="hidden sm:flex flex-wrap lg:flex-nowrap px-2.5 py-1 rounded-xl bg-surface-elevated/95 border border-subtle backdrop-blur-sm shadow-xs items-center gap-1.5 machined-edge [&>*]:whitespace-nowrap">
+        <Share2 className="w-3.5 h-3.5 text-accent shrink-0" />
         <span className="text-xs font-semibold text-primary font-sans">{title}</span>
         {chips}
       </div>

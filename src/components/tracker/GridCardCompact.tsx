@@ -4,7 +4,6 @@ import { Machine, PipelineStatus } from '../../types';
 import { formatDurationHuman } from '../../utils/helpers';
 import { BadgeOverflow } from '../common/BadgeOverflow';
 import { OverflowMenu } from '../common/OverflowMenu';
-import { isTargetTypeTag } from '../../utils/targetType';
 import { buildTargetMenuItems } from './targetMenuItems';
 import { machineChips } from './machineChips';
 import { FlagPill } from './FlagPill';
@@ -85,8 +84,7 @@ export const GridCardCompact = React.memo<GridCardCompactProps>(({
   );
 
   const { badges: chips, labels: chipLabels } = machineChips(m, {
-    order: ['platform', 'difficulty', 'os'],
-    extras: m.tags.filter((t) => !isTargetTypeTag(m, t)),
+    order: ['platform', 'os', 'difficulty'],
   });
 
   return (
@@ -123,7 +121,7 @@ export const GridCardCompact = React.memo<GridCardCompactProps>(({
         <CompactIp machine={m} soundEnabled={soundEnabled} onSetAssignIp={onSetAssignIp} onNote={flash} className="tap-target [@media(pointer:coarse)]:min-h-11" />
         {!m.isActive && (
           <div className="min-w-0 flex-1">
-            <BadgeOverflow badges={chips} labels={chipLabels} max={2} inline dense moreWord="more" />
+            <BadgeOverflow badges={chips} labels={chipLabels} max={3} inline dense moreWord="more" />
           </div>
         )}
       </div>

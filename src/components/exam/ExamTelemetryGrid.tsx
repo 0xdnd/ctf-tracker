@@ -81,7 +81,7 @@ export const ExamTelemetryGrid: React.FC<ExamTelemetryGridProps> = ({
           </span>
           <div
             data-testid="exam-countdown-timer"
-            className="text-4xl min-[420px]:text-5xl sm:text-6xl lg:text-[2rem] xl:text-5xl 2xl:text-6xl font-semibold font-mono text-primary mt-1 tabular-nums leading-none flex-shrink-0"
+            className="text-4xl min-[420px]:text-5xl sm:text-6xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-semibold font-mono text-primary mt-1 tabular-nums leading-none flex-shrink-0"
           >
             {formatSecondsToHms(currentRemaining)}
           </div>

@@ -108,8 +108,10 @@ export const TrackerView: React.FC = () => {
     return () => clearTimeout(t);
   }, [importClosing]);
   // While the welcome card is up it already offers the import, so the banner waits behind it (one prompt, not two).
+  // On the Attack Graph canvas, hide the passive first-run banner so the graph keeps full vertical space unless import was explicitly opened.
   const welcomeOpen = useOnboardingStore((s) => s.tourActive && s.stepIndex === 0);
-  const wantsImportPanel = importClosing || (!importDismissed && (importRequested || (!hasSolved && !importSkipped && !welcomeOpen)));
+  const autoHideOnGraph = storeViewMode === 'graph' && !importRequested && importNonce === 0;
+  const wantsImportPanel = importClosing || (!importDismissed && !autoHideOnGraph && (importRequested || (!hasSolved && !importSkipped && !welcomeOpen)));
   const showImportPanel = storageReady && wantsImportPanel;
   const slotClass = importRequested || importNonce > 0 ? IMPORT_SLOT : IMPORT_SLOT_BANNER;
   // Storage can stay unavailable (private browsing): give the placeholder a bounded wait, then drop it.

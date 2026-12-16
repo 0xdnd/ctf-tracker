@@ -448,10 +448,10 @@ describe('Theme System Consolidation (3 Core Themes: Obsidian, OffSec, HTB)', ()
       expect(offsecDark.canvasBg).toBe('#09090C');
       expect(offsecDark.accent).toBe('#FF4646');
 
-      // 3. Obsidian Light Mode
+      // 3. Obsidian Light Mode (matches --accent-primary: 7 89 133 / #075985 WCAG AA token)
       const obsLight = getCanvasThemeTokens('obsidian', false);
       expect(obsLight.canvasBg).toBe('#F4F4F5');
-      expect(obsLight.accent).toBe('#0284C7');
+      expect(obsLight.accent).toBe('#075985');
 
       // Obsidian Dark Mode
       const obsDark = getCanvasThemeTokens('obsidian', true);

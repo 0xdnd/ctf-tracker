@@ -37,7 +37,17 @@ const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 const stagger = (i: number) => Math.min(i, 6) * 0.04;
 
 const tiers: Difficulty[] = ['Very Easy', 'Easy', 'Medium', 'Hard', 'Insane'];
-const CARD = 'p-5 rounded-2xl border border-subtle bg-surface-card machined-edge';
+const CARD = 'p-5 rounded-2xl border border-subtle bg-surface-card machined-edge dashboard-float';
+
+const PLATFORM_DOT: Record<Platform, string> = {
+  HTB: 'bg-callout-success-fg',
+  THM: 'bg-diff-hard',
+  PG: 'bg-accent',
+  VulnHub: 'bg-callout-warn-fg',
+  Custom: 'bg-callout-tip-fg',
+};
+
+const QUICK_WEEKLY_GOALS = [3, 5, 7] as const;
 
 const TIER_COLOR: Record<Difficulty, string> = {
   'Very Easy': 'bg-diff-very-easy',
@@ -60,12 +70,40 @@ const CELL_BASE =
 
 interface ActivityHeatmapProps {
   counts: Record<string, number>;
+  longestStreak: number;
 }
 
-const ActivityHeatmap: React.FC<ActivityHeatmapProps> = ({ counts }) => {
+const ActivityHeatmap: React.FC<ActivityHeatmapProps> = ({ counts, longestStreak }) => {
   const grid = useMemo(() => buildHeatmapWeeks(counts), [counts]);
   const cellRefs = useRef<Record<string, HTMLSpanElement | null>>({});
   const [activeDate, setActiveDate] = useState<string | null>(null);
+
+  const pulse = useMemo(() => {
+    let activeDays = 0;
+    let totalEvents = 0;
+    const weekdayTotals = [0, 0, 0, 0, 0, 0, 0];
+    for (const cell of grid.cells) {
+      if (cell.count > 0) {
+        activeDays += 1;
+        totalEvents += cell.count;
+        weekdayTotals[cell.row] += cell.count;
+      }
+    }
+    let bestRow = -1;
+    let bestCount = 0;
+    weekdayTotals.forEach((v, idx) => {
+      if (v > bestCount) {
+        bestCount = v;
+        bestRow = idx;
+      }
+    });
+    return {
+      activeDays,
+      activePct: grid.cells.length > 0 ? Math.round((activeDays / grid.cells.length) * 100) : 0,
+      totalEvents,
+      peakWeekday: bestRow >= 0 ? WEEKDAY_LONG[bestRow] : 'None yet',
+    };
+  }, [grid.cells]);
 
   const lastCell = grid.cells[grid.cells.length - 1];
   const active = grid.cells.find((c) => c.date === activeDate) ?? lastCell;
@@ -104,65 +142,101 @@ const ActivityHeatmap: React.FC<ActivityHeatmapProps> = ({ counts }) => {
   };
 
   return (
-    <>
-      <div className="overflow-x-auto py-2">
-        <div
-          role="grid"
-          aria-label="Activity heatmap, past 90 days. Use arrow keys to move between days."
-          aria-rowcount={7}
-          aria-colcount={grid.weekCount}
-          className="inline-flex flex-col gap-1"
-        >
-          {grid.rows.map((weekRow, r) => (
-            <div key={WEEKDAY_SHORT[r]} role="row" className="flex items-center gap-1">
-              <span
-                role="rowheader"
-                aria-label={WEEKDAY_LONG[r]}
-                className="w-8 text-[11px] text-muted"
-              >
-                {r % 2 === 0 ? WEEKDAY_SHORT[r] : <span className="sr-only">{WEEKDAY_LONG[r]}</span>}
-              </span>
-              {weekRow.map((cell, c) =>
-                cell ? (
-                  <span
-                    key={cell.date}
-                    ref={(el) => { cellRefs.current[cell.date] = el; }}
-                    role="gridcell"
-                    tabIndex={cell.date === active.date ? 0 : -1}
-                    aria-label={cell.label}
-                    title={cell.label}
-                    data-date={cell.date}
-                    data-level={cell.level}
-                    onKeyDown={(e) => onKeyDown(e, r, c)}
-                    onFocus={() => setActiveDate(cell.date)}
-                    className={`${CELL_BASE} ${HEAT_CLASS[cell.level]}`}
-                  />
-                ) : (
-                  <span
-                    key={`pad-${r}-${c}`}
-                    aria-hidden="true"
-                    data-placeholder="true"
-                    className="block w-4 h-4"
-                  />
-                )
-              )}
+    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+      <div className="overflow-x-auto py-1">
+        <div className="inline-block">
+          <div
+            role="grid"
+            aria-label="Activity heatmap, past 90 days. Use arrow keys to move between days."
+            aria-rowcount={7}
+            aria-colcount={grid.weekCount}
+            className="inline-flex flex-col gap-1"
+          >
+            {grid.rows.map((weekRow, r) => (
+              <div key={WEEKDAY_SHORT[r]} role="row" className="flex items-center gap-1">
+                <span
+                  role="rowheader"
+                  aria-label={WEEKDAY_LONG[r]}
+                  className="w-8 text-[11px] text-muted"
+                >
+                  {r % 2 === 0 ? WEEKDAY_SHORT[r] : <span className="sr-only">{WEEKDAY_LONG[r]}</span>}
+                </span>
+                {weekRow.map((cell, c) =>
+                  cell ? (
+                    <span
+                      key={cell.date}
+                      ref={(el) => { cellRefs.current[cell.date] = el; }}
+                      role="gridcell"
+                      tabIndex={cell.date === active.date ? 0 : -1}
+                      aria-label={cell.label}
+                      title={cell.label}
+                      data-date={cell.date}
+                      data-level={cell.level}
+                      onKeyDown={(e) => onKeyDown(e, r, c)}
+                      onFocus={() => setActiveDate(cell.date)}
+                      className={`${CELL_BASE} ${HEAT_CLASS[cell.level]}`}
+                    />
+                  ) : (
+                    <span
+                      key={`pad-${r}-${c}`}
+                      aria-hidden="true"
+                      data-placeholder="true"
+                      className="block w-4 h-4"
+                    />
+                  )
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className="flex items-center justify-between gap-3 text-[11px] text-muted pt-2.5 pl-9">
+            <span>90 days ago</span>
+            <div className="flex items-center gap-1.5" aria-hidden="true">
+              <span>Less</span>
+              {([0, 1, 2, 3] as HeatLevel[]).map((lvl) => (
+                <span key={lvl} className={`block w-3 h-3 rounded-xs border ${HEAT_CLASS[lvl]}`} />
+              ))}
+              <span>More</span>
             </div>
-          ))}
+            <span>Today</span>
+          </div>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted pt-1">
-        <span>90 days ago</span>
-        <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span>Less</span>
-          {([0, 1, 2, 3] as HeatLevel[]).map((lvl) => (
-            <span key={lvl} className={`block w-3 h-3 rounded-xs border ${HEAT_CLASS[lvl]}`} />
-          ))}
-          <span>More</span>
+      {/* Compact 90-Day Pulse summary rail beside the square grid */}
+      <div className="lg:w-80 xl:w-96 shrink-0 rounded-xl border border-subtle bg-surface-sunken/70 p-4 space-y-3">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-semibold text-primary">90-Day Pulse</span>
+          <span className="text-[11px] font-mono tabular-nums text-accent font-semibold">{pulse.activePct}% consistency</span>
         </div>
-        <span>Today</span>
+        <div className="grid grid-cols-2 gap-2.5">
+          <div className="rounded-lg border border-subtle bg-surface-card/85 px-3 py-2">
+            <div className="text-[11px] text-muted">Active days</div>
+            <div className="text-sm font-semibold font-mono tabular-nums text-primary mt-0.5">
+              {pulse.activeDays} <span className="text-xs font-normal text-muted">/ 90</span>
+            </div>
+          </div>
+          <div className="rounded-lg border border-subtle bg-surface-card/85 px-3 py-2">
+            <div className="text-[11px] text-muted">Events logged</div>
+            <div className="text-sm font-semibold font-mono tabular-nums text-primary mt-0.5">
+              {pulse.totalEvents.toLocaleString()}
+            </div>
+          </div>
+          <div className="rounded-lg border border-subtle bg-surface-card/85 px-3 py-2">
+            <div className="text-[11px] text-muted">Peak weekday</div>
+            <div className="text-sm font-semibold text-primary mt-0.5 truncate">
+              {pulse.peakWeekday}
+            </div>
+          </div>
+          <div className="rounded-lg border border-subtle bg-surface-card/85 px-3 py-2">
+            <div className="text-[11px] text-muted">Longest streak</div>
+            <div className="text-sm font-semibold font-mono tabular-nums text-primary mt-0.5">
+              {longestStreak} {longestStreak === 1 ? 'day' : 'days'}
+            </div>
+          </div>
+        </div>
       </div>
-    </>
+    </div>
   );
 };
 
@@ -171,15 +245,18 @@ export const AnalyticsView: React.FC = () => {
   const activitySessions = useCtfStore((s) => s.activitySessions);
   const restoreDanielSolves = useCtfStore((s) => s.restoreDanielSolves);
   const setFlexCardModalOpen = useCtfStore((s) => s.setFlexCardModalOpen);
+  const setFilters = useCtfStore((s) => s.setFilters);
   const weeklyRootTarget = useGoalsStore((s) => s.weeklyRootTarget);
   const setWeeklyRootTarget = useGoalsStore((s) => s.setWeeklyRootTarget);
   const navigate = useNavigate();
   const location = useLocation();
   const [goalDraft, setGoalDraft] = useState('');
   const [editingGoal, setEditingGoal] = useState(false);
+  const [hoveredDim, setHoveredDim] = useState<number | null>(null);
   const radarId = useId();
   const radarTitleId = `${radarId}-title`;
   const radarDescId = `${radarId}-desc`;
+  const radarFillId = `${radarId}-fill`;
 
   // Completed / Rooted machines
   const rootedMachines = useMemo(() => {
@@ -283,13 +360,20 @@ export const AnalyticsView: React.FC = () => {
 
     return (
       <svg
-        viewBox="-70 -10 460 340"
-        className="mx-auto w-full max-w-[460px] h-auto overflow-visible"
+        viewBox="-96 -14 512 348"
+        className="mx-auto w-full max-w-[500px] h-auto overflow-visible"
         role="img"
         aria-labelledby={`${radarTitleId} ${radarDescId}`}
       >
         <title id={radarTitleId}>Offensive skill radar</title>
         <desc id={radarDescId}>{`Skill score per attack vector, from 0 to 100 percent: ${summary}.`}</desc>
+
+        <defs>
+          <linearGradient id={radarFillId} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="rgb(var(--border-accent))" stopOpacity="0.34" />
+            <stop offset="100%" stopColor="rgb(var(--border-accent))" stopOpacity="0.08" />
+          </linearGradient>
+        </defs>
 
         {levels.map((lvl) => {
           const webPoints = skillDimensions.map((_, i) => {
@@ -305,7 +389,7 @@ export const AnalyticsView: React.FC = () => {
               points={webPoints}
               fill="none"
               style={RADAR_GRID_STYLE}
-              strokeOpacity={lvl === 1 ? 1 : 0.6}
+              strokeOpacity={lvl === 1 ? 0.9 : 0.45}
               strokeWidth="1"
             />
           );
@@ -323,7 +407,8 @@ export const AnalyticsView: React.FC = () => {
               x2={x}
               y2={y}
               style={RADAR_GRID_STYLE}
-              strokeWidth="1"
+              strokeOpacity={hoveredDim === i ? 0.95 : 0.5}
+              strokeWidth={hoveredDim === i ? '1.5' : '1'}
             />
           );
         })}
@@ -335,7 +420,8 @@ export const AnalyticsView: React.FC = () => {
           transition={{ duration: 0.3, ease: EASE_OUT }}
           style={{ transformOrigin: `${center}px ${center}px` }}
           points={points}
-          className="fill-accent/20 stroke-accent"
+          fill={`url(#${radarFillId})`}
+          className="stroke-accent"
           strokeWidth="2"
           strokeLinejoin="round"
         />
@@ -347,14 +433,23 @@ export const AnalyticsView: React.FC = () => {
             const x = center + r * Math.cos(angle);
             const y = center + r * Math.sin(angle);
 
-            const labelRadius = radius + 18;
+            const labelRadius = radius + 20;
             const lx = center + labelRadius * Math.cos(angle);
             const ly = center + labelRadius * Math.sin(angle);
             const cos = Math.cos(angle);
             const anchor = Math.abs(cos) < 0.2 ? 'middle' : cos > 0 ? 'start' : 'end';
+            const isHovered = hoveredDim === i;
 
             return (
-              <g key={i}>
+              <g
+                key={i}
+                onMouseEnter={() => setHoveredDim(i)}
+                onMouseLeave={() => setHoveredDim(null)}
+                className="cursor-pointer"
+              >
+                {isHovered && (
+                  <circle cx={x} cy={y} r="9" className="fill-accent/20" />
+                )}
                 <m.circle
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -362,7 +457,7 @@ export const AnalyticsView: React.FC = () => {
                   style={{ transformOrigin: `${x}px ${y}px` }}
                   cx={x}
                   cy={y}
-                  r="4"
+                  r={isHovered ? '5.5' : '4'}
                   className="fill-accent"
                 />
                 <text
@@ -370,7 +465,7 @@ export const AnalyticsView: React.FC = () => {
                   y={ly}
                   textAnchor={anchor}
                   dominantBaseline="central"
-                  style={RADAR_LABEL_STYLE}
+                  style={isHovered ? { fill: 'rgb(var(--text-primary))', fontWeight: 600 } : RADAR_LABEL_STYLE}
                   fontSize="11"
                 >
                   {dim.name} ({dim.score}%)
@@ -421,14 +516,42 @@ export const AnalyticsView: React.FC = () => {
   const solvedShare = `${solvedPct > 0 && solvedPct < 1 ? '<1' : Math.round(solvedPct)}%`;
 
   const kpis = [
-    { label: 'Total pwned', val: rootedMachines.length.toLocaleString(), icon: Award, sub: `${solvedShare} of ${machines.length.toLocaleString()} boxes` },
-    { label: 'Engagement time', val: formatDurationHuman(totalSecondsTracked), icon: Clock, sub: `${formatSeconds(totalSecondsTracked)} exact timer` },
-    { label: 'Avg time to user', val: avgTimeToUser > 0 ? formatDurationHuman(avgTimeToUser) : 'N/A', icon: Target, sub: avgTimeToUser > 0 ? 'Initial foothold benchmark' : 'Appears after a timed user flag' },
-    { label: 'Avg time to root', val: avgTimeToRoot > 0 ? formatDurationHuman(avgTimeToRoot) : 'N/A', icon: Zap, sub: avgTimeToRoot > 0 ? 'Privesc benchmark' : 'Appears after a timed root' },
+    {
+      label: 'Total pwned',
+      val: rootedMachines.length.toLocaleString(),
+      icon: Award,
+      iconTone: 'bg-accent/15 border-accent/30 text-accent',
+      sub: `${solvedShare} of ${machines.length.toLocaleString()} boxes`,
+      progressPct: solvedPct > 0 ? Math.max(4, Math.min(100, solvedPct)) : 0,
+    },
+    {
+      label: 'Engagement time',
+      val: formatDurationHuman(totalSecondsTracked),
+      icon: Clock,
+      iconTone: 'bg-callout-tip-bg border-callout-tip-border text-callout-tip-fg',
+      sub: `${formatSeconds(totalSecondsTracked)} exact timer`,
+    },
+    {
+      label: 'Avg time to user',
+      val: avgTimeToUser > 0 ? formatDurationHuman(avgTimeToUser) : 'N/A',
+      icon: Target,
+      iconTone: 'bg-callout-warn-bg border-callout-warn-border text-callout-warn-fg',
+      sub: avgTimeToUser > 0 ? 'Initial foothold benchmark' : 'Appears after a timed user flag',
+    },
+    {
+      label: 'Avg time to root',
+      val: avgTimeToRoot > 0 ? formatDurationHuman(avgTimeToRoot) : 'N/A',
+      icon: Zap,
+      iconTone: 'bg-callout-success-bg border-callout-success-border text-callout-success-fg',
+      sub: avgTimeToRoot > 0 ? 'Privesc benchmark' : 'Appears after a timed root',
+    },
     {
       label: 'Streak',
       val: streak.current === 0 ? 'None yet' : `${streak.current} ${streak.current === 1 ? 'day' : 'days'}`,
       icon: Flame,
+      iconTone: streak.activeToday
+        ? 'bg-accent/15 border-accent/30 text-accent'
+        : 'bg-callout-warn-bg border-callout-warn-border text-callout-warn-fg',
       sub: streak.current === 0 && streak.longest === 0 ? 'Log a session today to start one' : `Longest ${streak.longest} ${streak.longest === 1 ? 'day' : 'days'}`,
       active: streak.activeToday,
       wide: true,
@@ -482,24 +605,29 @@ export const AnalyticsView: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ ...TACTICAL_SPRING, delay: stagger(idx) }}
-              className={`p-3 sm:p-4 rounded-2xl border border-subtle bg-surface-card machined-edge min-w-0 ${'wide' in kpi && kpi.wide ? 'col-span-2 lg:col-span-1' : ''}`}
+              className={`p-3.5 sm:p-4 rounded-2xl border border-subtle bg-surface-card machined-edge dashboard-float dashboard-float-hover min-w-0 flex flex-col ${'wide' in kpi && kpi.wide ? 'col-span-2 lg:col-span-1' : ''}`}
             >
-              <div className="flex items-center justify-between gap-2 text-muted text-xs mb-1.5">
+              <div className="flex items-center justify-between gap-2 text-muted text-xs mb-2">
                 <span className="font-medium text-xs truncate">{kpi.label}</span>
-                <div className="hidden sm:block p-1 rounded-md bg-surface-sunken border border-subtle">
-                  <Icon className="w-3.5 h-3.5 text-muted" aria-hidden="true" />
-                </div>
+                <span className={`hidden sm:inline-flex items-center justify-center w-7 h-7 rounded-lg border shrink-0 ${kpi.iconTone}`} aria-hidden="true">
+                  <Icon className="w-3.5 h-3.5" />
+                </span>
               </div>
               <div className="text-xl sm:text-2xl font-semibold font-mono text-primary tabular-nums tracking-tight truncate">{kpi.val}</div>
               <div className="text-[11px] text-muted mt-1 tabular-nums flex flex-wrap items-center gap-x-1.5 gap-y-0.5 leading-snug">
                 <span>{kpi.sub}</span>
                 {'active' in kpi && kpi.active && (
-                  <span className="inline-flex items-center gap-1 text-secondary shrink-0">
+                  <span className="inline-flex items-center gap-1 text-accent font-medium shrink-0">
                     <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
                     Active today
                   </span>
                 )}
               </div>
+              {'progressPct' in kpi && typeof kpi.progressPct === 'number' && (
+                <div aria-hidden="true" className="mt-2.5 h-1 w-full rounded-full bg-surface-sunken overflow-hidden">
+                  <div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${kpi.progressPct}%` }} />
+                </div>
+              )}
             </m.div>
           );
         })}
@@ -512,11 +640,14 @@ export const AnalyticsView: React.FC = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={TACTICAL_SPRING}
-        className={`${CARD} space-y-3 h-full`}
+        className={`${CARD} space-y-3 h-full flex flex-col justify-between`}
       >
+        <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-subtle pb-3">
-          <div className="flex items-center gap-2">
-            <Trophy className="w-4 h-4 text-muted" aria-hidden="true" />
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg border bg-callout-warn-bg border-callout-warn-border text-callout-warn-fg shrink-0" aria-hidden="true">
+              <Trophy className="w-3.5 h-3.5" />
+            </span>
             <h2 className="font-semibold text-primary text-sm">Weekly goal</h2>
           </div>
           <span className="text-xs text-muted">Resets Monday</span>
@@ -537,7 +668,7 @@ export const AnalyticsView: React.FC = () => {
 
           {editingGoal || !weeklyRootTarget ? (
             <form
-              className="flex items-center gap-2"
+              className="flex flex-wrap items-center gap-2"
               onSubmit={(e) => { e.preventDefault(); saveGoal(); }}
             >
               <label htmlFor="weekly-goal-input" className="sr-only">Boxes to root per week</label>
@@ -550,7 +681,7 @@ export const AnalyticsView: React.FC = () => {
                 value={goalDraft}
                 onChange={(e) => setGoalDraft(e.target.value)}
                 placeholder="Boxes per week"
-                className="h-8 w-32 px-2.5 rounded-md bg-surface-sunken border border-subtle text-xs text-primary placeholder:text-muted tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="control-input !h-8 !w-32 !bg-surface-base !border-strong px-2.5 text-xs tabular-nums"
               />
               <CyberButton type="submit" size="md" variant="primary" disabled={!goalDraft} className="disabled:!opacity-100 disabled:!border-subtle disabled:!bg-surface-sunken disabled:!text-muted">Set goal</CyberButton>
               {weeklyRootTarget && (
@@ -564,26 +695,47 @@ export const AnalyticsView: React.FC = () => {
             </div>
           )}
         </div>
+        </div>
 
         {weeklyRootTarget ? (
-          <div
-            role="progressbar"
-            aria-label="Weekly rooted boxes"
-            aria-valuemin={0}
-            aria-valuemax={weeklyRootTarget}
-            aria-valuenow={Math.min(weekly.rootedThisWeek, weeklyRootTarget)}
-            className="w-full bg-surface-sunken h-2 rounded-full border border-subtle overflow-hidden"
-          >
-            <m.div
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: goalPct / 100 }}
-              transition={{ duration: 0.3, ease: EASE_OUT }}
-              style={{ transformOrigin: 'left' }}
-              className="h-full w-full bg-accent"
-            />
+          <div className="space-y-1.5 pt-1">
+            <div
+              role="progressbar"
+              aria-label="Weekly rooted boxes"
+              aria-valuemin={0}
+              aria-valuemax={weeklyRootTarget}
+              aria-valuenow={Math.min(weekly.rootedThisWeek, weeklyRootTarget)}
+              className="w-full bg-surface-sunken h-2 rounded-full border border-subtle overflow-hidden"
+            >
+              <m.div
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: goalPct / 100 }}
+                transition={{ duration: 0.3, ease: EASE_OUT }}
+                style={{ transformOrigin: 'left' }}
+                className="h-full w-full bg-accent"
+              />
+            </div>
           </div>
         ) : (
-          <p className="text-xs text-muted">Set a weekly target to track how many boxes you root.</p>
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <p className="text-xs text-muted">Set a weekly target to track how many boxes you root.</p>
+            <div className="flex items-center gap-1.5">
+              {QUICK_WEEKLY_GOALS.map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  onClick={() => {
+                    setWeeklyRootTarget(preset);
+                    setGoalDraft(String(preset));
+                    setEditingGoal(false);
+                  }}
+                  className="px-2 py-0.5 rounded-md border border-subtle bg-surface-sunken text-[11px] font-mono font-medium text-secondary hover:border-accent/50 hover:text-primary transition-colors cursor-pointer"
+                >
+                  {preset}/wk
+                </button>
+              ))}
+            </div>
+          </div>
         )}
       </m.div>
 
@@ -604,19 +756,21 @@ export const AnalyticsView: React.FC = () => {
         >
           <div>
             <div className="flex items-center justify-between border-b border-subtle pb-3 mb-4">
-              <div className="flex items-center gap-2">
-                <Radar className="w-4 h-4 text-muted" aria-hidden="true" />
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg border bg-accent/15 border-accent/30 text-accent shrink-0" aria-hidden="true">
+                  <Radar className="w-3.5 h-3.5" />
+                </span>
                 <h2 className="font-semibold text-primary text-sm">Offensive skill vector radar</h2>
               </div>
               <span className="text-xs text-muted">From pwned tags</span>
             </div>
 
-            <p className="text-xs text-muted mb-4">
+            <p className="text-xs text-muted mb-3">
               Scored from the attack vectors of the machines you have rooted.
             </p>
 
             {hasRadarData ? (
-              <div className="py-4">{renderRadarChart()}</div>
+              <div className="py-2">{renderRadarChart()}</div>
             ) : (
               <EmptyState
                 compact
@@ -629,15 +783,27 @@ export const AnalyticsView: React.FC = () => {
 
           {hasRadarData && (
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-4 border-t border-subtle text-[11px]">
-            {skillDimensions.map((d) => (
-              <div
-                key={d.name}
-                className="bg-surface-sunken p-2.5 rounded-lg border border-subtle"
-              >
-                <div className="text-muted truncate text-[11px]">{d.name}</div>
-                <div className="text-primary font-semibold text-xs mt-0.5 tabular-nums font-mono">{d.score}% ({d.rawCount} {d.rawCount === 1 ? 'pwn' : 'pwns'})</div>
-              </div>
-            ))}
+            {skillDimensions.map((d, i) => {
+              const isHovered = hoveredDim === i;
+              return (
+                <div
+                  key={d.name}
+                  onMouseEnter={() => setHoveredDim(i)}
+                  onMouseLeave={() => setHoveredDim(null)}
+                  className={`p-2.5 rounded-lg border transition-colors ${
+                    isHovered
+                      ? 'bg-surface-card border-accent/60'
+                      : 'bg-surface-sunken border-subtle'
+                  }`}
+                >
+                  <div className="text-muted truncate text-[11px]">{d.name}</div>
+                  <div className="text-primary font-semibold text-xs mt-0.5 tabular-nums font-mono">{d.score}% ({d.rawCount} {d.rawCount === 1 ? 'pwn' : 'pwns'})</div>
+                  <div aria-hidden="true" className="mt-1.5 h-1 w-full rounded-full bg-surface-card overflow-hidden">
+                    <div className="h-full rounded-full bg-accent/80 transition-[width] duration-300" style={{ width: `${d.score}%` }} />
+                  </div>
+                </div>
+              );
+            })}
           </div>
           )}
         </m.div>
@@ -654,8 +820,10 @@ export const AnalyticsView: React.FC = () => {
             className={`${CARD} space-y-4`}
           >
             <div className="flex items-center justify-between border-b border-subtle pb-3">
-              <div className="flex items-center gap-2">
-                <Flame className="w-4 h-4 text-muted" aria-hidden="true" />
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg border bg-callout-warn-bg border-callout-warn-border text-callout-warn-fg shrink-0" aria-hidden="true">
+                  <Flame className="w-3.5 h-3.5" />
+                </span>
                 <h2 className="font-semibold text-primary text-sm">Pwn progress matrix</h2>
               </div>
               <span className="text-xs text-muted">By difficulty</span>
@@ -698,28 +866,45 @@ export const AnalyticsView: React.FC = () => {
             className={`${CARD} space-y-3`}
           >
             <div className="flex items-center justify-between border-b border-subtle pb-2.5">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-muted" aria-hidden="true" />
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg border bg-callout-success-bg border-callout-success-border text-callout-success-fg shrink-0" aria-hidden="true">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                </span>
                 <h2 className="font-semibold text-primary text-sm">Lab platform roster</h2>
               </div>
-              <span className="text-xs text-muted">All platforms</span>
+              <span className="text-xs text-muted">Click to filter</span>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
-              {platformStats.map((p) => (
-                <div
-                  key={p.platform}
-                  className="p-2.5 rounded-lg bg-surface-sunken border border-subtle"
-                >
-                  <div className="text-muted text-[11px] font-medium">{p.platform}</div>
-                  <div className="text-sm font-semibold text-primary mt-0.5 tabular-nums font-mono">
-                    {p.rooted} <span className="text-xs text-muted font-normal tabular-nums">/ {p.total}</span>
-                  </div>
-                  <div className="text-[11px] text-secondary mt-1 tabular-nums">
-                    {p.total > 0 ? Math.round((p.rooted / p.total) * 100) : 0}% completed
-                  </div>
-                </div>
-              ))}
+            <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-1.5 text-xs">
+              {platformStats.map((p) => {
+                const pct = p.total > 0 ? Math.round((p.rooted / p.total) * 100) : 0;
+                return (
+                  <button
+                    key={p.platform}
+                    type="button"
+                    onClick={() => {
+                      setFilters({ selectedPlatform: p.platform });
+                      navigate('/tracker');
+                    }}
+                    className="p-2 rounded-lg bg-surface-sunken border border-subtle hover:border-accent/50 hover:bg-surface-hover text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    title={`Open ${p.platform} machines in Tracker`}
+                  >
+                    <div className="flex items-center gap-1 text-muted text-[11px] font-medium">
+                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${PLATFORM_DOT[p.platform]}`} aria-hidden="true" />
+                      <span className="truncate">{p.platform}</span>
+                    </div>
+                    <div className="text-[13px] font-semibold text-primary mt-1 tabular-nums font-mono whitespace-nowrap">
+                      {p.rooted}<span className="text-[11px] text-muted font-normal">/{p.total}</span>
+                    </div>
+                    <div aria-hidden="true" className="mt-1.5 h-1 w-full rounded-full bg-surface-card overflow-hidden">
+                      <div className={`h-full rounded-full ${PLATFORM_DOT[p.platform]}`} style={{ width: `${pct > 0 ? Math.max(6, pct) : 0}%` }} />
+                    </div>
+                    <div className="text-[11px] text-secondary mt-1 tabular-nums">
+                      {pct}%
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </m.div>
 
@@ -737,8 +922,10 @@ export const AnalyticsView: React.FC = () => {
         className={`${CARD} space-y-3`}
       >
         <div className="flex items-center justify-between border-b border-subtle pb-3">
-          <div className="flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-muted" aria-hidden="true" />
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg border bg-accent/15 border-accent/30 text-accent shrink-0" aria-hidden="true">
+              <Calendar className="w-3.5 h-3.5" />
+            </span>
             <h2 className="font-semibold text-primary text-sm">Engagement activity heatmap</h2>
           </div>
           <span className="text-xs text-muted">Past 90 days</span>
@@ -748,7 +935,7 @@ export const AnalyticsView: React.FC = () => {
           Study sessions and pwn events per day.
         </p>
 
-        <ActivityHeatmap counts={heatmapCounts} />
+        <ActivityHeatmap counts={heatmapCounts} longestStreak={streak.longest} />
       </m.div>
       </>
       )}

@@ -250,42 +250,10 @@ Nmap scan report for 10.129.14.21
 {{SITE_FOOTER}}
 
   <script>
-    // Progressive enhancement: hero depth shift on mouse move and click-to-enlarge screenshot previews.
+    // Progressive enhancement: click-to-enlarge screenshot previews.
     (function () {
       var d = document;
-      var mq = function (q) { return window.matchMedia && window.matchMedia(q).matches; };
-      var canMove = function (e) { return e.pointerType === 'mouse' && !mq('(prefers-reduced-motion:reduce)'); };
       var frames = [].slice.call(d.querySelectorAll('.frame'));
-      var raf = function (fn) { return window.requestAnimationFrame(fn); };
-
-      var hero = d.querySelector('.hero');
-      var media = d.querySelector('.hero-media');
-      if (hero && media) {
-        var hpending = 0, hlast = null, hrect = null;
-        var clearHeroRect = function () { hrect = null; };
-        window.addEventListener('scroll', clearHeroRect, { passive: true });
-        window.addEventListener('resize', clearHeroRect, { passive: true });
-        hero.addEventListener('pointerenter', function (e) {
-          if (canMove(e)) hrect = hero.getBoundingClientRect();
-        });
-        hero.addEventListener('pointermove', function (e) {
-          if (!canMove(e)) return;
-          hlast = e;
-          if (hpending) return;
-          hpending = raf(function () {
-            hpending = 0;
-            var r = hrect || (hrect = hero.getBoundingClientRect());
-            media.style.setProperty('--hx', Math.max(-1, Math.min(1, ((hlast.clientX - r.left) / r.width - 0.5) * 2)).toFixed(3));
-            media.style.setProperty('--hy', Math.max(-1, Math.min(1, ((hlast.clientY - r.top) / r.height - 0.5) * 2)).toFixed(3));
-          });
-        });
-        hero.addEventListener('pointerleave', function () {
-          if (hpending) { window.cancelAnimationFrame(hpending); hpending = 0; }
-          hrect = null;
-          media.style.removeProperty('--hx');
-          media.style.removeProperty('--hy');
-        });
-      }
 
       if (typeof HTMLDialogElement === 'undefined') return;
       var dlg, big;
