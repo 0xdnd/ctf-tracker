@@ -162,7 +162,7 @@ const GridCard = React.memo<GridCardProps>(({
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`group cyber-card-contain relative flex cursor-pointer flex-col h-full justify-between overflow-hidden rounded-2xl border bg-surface-card px-3.5 py-3 transition-interactive duration-150 surface-card-depth machined-edge hover:bg-surface-hover ${
+      className={`group cyber-card-contain relative flex cursor-pointer flex-col h-full justify-between overflow-hidden rounded-2xl border bg-surface-card px-3.5 py-3 transition-interactive duration-150 dashboard-float dashboard-float-hover machined-edge hover:bg-surface-hover ${
         isActiveTarget
           ? 'border-accent ring-1 ring-accent/40'
           : 'border-subtle hover:border-strong'

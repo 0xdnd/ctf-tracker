@@ -32,6 +32,7 @@ import { PrivEscBinaryReferenceView } from './PrivEscBinaryReferenceView';
 import { playCyberSound, safeCopyToClipboard } from '../../utils/helpers';
 import { CyberButton } from '../common/CyberButton';
 import { SegmentedControl } from '../common/SegmentedControl';
+import { ScrollFade } from '../common/ScrollFade';
 import { FilterChip } from '../common/FilterChip';
 
 interface PrivEscTriageTabProps {
@@ -225,7 +226,7 @@ export const PrivEscTriageTab: React.FC<PrivEscTriageTabProps> = ({
             variant="secondary"
             size="xs"
             onClick={() => handleCopy(cmd.command, key)}
-            iconLeft={copiedKey === key ? <Check className="w-3 h-3 text-callout-success-fg" /> : <Copy className="w-3 h-3" />}
+            iconLeft={copiedKey === key ? <Check className="w-3 h-3 copy-pop text-callout-success-fg" /> : <Copy className="w-3 h-3" />}
           >
             {copiedKey === key ? 'Copied' : 'Copy'}
           </CyberButton>
@@ -242,33 +243,36 @@ export const PrivEscTriageTab: React.FC<PrivEscTriageTabProps> = ({
     <div className="space-y-4">
       {/* Sub-mode Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <SegmentedControl
-          ariaLabel="Privilege escalation workspace mode"
-          mode="group"
-          size="md"
-          value={subMode}
-          onChange={setSubMode}
-          options={[
-            {
-              value: 'triage',
-              label: 'PEAS & PrivEsc Paste Triage',
-              icon: <ShieldAlert className="w-3.5 h-3.5" />,
-            },
-            {
-              value: 'reference',
-              label: `Full-Path Binary Reference (${TOTAL_INDEXED_UNIX_BINARIES})`,
-              icon: <FolderSearch className="w-3.5 h-3.5" />,
-            },
-          ]}
-        />
+        <ScrollFade fadeSize="2.5rem" className="max-w-full py-0.5">
+          <SegmentedControl
+            ariaLabel="Privilege escalation workspace mode"
+            mode="group"
+            size="md"
+            value={subMode}
+            onChange={setSubMode}
+            options={[
+              {
+                value: 'triage',
+                label: 'PEAS & PrivEsc Paste Triage',
+                icon: <ShieldAlert className="w-3.5 h-3.5" />,
+              },
+              {
+                value: 'reference',
+                label: `Full-Path Binary Reference (${TOTAL_INDEXED_UNIX_BINARIES})`,
+                icon: <FolderSearch className="w-3.5 h-3.5" />,
+              },
+            ]}
+          />
+        </ScrollFade>
 
         {subMode === 'triage' && (
-          <div className="flex flex-wrap items-center gap-1.5">
+          <ScrollFade fadeSize="2rem" className="max-w-full flex flex-nowrap sm:flex-wrap items-center gap-1.5 py-0.5">
             <CyberButton
               variant="secondary"
               size="sm"
               onClick={() => onRawTextChange(SAMPLE_LINPEAS_ANSI)}
               iconLeft={<Sparkles className="w-3 h-3" />}
+              className="shrink-0"
             >
               Sample LinPEAS
             </CyberButton>
@@ -276,6 +280,7 @@ export const PrivEscTriageTab: React.FC<PrivEscTriageTabProps> = ({
               variant="secondary"
               size="sm"
               onClick={() => onRawTextChange(SAMPLE_SUDO_SUID_QUICK)}
+              className="shrink-0"
             >
               Sample sudo/SUID/Caps
             </CyberButton>
@@ -283,6 +288,7 @@ export const PrivEscTriageTab: React.FC<PrivEscTriageTabProps> = ({
               variant="secondary"
               size="sm"
               onClick={() => onRawTextChange(SAMPLE_WINPEAS_WHOAMI)}
+              className="shrink-0"
             >
               Sample WinPEAS
             </CyberButton>
@@ -293,11 +299,12 @@ export const PrivEscTriageTab: React.FC<PrivEscTriageTabProps> = ({
                 onClick={() => onRawTextChange('')}
                 iconLeft={<Trash2 className="w-3 h-3" />}
                 aria-label="Clear pasted audit output"
+                className="shrink-0"
               >
                 Clear
               </CyberButton>
             )}
-          </div>
+          </ScrollFade>
         )}
       </div>
 
@@ -319,9 +326,9 @@ export const PrivEscTriageTab: React.FC<PrivEscTriageTabProps> = ({
               const file = e.dataTransfer.files?.[0];
               if (file) loadFile(file);
             }}
-            className={`rounded-xl border transition-colors p-3 space-y-2 ${
+            className={`rounded-xl border transition-[border-color,background-color,box-shadow,transform] duration-150 p-3 space-y-2 dashboard-float ${
               isDragging
-                ? 'border-accent bg-accent-muted/40'
+                ? 'border-accent bg-accent-muted/40 ring-2 ring-accent/30 scale-[1.005]'
                 : 'border-subtle bg-surface-sunken'
             }`}
           >

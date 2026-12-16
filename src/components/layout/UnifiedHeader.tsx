@@ -5,6 +5,7 @@ import { isTargetFocusPath } from '../../utils/fullscreenRoutes';
 import { useEngageTarget } from '../../hooks/useEngageTarget';
 import { useTargetIpField } from '../../hooks/useTargetIpField';
 import { useCtfStore } from '../../store/useCtfStore';
+import { useExamStore } from '../../store/examStore';
 import { isPlaceholderIp } from '../../utils/ipInput';
 import { useShallow } from 'zustand/react/shallow';
 import { Crosshair, ChevronDown, X, Search, Copy, Check, User } from 'lucide-react';
@@ -46,6 +47,7 @@ export const UnifiedHeader: React.FC = () => {
 
   const user = useAuthStore((s) => s.user);
   const setOperatorProfileModalOpen = useAuthStore((s) => s.setOperatorProfileModalOpen);
+  const examHide = useExamStore((s) => s.status === 'running' || s.status === 'paused') ? 'max-sm:hidden' : '';
 
   const { totalMachines, rootedMachines: operatorRootedCount } = useTrackerCounts(machines);
 
@@ -154,7 +156,7 @@ export const UnifiedHeader: React.FC = () => {
   );
 
   const headerClass =
-    'h-[52px] px-1.5 sm:px-4 gap-1.5 sm:gap-2 bg-surface-base border-b border-subtle flex items-center font-sans select-none z-40 transition-colors flex-shrink-0 whitespace-nowrap overflow-hidden';
+    'h-[52px] px-1.5 sm:px-4 gap-1.5 sm:gap-2 bg-surface-base/95 backdrop-blur-md border-b border-subtle flex items-center font-sans select-none z-40 transition-colors flex-shrink-0 whitespace-nowrap overflow-hidden';
 
   // Target focus page: only the brand and the exam clock stay (the page owns "Exit focus").
   if (focusPage) {
@@ -237,7 +239,7 @@ export const UnifiedHeader: React.FC = () => {
             <span className="flex-shrink-0 text-[11px] font-medium text-muted">RHOST</span>{' '}
             <span className="min-w-0 truncate font-mono text-xs font-semibold tabular-nums text-primary">{targetShown}</span>
             {copied === 'target' ? (
-              <Check className="w-3 h-3 flex-shrink-0 text-callout-success-fg" aria-hidden="true" />
+              <Check className="w-3 h-3 flex-shrink-0 copy-pop text-callout-success-fg" aria-hidden="true" />
             ) : (
               <Copy className="w-3 h-3 flex-shrink-0 text-muted group-hover:text-primary" aria-hidden="true" />
             )}
@@ -266,7 +268,7 @@ export const UnifiedHeader: React.FC = () => {
             <div
               ref={targetPopoverRef}
               style={{ top: popoverCoords.top, left: popoverCoords.left }}
-              className="fixed w-72 p-2.5 rounded-xl bg-surface-elevated border border-subtle shadow-xl machined-edge z-popover font-sans text-xs space-y-2"
+              className="popover-enter fixed w-72 p-2.5 rounded-xl bg-surface-elevated border border-subtle shadow-xl machined-edge z-popover font-sans text-xs space-y-2"
             >
               <div className="text-[11px] text-muted px-1 font-medium flex items-center justify-between">
                 <span>Engage target</span>
@@ -329,18 +331,17 @@ export const UnifiedHeader: React.FC = () => {
       </div>
 
       {/* 3. Session popover, search, theme, profile and settings */}
-      <div className="flex flex-shrink-0 items-center gap-0.5 sm:gap-1.5" data-tauri-drag-region="false">
+      <div className="flex flex-shrink-0 items-center gap-1 sm:gap-1.5" data-tauri-drag-region="false">
         <SessionDropdown open={sessionOpen} onOpenChange={handleSessionOpenChange} initialField={sessionField} />
 
         <IconButton
           variant="surface"
           size="md"
-          tapTarget
           onClick={() => {
             setCommandPaletteOpen(true);
             if (soundEnabled) playCyberSound('click');
           }}
-          className="bg-surface-sunken max-sm:hidden"
+          className={`bg-surface-sunken ${examHide}`}
           title="Open Command Palette (Ctrl+K)"
           data-tour="command-palette"
           aria-label="Search Ctrl+K, open command palette"
@@ -350,8 +351,8 @@ export const UnifiedHeader: React.FC = () => {
 
         <UpdateReadyButton />
 
-        {/* Theme toggle moves into MobileNavDrawer / Settings on phones (<640px) so the engaged target chip has room during exams */}
-        <ThemeToggle size="sm" soundEnabled={soundEnabled} className="flex-shrink-0 max-sm:hidden" />
+        {/* Hide on phones only while an exam clock occupies the top bar so the engaged target chip stays readable at 375px */}
+        <ThemeToggle size="sm" soundEnabled={soundEnabled} className={`flex-shrink-0 ${examHide}`} />
 
         {/* Operator profile (phones reach it from the menu drawer, which frees room for the target name) */}
         <IconButton

@@ -136,9 +136,9 @@ const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ onNavigate }) => {
             <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0, transition: { duration: 0.12 } }}
+              exit={{ opacity: 0, transition: { duration: 0.12, ease: [0.23, 1, 0.32, 1] } }}
               onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 bg-surface-inverse/70"
+              className="fixed inset-0 bg-surface-inverse/70 backdrop-blur-[2px]"
             />
 
             {/* Sliding panel */}
@@ -149,7 +149,7 @@ const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ onNavigate }) => {
               aria-label="Navigation menu"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
-              exit={{ x: '100%', transition: { duration: 0.15, ease: 'easeOut' } }}
+              exit={{ x: '100%', transition: { duration: 0.15, ease: [0.23, 1, 0.32, 1] } }}
               transition={{ type: 'spring', duration: 0.28, bounce: 0 }}
               className="relative ml-auto w-[85%] max-w-sm h-full max-h-[100dvh] bg-surface-card border-l border-subtle shadow-xl flex flex-col z-10 overflow-hidden"
             >
@@ -197,7 +197,7 @@ const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ onNavigate }) => {
                           : 'bg-surface-base border-subtle text-primary hover:bg-surface-hover active:bg-surface-active'
                       }`}
                     >
-                      {justSavedMobile ? <Check className="w-3.5 h-3.5" /> : <Save className="w-3.5 h-3.5" />}
+                      {justSavedMobile ? <Check className="w-3.5 h-3.5 copy-pop" /> : <Save className="w-3.5 h-3.5" />}
                       <span>{justSavedMobile ? 'Saved' : 'Save data'}</span>
                     </button>
                     <button
@@ -243,7 +243,7 @@ const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ onNavigate }) => {
                           title="Copy LHOST"
                         >
                           {copiedVar === 'lhost' ? (
-                            <Check className="w-3.5 h-3.5 text-callout-success-fg" />
+                            <Check className="w-3.5 h-3.5 copy-pop text-callout-success-fg" />
                           ) : (
                             <Copy className="w-3.5 h-3.5" />
                           )}
@@ -273,7 +273,7 @@ const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ onNavigate }) => {
                           title="Copy LPORT"
                         >
                           {copiedVar === 'lport' ? (
-                            <Check className="w-3.5 h-3.5 text-callout-success-fg" />
+                            <Check className="w-3.5 h-3.5 copy-pop text-callout-success-fg" />
                           ) : (
                             <Copy className="w-3.5 h-3.5" />
                           )}

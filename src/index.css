@@ -648,11 +648,12 @@
 
   .seg-well {
     @apply relative inline-flex items-center gap-0.5 rounded-lg border border-subtle bg-surface-sunken p-0.5 shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_1px_3px_rgba(0,0,0,0.45)];
+    isolation: isolate;
   }
 
   .seg-glide-pill {
     @apply pointer-events-none absolute left-0 top-0 z-0 rounded-md border border-subtle bg-surface-card;
-    transition: transform 180ms var(--ease-out), width 180ms var(--ease-out), height 180ms var(--ease-out);
+    transition: left 180ms var(--ease-out), top 180ms var(--ease-out), width 180ms var(--ease-out), height 180ms var(--ease-out);
     box-shadow: inset 0 1px 0 var(--hairline-sheen), 0 1px 2px rgba(0, 0, 0, 0.06);
   }
   .dark .seg-glide-pill {
@@ -810,6 +811,61 @@ output,
   animation: copy-pop 160ms var(--ease-out) both;
 }
 
+/* Crisp popover entrance for portaled menus and pickers */
+@keyframes popover-enter {
+  0% { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.popover-enter {
+  transform-origin: top center;
+  animation: popover-enter 140ms var(--ease-out) both;
+}
+
+/* Calm pulse indicator for active live timers / engaged dots */
+@keyframes live-pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(var(--border-accent) / 0.45); }
+  70% { box-shadow: 0 0 0 5px rgb(var(--border-accent) / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(var(--border-accent) / 0); }
+}
+.live-pulse-dot {
+  animation: live-pulse-ring 2.2s var(--ease-out) infinite;
+}
+
+/* Mobile bottom nav frosted bar & active icon pill (keeps entry JS lean) */
+.mobile-nav-bar {
+  @apply md:hidden fixed bottom-0 left-0 right-0 z-30 bg-surface-card/90 backdrop-blur-md border-t border-subtle px-2 pt-1 font-sans;
+  padding-bottom: calc(0.25rem + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -6px 24px -12px rgba(0, 0, 0, 0.28);
+}
+.mobile-nav-pill {
+  @apply inline-flex items-center justify-center rounded-full px-2.5 py-0.5 transition-colors duration-150;
+}
+.mobile-nav-pill-on {
+  @apply bg-accent/15 text-accent;
+}
+
+/* Floating PageHint tip bar (2-row card on mobile, compact single bar on desktop) */
+.page-hint-bar {
+  @apply fixed left-2.5 right-2.5 z-popover flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-subtle bg-surface-card/95 backdrop-blur-md p-3 font-sans shadow-xl md:left-0 md:right-0 md:flex-nowrap md:rounded-none md:border-x-0 md:border-b-0 md:px-3 md:py-1.5 md:shadow-lg;
+  bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 768px) {
+  .page-hint-bar {
+    bottom: 0;
+  }
+}
+
+/* Floating back-to-top glass capsule */
+.back-to-top-pill {
+  @apply fixed right-4 z-40 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-card/90 backdrop-blur-md hover:bg-surface-hover active:bg-surface-active border border-subtle hover:border-strong text-secondary hover:text-primary text-xs font-sans [@media(pointer:coarse)]:min-h-11;
+  bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 768px) {
+  .back-to-top-pill {
+    bottom: 4rem;
+  }
+}
+
 /* Toast auto-dismiss progress bar */
 @keyframes toast-countdown {
   from { transform: scaleX(1); }
@@ -843,7 +899,9 @@ output,
     transform: none;
     transition: border-color 150ms, background-color 150ms;
   }
-  .copy-pop {
+  .copy-pop,
+  .popover-enter,
+  .live-pulse-dot {
     animation: none;
   }
   .toast-progress-bar {

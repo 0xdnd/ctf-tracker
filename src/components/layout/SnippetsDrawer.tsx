@@ -104,13 +104,13 @@ export const SnippetsDrawer: React.FC = () => {
           key="snippets-drawer"
           className="fixed inset-0 z-drawer overflow-hidden font-sans"
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1, transition: { duration: 0.18, ease: [0.22, 1, 0.36, 1] } }}
-          exit={{ opacity: 0, transition: { duration: 0.14, ease: 'easeOut' } }}
+          animate={{ opacity: 1, transition: { duration: 0.16, ease: [0.23, 1, 0.32, 1] } }}
+          exit={{ opacity: 0, transition: { duration: 0.12, ease: [0.23, 1, 0.32, 1] } }}
         >
           {/* Backdrop */}
           <div
             role="presentation"
-            className="absolute inset-0 bg-surface-inverse/60"
+            className="absolute inset-0 bg-surface-inverse/60 backdrop-blur-[2px]"
             onClick={() => setSnippetsDrawerOpen(false)}
           />
 
@@ -278,7 +278,7 @@ export const SnippetsDrawer: React.FC = () => {
                         }`}
                         title={unresolved.length > 0 ? `Warning: contains unresolved tokens (${unresolved.join(', ')})` : 'Copy command'}
                       >
-                        {isCopied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                        {isCopied ? <Check className="w-3 h-3 copy-pop" /> : <Copy className="w-3 h-3" />}
                         <span>{isCopied ? 'Copied' : 'Copy'}</span>
                       </button>
                     </div>

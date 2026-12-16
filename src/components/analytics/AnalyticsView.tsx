@@ -609,7 +609,7 @@ export const AnalyticsView: React.FC = () => {
             >
               <div className="flex items-center justify-between gap-2 text-muted text-xs mb-2">
                 <span className="font-medium text-xs truncate">{kpi.label}</span>
-                <span className={`hidden sm:inline-flex items-center justify-center w-7 h-7 rounded-lg border shrink-0 ${kpi.iconTone}`} aria-hidden="true">
+                <span className={`inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-lg border shrink-0 ${kpi.iconTone}`} aria-hidden="true">
                   <Icon className="w-3.5 h-3.5" />
                 </span>
               </div>
@@ -617,8 +617,8 @@ export const AnalyticsView: React.FC = () => {
               <div className="text-[11px] text-muted mt-1 tabular-nums flex flex-wrap items-center gap-x-1.5 gap-y-0.5 leading-snug">
                 <span>{kpi.sub}</span>
                 {'active' in kpi && kpi.active && (
-                  <span className="inline-flex items-center gap-1 text-accent font-medium shrink-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 text-accent font-medium shrink-0">
+                    <span className="live-pulse-dot w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
                     Active today
                   </span>
                 )}

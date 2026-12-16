@@ -69,20 +69,22 @@ export const PageHint: React.FC<PageHintProps> = ({ guideId, pathname }) => {
       initial={reduceMotion ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduceMotion ? 0 : 0.18, ease: EASE_OUT }}
-      className="fixed bottom-20 left-2 right-2 z-popover flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-subtle bg-surface-card px-3 py-1.5 font-sans shadow-lg md:bottom-0 md:left-0 md:right-0 md:max-h-12 md:flex-nowrap md:rounded-none md:border-x-0 md:border-b-0"
+      className="page-hint-bar md:max-h-12"
     >
-      <Icon className="h-4 w-4 flex-shrink-0 text-muted" aria-hidden="true" />
-      <h2 id={titleId} className="min-w-0 flex-1 truncate text-sm font-semibold text-primary">
-        {guide.title}
-      </h2>
-      <div className="flex items-center gap-1.5">
-        <PressButton onClick={() => setTipsOff(true)} className={`whitespace-nowrap !py-1 text-xs ${buttonStyles.ghost}`}>
-          Don&apos;t show tips
-        </PressButton>
-        <PressButton onClick={() => dismissHint(guide.id)} className={`whitespace-nowrap !py-1 ${buttonStyles.secondary}`}>
+      <div className="flex min-w-0 flex-1 items-center gap-2">
+        <Icon className="h-4 w-4 flex-shrink-0 text-accent md:text-muted" aria-hidden="true" />
+        <h2 id={titleId} className="min-w-0 flex-1 truncate text-sm font-semibold text-primary">
+          {guide.title}
+        </h2>
+      </div>
+      <PressButton onClick={() => setTipsOff(true)} className={`whitespace-nowrap !py-1 text-xs md:order-2 ${buttonStyles.ghost}`}>
+        Don&apos;t show tips
+      </PressButton>
+      <div className="grid grid-cols-2 gap-2 max-md:w-full md:order-3 md:flex md:items-center md:gap-1.5">
+        <PressButton onClick={() => dismissHint(guide.id)} className={`whitespace-nowrap !py-1.5 md:!py-1 ${buttonStyles.secondary}`}>
           Not now
         </PressButton>
-        <PressButton onClick={showMe} className={`whitespace-nowrap !py-1 ${buttonStyles.primary}`}>
+        <PressButton onClick={showMe} className={`whitespace-nowrap !py-1.5 md:!py-1 ${buttonStyles.primary}`}>
           Show me
         </PressButton>
       </div>

@@ -345,7 +345,7 @@ export const MethodologyPage: React.FC = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={TACTICAL_SPRING}
-      className="mx-auto max-w-6xl space-y-4 pb-20 text-sm"
+      className="mx-auto max-w-6xl space-y-3 sm:space-y-4 pb-20 text-sm"
     >
       <PageHeader
         title="Attack Methodology"
@@ -589,50 +589,50 @@ export const MethodologyPage: React.FC = () => {
                 )}
               </div>
 
-              <div data-tour="methodology-search" className="relative min-w-0 flex-1">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
-                <input
-                  id="methodology-search-input"
-                  name="methodology-search"
-                  aria-label="Search methodology commands and techniques"
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search commands, techniques, tools (ffuf, linpeas, kerberoast…)"
-                  className="control-input !h-11 !bg-surface-card pl-10 pr-10 text-sm sm:!h-9"
-                />
-                {searchQuery && (
-                  <CompactIconButton
-                    onClick={() => setSearchQuery('')}
-                    aria-label="Clear search"
-                    className="absolute right-2 top-1/2 -translate-y-1/2"
-                  >
-                    <X className="h-3.5 w-3.5" aria-hidden="true" />
-                  </CompactIconButton>
-                )}
+              <div className="flex min-w-0 flex-1 items-center gap-2">
+                <div data-tour="methodology-search" className="relative min-w-0 flex-1">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
+                  <input
+                    id="methodology-search-input"
+                    name="methodology-search"
+                    aria-label="Search methodology commands and techniques"
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search commands, techniques, tools (ffuf, linpeas, kerberoast…)"
+                    className="control-input !h-11 !bg-surface-card pl-10 pr-10 text-sm sm:!h-9"
+                  />
+                  {searchQuery && (
+                    <CompactIconButton
+                      onClick={() => setSearchQuery('')}
+                      aria-label="Clear search"
+                      className="absolute right-2 top-1/2 -translate-y-1/2"
+                    >
+                      <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    </CompactIconButton>
+                  )}
+                </div>
+
+                {/* Phones: branch + phase filters collapse behind one inline control beside Search */}
+                <button
+                  type="button"
+                  onClick={() => setFiltersOpen((o) => !o)}
+                  aria-expanded={filtersOpen}
+                  aria-controls="methodology-filter-panel"
+                  className={`${chipBase} h-11 shrink-0 gap-1.5 px-3 sm:hidden ${filtersOpen ? chipOn : chipOff}`}
+                >
+                  <Filter className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Filters</span>
+                  {(selectedBranch !== 'all' || selectedPhaseNumber !== 'all') && (
+                    <span className="rounded bg-accent px-1.5 text-[11px] tabular-nums text-on-accent">
+                      {(selectedBranch !== 'all' ? 1 : 0) + (selectedPhaseNumber !== 'all' ? 1 : 0)}
+                    </span>
+                  )}
+                  <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-150 ${filtersOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+                </button>
               </div>
             </div>
             {hiddenNote && <p className="text-xs text-muted">{hiddenNote}</p>}
-
-            {/* Phones: branch + phase filters collapse behind one control */}
-            <button
-              type="button"
-              onClick={() => setFiltersOpen((o) => !o)}
-              aria-expanded={filtersOpen}
-              aria-controls="methodology-filter-panel"
-              className={`${chipBase} w-full justify-between sm:hidden ${filtersOpen ? chipOn : chipOff}`}
-            >
-              <span className="inline-flex items-center gap-1.5">
-                <Filter className="h-3.5 w-3.5" aria-hidden="true" />
-                Filters
-                {(selectedBranch !== 'all' || selectedPhaseNumber !== 'all') && (
-                  <span className="rounded bg-accent px-1.5 text-[11px] tabular-nums text-on-accent">
-                    {(selectedBranch !== 'all' ? 1 : 0) + (selectedPhaseNumber !== 'all' ? 1 : 0)}
-                  </span>
-                )}
-              </span>
-              <ChevronDown className={`h-4 w-4 transition-transform ${filtersOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-            </button>
 
             {/* Service branch chips */}
             <div id="methodology-filter-panel" className={`flex-wrap items-center justify-between gap-x-3 gap-y-2 ${filtersOpen ? 'flex' : 'max-sm:hidden sm:flex'}`}>
@@ -721,10 +721,10 @@ export const MethodologyPage: React.FC = () => {
                     <button
                       onClick={() => togglePhase(phase.id)}
                       aria-expanded={isExpanded}
-                      className="flex min-h-11 w-full items-center justify-between gap-4 py-3 text-left transition-colors hover:bg-surface-hover cursor-pointer"
+                      className="flex min-h-11 w-full items-center justify-between gap-4 rounded-xl px-2 -mx-2 py-3 text-left transition-colors duration-150 hover:bg-surface-hover/70 cursor-pointer"
                     >
                       <div className="flex min-w-0 items-start gap-3">
-                        <span className="mt-0.5 w-6 flex-shrink-0 font-mono text-xs font-medium tabular-nums text-muted">
+                        <span className="mt-0.5 inline-flex h-6 w-7 flex-shrink-0 items-center justify-center rounded-md border border-subtle bg-surface-sunken font-mono text-xs font-semibold tabular-nums text-accent">
                           0{phase.phaseNumber}
                         </span>
                         <div className="min-w-0">
@@ -733,15 +733,14 @@ export const MethodologyPage: React.FC = () => {
                         </div>
                       </div>
 
-                      <div className="flex flex-shrink-0 items-center gap-3">
+                      <div className="flex flex-shrink-0 items-center gap-2.5">
                         <span className="text-xs tabular-nums text-muted">
                           {taskCount} micro-tasks
                         </span>
-                        {isExpanded ? (
-                          <ChevronDown className="h-4 w-4 text-muted" aria-hidden="true" />
-                        ) : (
-                          <ChevronRight className="h-4 w-4 text-muted" aria-hidden="true" />
-                        )}
+                        <ChevronRight
+                          className={`h-4 w-4 text-muted transition-transform duration-200 motion-reduce:transition-none ${isExpanded ? 'rotate-90 text-accent' : ''}`}
+                          aria-hidden="true"
+                        />
                       </div>
                     </button>
 

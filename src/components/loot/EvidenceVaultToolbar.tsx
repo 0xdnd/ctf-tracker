@@ -124,28 +124,30 @@ export const EvidenceVaultToolbar: React.FC<EvidenceVaultToolbarProps> = ({
           ))}
         </ScrollFade>
 
-        <CyberSelect
-          value={selectedTargetId}
-          onChange={setSelectedTargetId}
-          options={targetOptions}
-          searchable
-          searchPlaceholder="Find a target..."
-          aria-label="Filter by target"
-          variant="card"
-          size="sm"
-          className="w-full sm:w-52"
-          soundEnabled={soundEnabled}
-        />
-        <CyberSelect
-          value={selectedPlatform}
-          onChange={setSelectedPlatform}
-          options={platformOptions}
-          aria-label="Filter by platform"
-          variant="card"
-          size="sm"
-          className="w-full sm:w-40"
-          soundEnabled={soundEnabled}
-        />
+        <div className="grid grid-cols-2 gap-2 w-full sm:w-auto sm:flex sm:items-center">
+          <CyberSelect
+            value={selectedTargetId}
+            onChange={setSelectedTargetId}
+            options={targetOptions}
+            searchable
+            searchPlaceholder="Find a target..."
+            aria-label="Filter by target"
+            variant="card"
+            size="sm"
+            className="w-full min-w-0 sm:w-52"
+            soundEnabled={soundEnabled}
+          />
+          <CyberSelect
+            value={selectedPlatform}
+            onChange={setSelectedPlatform}
+            options={platformOptions}
+            aria-label="Filter by platform"
+            variant="card"
+            size="sm"
+            className="w-full min-w-0 sm:w-40"
+            soundEnabled={soundEnabled}
+          />
+        </div>
         {activeFilterCount > 0 && (
           <CyberButton
             variant="ghost"
@@ -160,7 +162,7 @@ export const EvidenceVaultToolbar: React.FC<EvidenceVaultToolbarProps> = ({
 
       {/* Mobile filter panel (category + view) */}
       {filtersOpen && (
-        <div id="vault-mobile-filters" className="sm:hidden rounded-xl border border-subtle bg-surface-card p-3 space-y-3">
+        <div id="vault-mobile-filters" className="popover-enter sm:hidden rounded-xl border border-subtle bg-surface-card p-3 space-y-3 dashboard-float">
           <div className="flex flex-wrap gap-1.5">
             {EVIDENCE_CATEGORIES.map((cat) => (
               <FilterChip

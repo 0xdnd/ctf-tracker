@@ -498,7 +498,7 @@ export const ReverseShellGenerator: React.FC<ReverseShellGeneratorProps> = () =>
         {/* Right on desktop / top on mobile: Payload terminal + Listener output */}
         <div className="order-first flex flex-col gap-3 lg:order-2 lg:col-span-7 lg:sticky lg:top-4">
           {/* 4. Payload terminal: the one intentionally dark panel */}
-          <div data-tour="rs-payload-box" className="overflow-hidden rounded-xl border border-subtle bg-surface-card shadow-lg">
+          <div data-tour="rs-payload-box" className="overflow-hidden rounded-xl border border-subtle bg-surface-card shadow-lg dashboard-float">
             <div className="flex flex-col gap-2 border-b border-subtle bg-surface-sunken px-3.5 py-2.5">
               <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                 <div className="flex min-w-0 flex-wrap items-center gap-2">
@@ -523,7 +523,7 @@ export const ReverseShellGenerator: React.FC<ReverseShellGeneratorProps> = () =>
                   )}
                 </div>
 
-                <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
+                <div className="flex min-w-0 max-w-full flex-wrap items-center justify-between sm:justify-end gap-2 max-sm:w-full">
                 <div className="max-w-full overflow-x-auto no-scrollbar">
                   <div className={segWrap}>
                     <span className="hidden select-none px-1 text-[11px] text-muted sm:inline">Encoding</span>
@@ -615,11 +615,11 @@ export const ReverseShellGenerator: React.FC<ReverseShellGeneratorProps> = () =>
           </div>
 
           {/* 5. Listener (paired directly under Payload so both are immediately visible above the fold) */}
-          <div data-tour="rs-listener" className="flex flex-col gap-2.5 rounded-xl border border-subtle bg-surface-card p-3">
+          <div data-tour="rs-listener" className="flex flex-col gap-2.5 rounded-xl border border-subtle bg-surface-card p-3 dashboard-float">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="flex-shrink-0 text-xs font-semibold text-primary">Listener</span>
-              <div className="-mx-1 max-w-full overflow-x-auto no-scrollbar px-1">
-                <div className="flex items-center gap-1">
+              <ScrollFade fadeSize="2.5rem" className="-mx-1 max-w-full px-1 py-0.5">
+                <div className="flex items-center gap-1 pr-6">
                   {LISTENER_TYPES.map((l) => (
                     <button
                       key={l.id}
@@ -639,7 +639,7 @@ export const ReverseShellGenerator: React.FC<ReverseShellGeneratorProps> = () =>
                     </button>
                   ))}
                 </div>
-              </div>
+              </ScrollFade>
             </div>
 
             <div className="flex min-w-0 items-center gap-2">

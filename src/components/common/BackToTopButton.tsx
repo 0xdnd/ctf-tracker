@@ -29,14 +29,14 @@ export const BackToTopButton: React.FC = React.memo(() => {
     <AnimatePresence>
       {isScrolled && (
         <m.button
-          initial={{ opacity: 0, scale: 0.8, y: 20 }}
+          initial={{ opacity: 0, scale: 0.85, y: 16 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.9, y: 12, transition: { duration: 0.12 } }}
-          whileTap={{ scale: 0.98 }}
-          transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+          exit={{ opacity: 0, scale: 0.92, y: 10, transition: { duration: 0.12, ease: [0.23, 1, 0.32, 1] } }}
+          whileTap={{ scale: 0.97 }}
+          transition={{ type: 'spring', stiffness: 420, damping: 28 }}
           type="button"
           onClick={handleClick}
-          className="ui-control-states fixed bottom-20 right-4 md:bottom-16 md:right-4 z-40 flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-card hover:bg-surface-hover active:bg-surface-active border border-subtle hover:border-strong text-secondary hover:text-primary shadow-md text-xs font-sans group [@media(pointer:coarse)]:min-h-11"
+          className="ui-control-states dashboard-float back-to-top-pill group"
           title="Scroll Back to Top"
         >
           <div className="relative">

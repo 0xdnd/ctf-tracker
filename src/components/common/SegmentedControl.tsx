@@ -71,7 +71,7 @@ export function SegmentedControl<T extends string = string>({
         <span
           aria-hidden="true"
           className="seg-glide-pill"
-          style={{ width: pill.w, height: pill.h, transform: `translate3d(${pill.x}px,${pill.y}px,0)` }}
+          style={{ width: pill.w, height: pill.h, left: pill.x, top: pill.y }}
         />
       )}
       {options.map((opt) => {
@@ -91,7 +91,7 @@ export function SegmentedControl<T extends string = string>({
             onClick={() => {
               if (!opt.disabled) onChange(opt.value);
             }}
-            className={`seg-item relative z-[1] ${
+            className={`seg-item relative z-10 ${
               fullWidth ? 'flex-1 min-w-0' : ''
             } ${SIZE_CLASSES[size]} ${
               active

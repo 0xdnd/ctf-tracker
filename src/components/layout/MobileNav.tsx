@@ -66,6 +66,8 @@ export const MobileNav: React.FC = () => {
   const tabBase =
     'ui-focus-tight flex flex-col items-center justify-center min-w-[44px] min-h-[44px] px-1 rounded-lg transition-colors relative cursor-pointer active:bg-surface-active active:scale-[0.97] focus-visible:ring-offset-surface-card';
   const tabState = (active: boolean) => (active ? 'text-primary font-medium' : 'text-muted hover:text-primary hover:bg-surface-hover/50');
+  const pillCls = (active: boolean) => (active ? 'mobile-nav-pill mobile-nav-pill-on' : 'mobile-nav-pill');
+  const dotBar = <span className="absolute -top-1 h-0.5 w-6 rounded-b-full bg-accent" aria-hidden="true" />;
   const currentPath = stripTrailingSlash(location.pathname);
   const isMethod = location.pathname.startsWith('/methodology');
   const isCheat = location.pathname.startsWith('/cheatsheet');
@@ -74,7 +76,7 @@ export const MobileNav: React.FC = () => {
   return (
     <>
       {/* Fixed mobile bottom navigation (screens < 768px) */}
-      <nav data-testid="app-mobile-nav" data-tour="sidebar-nav" className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-surface-card border-t border-subtle px-2 pt-1 pb-[calc(0.25rem+env(safe-area-inset-bottom,0px))] font-sans">
+      <nav data-testid="app-mobile-nav" data-tour="sidebar-nav" className="mobile-nav-bar">
         <div className="flex items-center justify-around">
           {/* Targets */}
           <button
@@ -83,9 +85,9 @@ export const MobileNav: React.FC = () => {
             aria-current={isTracker ? 'page' : undefined}
             className={`${tabBase} ${tabState(isTracker)}`}
           >
-            <Crosshair className={`w-4 h-4 ${isTracker ? 'text-accent' : ''}`} />
+            <span className={pillCls(isTracker)}><Crosshair className="w-4 h-4" /></span>
             <span className="text-[11px] mt-0.5">Tracker</span>
-            {isTracker && <span className="absolute top-0 h-0.5 w-5 rounded-full bg-accent" aria-hidden="true" />}
+            {isTracker && dotBar}
           </button>
 
           {/* Methodology */}
@@ -95,9 +97,9 @@ export const MobileNav: React.FC = () => {
             aria-current={isMethod ? 'page' : undefined}
             className={`${tabBase} ${tabState(isMethod)}`}
           >
-            <Route className={`w-4 h-4 ${isMethod ? 'text-accent' : ''}`} />
+            <span className={pillCls(isMethod)}><Route className="w-4 h-4" /></span>
             <span className="text-[11px] mt-0.5">Methodology</span>
-            {isMethod && <span className="absolute top-0 h-0.5 w-5 rounded-full bg-accent" aria-hidden="true" />}
+            {isMethod && dotBar}
           </button>
 
           {/* Automations */}
@@ -110,7 +112,7 @@ export const MobileNav: React.FC = () => {
             }}
             className={`${tabBase} ${tabState(reconAutomationModalOpen)}`}
           >
-            <Zap className={`w-4 h-4 ${reconAutomationModalOpen ? 'text-accent' : ''}`} />
+            <span className={pillCls(reconAutomationModalOpen)}><Zap className="w-4 h-4" /></span>
             <span className="text-[11px] mt-0.5">Recon</span>
           </m.button>
 
@@ -121,9 +123,9 @@ export const MobileNav: React.FC = () => {
             aria-current={isCheat ? 'page' : undefined}
             className={`${tabBase} ${tabState(isCheat)}`}
           >
-            <Code className={`w-4 h-4 ${isCheat ? 'text-accent' : ''}`} />
+            <span className={pillCls(isCheat)}><Code className="w-4 h-4" /></span>
             <span className="text-[11px] mt-0.5">Snippets</span>
-            {isCheat && <span className="absolute top-0 h-0.5 w-5 rounded-full bg-accent" aria-hidden="true" />}
+            {isCheat && dotBar}
           </button>
 
           {/* Notes workspace */}
@@ -135,14 +137,14 @@ export const MobileNav: React.FC = () => {
             }}
             className={`${tabBase} ${tabState(isNotesOpen)}`}
           >
-            <div className="relative">
-              <NotebookText className={`w-4 h-4 ${isNotesOpen ? 'text-accent' : ''}`} />
+            <span className={`relative ${pillCls(isNotesOpen)}`}>
+              <NotebookText className="w-4 h-4" />
               {openNotesCount > 0 && (
-                <span aria-label={`${openNotesCount} open`} className="absolute -top-1.5 -right-2.5 min-w-[16px] text-center text-[11px] leading-[16px] px-1 rounded-full bg-accent text-on-accent font-medium tabular-nums">
+                <span aria-label={`${openNotesCount} open`} className="absolute -top-1 -right-1 min-w-[16px] text-center text-[11px] leading-[16px] px-1 rounded-full bg-accent text-on-accent font-medium tabular-nums">
                   {openNotesCount}
                 </span>
               )}
-            </div>
+            </span>
             <span className="text-[11px] mt-0.5">Notes</span>
           </button>
 
@@ -156,7 +158,7 @@ export const MobileNav: React.FC = () => {
             aria-expanded={mobileMenuOpen}
             className={`${tabBase} ${tabState(mobileMenuOpen)}`}
           >
-            <Menu className={`w-4 h-4 ${mobileMenuOpen ? 'text-accent' : ''}`} />
+            <span className={pillCls(mobileMenuOpen)}><Menu className="w-4 h-4" /></span>
             <span className="text-[11px] mt-0.5">More</span>
           </button>
         </div>

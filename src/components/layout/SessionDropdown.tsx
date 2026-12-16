@@ -132,7 +132,7 @@ export const SessionDropdown: React.FC<SessionDropdownProps> = ({ open, onOpenCh
         <Radio className={`h-3.5 w-3.5 flex-shrink-0 ${tacticalUnset ? 'text-accent' : ''}`} aria-hidden="true" />
         <span className="min-w-0 truncate max-sm:hidden">Session</span>
         {isTimerRunning && (
-          <span aria-hidden="true" className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-accent ring-2 ring-surface-base" />
+          <span aria-hidden="true" className="live-pulse-dot absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-accent ring-2 ring-surface-base" />
         )}
       </button>
 

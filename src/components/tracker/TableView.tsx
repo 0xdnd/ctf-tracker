@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useEngageTarget } from '../../hooks/useEngageTarget';
-import { m } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import {
   ArrowUp,
@@ -605,13 +605,18 @@ export const TableView: React.FC<TableViewProps> = ({ filteredMachines }) => {
     onOpenWriteup: handleOpenWriteup,
   });
 
-  const bulkToolbar = hasSelection ? (
-
-      <div
-        role="toolbar"
-        aria-label="Bulk actions for selected targets"
-        className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-subtle bg-surface-card px-4 py-2.5 text-xs font-sans surface-card-depth"
-      >
+  const bulkToolbar = (
+    <AnimatePresence initial={false}>
+      {hasSelection && (
+        <m.div
+          key="bulk-toolbar"
+          role="toolbar"
+          aria-label="Bulk actions for selected targets"
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0, transition: { duration: 0.16, ease: [0.23, 1, 0.32, 1] } }}
+          exit={{ opacity: 0, y: -4, transition: { duration: 0.11, ease: [0.23, 1, 0.32, 1] } }}
+          className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-subtle bg-surface-card px-4 py-2.5 text-xs font-sans dashboard-float"
+        >
         <span className="font-medium text-primary">
           <span className="font-mono tabular-nums">{selectedIds.size}</span> selected
         </span>
@@ -681,8 +686,10 @@ export const TableView: React.FC<TableViewProps> = ({ filteredMachines }) => {
             Clear
           </CyberButton>
         </div>
-      </div>
-  ) : null;
+        </m.div>
+      )}
+    </AnimatePresence>
+  );
 
   const setAssignIpMachineId = useCtfStore((s) => s.setAssignIpMachineId);
 

@@ -399,7 +399,7 @@ export const EvidenceVaultPage: React.FC = () => {
       ) : (
         <>
           <div className="space-y-2.5">
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3">
               {statTiles.map((tile) => {
                 const Icon = tile.icon;
                 const isSelected = selectedCategory === tile.category;
@@ -414,7 +414,7 @@ export const EvidenceVaultPage: React.FC = () => {
                       setSelectedCategory(tile.category);
                       if (soundEnabled) playCyberSound('click');
                     }}
-                    className={`px-3 py-2.5 rounded-xl border text-left interactive-surface active:scale-[0.97] cursor-pointer machined-edge dashboard-float dashboard-float-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base ${
+                    className={`px-2.5 py-2 sm:px-3 sm:py-2.5 rounded-xl border text-left interactive-surface active:scale-[0.97] cursor-pointer machined-edge dashboard-float dashboard-float-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base ${
                       isFilteredSelection
                         ? 'border-accent bg-accent-muted shadow-xs'
                         : isEmptyTile
@@ -426,7 +426,7 @@ export const EvidenceVaultPage: React.FC = () => {
                       <div className="min-w-0">
                         <div className={`text-[11px] truncate ${isFilteredSelection ? 'text-primary font-medium' : 'text-muted'}`}>{tile.label}</div>
                         <div
-                          className={`mt-1 text-xl font-semibold font-mono tabular-nums ${
+                          className={`mt-0.5 sm:mt-1 text-lg sm:text-xl font-semibold font-mono tabular-nums ${
                             isFilteredSelection ? 'text-accent' : isEmptyTile ? 'text-muted' : 'text-primary'
                           }`}
                         >
