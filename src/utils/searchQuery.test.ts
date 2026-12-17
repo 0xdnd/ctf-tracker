@@ -55,4 +55,14 @@ describe('matchesSearchQuery', () => {
     expect(matchesSearchQuery(m, parseSearchQuery('track:oscp'), { trackIds: () => ['OSCP'] })).toBe(true);
     expect(matchesSearchQuery(m, parseSearchQuery('track:oscp'))).toBe(false);
   });
+
+  it('recomputes cached haystack when an updated immutable machine copy is passed', () => {
+    const first = { ...m, tags: ['oldtag'] };
+    expect(matchesSearchQuery(first, parseSearchQuery('oldtag'))).toBe(true);
+    expect(matchesSearchQuery(first, parseSearchQuery('newtag'))).toBe(false);
+
+    const updated = { ...first, tags: ['newtag'] };
+    expect(matchesSearchQuery(updated, parseSearchQuery('newtag'))).toBe(true);
+    expect(matchesSearchQuery(updated, parseSearchQuery('oldtag'))).toBe(false);
+  });
 });

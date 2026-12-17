@@ -66,8 +66,15 @@ export const getActiveTrackIds = (f: Pick<MachineFilters, 'selectedTrack' | 'sel
   return [];
 };
 
-const searchableText = (m: Machine): string =>
-  `${m.tags.join(' ')} ${m.name} ${m.officialSynopsis || ''} ${(m.skillsLearned || []).join(' ')} ${m.hint || ''}`.toLowerCase();
+const searchableTextCache = new WeakMap<Machine, string>();
+
+const searchableText = (m: Machine): string => {
+  const cached = searchableTextCache.get(m);
+  if (cached !== undefined) return cached;
+  const text = `${m.tags.join(' ')} ${m.name} ${m.officialSynopsis || ''} ${(m.skillsLearned || []).join(' ')} ${m.hint || ''}`.toLowerCase();
+  searchableTextCache.set(m, text);
+  return text;
+};
 
 const matchesLanguage = (m: Machine, language: string): boolean => {
   const l = language.toLowerCase();

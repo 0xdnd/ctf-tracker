@@ -11,10 +11,7 @@ import { flushProfileSave, useCtfStore } from './store/useCtfStore';
 import { useToastStore } from './store/useToastStore';
 import { useUpdateUiStore } from './store/useUpdateUiStore';
 import { isOperatorInterruptSensitive } from './hooks/usePostUpdateWhatsNew';
-import { registerBackupImageProvider } from './store/backupFile';
-import { imageBackupProvider } from './utils/backupImageProvider';
 
-registerBackupImageProvider(imageBackupProvider);
 installExternalLinkHandler();
 
 // One-time cleanup of keys left behind by a removed feature.

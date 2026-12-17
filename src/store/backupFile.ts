@@ -27,7 +27,7 @@ export interface BackupImageProvider {
   restoreImages: (images: BackupImageRecord[]) => Promise<void>;
 }
 
-let imageProvider: BackupImageProvider | null = null;
+let imageProvider: BackupImageProvider | null | undefined = undefined;
 
 /** Lets a later module put images into `indexedDb.images` and restore them. Returns an unregister function. */
 export function registerBackupImageProvider(provider: BackupImageProvider | null): () => void {
@@ -35,6 +35,15 @@ export function registerBackupImageProvider(provider: BackupImageProvider | null
   return () => {
     if (imageProvider === provider) imageProvider = null;
   };
+}
+
+async function resolveImageProvider(): Promise<BackupImageProvider | null> {
+  if (imageProvider !== undefined) return imageProvider;
+  if (typeof indexedDB === 'undefined') return null;
+  const mod = await import('../utils/backupImageProvider');
+  if (imageProvider !== undefined) return imageProvider;
+  imageProvider = mod.imageBackupProvider;
+  return imageProvider;
 }
 
 export const BACKUP_GATED_MESSAGE =
@@ -71,7 +80,8 @@ export async function buildBackupFile(options?: { redactSecrets?: boolean }): Pr
   const redact = options?.redactSecrets === true;
   if (redact) delete core.examState; // exam answers/notes can hold secrets
   const vault = await dumpVaultForBackup();
-  const images = !redact && imageProvider ? await imageProvider.exportImages() : undefined;
+  const provider = !redact ? await resolveImageProvider() : null;
+  const images = provider ? await provider.exportImages() : undefined;
   // Round-trip through JSON so the checksum covers exactly what an importer will parse.
   const payload = JSON.parse(
     JSON.stringify({
@@ -79,7 +89,7 @@ export async function buildBackupFile(options?: { redactSecrets?: boolean }): Pr
       indexedDb: {
         ...(redact ? {} : { notes: vault.notes }),
         wikilinkMap: vault.wikilinkMap,
-        ...(images ? { images } : {}),
+        ...(images && images.length > 0 ? { images } : {}),
       },
     })
   ) as Record<string, unknown>;
@@ -159,11 +169,12 @@ export async function importBackupFile(text: string): Promise<BackupImportResult
       warnings.push('Notes from the backup could not be written to IndexedDB.');
     }
     if (idb.images?.length) {
-      if (!imageProvider) {
+      const provider = await resolveImageProvider();
+      if (!provider) {
         warnings.push(`This backup holds ${idb.images.length} images this version cannot restore yet.`);
       } else {
         try {
-          await imageProvider.restoreImages(idb.images as BackupImageRecord[]);
+          await provider.restoreImages(idb.images as BackupImageRecord[]);
         } catch (err) {
           console.warn('[ZeroBox] Backup restore: images could not be restored.', err);
           warnings.push('Images from the backup could not be restored.');

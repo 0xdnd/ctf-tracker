@@ -50,6 +50,16 @@ function tokenize(q: string): { raw: string; quoted: boolean }[] {
   return tokens;
 }
 
+const searchHaystackCache = new WeakMap<SearchableMachine, string>();
+
+function getSearchHaystack(machine: SearchableMachine): string {
+  const cached = searchHaystackCache.get(machine);
+  if (cached !== undefined) return cached;
+  const hay = [machine.name, machine.ip ?? '', machine.os ?? '', ...(machine.tags ?? [])].join('\n').toLowerCase();
+  searchHaystackCache.set(machine, hay);
+  return hay;
+}
+
 export function parseSearchQuery(q: string): ParsedSearchQuery {
   const filters: ParsedSearchQuery['filters'] = {};
   const text: string[] = [];
@@ -116,7 +126,7 @@ export function matchesSearchQuery<M extends SearchableMachine>(
   if (filters.review === 'due' && !(opts.isDue?.(machine) ?? false)) return false;
 
   if (text) {
-    const hay = [machine.name, machine.ip ?? '', machine.os ?? '', ...(machine.tags ?? [])].join('\n').toLowerCase();
+    const hay = getSearchHaystack(machine);
     const needle = text.toLowerCase();
     if (!hay.includes(needle) && !needle.split(/\s+/).every((w) => hay.includes(w))) return false;
   }
