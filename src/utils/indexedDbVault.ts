@@ -28,10 +28,39 @@ function openDatabase(): Promise<IDBDatabase> {
         }
       };
 
-      request.onsuccess = () => resolve(request.result);
+      request.onsuccess = () => {
+        const db = request.result;
+        db.onversionchange = () => {
+          try { db.close(); } catch { /* already closed */ }
+        };
+        resolve(db);
+      };
       request.onerror = () => reject(request.error || new Error('Failed to open IndexedDB'));
     } catch (err) {
       reject(err);
+    }
+  });
+}
+
+function readStoreKey<T>(db: IDBDatabase, key: string, errorMessage: string): Promise<T | null> {
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const finish = (value: T | null, err?: unknown) => {
+      if (settled) return;
+      settled = true;
+      try { db.close(); } catch { /* already closed */ }
+      if (err !== undefined) reject(err);
+      else resolve(value);
+    };
+    try {
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const req = tx.objectStore(STORE_NAME).get(key);
+      req.onsuccess = () => finish((req.result as T | undefined) || null);
+      req.onerror = () => finish(null, req.error || new Error(errorMessage));
+      tx.onerror = () => finish(null, tx.error || new Error(errorMessage));
+      tx.onabort = () => finish(null, tx.error || new Error(errorMessage));
+    } catch (err) {
+      finish(null, err);
     }
   });
 }
@@ -78,23 +107,7 @@ export async function saveVaultToIndexedDb(data: {
 export async function loadVaultFromIndexedDb(): Promise<VaultPayload | null> {
   try {
     const db = await openDatabase();
-    return new Promise((resolve, reject) => {
-      try {
-        const tx = db.transaction(STORE_NAME, 'readonly');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.get(VAULT_KEY);
-
-        req.onsuccess = () => {
-          const result = req.result as VaultPayload | undefined;
-          resolve(result || null);
-        };
-        req.onerror = () => reject(req.error || new Error('Failed to load vault from IndexedDB'));
-        tx.oncomplete = () => db.close();
-      } catch (err) {
-        db.close();
-        reject(err);
-      }
-    });
+    return await readStoreKey<VaultPayload>(db, VAULT_KEY, 'Failed to load vault from IndexedDB');
   } catch (err) {
     console.warn('[ZeroBox Vault] Could not access IndexedDB:', err);
     return null;
@@ -186,18 +199,7 @@ export async function loadVaultStrict(): Promise<VaultPayload | null> {
 async function readVaultStrict(): Promise<VaultPayload | null> {
   if (typeof indexedDB === 'undefined') return null;
   const db = await openDatabase();
-  return new Promise((resolve, reject) => {
-    try {
-      const tx = db.transaction(STORE_NAME, 'readonly');
-      const req = tx.objectStore(STORE_NAME).get(VAULT_KEY);
-      req.onsuccess = () => resolve((req.result as VaultPayload | undefined) || null);
-      req.onerror = () => reject(req.error || new Error('Failed to read the vault from IndexedDB'));
-      tx.oncomplete = () => db.close();
-    } catch (err) {
-      db.close();
-      reject(err);
-    }
-  });
+  return readStoreKey<VaultPayload>(db, VAULT_KEY, 'Failed to read the vault from IndexedDB');
 }
 
 const BACKUP_GATED_MESSAGE =
@@ -252,18 +254,7 @@ export interface VaultImportSnapshot {
 async function readRecordStrict<T>(key: string): Promise<T | null> {
   if (typeof indexedDB === 'undefined') return null;
   const db = await openDatabase();
-  return new Promise((resolve, reject) => {
-    try {
-      const tx = db.transaction(STORE_NAME, 'readonly');
-      const req = tx.objectStore(STORE_NAME).get(key);
-      req.onsuccess = () => resolve((req.result as T | undefined) || null);
-      req.onerror = () => reject(req.error || new Error('Failed to read from IndexedDB'));
-      tx.oncomplete = () => db.close();
-    } catch (err) {
-      db.close();
-      reject(err);
-    }
-  });
+  return readStoreKey<T>(db, key, 'Failed to read from IndexedDB');
 }
 
 async function writeRecordStrict(key: string, value: unknown): Promise<void> {
@@ -363,18 +354,24 @@ export async function clearVaultFromIndexedDb(): Promise<void> {
   if (isSchemaWriteGated()) return;
   try {
     const db = await openDatabase();
-    return new Promise((resolve, reject) => {
+    await new Promise<void>((resolve, reject) => {
+      let settled = false;
+      const done = (err?: unknown) => {
+        if (settled) return;
+        settled = true;
+        try { db.close(); } catch { /* already closed */ }
+        if (err !== undefined) reject(err);
+        else resolve();
+      };
       try {
         const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.delete(VAULT_KEY);
-
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error || new Error('Failed to clear vault from IndexedDB'));
-        tx.oncomplete = () => db.close();
+        tx.oncomplete = () => done();
+        tx.onerror = () => done(tx.error || new Error('Failed to clear vault from IndexedDB'));
+        tx.onabort = () => done(tx.error || new Error('Clearing vault from IndexedDB was aborted'));
+        const req = tx.objectStore(STORE_NAME).delete(VAULT_KEY);
+        req.onerror = () => done(req.error || new Error('Failed to clear vault from IndexedDB'));
       } catch (err) {
-        db.close();
-        reject(err);
+        done(err);
       }
     });
   } catch (err) {

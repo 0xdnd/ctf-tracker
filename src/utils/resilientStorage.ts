@@ -14,6 +14,7 @@ const DB_VERSION = 1;
 const STORE_NAME = 'workspaces';
 const SNAPSHOT_STORE = 'snapshots';
 const MAX_SNAPSHOTS = 3;
+let snapshotSeq = 0;
 
 function isIndexedDbAvailable(): boolean {
   return typeof window !== 'undefined' && typeof window.indexedDB !== 'undefined';
@@ -86,14 +87,19 @@ async function saveWorkspaceToIdbNow(key: string, data: unknown): Promise<boolea
       const serialized = typeof data === 'string' ? data : JSON.stringify(data);
       store.put(serialized, key);
 
-      // Save rolling snapshot with ISO timestamp
+      // Save rolling snapshot scoped per profile key with monotonic sequence so rapid writes never collide
       const stamp = new Date().toISOString();
-      snapStore.put(serialized, stamp);
+      snapshotSeq = (snapshotSeq + 1) % 1_000_000;
+      const snapshotPrefix = `${key}::`;
+      const snapshotKey = `${snapshotPrefix}${stamp}#${String(snapshotSeq).padStart(6, '0')}`;
+      snapStore.put(serialized, snapshotKey);
 
-      // Prune snapshots beyond MAX_SNAPSHOTS
+      // Prune snapshots beyond MAX_SNAPSHOTS for this profile prefix only
       const getAllKeysReq = snapStore.getAllKeys();
       getAllKeysReq.onsuccess = () => {
-        const keys = (getAllKeysReq.result as string[]).sort();
+        const keys = (getAllKeysReq.result as unknown[])
+          .filter((k): k is string => typeof k === 'string' && k.startsWith(snapshotPrefix))
+          .sort();
         if (keys.length > MAX_SNAPSHOTS) {
           const toDelete = keys.slice(0, keys.length - MAX_SNAPSHOTS);
           for (const oldKey of toDelete) {
@@ -135,28 +141,41 @@ export async function loadWorkspaceFromIdb<T = unknown>(key: string): Promise<T 
 
   return new Promise<T | null>((resolve) => {
     try {
+      let settled = false;
+      const done = (val: T | null) => {
+        if (settled) return;
+        settled = true;
+        try { db.close(); } catch { /* best-effort close; the connection may already be closed */ }
+        resolve(val);
+      };
       const tx = db.transaction(STORE_NAME, 'readonly');
       const store = tx.objectStore(STORE_NAME);
       const req = store.get(key);
 
       req.onsuccess = () => {
-        try { db.close(); } catch { /* best-effort close; the connection may already be closed */ }
         if (!req.result) {
-          resolve(null);
+          done(null);
           return;
         }
         try {
           const parsed = typeof req.result === 'string' ? JSON.parse(req.result) : req.result;
-          resolve(parsed as T);
+          done(parsed as T);
         } catch {
-          resolve(req.result as T);
+          done(req.result as T);
         }
       };
 
       req.onerror = () => {
         console.warn('[ZeroBox ResilientStore] Read error:', req.error);
-        try { db.close(); } catch { /* best-effort close; the connection may already be closed */ }
-        resolve(null);
+        done(null);
+      };
+      tx.onerror = () => {
+        console.warn('[ZeroBox ResilientStore] Read transaction error:', tx.error);
+        done(null);
+      };
+      tx.onabort = () => {
+        console.warn('[ZeroBox ResilientStore] Read transaction aborted:', tx.error);
+        done(null);
       };
     } catch (err) {
       console.warn('[ZeroBox ResilientStore] Synchronous read error:', err);
@@ -172,7 +191,54 @@ export async function loadWorkspaceFromIdb<T = unknown>(key: string): Promise<T 
  */
 export async function deleteWorkspaceFromIdb(key: string): Promise<boolean> {
   await Promise.allSettled([...pendingWorkspaceSaves]);
-  return deleteResilientRecord(key);
+  if (isSchemaWriteGated()) return false;
+  const db = await openResilientDb();
+  if (!db) return false;
+
+  const snapPrefix = `${key}::`;
+  try {
+    const snapKeys = await new Promise<string[]>((resolve) => {
+      try {
+        const tx = db.transaction(SNAPSHOT_STORE, 'readonly');
+        const req = tx.objectStore(SNAPSHOT_STORE).getAllKeys();
+        req.onsuccess = () => {
+          const all = (req.result as unknown[]) || [];
+          resolve(all.filter((k): k is string => typeof k === 'string' && k.startsWith(snapPrefix)));
+        };
+        req.onerror = () => resolve([]);
+        tx.onerror = () => resolve([]);
+        tx.onabort = () => resolve([]);
+      } catch {
+        resolve([]);
+      }
+    });
+
+    return await new Promise<boolean>((resolve) => {
+      let settled = false;
+      const done = (ok: boolean) => {
+        if (settled) return;
+        settled = true;
+        try { db.close(); } catch { /* best-effort close; the connection may already be closed */ }
+        resolve(ok);
+      };
+      try {
+        const tx = db.transaction([STORE_NAME, SNAPSHOT_STORE], 'readwrite');
+        tx.objectStore(STORE_NAME).delete(key);
+        const snapStore = tx.objectStore(SNAPSHOT_STORE);
+        for (const sk of snapKeys) {
+          snapStore.delete(sk);
+        }
+        tx.oncomplete = () => done(true);
+        tx.onerror = () => done(false);
+        tx.onabort = () => done(false);
+      } catch {
+        done(false);
+      }
+    });
+  } catch {
+    try { db.close(); } catch { /* best-effort close; the connection may already be closed */ }
+    return false;
+  }
 }
 
 /**
