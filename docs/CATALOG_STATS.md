@@ -6,18 +6,18 @@
 
 | מדד | מספר |
 | --- | --- |
-| סה"כ מכונות ויעדים בודדים בקטלוג | **2193** |
-| מתוכן מכונות אתגר טהורות (Pure CTF Challenges) | **2193** (583 HTB + 559 THM + 343 PG + 708 VulnHub) |
+| סה"כ מכונות ויעדים בודדים בקטלוג | **2194** |
+| מתוכן מכונות אתגר טהורות (Pure CTF Challenges) | **2194** (583 HTB + 559 THM + 344 PG + 708 VulnHub) |
 | מתוכן מעבדות מודרכות ושותפים (Guided Labs) | 0 (הוסרו כליל מהקטלוג) |
 | Hack The Box (HTB) | 583 |
 | מתוכן מפורשות (Retired) | 563 |
 | מתוכן פעילות (Active), מטא-דאטה בלבד | 20 |
 | TryHackMe (THM) | 559 |
-| Proving Grounds (PG) | 343 |
+| Proving Grounds (PG) | 344 |
 | VulnHub | 708 |
 | מעבדות ארגוניות מוגדרות מראש (HTB Pro Labs) | **10** מעבדות (170 שרתים, 280 דגלים) |
 
-הקטלוג המובנה כולל 2,193 יעדי אתגר טהורים (איחוד של `src/data/machinesCatalog.ts`, `src/data/activeMachines.json` ו-`src/data/catalogSources`), ובנוסף 10 תבניות מוכנות מראש למעבדות ה-Pro Labs של Hack The Box (Dante, Zephyr, Offshore וכו').
+הקטלוג המובנה כולל 2,194 יעדי אתגר טהורים (איחוד של `src/data/machinesCatalog.ts`, `src/data/activeMachines.json` ו-`src/data/catalogSources`), ובנוסף 10 תבניות מוכנות מראש למעבדות ה-Pro Labs של Hack The Box (Dante, Zephyr, Offshore וכו').
 
 ## Hack The Box: פעילות, מפורשות ושורות מטא-דאטה
 

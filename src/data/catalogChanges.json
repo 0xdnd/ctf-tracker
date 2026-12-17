@@ -1,6 +1,19 @@
 {
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-17",
   "entries": [
+    {
+      "date": "2026-12-17",
+      "added": [
+        {
+          "name": "DotBank",
+          "platform": "PG",
+          "os": "Windows",
+          "difficulty": "Medium"
+        }
+      ],
+      "active": [],
+      "retired": []
+    },
     {
       "date": "2026-12-15",
       "added": [

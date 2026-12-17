@@ -1,6 +1,6 @@
 # ZeroBox CTF Tracker — Full Reference & Practice Catalog (ctftracker.com)
 
-> ZeroBox is a free, offline-first OSCP study tracker and CTF tracker running in the browser, built to track OSCP prep progress. It tracks 2,193 machines across Hack The Box, TryHackMe, Proving Grounds and VulnHub (1,142 of them Hack The Box and TryHackMe, the rest listed without pages), 10 official HTB Pro Labs, 8 methodology phases, 7 cheatsheet topics, 21 technique hubs, 12 pentest methodology notes, and a 7-track exam simulator (OSCP, CPTS, CRTO, OSEP, CRTP, PNPT, OSWE). Site: https://ctftracker.com/
+> ZeroBox is a free, offline-first OSCP study tracker and CTF tracker running in the browser, built to track OSCP prep progress. It tracks 2,194 machines across Hack The Box, TryHackMe, Proving Grounds and VulnHub (1,142 of them Hack The Box and TryHackMe, the rest listed without pages), 10 official HTB Pro Labs, 8 methodology phases, 7 cheatsheet topics, 21 technique hubs, 12 pentest methodology notes, and a 7-track exam simulator (OSCP, CPTS, CRTO, OSEP, CRTP, PNPT, OSWE). Site: https://ctftracker.com/
 
 ZeroBox is an independent project and is not affiliated with Hack The Box, TryHackMe, OffSec or Zero-Point Security.
 
