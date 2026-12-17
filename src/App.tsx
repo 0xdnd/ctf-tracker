@@ -557,7 +557,7 @@ const MainAppContent: React.FC = () => {
             focusMode && chrome.mainLayout !== 'fullscreen' ? 'max-w-7xl mx-auto w-full' : ''
           }`}
         >
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <m.div
               key={location.pathname}
               initial={{ opacity: 0, y: 4 }}

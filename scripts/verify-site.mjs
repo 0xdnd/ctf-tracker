@@ -167,8 +167,16 @@ for (const v of variants) {
     viewport: { width: v.w, height: 900 }, colorScheme: v.scheme,
     reducedMotion: v.rm ? 'reduce' : 'no-preference',
   });
-  // Cloudflare's RUM endpoint strips ephemeral localhost ports from Access-Control-Allow-Origin;
-  // mock only the beacon POST on local 127.0.0.1 runs so CSP still validates without polluting prod analytics.
+  // Cloudflare's beacon script and RUM endpoint fail on offline/DNS-filtered localhost runs and strip
+  // ephemeral localhost ports from Access-Control-Allow-Origin; mock both locally so CSP still validates
+  // without polluting prod analytics or depending on third-party DNS.
+  await ctx.route('https://static.cloudflareinsights.com/beacon.min.js*', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/javascript; charset=utf-8',
+      body: '/* mocked cloudflare beacon for local verify-site */',
+    })
+  );
   await ctx.route('https://cloudflareinsights.com/cdn-cgi/rum*', (route) =>
     route.fulfill({
       status: route.request().method() === 'OPTIONS' ? 200 : 204,
