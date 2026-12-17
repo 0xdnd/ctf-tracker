@@ -84,7 +84,19 @@ export function buildRows(labs, legacyRows, oldMap, oscpNames, vulnhubRows) {
   const stats = { play: 0, practice: 0, added: [], renamed: [], tierMoves: [], twinsSkipped: [], legacyKept: [] };
   const fresh = [];
 
+  // A single OffSec lab can belong to both Play and Practice (same content_id, two raw records).
+  // Keep one app row per content_id, preferring Play (free tier, matching import-catalog-candidates.cjs and ctfCatalog.ts).
+  const byCid = new Map();
   for (const lab of labs) {
+    const cid = String(lab.content_id);
+    const prev = byCid.get(cid);
+    if (!prev || (prev.tier !== 'Play' && lab.tier === 'Play')) {
+      byCid.set(cid, lab);
+    }
+  }
+  const uniqueLabs = Array.from(byCid.values());
+
+  for (const lab of uniqueLabs) {
     const tier = need({ Play: 1, Practice: 1 }, lab.tier, `tier of ${lab.name}`) && lab.tier;
     const difficulty = need(DIFF_MAP, lab.difficulty, `difficulty of ${lab.name}`);
     const os = need(OS_MAP, lab.os_family, `os_family of ${lab.name}`);

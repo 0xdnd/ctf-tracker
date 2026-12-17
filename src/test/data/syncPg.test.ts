@@ -29,6 +29,31 @@ describe('sync-pg: ids that already shipped stay protected', () => {
     expect(guardRows(second.rows, shipped)).toBeNull();
     expect(guardRows((second.rows as Row[]).filter((r) => r.id !== betaId), shipped)).toMatch(/missing/);
   });
+
+  it('dedupes dual-tier records for the same content_id preferring Play while still rejecting genuine id collisions', () => {
+    const legacy = [old('pg-cve', 'CVE-2024-24565')];
+    const dual = [
+      { name: 'CVE-2024-24565', tier: 'Practice', difficulty: 'Intermediate', os_family: 'Linux', content_id: '212257' },
+      { name: 'CVE-2024-24565', tier: 'Play', difficulty: 'Intermediate', os_family: 'Linux', content_id: '212257' },
+    ];
+    const res = buildRows(dual, legacy, { '212257': 'pg-cve' }, new Set(), []);
+    expect(res.rows).toHaveLength(1);
+    expect((res.rows[0] as { tags: string[] }).tags).toEqual(['PG-Play']);
+    expect(res.stats.tierMoves).toEqual(['CVE-2024-24565: PG-Practice -> PG-Play']);
+
+    expect(() =>
+      buildRows(
+        [
+          { name: 'CVE-2024-24565', tier: 'Practice', difficulty: 'Intermediate', os_family: 'Linux', content_id: '1' },
+          { name: 'CVE-2024-24565', tier: 'Play', difficulty: 'Intermediate', os_family: 'Linux', content_id: '2' },
+        ],
+        legacy,
+        {},
+        new Set(),
+        [],
+      ),
+    ).toThrow(/id collision/);
+  });
 });
 
 const doc = (name: string, groups: string[], extra: Record<string, unknown> = {}) => ({
