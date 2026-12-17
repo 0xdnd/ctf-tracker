@@ -50,7 +50,7 @@ const SCALE_PERCENT: Record<string, string> = {
 };
 
 const COARSE_BTN = '[@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:min-w-11';
-const INSET_BG = 'border border-subtle bg-surface-sunken/70 dark:bg-surface-base';
+const INSET_BG = 'border border-subtle bg-surface-sunken/75 dark:bg-surface-sunken';
 const ROW_BASE =
   'interactive-surface group w-full px-2 flex items-center justify-between gap-2 text-left transition-interactive active:scale-[0.985] cursor-pointer [@media(pointer:coarse)]:min-h-11';
 const ITEM_CLS = `${ROW_BASE} py-1.5 rounded-md text-secondary hover:text-primary`;
@@ -126,7 +126,7 @@ const SettingsDropdownMenu: React.FC<SettingsDropdownMenuProps> = ({ menuRef, on
       ref={menuRef}
       data-testid="settings-dropdown-menu"
       data-escape-open="true"
-      className="fixed right-2 sm:right-4 top-[54px] w-[280px] max-w-[calc(100vw-16px)] max-h-[calc(100dvh-126px-env(safe-area-inset-bottom,0px))] md:max-h-[calc(100dvh-62px)] overflow-y-auto overscroll-contain rounded-xl bg-surface-elevated border border-subtle surface-elevated-depth z-popover font-sans text-xs origin-top-right animate-in fade-in zoom-in-95 duration-150 ease-out motion-reduce:animate-none"
+      className="popover-enter fixed right-2 sm:right-4 top-[54px] w-[280px] max-w-[calc(100vw-16px)] max-h-[calc(100dvh-126px-env(safe-area-inset-bottom,0px))] md:max-h-[calc(100dvh-62px)] overflow-y-auto overscroll-contain rounded-xl bg-surface-elevated border border-subtle surface-elevated-depth z-popover font-sans text-xs origin-top-right"
     >
       {/* Header strip */}
       <div className="px-3 pt-2.5 pb-2 border-b border-subtle flex items-center justify-between gap-2">

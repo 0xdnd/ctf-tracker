@@ -1,5 +1,5 @@
 import { APP_VERSION } from "../../utils/appVersion";
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useLayoutEffect, useRef } from 'react';
 import { AnalyticsMonitorIcon } from '../common/icons/AnalyticsMonitorIcon';
 import { stripTrailingSlash } from '../../utils/pathUtils';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -40,6 +40,8 @@ const DUE_REFRESH_MS = 60_000;
 
 export const Sidebar: React.FC = () => {
   const [collapsed, setCollapsed] = useState(false);
+  const navContainerRef = useRef<HTMLDivElement>(null);
+  const [navPill, setNavPill] = useState<{ top: number; left: number; width: number; height: number } | null>(null);
   const navigate = useNavigate();
   const notesHref = isTauriTarget() ? '#/field-manual' : '/field-manual';
   const location = useLocation();
@@ -108,13 +110,46 @@ export const Sidebar: React.FC = () => {
 
   const secHead = 'px-2 mb-1 text-[11px] font-semibold uppercase tracking-wider text-muted';
   const navCls = (active: boolean) =>
-    `interactive-surface w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm border relative group cursor-pointer ${
-      active ? 'bg-surface-hover/85 border-subtle text-primary font-semibold' : 'border-transparent text-secondary hover:text-primary'
+    `interactive-surface w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm border relative z-10 group cursor-pointer ${
+      active
+        ? navPill
+          ? 'border-transparent bg-transparent text-primary font-semibold'
+          : 'bg-surface-hover/85 border-subtle text-primary font-semibold'
+        : 'border-transparent text-secondary hover:text-primary'
     }`;
   const extCls = 'ui-focus-tight inline-flex min-h-6 items-center hover:text-primary underline-offset-2 hover:underline rounded';
   const pathname = location.pathname;
   const cleanPath = stripTrailingSlash(pathname);
   const tauri = isTauriTarget();
+
+  useLayoutEffect(() => {
+    const container = navContainerRef.current;
+    if (!container) return;
+    const sync = () => {
+      const activeEl = container.querySelector<HTMLElement>('[data-nav-active="true"]');
+      if (!activeEl || activeEl.offsetHeight === 0) {
+        setNavPill(null);
+        return;
+      }
+      const cRect = container.getBoundingClientRect();
+      const aRect = activeEl.getBoundingClientRect();
+      if (aRect.height === 0) {
+        setNavPill(null);
+        return;
+      }
+      setNavPill({
+        top: aRect.top - cRect.top + container.scrollTop,
+        left: aRect.left - cRect.left + container.scrollLeft,
+        width: aRect.width,
+        height: aRect.height,
+      });
+    };
+    sync();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(sync);
+    ro.observe(container);
+    return () => ro.disconnect();
+  }, [cleanPath, pathname, collapsed]);
 
   const handleTabClick = (item: typeof navItems[number]) => {
     setActiveTab(item.id);
@@ -160,7 +195,24 @@ export const Sidebar: React.FC = () => {
       </CompactIconButton>
 
       {/* Navigation */}
-      <div data-tour="sidebar-nav" className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden scrollbar-thin px-2.5 py-3 space-y-0.5">
+      <div
+        ref={navContainerRef}
+        data-tour="sidebar-nav"
+        className="relative flex-1 min-h-0 overflow-y-auto overflow-x-hidden scrollbar-thin px-2.5 py-3 space-y-0.5"
+      >
+        {navPill && (
+          <div
+            aria-hidden="true"
+            className="nav-rail-pill pointer-events-none absolute top-0 left-0 z-0 rounded-lg border border-accent/25 bg-accent/[0.08]"
+            style={{
+              width: navPill.width,
+              height: navPill.height,
+              transform: `translate3d(${navPill.left}px, ${navPill.top}px, 0)`,
+            }}
+          >
+            <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r-full bg-accent" />
+          </div>
+        )}
         {(['Track', 'Execute', 'Document'] as const).map((groupLabel, groupIdx) => (
           <div key={groupLabel} className={groupIdx > 0 ? (collapsed ? 'mt-2 pt-2 border-t border-subtle space-y-0.5' : 'mt-3 space-y-0.5') : 'space-y-0.5'}>
             {!collapsed && <div className={secHead}>{groupLabel}</div>}
@@ -176,6 +228,7 @@ export const Sidebar: React.FC = () => {
                 <m.button
                   key={item.id}
                   type="button"
+                  data-nav-active={isActive ? 'true' : undefined}
                   whileTap={{ scale: 0.97 }}
                   onClick={() => handleTabClick(item)}
                   className={navCls(isActive)}
@@ -219,6 +272,7 @@ export const Sidebar: React.FC = () => {
                 <m.a
                   whileTap={{ scale: 0.97 }}
                   href={notesHref}
+                  data-nav-active={isNotesPage ? 'true' : undefined}
                   onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
                     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) {
                       // Desktop uses hash routing in one webview, so open a new app window instead of navigating this one.

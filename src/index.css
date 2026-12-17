@@ -23,16 +23,16 @@
 [data-theme="obsidian"]:not(.dark),
 [data-theme="zerobox"]:not(.dark),
 [data-theme="neon"]:not(.dark) {
-  /* 1. OBSIDIAN LIGHT - Clean Zinc Slate (#f4f4f5) */
-  --surface-base: 244 244 245;          /* #f4f4f5 - Clean Zinc Foundation */
-  --surface-card: 255 255 255;          /* #ffffff - Pure White Surface */
-  --surface-elevated: 255 255 255;      /* #ffffff - Elevated Popover */
-  --surface-sunken: 241 241 244;        /* #f1f1f4 - Crisp Light Recessed Input/Chip */
-  --surface-hover: 228 228 231;         /* #e4e4e7 - Visible hover on white cards */
-  --surface-active: 222 222 227;        /* #dedee3 - Tactile active press (WCAG AA on 15% accent-muted) */
+  /* 1. OBSIDIAN LIGHT - Calibrated 4-Step Surface Stack */
+  --surface-base: 240 241 245;          /* #f0f1f5 - Clean Zinc Foundation */
+  --surface-card: 250 250 252;          /* #fafafc - Elevated Card Surface */
+  --surface-elevated: 255 255 255;      /* #ffffff - Elevated Modal/Popover */
+  --surface-sunken: 231 233 238;        /* #e7e9ee - Recessed Input/Well */
+  --surface-hover: 236 238 243;         /* #eceef3 - Visible Hover */
+  --surface-active: 224 226 233;        /* #e0e2e9 - Tactile Active Press */
 
-  --border-subtle: 228 228 231;         /* #e4e4e7 - Sharp Zinc Divider */
-  --border-strong: 180 180 188;         /* #b4b4bc - Hover/emphasis border, distinct from subtle */
+  --border-subtle: 218 221 229;         /* #dadde5 - Sharp Zinc Divider */
+  --border-strong: 168 173 186;         /* #a8adba - Hover/emphasis border, distinct from subtle */
   --border-accent: 7 89 133;            /* #075985 - Deep Sky-800 Accent (>=4.77:1 even on 15%-tinted sunken surface) */
   --accent-hover: 12 74 110;            /* #0c4a6e - Opaque Sky-900 hover (9.46:1 w/ white) */
   --accent-active: 8 56 86;             /* #083856 - Opaque Sky-950 press (12.28:1 w/ white) */
@@ -41,8 +41,8 @@
   --text-primary: 9 9 11;               /* #09090b - Deep Contrast (>14:1) */
   --text-secondary: 51 65 85;           /* #334155 - Slate-700 (>9:1 WCAG AAA) */
   --text-muted: 82 82 91;               /* #52525b - Zinc-600 (>5.5:1 WCAG AA) */
-  --text-tertiary: 92 92 100;           /* #5c5c64 - AA-calibrated >= 4.65:1 on surface-active */
-  --text-dim: 82 95 115;                /* #525f73 - AA-calibrated >= 4.65:1 on surface-active */
+  --text-tertiary: 84 84 92;            /* #54545c - AA-calibrated >= 4.5:1 across all surfaces */
+  --text-dim: 78 90 108;                /* #4e5a6c - AA-calibrated >= 4.5:1 across all surfaces */
 
   /* Categorical tokens (--cat-N-fg/bg/border): calm hues, fg >= 4.5:1 on own bg and on every surface */
   --cat-1-fg: 29 78 216;  --cat-1-bg: 219 234 254;  --cat-1-border: 147 197 253;   /* blue */
@@ -91,14 +91,14 @@
 [data-theme="zerobox"].dark,
 [data-theme="neon"].dark {
   --surface-base: 9 9 11;               /* #09090b - Cold Zinc Foundation */
-  --surface-card: 18 18 21;             /* #121215 - Luminance Stack 1 */
-  --surface-elevated: 24 24 27;         /* #18181b - Luminance Stack 2 (Modals/Popovers) */
-  --surface-sunken: 12 12 15;           /* #0c0c0f - Sunken Input/Code Surface */
-  --surface-hover: 30 30 35;            /* #1e1e23 - Tactile Hover */
-  --surface-active: 22 22 27;           /* #16161b - Tactile Active Press */
+  --surface-card: 17 17 21;             /* #111115 - Luminance Stack 1 */
+  --surface-elevated: 26 26 31;         /* #1a1a1f - Luminance Stack 2 (Modals/Popovers) */
+  --surface-sunken: 5 5 7;              /* #050507 - Recessed Input/Code Well */
+  --surface-hover: 32 32 38;            /* #202026 - Tactile Hover */
+  --surface-active: 23 23 28;           /* #17171c - Tactile Active Press */
 
-  --border-subtle: 39 39 42;            /* #27272a - 1px Architectural Divider */
-  --border-strong: 63 63 70;            /* #3f3f46 - High-Contrast Perimeter */
+  --border-subtle: 41 41 47;            /* #29292f - 1px Architectural Divider */
+  --border-strong: 68 68 78;            /* #44444e - High-Contrast Perimeter */
   --border-accent: 14 165 233;          /* #0ea5e9 - Technical Sky Accent */
   --accent-hover: 56 189 248;           /* #38bdf8 - Sky-400 hover (9.29:1 w/ #09090b) */
   --accent-active: 14 142 204;          /* #0e8ecc - Calibrated press (5.46:1 w/ #09090b) */
@@ -107,8 +107,8 @@
   --text-primary: 244 244 245;          /* #f4f4f5 - High-Contrast Zinc-100 */
   --text-secondary: 228 228 231;        /* #e4e4e7 - High-Contrast Zinc-200 */
   --text-muted: 161 161 170;            /* #a1a1aa - Calibrated Zinc-400 */
-  --text-tertiary: 135 135 143;         /* #87878f - AA-calibrated */
-  --text-dim: 135 135 143;              /* #87878f - AA-calibrated */
+  --text-tertiary: 141 141 150;         /* #8d8d96 - AA-calibrated */
+  --text-dim: 141 141 150;              /* #8d8d96 - AA-calibrated */
 
   /* Categorical tokens (--cat-N-fg/bg/border): calm hues, fg >= 4.5:1 on own bg and on every surface */
   --cat-1-fg: 147 197 253;  --cat-1-bg: 14 30 58;  --cat-1-border: 30 64 175;   /* blue */
@@ -154,14 +154,14 @@
 /* 2. HACK THE BOX DARK - Authentic OLED Black & Neon Lime (#000000 + #9fef00) */
 [data-theme="htb"].dark {
   --surface-base: 0 0 0;                /* #000000 - True Zero-Nit OLED Black */
-  --surface-card: 11 16 21;             /* #0b1015 - Dark Carbon Surface */
-  --surface-elevated: 18 24 32;         /* #121820 - Elevated Dialog/Popover */
-  --surface-sunken: 5 7 10;             /* #05070a - Sunken Code/Input Surface */
-  --surface-hover: 22 32 44;            /* #16202c - Tactile Hover */
-  --surface-active: 16 23 32;           /* #101720 - Tactile Active Press */
+  --surface-card: 12 18 25;             /* #0c1219 - Dark Carbon Surface */
+  --surface-elevated: 20 29 39;         /* #141d27 - Elevated Dialog/Popover */
+  --surface-sunken: 4 7 11;             /* #04070b - Recessed Input/Code Well */
+  --surface-hover: 26 38 51;            /* #1a2633 - Tactile Hover */
+  --surface-active: 18 27 37;           /* #121b25 - Tactile Active Press */
 
-  --border-subtle: 28 38 51;            /* #1c2633 - Sharp 1px Structural Divider */
-  --border-strong: 42 58 78;            /* #2a3a4e - High-Contrast Perimeter */
+  --border-subtle: 30 42 56;            /* #1e2a38 - Sharp 1px Structural Divider */
+  --border-strong: 48 66 88;            /* #304258 - High-Contrast Perimeter */
   --border-accent: 159 239 0;           /* #9fef00 - Official HTB Lime */
   --accent-hover: 179 245 48;           /* #b3f530 - Calibrated HTB hover (15.18:1) */
   --accent-active: 142 217 0;           /* #8ed900 - Calibrated HTB press (11.44:1) */
@@ -170,8 +170,8 @@
   --text-primary: 255 255 255;          /* #ffffff - Pure White Contrast (>14:1) */
   --text-secondary: 228 228 231;        /* #e4e4e7 - Slate/Zinc-200 */
   --text-muted: 148 163 184;            /* #94a3b8 - Zinc/Slate (>4.5:1 WCAG AA) */
-  --text-tertiary: 123 137 156;         /* #7b899c - AA-calibrated */
-  --text-dim: 135 135 143;              /* #87878f - AA-calibrated */
+  --text-tertiary: 136 150 170;         /* #8896aa - AA-calibrated */
+  --text-dim: 136 150 170;              /* #8896aa - AA-calibrated */
 
   /* Categorical tokens (--cat-N-fg/bg/border): calm hues, fg >= 4.5:1 on own bg and on every surface */
   --cat-1-fg: 147 197 253;  --cat-1-bg: 14 30 58;  --cat-1-border: 30 64 175;   /* blue */
@@ -216,14 +216,14 @@
 
 /* 2. HACK THE BOX LIGHT - Crisp Clean Slate & Tactical Lime (#f1f5f9 + #15803d) */
 [data-theme="htb"]:not(.dark) {
-  --surface-base: 241 245 249;          /* #f1f5f9 - Clean Slate Foundation */
-  --surface-card: 255 255 255;          /* #ffffff - Pure White Surface */
-  --surface-elevated: 255 255 255;      /* #ffffff - Elevated Popover */
-  --surface-sunken: 226 232 240;        /* #e2e8f0 - Slate-200 Recessed Input/Code */
-  --surface-hover: 226 232 240;         /* #e2e8f0 - Subtle Hover */
-  --surface-active: 218 224 234;        /* #dae0ea - Tactile Active Press */
+  --surface-base: 238 242 247;          /* #eef2f7 - Clean Slate Foundation */
+  --surface-card: 250 252 254;          /* #fafcfe - Card Surface */
+  --surface-elevated: 255 255 255;      /* #ffffff - Elevated Popover/Modal */
+  --surface-sunken: 224 230 239;        /* #e0e6ef - Slate Recessed Well */
+  --surface-hover: 232 237 244;         /* #e8edf4 - Subtle Hover */
+  --surface-active: 217 224 235;        /* #d9e0eb - Tactile Active Press */
 
-  --border-subtle: 203 213 225;         /* #cbd5e1 - Slate-300 Divider */
+  --border-subtle: 207 216 228;         /* #cfd8e4 - Slate-300 Divider */
   --border-strong: 148 163 184;         /* #94a3b8 - Slate-400 High-Contrast Border */
   --border-accent: 18 95 46;            /* #125f2e - HTB Tactical Forest Lime (>=5.03:1 even on 15%-tinted sunken surface) */
   --accent-hover: 15 80 38;             /* #0f5026 - Opaque Forest hover (9.56:1 w/ white) */
@@ -233,8 +233,8 @@
   --text-primary: 15 23 42;             /* #0f172a - Slate-900 (>15:1 WCAG AAA) */
   --text-secondary: 51 65 85;           /* #334155 - Slate-700 (>9:1 WCAG AAA) */
   --text-muted: 71 85 105;              /* #475569 - Slate-600 (>5.5:1 WCAG AA) */
-  --text-tertiary: 82 96 116;           /* #526074 - AA-calibrated (4.71:1 on surface-active) */
-  --text-dim: 82 96 116;                /* #526074 - AA-calibrated (4.71:1 on surface-active) */
+  --text-tertiary: 76 90 110;           /* #4c5a6e - AA-calibrated >= 4.5:1 on active */
+  --text-dim: 76 90 110;                /* #4c5a6e - AA-calibrated >= 4.5:1 on active */
 
   /* Categorical tokens (--cat-N-fg/bg/border): calm hues, fg >= 4.5:1 on own bg and on every surface */
   --cat-1-fg: 29 78 216;  --cat-1-bg: 219 234 254;  --cat-1-border: 147 197 253;   /* blue */
@@ -281,23 +281,23 @@
 [data-theme="offsec"].dark {
   --surface-base: 9 9 12;  /* #09090c - Deep Carbon Foundation */
   --surface-card: 16 16 21;  /* #101015 - Carbon Surface */
-  --surface-elevated: 22 22 28;  /* #16161c - Elevated Dialog/Popover */
+  --surface-elevated: 24 24 31;  /* #18181f - Elevated Dialog/Popover */
   --surface-sunken: 5 5 8;  /* #050508 - Sunken Code/Input Surface */
-  --surface-hover: 24 24 30;  /* #18181e - Tactile Hover */
-  --surface-active: 18 18 23;  /* #121217 - Tactile Active Press */
+  --surface-hover: 29 29 37;  /* #1d1d25 - Tactile Hover */
+  --surface-active: 20 20 26;  /* #14141a - Tactile Active Press */
 
-  --border-subtle: 39 39 48;  /* #272730 - Sharp 1px Structural Divider */
-  --border-strong: 63 63 76;  /* #3f3f4c - High-Contrast Perimeter */
-  --border-accent: 255 82 82;  /* #ff5252 - Tactical Red (>=4.60:1 even on 15%-tinted hover surface) */
+  --border-subtle: 40 40 50;  /* #282832 - Sharp 1px Structural Divider */
+  --border-strong: 66 66 80;  /* #424250 - High-Contrast Perimeter */
+  --border-accent: 255 92 92;  /* #ff5c5c - Tactical Red (>=4.5:1 even on 15%-tinted hover surface) */
   --accent-hover: 255 107 107;  /* #ff6b6b - Calibrated hover (7.57:1 w/ black) */
   --accent-active: 245 66 66;  /* #f54242 - Calibrated press (5.74:1 w/ black) */
-  --accent-fg: 0 0 0;  /* black on tactical red: 6.58:1 at rest, >=4.95:1 on the 85% hover mix */
+  --accent-fg: 0 0 0;  /* black on tactical red: >=6.5:1 at rest */
 
   --text-primary: 244 244 245;  /* #f4f4f5 - High-Contrast Zinc-100 (>14:1) */
   --text-secondary: 228 228 231;  /* #e4e4e7 - Zinc-200 */
   --text-muted: 161 161 170;  /* #a1a1aa - Zinc-400 (>4.8:1 WCAG AA) */
-  --text-tertiary: 135 135 143;  /* #87878f - AA-calibrated */
-  --text-dim: 135 135 143;  /* #87878f - AA-calibrated */
+  --text-tertiary: 141 141 150;  /* #8d8d96 - AA-calibrated */
+  --text-dim: 141 141 150;  /* #8d8d96 - AA-calibrated */
 
   /* Categorical tokens (--cat-N-fg/bg/border): calm hues, fg >= 4.5:1 on own bg and on every surface */
   --cat-1-fg: 147 197 253;  --cat-1-bg: 14 30 58;  --cat-1-border: 30 64 175;   /* blue */
@@ -342,14 +342,14 @@
 
 /* 3. RED TEAM / OFFSEC LIGHT - Tactical Slate & Deep Blood Red (#f8fafc + #b91c1c) */
 [data-theme="offsec"]:not(.dark) {
-  --surface-base: 248 250 252;  /* #f8fafc - Clean Tactical Slate Foundation */
-  --surface-card: 255 255 255;  /* #ffffff - Pure White Surface */
-  --surface-elevated: 255 255 255;  /* #ffffff - Elevated Popover */
-  --surface-sunken: 226 232 240;  /* #e2e8f0 - Slate-200 Recessed Input/Code */
-  --surface-hover: 226 232 240;  /* #e2e8f0 - Subtle Hover */
-  --surface-active: 218 224 234;  /* #dae0ea - Tactile Active Press */
+  --surface-base: 241 244 248;  /* #f1f4f8 - Clean Tactical Slate Foundation */
+  --surface-card: 251 252 254;  /* #fbfcfe - Card Surface */
+  --surface-elevated: 255 255 255;  /* #ffffff - Elevated Popover/Modal */
+  --surface-sunken: 227 232 239;  /* #e3e8ef - Recessed Well */
+  --surface-hover: 234 239 245;  /* #eaeff5 - Subtle Hover */
+  --surface-active: 219 226 236;  /* #dbe2ec - Tactile Active Press */
 
-  --border-subtle: 203 213 225;  /* #cbd5e1 - Slate-300 Divider */
+  --border-subtle: 209 217 228;  /* #d1d9e4 - Slate-300 Divider */
   --border-strong: 148 163 184;  /* #94a3b8 - Slate-400 High-Contrast Border */
   --border-accent: 153 27 27;           /* #991b1b - OffSec Deep Blood Red (>=5.21:1 even on 15%-tinted sunken surface) */
   --accent-hover: 127 29 29;            /* #7f1d1d - Opaque Blood Red hover (10.02:1 w/ white) */
@@ -359,8 +359,8 @@
   --text-primary: 15 23 42;  /* #0f172a - Slate-900 (>15:1 WCAG AAA) */
   --text-secondary: 51 65 85;  /* #334155 - Slate-700 (>9:1 WCAG AAA) */
   --text-muted: 71 85 105;  /* #475569 - Slate-600 (>5.5:1 WCAG AA) */
-  --text-tertiary: 82 96 116;  /* #526074 - AA-calibrated (4.71:1 on surface-active) */
-  --text-dim: 82 96 116;  /* #526074 - AA-calibrated (4.71:1 on surface-active) */
+  --text-tertiary: 76 90 110;  /* #4c5a6e - AA-calibrated >= 4.5:1 on active */
+  --text-dim: 76 90 110;  /* #4c5a6e - AA-calibrated >= 4.5:1 on active */
 
   /* Categorical tokens (--cat-N-fg/bg/border): calm hues, fg >= 4.5:1 on own bg and on every surface */
   --cat-1-fg: 29 78 216;  --cat-1-bg: 219 234 254;  --cat-1-border: 147 197 253;   /* blue */
@@ -495,14 +495,30 @@
   --duration-slow: 200ms;     /* Modals, drawers, overlay panes */
   --duration-layout: 300ms;   /* Sidebar collapse, view-mode transitions */
 
-  /* Figma-inspired hairline border & top sheen tokens */
+  /* Figma-inspired hairline border, top sheen & semantic difficulty tokens */
   --hairline: rgba(15, 23, 42, 0.09);
   --hairline-sheen: rgba(255, 255, 255, 0.72);
+  --rim-sheen: rgba(255, 255, 255, 0.85);
+  --rim-ring: rgba(15, 23, 42, 0.06);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+  --diff-very-easy: 8 145 178;
+  --diff-easy: 21 128 61;
+  --diff-medium: 180 83 9;
+  --diff-hard: 190 18 60;
+  --diff-insane: 126 34 206;
 }
 
 .dark {
   --hairline: rgba(255, 255, 255, 0.08);
   --hairline-sheen: rgba(255, 255, 255, 0.07);
+  --rim-sheen: rgba(255, 255, 255, 0.08);
+  --rim-ring: rgba(255, 255, 255, 0.045);
+  --card-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.55);
+  --diff-very-easy: 34 211 238;
+  --diff-easy: 52 211 153;
+  --diff-medium: 251 191 36;
+  --diff-hard: 251 113 133;
+  --diff-insane: 192 132 252;
 }
 
 /* 5-State Interactive Contract for Discrete Buttons & Action Chips */
@@ -729,6 +745,15 @@
   .modal-footer-bar {
     @apply px-5 py-3.5 border-t border-subtle bg-surface-card flex flex-wrap items-center justify-end gap-2 shrink-0;
   }
+
+  /* Layered inside @layer components so utility classes (shadow-xl, surface-elevated-depth, dashboard-float) compose cleanly */
+  .machined-edge {
+    box-shadow: inset 0 1px 0 var(--rim-sheen), 0 0 0 1px var(--rim-ring);
+  }
+
+  .machined-edge-subtle {
+    box-shadow: inset 0 1px 0 var(--rim-sheen), 0 0 0 1px var(--rim-ring);
+  }
 }
 
 /* Press feedback for every plain button. :where() keeps specificity at zero, so a component's own transition or transform wins. */
@@ -754,29 +779,16 @@ output,
   font-variant-numeric: tabular-nums;
 }
 
-/* Machined Edge Utility for Impeccable Tactical Panels (Zero Standard Drop Shadows) */
-.machined-edge {
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 0 0 1px rgba(255,255,255,0.03);
-}
-
-/* Subtle Machined Edge for Secondary / Dark Surfaces */
-.machined-edge-subtle {
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 0 0 1px rgba(255,255,255,0.02);
-}
-
 /* Dual-Theme Depth Utilities (Calibrated Linear/Vercel Elevation) */
 .surface-card-depth {
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.05);
-}
-.dark .surface-card-depth {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 2px 6px -1px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 1px 0 var(--rim-sheen), var(--card-shadow), 0 0 0 1px var(--rim-ring);
 }
 
 .surface-elevated-depth {
   box-shadow: 0 12px 28px -5px rgba(0, 0, 0, 0.11), 0 8px 12px -6px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.06);
 }
 .dark .surface-elevated-depth {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 20px 44px -8px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 0 var(--rim-sheen), 0 20px 44px -8px rgba(0, 0, 0, 0.72), 0 0 0 1px var(--rim-ring);
 }
 
 /* Figma-inspired 1px hairline border + subtle top inner highlight */
@@ -784,13 +796,28 @@ output,
   box-shadow: inset 0 1px 0 var(--hairline-sheen), 0 0 0 1px var(--hairline);
 }
 
+/* Recessed workspace canvas with ambient top accent glow and fine dot-grid */
+.workspace-canvas {
+  background-color: rgb(var(--surface-base));
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgb(var(--border-accent) / 0.045), transparent 70%),
+    radial-gradient(rgb(var(--border-strong) / 0.24) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+.dark .workspace-canvas {
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgb(var(--border-accent) / 0.065), transparent 70%),
+    radial-gradient(rgb(var(--border-strong) / 0.28) 1px, transparent 1px);
+}
+
 /* Floating dashboard card elevation with gentle hover lift */
 .dashboard-float {
-  box-shadow: 0 2px 8px -3px rgba(9, 9, 11, 0.07), 0 1px 2px rgba(9, 9, 11, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  box-shadow: 0 2px 8px -3px rgba(9, 9, 11, 0.07), 0 1px 2px rgba(9, 9, 11, 0.04), inset 0 1px 0 var(--rim-sheen);
   transition: transform 180ms var(--ease-out), border-color 150ms var(--ease-out), box-shadow 180ms var(--ease-out);
 }
 .dark .dashboard-float {
-  box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.62), inset 0 1px 0 var(--rim-sheen), 0 0 0 1px rgb(var(--border-strong) / 0.34);
 }
 @media (hover: hover) and (pointer: fine) {
   .dashboard-float-hover:hover {

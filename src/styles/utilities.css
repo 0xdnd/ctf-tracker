@@ -85,6 +85,60 @@
   animation: card-enter 220ms ease-out backwards;
 }
 
+/* Gliding active rail & pill indicator for Sidebar and MobileNav (0 B JS framer-motion overhead) */
+.nav-rail-pill {
+  transition:
+    transform 180ms var(--ease-out),
+    width 180ms var(--ease-out),
+    height 180ms var(--ease-out),
+    opacity 140ms var(--ease-out);
+  will-change: transform, width, height;
+}
+
+/* Tactile pop when capturing User / Root flags */
+@keyframes flag-capture-pop {
+  0% { transform: scale(0.92); }
+  50% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+.flag-capture-pop {
+  animation: flag-capture-pop 220ms var(--ease-out) both;
+}
+
+/* Brief single-shot pulse ring when engaging a target */
+@keyframes target-lock-ring {
+  0% { box-shadow: 0 0 0 0 rgb(var(--border-accent) / 0.45); }
+  100% { box-shadow: 0 0 0 7px rgb(var(--border-accent) / 0); }
+}
+.target-lock-ring {
+  animation: target-lock-ring 380ms var(--ease-out) 1;
+}
+
+/* Diagonal emerald sheen sweep on newly rooted cards */
+@keyframes root-shimmer {
+  0% { opacity: 0.7; transform: translateX(-100%); }
+  100% { opacity: 0; transform: translateX(120%); }
+}
+.root-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 20%, rgb(var(--cyber-emerald) / 0.16) 50%, transparent 80%);
+  animation: root-shimmer 750ms var(--ease-out) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-rail-pill {
+    transition: none;
+  }
+  .flag-capture-pop,
+  .target-lock-ring,
+  .root-shimmer::after {
+    animation: none;
+  }
+}
+
 /* Precision-machined physical hardware instrument modules */
 .hardware-module {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 1px rgba(255, 255, 255, 0.03);

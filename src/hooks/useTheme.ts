@@ -94,6 +94,23 @@ export function extractCoordinates(
 
 let themeTransitionTimeout: ReturnType<typeof setTimeout> | number | null = null;
 
+const THEME_META_COLOR: Record<'light' | 'dark', Record<string, string>> = {
+  dark: {
+    obsidian: '#09090b',
+    zerobox: '#09090b',
+    neon: '#09090b',
+    htb: '#000000',
+    offsec: '#09090c',
+  },
+  light: {
+    obsidian: '#f0f1f5',
+    zerobox: '#f0f1f5',
+    neon: '#f0f1f5',
+    htb: '#eef2f7',
+    offsec: '#f1f4f8',
+  },
+};
+
 export function applyThemeToDOM(effective: 'light' | 'dark', animate = true) {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
@@ -120,8 +137,14 @@ export function applyThemeToDOM(effective: 'light' | 'dark', animate = true) {
     root.setAttribute('data-mode', 'light');
     root.style.colorScheme = 'light';
   }
+  const activePreset = (root.getAttribute('data-theme') || 'obsidian').toLowerCase();
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', effective === 'light' ? '#fafafa' : '#09090b');
+  if (meta) {
+    meta.setAttribute(
+      'content',
+      THEME_META_COLOR[effective][activePreset] ?? (effective === 'light' ? '#f0f1f5' : '#09090b'),
+    );
+  }
 
   if (animate) {
     themeTransitionTimeout = window.setTimeout(() => {

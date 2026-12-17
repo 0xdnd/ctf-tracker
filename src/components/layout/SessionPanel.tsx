@@ -246,7 +246,7 @@ const SessionPanel: React.FC<SessionPanelProps> = ({ position, panelRef, initial
       title={copied === key ? `Copied ${label} to clipboard!` : `Copy ${label}`}
       aria-label={key === 'target' ? 'Copy Target IP' : `Copy ${label}`}
     >
-      {copied === key ? <Check className="h-3.5 w-3.5 text-callout-success-fg" /> : <Copy className="h-3.5 w-3.5" />}
+      {copied === key ? <Check className="h-3.5 w-3.5 text-callout-success-fg copy-pop" /> : <Copy className="h-3.5 w-3.5" />}
     </button>
   );
 
@@ -287,8 +287,8 @@ const SessionPanel: React.FC<SessionPanelProps> = ({ position, panelRef, initial
         width: position.width,
         transformOrigin: `${position.originX}px 0`,
       }}
-      className={`fixed z-popover max-h-[calc(100dvh-54px-72px-env(safe-area-inset-bottom,0px))] overflow-y-auto overscroll-contain rounded-xl border border-subtle bg-surface-elevated p-2 font-sans text-xs shadow-xl outline-none machined-edge md:max-h-[calc(100dvh-54px-8px)] ${
-        instant ? '' : 'animate-in fade-in zoom-in-95 duration-150 ease-out motion-reduce:animate-none'
+      className={`fixed z-popover max-h-[calc(100dvh-54px-72px-env(safe-area-inset-bottom,0px))] overflow-y-auto overscroll-contain rounded-xl border border-subtle bg-surface-elevated p-2 font-sans text-xs shadow-xl outline-none surface-elevated-depth md:max-h-[calc(100dvh-54px-8px)] ${
+        instant ? '' : 'popover-enter'
       }`}
     >
       <div role="group" aria-label="Connection" className="space-y-1.5 pb-2">
@@ -501,7 +501,7 @@ const SessionPanel: React.FC<SessionPanelProps> = ({ position, panelRef, initial
                   aria-label={showCred ? 'Hide password' : 'Show password'}
                   aria-pressed={showCred}
                   title={showCred ? 'Hide password' : 'Show password'}
-                  className="absolute right-0.5 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-muted transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="tap-target-sm absolute right-0.5 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-muted transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   {showCred ? (
                     <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
@@ -524,7 +524,7 @@ const SessionPanel: React.FC<SessionPanelProps> = ({ position, panelRef, initial
                       type="button"
                       onClick={() => applyVaultCred(cred)}
                       title={`Use ${displayLabel} (${cred.type}) in Connection HUD`}
-                      className="inline-flex max-w-[200px] cursor-pointer items-center gap-1 truncate rounded-md border border-subtle bg-surface-sunken px-1.5 py-0.5 font-mono text-[11px] text-secondary transition-colors hover:border-accent/50 hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      className="tap-target-sm inline-flex max-w-[200px] cursor-pointer items-center gap-1 truncate rounded-md border border-subtle bg-surface-sunken px-1.5 py-0.5 font-mono text-[11px] text-secondary transition-colors hover:border-accent/50 hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       <KeyRound className="h-2.5 w-2.5 shrink-0 text-accent" aria-hidden="true" />
                       <span className="truncate">{displayLabel}</span>

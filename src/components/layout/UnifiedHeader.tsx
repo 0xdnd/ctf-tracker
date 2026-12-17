@@ -183,7 +183,8 @@ export const UnifiedHeader: React.FC = () => {
       <div className="relative flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2" ref={dropdownRef} data-tauri-drag-region="false">
         <ExamHeaderCapsule />
         {activeMachine ? (
-          <div className="flex h-8 min-w-0 items-center gap-1 overflow-hidden rounded-lg border border-subtle bg-surface-card pl-2 pr-0.5 text-xs machined-edge max-sm:pl-1.5">
+          <div className="flex h-8 min-w-0 items-center gap-1 rounded-lg border border-accent/35 bg-surface-card pl-2 pr-0.5 text-xs surface-card-depth max-sm:pl-1.5">
+            <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-accent live-pulse-dot" aria-hidden="true" />
             <PlatformIcon platform={activeMachine.platform} className="w-3.5 h-3.5 flex-shrink-0 max-sm:hidden" />
             <Link
               to={`/target/${activeMachine.id}`}
@@ -268,7 +269,7 @@ export const UnifiedHeader: React.FC = () => {
             <div
               ref={targetPopoverRef}
               style={{ top: popoverCoords.top, left: popoverCoords.left }}
-              className="popover-enter fixed w-72 p-2.5 rounded-xl bg-surface-elevated border border-subtle shadow-xl machined-edge z-popover font-sans text-xs space-y-2"
+              className="popover-enter fixed w-72 max-w-[calc(100vw-16px)] p-2.5 rounded-xl bg-surface-elevated border border-subtle shadow-xl surface-elevated-depth z-popover font-sans text-xs space-y-2"
             >
               <div className="text-[11px] text-muted px-1 font-medium flex items-center justify-between">
                 <span>Engage target</span>
@@ -341,7 +342,7 @@ export const UnifiedHeader: React.FC = () => {
             setCommandPaletteOpen(true);
             if (soundEnabled) playCyberSound('click');
           }}
-          className={`bg-surface-sunken ${examHide}`}
+          className={`bg-surface-card ${examHide}`}
           title="Open Command Palette (Ctrl+K)"
           data-tour="command-palette"
           aria-label="Search Ctrl+K, open command palette"

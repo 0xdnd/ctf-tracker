@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { m } from 'framer-motion';
 import { stripTrailingSlash } from '../../utils/pathUtils';
@@ -64,47 +64,89 @@ export const MobileNav: React.FC = () => {
   };
 
   const tabBase =
-    'ui-focus-tight flex flex-col items-center justify-center min-w-[44px] min-h-[44px] px-1 rounded-lg transition-colors relative cursor-pointer active:bg-surface-active active:scale-[0.97] focus-visible:ring-offset-surface-card';
+    'ui-focus-tight relative flex min-w-0 flex-1 flex-col items-center justify-center min-h-[44px] px-0.5 rounded-lg transition-colors cursor-pointer active:bg-surface-active active:scale-[0.97] focus-visible:ring-offset-surface-card';
   const tabState = (active: boolean) => (active ? 'text-primary font-medium' : 'text-muted hover:text-primary hover:bg-surface-hover/50');
   const pillCls = (active: boolean) => (active ? 'mobile-nav-pill mobile-nav-pill-on' : 'mobile-nav-pill');
-  const dotBar = <span className="absolute -top-1 h-0.5 w-6 rounded-b-full bg-accent" aria-hidden="true" />;
+  const labelCls = 'text-[11px] mt-0.5 min-w-0 max-w-full truncate';
   const currentPath = stripTrailingSlash(location.pathname);
   const isMethod = location.pathname.startsWith('/methodology');
   const isCheat = location.pathname.startsWith('/cheatsheet');
   const isTracker = currentPath === '/tracker' || currentPath === '/' || location.pathname.startsWith('/target');
 
+  const railRef = useRef<HTMLDivElement>(null);
+  const [barX, setBarX] = useState<number | null>(null);
+  const activeKey = mobileMenuOpen
+    ? 'more'
+    : reconAutomationModalOpen
+      ? 'recon'
+      : isNotesOpen
+        ? 'notes'
+        : isMethod
+          ? 'method'
+          : isCheat
+            ? 'cheat'
+            : isTracker
+              ? 'tracker'
+              : '';
+
+  useLayoutEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const sync = () => {
+      const activeEl = rail.querySelector<HTMLElement>('[data-mobile-nav-active="true"]');
+      if (!activeEl || activeEl.offsetWidth === 0) {
+        setBarX(null);
+        return;
+      }
+      setBarX(activeEl.offsetLeft + activeEl.offsetWidth / 2 - 12);
+    };
+    sync();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(sync);
+    ro.observe(rail);
+    return () => ro.disconnect();
+  }, [activeKey]);
+
   return (
     <>
       {/* Fixed mobile bottom navigation (screens < 768px) */}
       <nav data-testid="app-mobile-nav" data-tour="sidebar-nav" className="mobile-nav-bar">
-        <div className="flex items-center justify-around">
+        <div ref={railRef} className="relative flex items-center justify-around">
+          {barX !== null && (
+            <span
+              aria-hidden="true"
+              className="nav-rail-pill pointer-events-none absolute -top-1 left-0 h-0.5 w-6 rounded-b-full bg-accent"
+              style={{ transform: `translate3d(${barX}px, 0, 0)` }}
+            />
+          )}
           {/* Targets */}
           <button
             type="button"
+            data-mobile-nav-active={activeKey === 'tracker' ? 'true' : undefined}
             onClick={() => handleNavClick('/tracker', 'tracker')}
             aria-current={isTracker ? 'page' : undefined}
             className={`${tabBase} ${tabState(isTracker)}`}
           >
             <span className={pillCls(isTracker)}><Crosshair className="w-4 h-4" /></span>
-            <span className="text-[11px] mt-0.5">Tracker</span>
-            {isTracker && dotBar}
+            <span className={labelCls}>Tracker</span>
           </button>
 
           {/* Methodology */}
           <button
             type="button"
+            data-mobile-nav-active={activeKey === 'method' ? 'true' : undefined}
             onClick={() => handleNavClick('/methodology', 'methodology')}
             aria-current={isMethod ? 'page' : undefined}
             className={`${tabBase} ${tabState(isMethod)}`}
           >
             <span className={pillCls(isMethod)}><Route className="w-4 h-4" /></span>
-            <span className="text-[11px] mt-0.5">Methodology</span>
-            {isMethod && dotBar}
+            <span className={labelCls}>Methodology</span>
           </button>
 
           {/* Automations */}
           <m.button
             type="button"
+            data-mobile-nav-active={activeKey === 'recon' ? 'true' : undefined}
             whileTap={{ scale: 0.95 }}
             onClick={() => {
               setReconAutomationModalOpen(true);
@@ -113,24 +155,25 @@ export const MobileNav: React.FC = () => {
             className={`${tabBase} ${tabState(reconAutomationModalOpen)}`}
           >
             <span className={pillCls(reconAutomationModalOpen)}><Zap className="w-4 h-4" /></span>
-            <span className="text-[11px] mt-0.5">Recon</span>
+            <span className={labelCls}>Recon</span>
           </m.button>
 
           {/* Cheatsheets */}
           <button
             type="button"
+            data-mobile-nav-active={activeKey === 'cheat' ? 'true' : undefined}
             onClick={() => handleNavClick('/cheatsheets', 'cheatsheet')}
             aria-current={isCheat ? 'page' : undefined}
             className={`${tabBase} ${tabState(isCheat)}`}
           >
             <span className={pillCls(isCheat)}><Code className="w-4 h-4" /></span>
-            <span className="text-[11px] mt-0.5">Snippets</span>
-            {isCheat && dotBar}
+            <span className={labelCls}>Snippets</span>
           </button>
 
           {/* Notes workspace */}
           <button
             type="button"
+            data-mobile-nav-active={activeKey === 'notes' ? 'true' : undefined}
             onClick={() => {
               toggleNotesWorkspace();
               if (soundEnabled) playCyberSound('click');
@@ -145,12 +188,13 @@ export const MobileNav: React.FC = () => {
                 </span>
               )}
             </span>
-            <span className="text-[11px] mt-0.5">Notes</span>
+            <span className={labelCls}>Notes</span>
           </button>
 
           {/* More */}
           <button
             type="button"
+            data-mobile-nav-active={activeKey === 'more' ? 'true' : undefined}
             onClick={() => {
               setMobileMenuOpen(!mobileMenuOpen);
               if (soundEnabled) playCyberSound('toggle');
@@ -159,7 +203,7 @@ export const MobileNav: React.FC = () => {
             className={`${tabBase} ${tabState(mobileMenuOpen)}`}
           >
             <span className={pillCls(mobileMenuOpen)}><Menu className="w-4 h-4" /></span>
-            <span className="text-[11px] mt-0.5">More</span>
+            <span className={labelCls}>More</span>
           </button>
         </div>
       </nav>

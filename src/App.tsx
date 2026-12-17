@@ -539,7 +539,9 @@ const MainAppContent: React.FC = () => {
           id="main"
           tabIndex={-1}
           ref={setScrollElement}
-          className={`outline-none flex-1 min-h-0 relative bg-surface-base transition-colors ${
+          className={`outline-none flex-1 min-h-0 relative transition-colors ${
+            chrome.mainLayout === 'default' ? 'workspace-canvas' : 'bg-surface-base'
+          } ${
             chrome.mainLayout === 'fullscreen' ? 'overflow-hidden' : 'overflow-y-auto'
           } ${
             chrome.mainLayout === 'default' ? 'p-3 pb-24 sm:p-4 md:p-6 md:pb-20' : chrome.mainLayout === 'bare' ? 'p-0 pb-0' : 'p-0'
