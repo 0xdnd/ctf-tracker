@@ -53,4 +53,44 @@ describe('header controls stay reachable at every width', () => {
     expect(capsule.className).not.toMatch(/(^|\s)(?:max-[a-z0-9]+:|[a-z0-9]+:)?hidden(\s|$)/);
     expect(capsule.parentElement?.className ?? '').not.toMatch(/hidden/);
   });
+
+  it('portals SettingsDropdownMenu and SessionPanel outside overflow-hidden app-header without backdrop-blur clipping', async () => {
+    render(
+      <MemoryRouter>
+        <UnifiedHeader />
+        <button type="button">external modal focus target</button>
+      </MemoryRouter>,
+    );
+    const header = screen.getByTestId('app-header');
+    expect(header.className).not.toMatch(/\bbackdrop-blur/);
+
+    const settingsBtn = screen.getByRole('button', { name: 'Settings and options' });
+    fireEvent.click(settingsBtn);
+    const settingsMenu = await screen.findByTestId('settings-dropdown-menu');
+    expect(header.contains(settingsMenu)).toBe(false);
+    expect(settingsBtn.getAttribute('aria-expanded')).toBe('true');
+
+    // Inside click keeps menu open; Escape closes and returns focus to the trigger.
+    fireEvent.mouseDown(settingsMenu);
+    expect(screen.getByTestId('settings-dropdown-menu')).toBeDefined();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByTestId('settings-dropdown-menu')).toBeNull();
+    expect(document.activeElement).toBe(settingsBtn);
+
+    // Moving focus outside (e.g. hotkey-opened modal) dismisses the portaled Settings menu.
+    fireEvent.click(settingsBtn);
+    await screen.findByTestId('settings-dropdown-menu');
+    fireEvent.focusIn(screen.getByRole('button', { name: 'external modal focus target' }));
+    expect(screen.queryByTestId('settings-dropdown-menu')).toBeNull();
+
+    // SessionPanel portals outside app-header and closes on forward Tab past the final control.
+    const sessionTrigger = screen.getByRole('button', { name: /^Session/ });
+    const sessionPanel = await openSessionPanel();
+    expect(header.contains(sessionPanel)).toBe(false);
+    const fieldNotesBtn = screen.getByRole('button', { name: 'Field notes' });
+    fieldNotesBtn.focus();
+    fireEvent.keyDown(fieldNotesBtn, { key: 'Tab', shiftKey: false });
+    expect(screen.queryByRole('dialog', { name: 'Session' })).toBeNull();
+    expect(document.activeElement).toBe(sessionTrigger);
+  });
 });

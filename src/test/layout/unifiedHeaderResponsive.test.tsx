@@ -270,16 +270,16 @@ describe('UnifiedHeader: calm bar, Session popover for variables and tools', () 
   });
 
   it('associates visible LHOST, RHOST, LPORT label elements with input fields via htmlFor', async () => {
-    const { container } = render(
+    render(
       <MemoryRouter>
         <UnifiedHeader />
       </MemoryRouter>
     );
-    await openSessionPanel();
+    const panel = await openSessionPanel();
 
-    const lhostLabel = container.querySelector('label[for="unified-lhost"]');
-    const targetLabel = container.querySelector('label[for="unified-target-ip"]');
-    const lportLabel = container.querySelector('label[for="unified-lport"]');
+    const lhostLabel = panel.querySelector('label[for="unified-lhost"]');
+    const targetLabel = panel.querySelector('label[for="unified-target-ip"]');
+    const lportLabel = panel.querySelector('label[for="unified-lport"]');
 
     expect(lhostLabel).not.toBeNull();
     expect(lhostLabel?.textContent?.trim()).toBe('LHOST');

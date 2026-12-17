@@ -137,6 +137,9 @@ test('root rem uiScale (compact, normal, huge) keeps header and settings popover
     expect(popoverBox!.x).toBeGreaterThanOrEqual(0);
     expect(popoverBox!.x + popoverBox!.width).toBeLessThanOrEqual(1280);
     expect(popoverBox!.y + popoverBox!.height).toBeLessThanOrEqual(800);
+
+    const headerScrollTop = await page.evaluate(() => (document.querySelector('[data-testid="app-header"]') as HTMLElement | null)?.scrollTop ?? -1);
+    expect(headerScrollTop, `app-header scrolled internally at ${label}`).toBe(0);
   };
 
   // Default normal (100%)
@@ -256,4 +259,88 @@ test('TrackerToolbar maintains single-row desktop layout at 1280x800', async ({ 
   expect(rowMetrics!.centerSpread, 'Toolbar controls wrapped onto multiple rows').toBeLessThanOrEqual(8);
   expect(rowMetrics!.rowHeight).toBeLessThanOrEqual(52);
   expect(rowMetrics!.overflowRight).toEqual([]);
+});
+
+test('header popovers (Settings, Session, Set RHOST) portal outside app-header and pass elementFromPoint hit-testing', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/tracker', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByTestId('app-header')).toBeVisible({ timeout: 20_000 });
+
+  const assertUnclippedAndHittable = async (
+    popoverLocator: ReturnType<Page['locator']>,
+    controlLocator: ReturnType<Page['locator']>,
+    label: string,
+  ) => {
+    await expect(popoverLocator).toBeVisible();
+    await expect(controlLocator).toBeVisible();
+    const popoverHandle = await popoverLocator.elementHandle();
+    const controlHandle = await controlLocator.elementHandle();
+    expect(popoverHandle, `${label} popover element handle`).not.toBeNull();
+    expect(controlHandle, `${label} control element handle`).not.toBeNull();
+    let metrics: {
+      insideHeader: boolean;
+      headerScrollTop: number;
+      popoverBelowHeader: boolean;
+      hitInsidePopover: boolean;
+      hitTag: string;
+    };
+    try {
+      metrics = await page.evaluate(
+        ([popover, control]) => {
+          const header = document.querySelector('[data-testid="app-header"]') as HTMLElement | null;
+          const pRect = popover.getBoundingClientRect();
+          const cRect = control.getBoundingClientRect();
+          const cx = cRect.left + cRect.width / 2;
+          const cy = cRect.top + cRect.height / 2;
+          const hit = document.elementFromPoint(cx, cy);
+          return {
+            insideHeader: Boolean(popover.closest('[data-testid="app-header"]')),
+            headerScrollTop: header?.scrollTop ?? -1,
+            popoverBelowHeader: header ? pRect.bottom > header.getBoundingClientRect().bottom + 40 : false,
+            hitInsidePopover: Boolean(hit && popover.contains(hit)),
+            hitTag: hit ? `${hit.tagName.toLowerCase()}${hit.id ? `#${hit.id}` : ''}` : 'null',
+          };
+        },
+        [popoverHandle!, controlHandle!] as const,
+      );
+    } finally {
+      await popoverHandle?.dispose();
+      await controlHandle?.dispose();
+    }
+    expect(metrics.insideHeader, `${label} must be portaled outside app-header`).toBe(false);
+    expect(metrics.headerScrollTop, `${label} must not scroll app-header internally`).toBe(0);
+    expect(metrics.popoverBelowHeader, `${label} must extend visibly below header`).toBe(true);
+    expect(metrics.hitInsidePopover, `${label} control occluded by ${metrics.hitTag}`).toBe(true);
+  };
+
+  // 1. Settings dropdown -> click All Settings & Themes -> Settings modal opens
+  await page.getByRole('button', { name: 'Settings and options' }).click();
+  const settingsMenu = page.getByText('Preferences and tools').locator('xpath=..').locator('xpath=..');
+  const allSettingsBtn = page.getByRole('button', { name: /All Settings & Themes/i });
+  await assertUnclippedAndHittable(settingsMenu, allSettingsBtn, 'SettingsDropdownMenu');
+  await allSettingsBtn.click();
+  await expect(page.getByRole('heading', { name: /Settings/i }).first()).toBeVisible();
+  await page.keyboard.press('Escape');
+
+  // 2. Session popover -> Scans Hub button is hittable below header, and Tab past last control dismisses it
+  const sessionTrigger = page.getByRole('button', { name: /^Session/ });
+  await sessionTrigger.click();
+  const sessionDialog = page.getByRole('dialog', { name: 'Session' });
+  const scansHubBtn = sessionDialog.getByRole('button', { name: 'Scans Hub' });
+  await assertUnclippedAndHittable(sessionDialog, scansHubBtn, 'SessionPanel (Session button)');
+  const lastControl = sessionDialog.getByRole('button', { name: 'Field notes' });
+  await lastControl.focus();
+  await page.keyboard.press('Tab');
+  await expect(sessionDialog).toHaveCount(0);
+  await expect(sessionTrigger).toBeFocused();
+
+  // 3. Set RHOST chip -> opens Session popover focused on RHOST and hittable
+  const setRhostBtn = page.getByRole('button', { name: 'Set RHOST' });
+  await expect(setRhostBtn).toBeVisible();
+  await setRhostBtn.click();
+  const rhostInput = sessionDialog.locator('#unified-target-ip');
+  await assertUnclippedAndHittable(sessionDialog, rhostInput, 'SessionPanel (Set RHOST)');
+  await expect(rhostInput).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(sessionDialog).toHaveCount(0);
 });

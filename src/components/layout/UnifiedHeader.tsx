@@ -156,7 +156,7 @@ export const UnifiedHeader: React.FC = () => {
   );
 
   const headerClass =
-    'h-[52px] px-1.5 sm:px-4 gap-1.5 sm:gap-2 bg-surface-base/95 backdrop-blur-md border-b border-subtle flex items-center font-sans select-none z-40 transition-colors flex-shrink-0 whitespace-nowrap overflow-hidden';
+    'h-[52px] px-1.5 sm:px-4 gap-1.5 sm:gap-2 bg-surface-base border-b border-subtle flex items-center font-sans select-none z-40 transition-colors flex-shrink-0 whitespace-nowrap overflow-hidden';
 
   // Target focus page: only the brand and the exam clock stay (the page owns "Exit focus").
   if (focusPage) {

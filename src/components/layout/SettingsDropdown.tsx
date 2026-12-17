@@ -16,6 +16,8 @@ const SettingsDropdownMenu = React.lazy(loadSettingsDropdownMenu);
 export const SettingsDropdown: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const { soundEnabled, importWorkspace, unexportedChangesCount } = useCtfStore(
@@ -37,24 +39,38 @@ export const SettingsDropdown: React.FC = () => {
     };
   }, []);
 
-  // Close dropdown on outside click or Escape key
+  // Close dropdown on outside click, focus leaving to another surface (e.g., hotkey modal), or Escape
   useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+    const inside = (t: EventTarget | null) =>
+      t instanceof Node && (Boolean(dropdownRef.current?.contains(t)) || Boolean(menuRef.current?.contains(t)));
+    const handleClickOutside = (e: MouseEvent | TouchEvent) => {
+      if (!inside(e.target)) {
+        setIsOpen(false);
+      }
+    };
+    const handleFocusIn = (e: FocusEvent) => {
+      if (menuRef.current && !inside(e.target)) {
         setIsOpen(false);
       }
     };
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && !e.defaultPrevented) {
+        e.preventDefault();
+        e.stopPropagation();
         setIsOpen(false);
+        triggerRef.current?.focus();
       }
     };
     if (isOpen) {
       document.addEventListener('mousedown', handleClickOutside);
+      document.addEventListener('touchstart', handleClickOutside);
+      document.addEventListener('focusin', handleFocusIn);
       document.addEventListener('keydown', handleKeyDown);
     }
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
+      document.removeEventListener('focusin', handleFocusIn);
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen]);
@@ -98,6 +114,7 @@ export const SettingsDropdown: React.FC = () => {
     <div className="relative font-sans" ref={dropdownRef}>
       {/* Settings trigger button */}
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => {
           setIsOpen(!isOpen);
@@ -110,6 +127,8 @@ export const SettingsDropdown: React.FC = () => {
         }`}
         title="Settings & Workspace Utilities"
         data-tour="settings-menu"
+        aria-haspopup="true"
+        aria-expanded={isOpen}
         aria-label="Settings and options"
       >
         <Settings className="w-3.5 h-3.5 stroke-[1.8]" />
@@ -130,7 +149,11 @@ export const SettingsDropdown: React.FC = () => {
 
       {isOpen && (
         <React.Suspense fallback={null}>
-          <SettingsDropdownMenu onClose={() => setIsOpen(false)} onPickFile={() => fileInputRef.current?.click()} />
+          <SettingsDropdownMenu
+            menuRef={menuRef}
+            onClose={() => setIsOpen(false)}
+            onPickFile={() => fileInputRef.current?.click()}
+          />
         </React.Suspense>
       )}
     </div>

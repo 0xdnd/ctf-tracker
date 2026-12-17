@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useShallow } from 'zustand/react/shallow';
 import {
   BookOpen,
@@ -249,7 +250,7 @@ const SessionPanel: React.FC<SessionPanelProps> = ({ position, panelRef, initial
     </button>
   );
 
-  return (
+  const panel = (
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- non-modal dialog: Escape from any field closes it
     <div
       ref={panelRef}
@@ -265,15 +266,16 @@ const SessionPanel: React.FC<SessionPanelProps> = ({ position, panelRef, initial
           onClose(true);
           return;
         }
-        // Shift+Tab from the first control returns focus directly to the Session trigger button;
-        // forward Tab past the last control lets native focus move on and SessionDropdown's focusin listener closes the panel.
-        if (e.key === 'Tab' && e.shiftKey && panelRef.current) {
+        // Shift+Tab from the first control or Tab past the last control closes the portaled panel and returns focus to the trigger.
+        if (e.key === 'Tab' && panelRef.current) {
           const focusables = Array.from(
             panelRef.current.querySelectorAll<HTMLElement>(
               'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
             )
           ).filter((el) => el.offsetParent !== null);
-          if (focusables.length === 0 || document.activeElement === focusables[0] || document.activeElement === panelRef.current) {
+          const atStart = focusables.length === 0 || document.activeElement === focusables[0] || document.activeElement === panelRef.current;
+          const atEnd = focusables.length === 0 || document.activeElement === focusables[focusables.length - 1];
+          if ((e.shiftKey && atStart) || (!e.shiftKey && atEnd)) {
             e.preventDefault();
             onClose(true);
           }
@@ -667,6 +669,8 @@ const SessionPanel: React.FC<SessionPanelProps> = ({ position, panelRef, initial
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(panel, document.body) : panel;
 };
 
 export default SessionPanel;

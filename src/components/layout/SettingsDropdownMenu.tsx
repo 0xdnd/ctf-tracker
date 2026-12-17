@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { CoffeeLink } from '../common/CoffeeLink';
 import {
   Settings,
@@ -28,6 +29,7 @@ import { playCyberSound } from '../../utils/helpers';
 import { formatBackupAge, hasMeaningfulData, isBackupOverdue, useBackupReminderStore } from '../../utils/backupReminder';
 
 interface SettingsDropdownMenuProps {
+  menuRef?: React.RefObject<HTMLDivElement>;
   onClose: () => void;
   /** Opens the file picker of the hidden workspace-import input that SettingsDropdown owns. */
   onPickFile: () => void;
@@ -68,7 +70,7 @@ const FOOTER_LINKS = [
 type RowTuple = readonly [label: string, Icon: LucideIcon, onClick: () => void, kbd?: string, badge?: string];
 
 /** The open menu behind the header's settings button. Loaded the first time the button is used. */
-const SettingsDropdownMenu: React.FC<SettingsDropdownMenuProps> = ({ onClose, onPickFile }) => {
+const SettingsDropdownMenu: React.FC<SettingsDropdownMenuProps> = ({ menuRef, onClose, onPickFile }) => {
   const { themePreset, soundEnabled, uiScale, unexportedChangesCount } = useCtfStore(
     useShallow((s) => ({
       themePreset: s.themePreset,
@@ -119,8 +121,13 @@ const SettingsDropdownMenu: React.FC<SettingsDropdownMenuProps> = ({ onClose, on
 
   const SoundIcon = soundEnabled ? Volume2 : VolumeX;
 
-  return (
-    <div className="fixed right-2 sm:right-4 top-[54px] w-[280px] max-w-[calc(100vw-16px)] max-h-[calc(100dvh-126px-env(safe-area-inset-bottom,0px))] md:max-h-[calc(100dvh-62px)] overflow-y-auto overscroll-contain rounded-xl bg-surface-elevated border border-subtle surface-elevated-depth z-[60] text-xs origin-top-right animate-in fade-in zoom-in-95 duration-150 ease-out motion-reduce:animate-none">
+  const menu = (
+    <div
+      ref={menuRef}
+      data-testid="settings-dropdown-menu"
+      data-escape-open="true"
+      className="fixed right-2 sm:right-4 top-[54px] w-[280px] max-w-[calc(100vw-16px)] max-h-[calc(100dvh-126px-env(safe-area-inset-bottom,0px))] md:max-h-[calc(100dvh-62px)] overflow-y-auto overscroll-contain rounded-xl bg-surface-elevated border border-subtle surface-elevated-depth z-popover font-sans text-xs origin-top-right animate-in fade-in zoom-in-95 duration-150 ease-out motion-reduce:animate-none"
+    >
       {/* Header strip */}
       <div className="px-3 pt-2.5 pb-2 border-b border-subtle flex items-center justify-between gap-2">
         <span className="text-[11px] font-medium text-muted truncate">Preferences and tools</span>
@@ -298,6 +305,8 @@ const SettingsDropdownMenu: React.FC<SettingsDropdownMenuProps> = ({ onClose, on
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(menu, document.body) : menu;
 };
 
 export default SettingsDropdownMenu;
