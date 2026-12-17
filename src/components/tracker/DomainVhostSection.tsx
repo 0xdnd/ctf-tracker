@@ -54,7 +54,7 @@ export const DomainVhostSection: React.FC<DomainVhostSectionProps> = ({ machine,
   };
 
   return (
-    <div className={`p-4 rounded-xl border border-subtle bg-surface-card space-y-3.5 ${className}`}>
+    <div className={`p-4 rounded-xl border border-subtle bg-surface-card surface-card-depth space-y-3.5 ${className}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Globe className="w-4 h-4 text-callout-info-fg" />

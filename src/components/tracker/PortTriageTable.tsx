@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShieldAlert, AlertCircle, Crosshair, Ban, HelpCircle } from 'lucide-react';
 import { useCtfStore } from '../../store/useCtfStore';
+import { useMediaQuery, PHONE_QUERY } from '../../hooks/useMediaQuery';
 import { Machine, PortTriageStatus } from '../../types';
 
 interface PortTriageTableProps {
@@ -17,6 +18,7 @@ const TRIAGE_OPTIONS: { value: PortTriageStatus; label: string; icon: React.Comp
 
 export const PortTriageTable: React.FC<PortTriageTableProps> = ({ machine, className = '' }) => {
   const setPortTriage = useCtfStore((s) => s.setPortTriage);
+  const isPhone = useMediaQuery(PHONE_QUERY);
 
   // Compile ports list from services or openPorts (deduplicated by port/proto)
   const portsList = React.useMemo(() => {
@@ -61,7 +63,7 @@ export const PortTriageTable: React.FC<PortTriageTableProps> = ({ machine, class
   const triageMap = machine.portTriage || {};
 
   return (
-    <div className={`rounded-xl border border-subtle bg-surface-card overflow-hidden ${className}`}>
+    <div className={`rounded-xl border border-subtle bg-surface-card surface-card-depth overflow-hidden ${className}`}>
       <div className="px-4 py-3 border-b border-subtle bg-surface-sunken/60 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <ShieldAlert className="w-4 h-4 text-callout-info-fg" />
@@ -70,6 +72,48 @@ export const PortTriageTable: React.FC<PortTriageTableProps> = ({ machine, class
         <span className="text-[11px] text-muted">{portsList.length} ports discovered</span>
       </div>
 
+      {isPhone ? (
+        <div className="divide-y divide-subtle/40">
+          {portsList.map((item) => {
+            const key = `${item.port}/${(item.protocol || 'tcp').toLowerCase()}`;
+            const triage = triageMap[key] || triageMap[String(item.port)] || { status: 'untested' };
+            const currentStatus = triage.status || 'untested';
+            const currentNote = triage.note || '';
+            return (
+              <div key={`${item.port}-${item.protocol}`} className="p-3 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <span className="font-mono tabular-nums font-semibold text-xs text-primary">{item.port}/{item.protocol}</span>
+                    <span className="ml-2 font-semibold text-xs text-secondary">{item.service}</span>
+                    {item.version && <div className="text-[11px] text-muted truncate">{item.version}</div>}
+                  </div>
+                  <select
+                    aria-label={`Triage status for port ${item.port}`}
+                    value={currentStatus}
+                    onChange={(e) => setPortTriage(machine.id, key, { status: e.target.value as PortTriageStatus })}
+                    className="control-input h-11 min-h-11 px-2 text-xs font-medium cursor-pointer"
+                  >
+                    {TRIAGE_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <input
+                  type="text"
+                  aria-label={`Triage note for port ${item.port}`}
+                  value={currentNote}
+                  maxLength={500}
+                  onChange={(e) => setPortTriage(machine.id, key, { note: e.target.value })}
+                  placeholder="Add note (e.g. vulnerable vsftpd 2.3.4, sqli on login form)"
+                  className="control-input h-11 min-h-11 w-full px-2.5 text-xs placeholder:text-muted/60"
+                />
+              </div>
+            );
+          })}
+        </div>
+      ) : (
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs border-collapse">
           <thead className="bg-surface-sunken/40 text-muted border-b border-subtle">
@@ -131,6 +175,7 @@ export const PortTriageTable: React.FC<PortTriageTableProps> = ({ machine, class
           </tbody>
         </table>
       </div>
+      )}
     </div>
   );
 };

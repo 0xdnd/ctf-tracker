@@ -1,5 +1,7 @@
 import React from 'react';
+import { m } from 'framer-motion';
 import { AlertTriangle, Clock, Flame, Layers, Pause, Play, RotateCcw, Target, Zap } from 'lucide-react';
+import { TACTICAL_SPRING } from '../../utils/motionTokens';
 import { IconButton } from '../common/IconButton';
 import { ExamBurndownChart } from './ExamBurndownChart';
 import { formatSecondsToHms, type PacingAnalysis } from '../../utils/examPacingUtils';
@@ -31,11 +33,16 @@ export const ExamTelemetryGrid: React.FC<ExamTelemetryGridProps> = ({
 }) => (
   <>
     {/* Telemetry Numbers Grid */}
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <m.div
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={TACTICAL_SPRING}
+      className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+    >
       {/* Card 1: Score Counter */}
       <div
         data-tour="exam-room-score"
-        className="p-3.5 sm:p-4 rounded-lg bg-surface-card border border-strong flex items-center justify-between gap-3 shadow-xs machined-edge sm:col-span-2 lg:col-span-1"
+        className="p-3.5 sm:p-4 rounded-lg bg-surface-card border border-subtle surface-card-depth flex items-center justify-between gap-3 sm:col-span-2 lg:col-span-1"
       >
         <div>
           <span className="text-xs text-muted font-medium">Total exam score</span>
@@ -72,7 +79,7 @@ export const ExamTelemetryGrid: React.FC<ExamTelemetryGridProps> = ({
       {/* Card 2: Countdown Timer */}
       <div
         data-tour="exam-room-clock"
-        className="p-4 sm:p-5 rounded-lg bg-surface-card border border-strong flex items-center justify-between gap-4 shadow-md machined-edge sm:col-span-2 lg:col-span-1 order-first"
+        className="p-4 sm:p-5 rounded-lg bg-surface-card border border-strong flex items-center justify-between gap-4 shadow-md sm:col-span-2 lg:col-span-1 order-first"
       >
         <div className="min-w-0">
           <span className="text-xs text-muted font-medium flex items-center gap-1">
@@ -110,12 +117,12 @@ export const ExamTelemetryGrid: React.FC<ExamTelemetryGridProps> = ({
           </IconButton>
         </div>
       </div>
-    </div>
+    </m.div>
 
     {/* Pacing cards + burn-down chart */}
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 lg:col-span-1">
-        <div className="p-3.5 rounded-lg bg-surface-card border border-strong shadow-xs machined-edge">
+        <div className="p-3.5 rounded-lg bg-surface-card border border-subtle surface-card-depth">
           <span className="text-xs text-muted font-medium flex items-center gap-1">
             <Flame className="w-3 h-3" />
             <span>Velocity pacing</span>
@@ -133,7 +140,7 @@ export const ExamTelemetryGrid: React.FC<ExamTelemetryGridProps> = ({
           </div>
         </div>
 
-        <div className="p-3.5 rounded-lg bg-surface-card border border-strong shadow-xs machined-edge">
+        <div className="p-3.5 rounded-lg bg-surface-card border border-subtle surface-card-depth">
           <span className="text-xs text-muted font-medium flex items-center gap-1">
             <Layers className="w-3 h-3" />
             <span>Target budget</span>
@@ -150,7 +157,7 @@ export const ExamTelemetryGrid: React.FC<ExamTelemetryGridProps> = ({
         </div>
       </div>
 
-      <div className="p-3.5 rounded-lg bg-surface-card border border-strong shadow-xs machined-edge lg:col-span-2">
+      <div className="p-3.5 rounded-lg bg-surface-card border border-subtle surface-card-depth lg:col-span-2">
         <span className="text-xs text-muted font-medium flex items-center gap-1 mb-2">
           <Target className="w-3 h-3" />
           <span>Burn-down to pass</span>
@@ -167,7 +174,7 @@ export const ExamTelemetryGrid: React.FC<ExamTelemetryGridProps> = ({
     </div>
 
     {/* Pacing Recommendation Strip */}
-    <div className="p-2.5 rounded-lg bg-surface-card border border-strong text-xs text-secondary flex items-center gap-2">
+    <div className="p-2.5 rounded-lg bg-surface-card border border-subtle text-xs text-secondary flex items-center gap-2">
       <Zap className="w-4 h-4 text-muted flex-shrink-0" />
       <span className="text-[11px] leading-snug">
         <strong className="font-medium">Guidance:</strong> {pacing.recommendation}

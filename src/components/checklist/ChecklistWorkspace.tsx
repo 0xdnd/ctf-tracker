@@ -17,7 +17,8 @@ import {
   Terminal, 
   ChevronDown, 
   ChevronRight,
-  Zap} from 'lucide-react';
+  Zap,
+  X} from 'lucide-react';
 import { TACTICAL_SPRING } from '../../utils/motionTokens';
 import { confirmAction } from '../../store/useConfirmStore';
 import { toast } from '../../store/useToastStore';
@@ -267,7 +268,7 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
     <div className="space-y-4 text-xs text-primary">
       
       {/* SECTION 1: TOP TACTICAL BREADCRUMB & PROGRESS HUD */}
-      <div className="p-3.5 rounded-2xl border border-subtle bg-surface-card machined-edge space-y-3">
+      <div className="p-3.5 rounded-2xl border border-subtle bg-surface-card surface-card-depth space-y-3">
         
         {/* Breadcrumb Pill */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-subtle pb-2.5">
@@ -427,7 +428,7 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
       )}
 
       {/* SECTION 3: OPEN PORTS PROFILER & SERVICE BRANCH INJECTOR */}
-      <div className="p-3.5 rounded-2xl border border-subtle bg-surface-card machined-edge space-y-2.5">
+      <div className="p-3.5 rounded-2xl border border-subtle bg-surface-card surface-card-depth space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Terminal className="w-4 h-4 text-muted " />
@@ -496,7 +497,7 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
                   title="Remove port"
                   aria-label={`Remove port ${p}`}
                 >
-                  ✕
+                  <X className="w-3.5 h-3.5" aria-hidden="true" />
                 </CompactIconButton>
               </span>
             ))
@@ -583,9 +584,9 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
                 <div className="flex items-center gap-3">
                   {/* Mini Phase Progress Bar */}
                   <div className="hidden sm:flex items-center gap-2">
-                    <div className="w-24 bg-surface-elevated h-1.5 rounded-full border border-subtle overflow-hidden">
+                    <div className="w-24 bg-surface-sunken h-1.5 rounded-full border border-subtle overflow-hidden">
                       <div
-                        className="h-full bg-callout-success-fg transition-colors duration-300"
+                        className="h-full bg-callout-success-fg transition-[width] duration-300"
                         style={{ width: `${phasePct}%` }}
                       />
                     </div>
@@ -647,8 +648,8 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
                                     : status === 'done'
                                     ? 'bg-surface-card border-callout-success-border'
                                     : status === 'na'
-                                    ? 'bg-surface-elevated border-subtle opacity-60'
-                                    : 'bg-surface-card border-subtle hover:border-subtle'
+                                    ? 'bg-surface-sunken border-subtle opacity-60'
+                                    : 'bg-surface-card border-subtle hover:border-strong'
                                 }`}
                               >
                                 <div className="flex flex-wrap items-start justify-between gap-2">
@@ -708,7 +709,7 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
                                   {/* Right: State Selector Pills & Action Buttons */}
                                   <div className="flex items-center gap-1.5 text-[11px]">
                                     {/* State Switcher Buttons */}
-                                    <div className="flex items-center gap-1 bg-surface-elevated p-0.5 rounded-lg border border-subtle">
+                                    <div className="flex items-center gap-1 bg-surface-sunken p-0.5 rounded-lg border border-subtle">
                                       <button
                                         onClick={() => handleStatusClick(item.id, 'todo')}
                                         className={`px-2 min-h-6 rounded-md transition-[transform,background-color,border-color,color] active:scale-[0.98] [@media(pointer:coarse)]:min-h-11 ${
@@ -761,7 +762,7 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
                                           [item.id]: !prev[item.id],
                                         }))
                                       }
-                                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md border transition-[transform,background-color,border-color,color] active:scale-[0.98] ${
+                                      className={`tap-target-sm inline-flex items-center gap-1 px-2.5 py-1 rounded-md border transition-[transform,background-color,border-color,color] active:scale-[0.98] [@media(pointer:coarse)]:min-h-11 ${
                                         itemRecord?.notes
                                           ? 'bg-callout-warn-bg border-callout-warn-border text-callout-warn-fg font-semibold'
                                           : 'bg-surface-card border-subtle text-muted hover:text-primary'
@@ -858,7 +859,7 @@ export const ChecklistWorkspace: React.FC<ChecklistWorkspaceProps> = ({
               tapTarget
               onClick={() => setNmapModalOpen(false)}
             >
-              ✕
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
             </IconButton>
           </div>
 

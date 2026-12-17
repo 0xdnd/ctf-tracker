@@ -169,13 +169,13 @@ export const ExportLootDrawer: React.FC<ExportLootDrawerProps> = ({
             initial="initial"
             animate="animate"
             exit="exit"
-            className="fixed inset-y-0 right-0 z-10 w-full max-w-md bg-surface-elevated border-l border-subtle shadow-2xl flex flex-col font-sans machined-edge"
+            className="fixed inset-y-0 right-0 z-10 w-full max-w-md bg-surface-elevated surface-elevated-depth border-l border-subtle shadow-2xl flex flex-col font-sans"
             role="dialog"
             aria-modal="true"
             aria-label="Evidence Vault Exporter"
           >
             {/* Header */}
-            <div className="p-4 border-b border-subtle flex items-center justify-between bg-surface-card/90 backdrop-blur-sm machined-edge">
+            <div className="p-4 border-b border-subtle flex items-center justify-between bg-surface-card/90 backdrop-blur-sm">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-surface-sunken border border-subtle text-secondary">
                   <Database className="w-4 h-4" />

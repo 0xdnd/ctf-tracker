@@ -77,7 +77,7 @@ export const ExamHeaderCapsule: React.FC = () => {
       {/* Track Badge */}
       <span
         data-testid="exam-capsule-track"
-        className="hidden 2xl:inline-block px-1.5 py-0.5 rounded text-[11px] font-semibold bg-surface-sunken text-secondary border border-subtle flex-shrink-0"
+        className="hidden xl:inline-block px-1.5 py-0.5 rounded text-[11px] font-semibold bg-surface-sunken text-secondary border border-subtle flex-shrink-0"
       >
         {track}
       </span>
@@ -103,12 +103,12 @@ export const ExamHeaderCapsule: React.FC = () => {
         )}
       </div>
 
-      <div className="h-3 border-l border-strong flex-shrink-0 hidden 2xl:block" />
+      <div className="h-3 border-l border-strong flex-shrink-0 hidden xl:block" />
 
       {/* Points Counter: XX / 100 PTS */}
       <div
         data-testid="exam-capsule-score"
-        className="hidden 2xl:flex items-center gap-0.5 flex-shrink-0"
+        className="hidden lg:flex items-center gap-0.5 flex-shrink-0"
       >
         <span
           className={`font-mono font-semibold tabular-nums ${

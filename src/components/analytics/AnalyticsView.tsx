@@ -37,7 +37,7 @@ const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 const stagger = (i: number) => Math.min(i, 6) * 0.04;
 
 const tiers: Difficulty[] = ['Very Easy', 'Easy', 'Medium', 'Hard', 'Insane'];
-const CARD = 'p-5 rounded-2xl border border-subtle bg-surface-card machined-edge dashboard-float';
+const CARD = 'p-5 rounded-2xl border border-subtle bg-surface-card dashboard-float';
 
 const PLATFORM_DOT: Record<Platform, string> = {
   HTB: 'bg-callout-success-fg',
@@ -59,8 +59,8 @@ const TIER_COLOR: Record<Difficulty, string> = {
 
 // Sequential intensity ramp: one hue (accent) at increasing opacity.
 const HEAT_CLASS: Record<HeatLevel, string> = {
-  0: 'bg-surface-sunken border-subtle',
-  1: 'bg-accent/30 border-accent/40',
+  0: 'bg-surface-sunken border-strong/40',
+  1: 'bg-accent/30 border-accent/45',
   2: 'bg-accent/60 border-accent/70',
   3: 'bg-accent border-accent',
 };
@@ -174,7 +174,8 @@ const ActivityHeatmap: React.FC<ActivityHeatmapProps> = ({ counts, longestStreak
                       data-level={cell.level}
                       onKeyDown={(e) => onKeyDown(e, r, c)}
                       onFocus={() => setActiveDate(cell.date)}
-                      className={`${CELL_BASE} ${HEAT_CLASS[cell.level]}`}
+                      onClick={() => setActiveDate(cell.date)}
+                      className={`${CELL_BASE} cursor-pointer ${HEAT_CLASS[cell.level]} ${cell.date === active.date ? 'ring-1 ring-accent' : ''}`}
                     />
                   ) : (
                     <span
@@ -200,6 +201,11 @@ const ActivityHeatmap: React.FC<ActivityHeatmapProps> = ({ counts, longestStreak
             </div>
             <span>Today</span>
           </div>
+          {active && (
+            <div className="pt-1.5 pl-9 text-[11px] font-mono text-secondary tabular-nums truncate" aria-live="polite">
+              {active.label}
+            </div>
+          )}
         </div>
       </div>
 
@@ -360,8 +366,8 @@ export const AnalyticsView: React.FC = () => {
 
     return (
       <svg
-        viewBox="-96 -14 512 348"
-        className="mx-auto w-full max-w-[500px] h-auto overflow-visible"
+        viewBox="-110 -18 540 356"
+        className="mx-auto w-full max-w-[500px] h-auto"
         role="img"
         aria-labelledby={`${radarTitleId} ${radarDescId}`}
       >
@@ -466,7 +472,7 @@ export const AnalyticsView: React.FC = () => {
                   textAnchor={anchor}
                   dominantBaseline="central"
                   style={isHovered ? { fill: 'rgb(var(--text-primary))', fontWeight: 600 } : RADAR_LABEL_STYLE}
-                  fontSize="11"
+                  fontSize="12"
                 >
                   {dim.name} ({dim.score}%)
                 </text>
@@ -605,7 +611,7 @@ export const AnalyticsView: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ ...TACTICAL_SPRING, delay: stagger(idx) }}
-              className={`p-3.5 sm:p-4 rounded-2xl border border-subtle bg-surface-card machined-edge dashboard-float dashboard-float-hover min-w-0 flex flex-col ${'wide' in kpi && kpi.wide ? 'col-span-2 lg:col-span-1' : ''}`}
+              className={`p-3.5 sm:p-4 rounded-2xl border border-subtle bg-surface-card dashboard-float dashboard-float-hover min-w-0 flex flex-col ${'wide' in kpi && kpi.wide ? 'col-span-2 lg:col-span-1' : ''}`}
             >
               <div className="flex items-center justify-between gap-2 text-muted text-xs mb-2">
                 <span className="font-medium text-xs truncate">{kpi.label}</span>
@@ -875,7 +881,7 @@ export const AnalyticsView: React.FC = () => {
               <span className="text-xs text-muted">Click to filter</span>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-1.5 text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5 text-xs">
               {platformStats.map((p) => {
                 const pct = p.total > 0 ? Math.round((p.rooted / p.total) * 100) : 0;
                 return (
@@ -897,7 +903,7 @@ export const AnalyticsView: React.FC = () => {
                       {p.rooted}<span className="text-[11px] text-muted font-normal">/{p.total}</span>
                     </div>
                     <div aria-hidden="true" className="mt-1.5 h-1 w-full rounded-full bg-surface-card overflow-hidden">
-                      <div className={`h-full rounded-full ${PLATFORM_DOT[p.platform]}`} style={{ width: `${pct > 0 ? Math.max(6, pct) : 0}%` }} />
+                      <div className={`h-full rounded-full transition-[width] duration-300 ${PLATFORM_DOT[p.platform]}`} style={{ width: `${pct > 0 ? Math.max(6, pct) : 0}%` }} />
                     </div>
                     <div className="text-[11px] text-secondary mt-1 tabular-nums">
                       {pct}%

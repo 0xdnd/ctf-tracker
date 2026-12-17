@@ -207,13 +207,13 @@ export const ExamQuickActionDrawer: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-label="Exam Mission Quick Action Drawer"
-          className="w-screen max-w-md md:max-w-lg bg-surface-card border-l border-subtle text-primary shadow-2xl flex flex-col machined-edge"
+          className="w-screen max-w-md md:max-w-lg bg-surface-elevated surface-elevated-depth border-l border-subtle text-primary shadow-2xl flex flex-col"
           initial={{ x: '100%' }}
           animate={{ x: 0, transition: DRAWER_SLIDE_TRANSITION.enter }}
           exit={{ x: '100%', transition: DRAWER_SLIDE_TRANSITION.exit }}
         >
           {/* 1. Header Bar */}
-          <div className="p-4 border-b border-subtle bg-surface-sunken flex items-center justify-between gap-3">
+          <div className="p-4 border-b border-subtle bg-surface-sunken flex flex-wrap items-center justify-between gap-2 sm:gap-3">
             <div className="flex items-center gap-2 min-w-0">
               <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-card text-secondary border border-subtle">
                 {track}
@@ -335,7 +335,7 @@ export const ExamQuickActionDrawer: React.FC = () => {
                     type="button"
                     data-testid="exam-drawer-flag-type-user"
                     onClick={() => setSelectedFlagType('user')}
-                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold border transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-sunken cursor-pointer flex items-center justify-center gap-1.5 ${
+                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold border transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-sunken cursor-pointer flex items-center justify-center gap-1.5 [@media(pointer:coarse)]:min-h-11 ${
  selectedFlagType === 'user'
  ? 'bg-callout-warn-bg text-callout-warn-fg border-callout-warn-border'
  : 'bg-surface-card text-muted border-subtle hover:border-strong hover:text-primary'
@@ -350,7 +350,7 @@ export const ExamQuickActionDrawer: React.FC = () => {
                     type="button"
                     data-testid="exam-drawer-flag-type-root"
                     onClick={() => setSelectedFlagType('root')}
-                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold border transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-sunken cursor-pointer flex items-center justify-center gap-1.5 ${
+                    className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold border transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-sunken cursor-pointer flex items-center justify-center gap-1.5 [@media(pointer:coarse)]:min-h-11 ${
  selectedFlagType === 'root'
  ? 'bg-callout-success-bg text-callout-success-fg border-callout-success-border'
  : 'bg-surface-card text-muted border-subtle hover:border-strong hover:text-primary'

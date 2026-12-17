@@ -94,8 +94,8 @@ export const ExamSetupView: React.FC<ExamSetupViewProps> = ({
               aria-pressed={isSelected}
               data-testid={`exam-track-select-${t.toLowerCase()}`}
               onClick={() => onSelectTrack(t)}
-              className={`flex h-full w-full cursor-pointer flex-col p-4 rounded-2xl border text-left interactive-surface dashboard-float dashboard-float-hover machined-edge focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base ${
-                isSelected ? 'bg-accent-muted border-accent ring-1 ring-accent' : 'bg-surface-card border-strong hover:border-accent'
+              className={`flex h-full w-full cursor-pointer flex-col p-4 rounded-2xl border text-left interactive-surface dashboard-float dashboard-float-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base ${
+                isSelected ? 'bg-accent-muted border-accent ring-1 ring-accent' : 'bg-surface-card border-subtle hover:border-strong'
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2">

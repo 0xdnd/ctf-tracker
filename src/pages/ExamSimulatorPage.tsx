@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import { AnimatePresence, m } from 'framer-motion';
+import { EASE_OUT } from '../utils/motion';
 import { useShallow } from 'zustand/react/shallow';
 import { useLocation } from 'react-router-dom';
 import { confirmAction } from '../store/useConfirmStore';
@@ -524,6 +526,14 @@ export const ExamSimulatorPage: React.FC = () => {
             />
           </div>
 
+          <AnimatePresence mode="wait" initial={false}>
+            <m.div
+              key={workspaceTab}
+              initial={{ opacity: 0, y: 3 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.12, ease: EASE_OUT }}
+            >
           {workspaceTab === 'graph' ? (
             <ExamPivotGraphPanel />
           ) : (
@@ -604,6 +614,8 @@ export const ExamSimulatorPage: React.FC = () => {
             </div>
           </div>
           )}
+            </m.div>
+          </AnimatePresence>
 
           {/* Exam Scratchpad & Evidence Vault */}
           <div data-tour="exam-room-notes" className="space-y-3">

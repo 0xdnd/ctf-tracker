@@ -23,7 +23,7 @@ const SOURCES: [string, string][] = [
   ['https://help.offsec.com/hc/en-us/articles/54589877508884-OSCP-Equated-Scaled-Scoring-FAQ', 'OffSec OSCP+ Equated Scaled Scoring FAQ'],
 ];
 
-const cardClass = 'rounded-2xl border border-strong bg-surface-card p-4 machined-edge';
+const cardClass = 'rounded-2xl border border-subtle bg-surface-card surface-card-depth p-4';
 const legendClass = 'text-sm font-semibold text-primary';
 const optionClass =
   'flex min-h-[44px] items-center gap-3 rounded-lg border border-strong bg-surface-card px-3 py-2 text-sm text-secondary cursor-pointer has-[:checked]:border-accent has-[:checked]:bg-accent-muted has-[:checked]:text-primary has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent';

@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useMemo, Suspense, lazy } from 'react';
 import { ScrollFade } from '../components/common/ScrollFade';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
-import { m } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
+import { EASE_OUT } from '../utils/motion';
 import {
   ArrowLeft,
   Crosshair,
@@ -443,6 +444,14 @@ export const TargetDetailPage: React.FC = () => {
           </ScrollFade>
 
       {/* Main tab stage */}
+      <AnimatePresence mode="wait" initial={false}>
+        <m.div
+          key={activeTab}
+          initial={{ opacity: 0, y: 3 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.12, ease: EASE_OUT }}
+        >
       {activeTab === 'checklist' ? (
         <ChecklistWorkspace
           machine={machine}
@@ -582,6 +591,8 @@ export const TargetDetailPage: React.FC = () => {
 
         </div>
       )}
+        </m.div>
+      </AnimatePresence>
         </>
       )}
     </m.div>

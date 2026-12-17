@@ -546,7 +546,7 @@ export const ExamEvidenceDropzone: React.FC<ExamEvidenceDropzoneProps> = ({
           className={`cursor-pointer border-2 border-dashed rounded-xl p-4 sm:p-6 text-center transition-[background-color,border-color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card ${
  isDragOver
  ? 'border-accent bg-accent-muted'
- : 'border-strong hover:border-accent bg-surface-sunken hover:bg-surface-hover'
+ : 'border-strong hover:border-accent bg-surface-sunken/70 hover:bg-surface-hover'
  }`}
         >
           <input

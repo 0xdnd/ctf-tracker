@@ -1,5 +1,5 @@
 import React, { useState, useId } from 'react';
-import { AlertOctagon, Plus, Edit2, Trash2, ChevronDown, ChevronRight } from 'lucide-react';
+import { AlertOctagon, Plus, Edit2, Trash2, ChevronDown } from 'lucide-react';
 import { useCtfStore } from '../../store/useCtfStore';
 import { Machine, LabFinding, NewLabFindingInput, FindingSeverity } from '../../types';
 import { playCyberSound } from '../../utils/helpers';
@@ -95,7 +95,7 @@ export const LabFindingsPanel: React.FC<LabFindingsPanelProps> = ({ machine, cla
   };
 
   return (
-    <div className={`rounded-xl border border-subtle bg-surface-card p-4 space-y-4 ${className}`}>
+    <div className={`rounded-xl border border-subtle bg-surface-card surface-card-depth p-4 space-y-4 ${className}`}>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <AlertOctagon className="w-4 h-4 text-callout-warn-fg" />
@@ -247,14 +247,14 @@ export const LabFindingsPanel: React.FC<LabFindingsPanelProps> = ({ machine, cla
                 <div className="p-3 flex items-start justify-between gap-3">
                   <button
                     type="button"
+                    aria-expanded={isExpanded}
                     onClick={() => toggleExpand(f.id)}
                     className="flex items-start gap-2 text-left min-w-0 flex-1 cursor-pointer"
                   >
-                    {isExpanded ? (
-                      <ChevronDown className="w-4 h-4 text-muted mt-0.5 flex-shrink-0" />
-                    ) : (
-                      <ChevronRight className="w-4 h-4 text-muted mt-0.5 flex-shrink-0" />
-                    )}
+                    <ChevronDown
+                      className={`w-4 h-4 text-muted mt-0.5 flex-shrink-0 transition-transform duration-150 ${isExpanded ? 'rotate-0' : '-rotate-90'}`}
+                      aria-hidden="true"
+                    />
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="font-semibold text-xs text-primary">{f.title}</span>
@@ -294,7 +294,15 @@ export const LabFindingsPanel: React.FC<LabFindingsPanelProps> = ({ machine, cla
                   </div>
                 </div>
 
-                {isExpanded && (
+                <div
+                  ref={(el) => {
+                    if (el) el.inert = !isExpanded;
+                  }}
+                  className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${
+                    isExpanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 invisible'
+                  }`}
+                >
+                  <div className="overflow-hidden">
                   <div className="px-3.5 pb-3.5 pt-1 space-y-2 border-t border-subtle/40 text-xs">
                     {f.repro && (
                       <div className="space-y-1">
@@ -313,7 +321,8 @@ export const LabFindingsPanel: React.FC<LabFindingsPanelProps> = ({ machine, cla
                       </div>
                     )}
                   </div>
-                )}
+                  </div>
+                </div>
               </div>
             );
           })}

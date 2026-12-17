@@ -1,5 +1,5 @@
 import React, { useState, useId } from 'react';
-import { Terminal, Key, ChevronDown, ChevronUp, RotateCcw, ShieldAlert, Sparkles } from 'lucide-react';
+import { Terminal, Key, ChevronDown, RotateCcw, ShieldAlert, Sparkles } from 'lucide-react';
 import { useCtfStore } from '../../store/useCtfStore';
 import { useShallow } from 'zustand/react/shallow';
 import { isNtHash } from '../../utils/shellEncoders';
@@ -103,7 +103,7 @@ export const GlobalHudVarsBar: React.FC<GlobalHudVarsBarProps> = ({ className = 
             size="sm"
             onClick={toggleExpanded}
             aria-expanded={expanded}
-            iconRight={expanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+            iconRight={<ChevronDown className={`w-3.5 h-3.5 transition-transform duration-150 ${expanded ? 'rotate-180' : ''}`} />}
           >
             {expanded ? 'Hide variables' : 'Edit variables'}
           </CyberButton>
@@ -111,10 +111,16 @@ export const GlobalHudVarsBar: React.FC<GlobalHudVarsBarProps> = ({ className = 
       </div>
 
       {/* Core variables quick-pills (collapsed by default; toggled via "Edit variables") */}
-      {expanded && (
+      <div
+        ref={(el) => {
+          if (el) el.inert = !expanded;
+        }}
+        className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${
+          expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 invisible pointer-events-none'
+        }`}
+      >
+        <div className="overflow-hidden space-y-3">
       <p className="text-xs text-secondary">Fill these once and every command below uses them.</p>
-      )}
-      {expanded && (
       <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2 text-xs">
         <div className="space-y-1">
           <label htmlFor={`${uid}-123`} className="text-[11px] font-mono uppercase text-muted block">LHOST</label>
@@ -211,10 +217,8 @@ export const GlobalHudVarsBar: React.FC<GlobalHudVarsBarProps> = ({ className = 
           />
         </div>
       </div>
-      )}
 
       {/* Expanded details & tips */}
-      {expanded && (
         <div className="pt-2 border-t border-subtle/50 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
           <div className="flex items-center gap-2">
             <Sparkles className="w-3.5 h-3.5 text-accent" />
@@ -230,7 +234,8 @@ export const GlobalHudVarsBar: React.FC<GlobalHudVarsBarProps> = ({ className = 
             Reset AD variables
           </CyberButton>
         </div>
-      )}
+        </div>
+      </div>
     </div>
   );
 };

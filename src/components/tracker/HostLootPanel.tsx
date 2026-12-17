@@ -72,7 +72,7 @@ const CredRow: React.FC<CredRowProps> = ({ credential, level, services = [], pro
           disabled={redacted}
           onClick={handleCopy}
         >
-          {copied ? <Check className="h-3.5 w-3.5 text-callout-success-fg" /> : <Copy className="h-3.5 w-3.5" />}
+          {copied ? <Check className="h-3.5 w-3.5 text-callout-success-fg copy-pop" /> : <Copy className="h-3.5 w-3.5" />}
         </IconButton>
       </span>
     </li>

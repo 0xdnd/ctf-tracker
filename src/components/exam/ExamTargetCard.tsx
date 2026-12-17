@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertTriangle, ChevronDown, ChevronRight, Flag, Trophy } from 'lucide-react';
+import { AlertTriangle, ChevronDown, Flag, Trophy } from 'lucide-react';
 import { ExamBox } from '../../utils/examComplianceUtils';
 import { OsBadge } from '../common/OsBadge';
 import { DifficultyBadge } from '../common/DifficultyBadge';
@@ -38,7 +38,7 @@ export const ExamTargetCard: React.FC<ExamTargetCardProps> = React.memo(
 
     return (
       <div
-        className={`p-4 rounded-2xl border bg-surface-card transition-interactive machined-edge ${
+        className={`p-4 rounded-2xl border bg-surface-card surface-card-depth transition-interactive machined-edge ${
           isFullyPwned ? 'border-callout-success-border' : 'border-subtle hover:border-strong'
         }`}
       >
@@ -59,7 +59,10 @@ export const ExamTargetCard: React.FC<ExamTargetCardProps> = React.memo(
               onClick={() => onToggleExpand(box.id, isExpanded)}
               title={isExpanded ? 'Collapse evidence drawer' : 'Expand evidence drawer'}
             >
-              {isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+              <ChevronDown
+                className={`w-4 h-4 transition-transform duration-150 ${isExpanded ? 'rotate-0' : '-rotate-90'}`}
+                aria-hidden="true"
+              />
             </IconButton>
           </div>
         </div>
@@ -99,11 +102,11 @@ export const ExamTargetCard: React.FC<ExamTargetCardProps> = React.memo(
         )}
 
         <div className="grid grid-cols-2 gap-2 mb-3">
-          {box.userPoints > 0 ? (
+          {box.userPoints > 0 && (
             <button
               type="button"
               onClick={() => onTogglePwn(box.id, 'user')}
-              className={`p-2 max-sm:p-3 rounded-lg border text-xs flex items-center justify-between transition-[background-color,border-color,color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card active:scale-[0.97] cursor-pointer ${
+              className={`${box.rootPoints === 0 ? 'col-span-2 ' : ''}p-2 max-sm:p-3 rounded-lg border text-xs flex items-center justify-between transition-[background-color,border-color,color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card active:scale-[0.97] cursor-pointer ${
                 box.userPwned
                   ? 'bg-callout-success-bg border-callout-success-border text-callout-success-fg font-medium'
                   : 'bg-surface-sunken hover:bg-surface-hover active:bg-surface-active border-subtle text-secondary hover:text-primary'
@@ -117,15 +120,13 @@ export const ExamTargetCard: React.FC<ExamTargetCardProps> = React.memo(
                 {box.userPwned ? `✓ +${box.userPoints}` : `+${box.userPoints}`}
               </span>
             </button>
-          ) : (
-            <div />
           )}
 
-          {box.rootPoints > 0 ? (
+          {box.rootPoints > 0 && (
             <button
               type="button"
               onClick={() => onTogglePwn(box.id, 'root')}
-              className={`p-2 max-sm:p-3 rounded-lg border text-xs flex items-center justify-between transition-[background-color,border-color,color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card active:scale-[0.97] cursor-pointer ${
+              className={`${box.userPoints === 0 ? 'col-span-2 ' : ''}p-2 max-sm:p-3 rounded-lg border text-xs flex items-center justify-between transition-[background-color,border-color,color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card active:scale-[0.97] cursor-pointer ${
                 box.rootPwned
                   ? 'bg-callout-success-bg border-callout-success-border text-callout-success-fg font-medium'
                   : 'bg-surface-sunken hover:bg-surface-hover active:bg-surface-active border-subtle text-secondary hover:text-primary'
@@ -139,8 +140,6 @@ export const ExamTargetCard: React.FC<ExamTargetCardProps> = React.memo(
                 {box.rootPwned ? `✓ +${box.rootPoints}` : `+${box.rootPoints}`}
               </span>
             </button>
-          ) : (
-            <div />
           )}
         </div>
 

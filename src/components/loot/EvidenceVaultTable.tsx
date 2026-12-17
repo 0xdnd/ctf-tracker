@@ -59,7 +59,7 @@ export const EvidenceVaultTable: React.FC<EvidenceVaultTableProps> = ({
   );
 
   return (
-    <div className="sm:rounded-xl sm:border sm:border-subtle sm:bg-surface-card sm:overflow-hidden machined-edge">
+    <div className="sm:rounded-xl sm:border sm:border-subtle sm:bg-surface-card sm:surface-card-depth sm:overflow-hidden">
       <div className="sm:overflow-x-auto sm:max-h-[calc(100vh-320px)]">
         <table role="table" className="block sm:table w-full text-left border-collapse sm:min-w-[960px]">
           {/* eslint-disable jsx-a11y/no-redundant-roles, jsx-a11y/no-interactive-element-to-noninteractive-role -- explicit table roles are required: the mobile layout sets display:block on table elements, which drops their native semantics in some browsers */}
@@ -191,10 +191,10 @@ export const EvidenceVaultTable: React.FC<EvidenceVaultTableProps> = ({
                             <button
                               type="button"
                               onClick={() => handleCopyCrackingCmd(cracking.hashcat!, `hc-${item.id}`, 'Hashcat')}
-                              className="inline-flex min-h-6 items-center gap-0.5 px-1.5 py-0.5 rounded bg-surface-sunken hover:bg-surface-hover border border-subtle text-[11px] font-mono text-secondary hover:text-accent cursor-pointer transition-colors active:scale-[0.97]"
+                              className="inline-flex min-h-6 items-center gap-0.5 px-1.5 py-0.5 rounded bg-surface-sunken hover:bg-surface-hover border border-subtle text-[11px] font-mono text-secondary hover:text-accent cursor-pointer transition-colors active:scale-[0.97] [@media(pointer:coarse)]:min-h-11"
                               title={cracking.hashcat}
                             >
-                              {isCopiedHc ? <Check className="w-2.5 h-2.5 text-callout-success-fg" /> : <Terminal className="w-2.5 h-2.5" />}
+                              {isCopiedHc ? <Check className="w-2.5 h-2.5 text-callout-success-fg copy-pop" /> : <Terminal className="w-2.5 h-2.5" />}
                               <span>{isCopiedHc ? 'Copied' : 'Hashcat'}</span>
                             </button>
                           )}
@@ -203,10 +203,10 @@ export const EvidenceVaultTable: React.FC<EvidenceVaultTableProps> = ({
                             <button
                               type="button"
                               onClick={() => handleCopyCrackingCmd(cracking.john!, `jtr-${item.id}`, 'John')}
-                              className="inline-flex min-h-6 items-center gap-0.5 px-1.5 py-0.5 rounded bg-surface-sunken hover:bg-surface-hover border border-subtle text-[11px] font-mono text-secondary hover:text-accent cursor-pointer transition-colors active:scale-[0.97]"
+                              className="inline-flex min-h-6 items-center gap-0.5 px-1.5 py-0.5 rounded bg-surface-sunken hover:bg-surface-hover border border-subtle text-[11px] font-mono text-secondary hover:text-accent cursor-pointer transition-colors active:scale-[0.97] [@media(pointer:coarse)]:min-h-11"
                               title={cracking.john}
                             >
-                              {isCopiedJtr ? <Check className="w-2.5 h-2.5 text-callout-success-fg" /> : <Terminal className="w-2.5 h-2.5" />}
+                              {isCopiedJtr ? <Check className="w-2.5 h-2.5 text-callout-success-fg copy-pop" /> : <Terminal className="w-2.5 h-2.5" />}
                               <span>{isCopiedJtr ? 'Copied' : 'John'}</span>
                             </button>
                           )}

@@ -59,6 +59,7 @@ import { PhaseNav, phaseSectionId } from '../components/methodology/PhaseNav';
 import { EmptyState } from '../components/common/EmptyState';
 import { useShallow } from 'zustand/react/shallow';
 import { TACTICAL_SPRING } from '../utils/motionTokens';
+import { EASE_OUT } from '../utils/motion';
 import { SyntaxHighlightedCommand } from '../components/common/SyntaxHighlightedCommand';
 import { splitBranchTitle, shortenBranchLabel } from '../utils/methodologyDisplay';
 import { computeChecklistProgress, skippedUncheckedIdsFor } from '../utils/checklistProgress';
@@ -411,6 +412,14 @@ export const MethodologyPage: React.FC = () => {
       {/* Your details (global variables) */}
       <GlobalHudVarsBar />
 
+      <AnimatePresence mode="wait" initial={false}>
+        <m.div
+          key={viewMode}
+          initial={{ opacity: 0, y: 3 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.12, ease: EASE_OUT }}
+        >
       {viewMode === 'transfers' ? (
         <FileTransferCheatsheet />
       ) : viewMode === 'tty' ? (
@@ -880,6 +889,8 @@ export const MethodologyPage: React.FC = () => {
           </div>
         </>
       )}
+        </m.div>
+      </AnimatePresence>
     </m.div>
   );
 };

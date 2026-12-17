@@ -119,7 +119,7 @@ export const AddLootModal: React.FC<AddLootModalProps> = ({
       onClose={onClose}
       labelledBy="add-loot-title"
       size="lg"
-      panelClassName="bg-surface-elevated machined-edge"
+      panelClassName="bg-surface-elevated surface-elevated-depth"
     >
       <div className="flex flex-col">
         {/* Header */}
@@ -229,10 +229,10 @@ export const AddLootModal: React.FC<AddLootModalProps> = ({
                           <button
                             type="button"
                             onClick={() => handleCopyCmd(crackingCmds.hashcat!, 'hashcat')}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-sunken hover:bg-surface-hover border border-subtle text-[11px] font-mono text-secondary hover:text-accent cursor-pointer transition-colors active:scale-[0.97]"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-sunken hover:bg-surface-hover border border-subtle text-[11px] font-mono text-secondary hover:text-accent cursor-pointer transition-colors active:scale-[0.97] [@media(pointer:coarse)]:min-h-11"
                             title={crackingCmds.hashcat}
                           >
-                            {copiedCmd === 'hashcat' ? <Check className="w-3 h-3 text-callout-success-fg" /> : <Terminal className="w-3 h-3" />}
+                            {copiedCmd === 'hashcat' ? <Check className="w-3 h-3 text-callout-success-fg copy-pop" /> : <Terminal className="w-3 h-3" />}
                             <span>{copiedCmd === 'hashcat' ? 'Copied Hashcat' : 'Copy Hashcat'}</span>
                           </button>
                         )}
@@ -240,10 +240,10 @@ export const AddLootModal: React.FC<AddLootModalProps> = ({
                           <button
                             type="button"
                             onClick={() => handleCopyCmd(crackingCmds.john!, 'john')}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-sunken hover:bg-surface-hover border border-subtle text-[11px] font-mono text-secondary hover:text-accent cursor-pointer transition-colors active:scale-[0.97]"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-sunken hover:bg-surface-hover border border-subtle text-[11px] font-mono text-secondary hover:text-accent cursor-pointer transition-colors active:scale-[0.97] [@media(pointer:coarse)]:min-h-11"
                             title={crackingCmds.john}
                           >
-                            {copiedCmd === 'john' ? <Check className="w-3 h-3 text-callout-success-fg" /> : <Terminal className="w-3 h-3" />}
+                            {copiedCmd === 'john' ? <Check className="w-3 h-3 text-callout-success-fg copy-pop" /> : <Terminal className="w-3 h-3" />}
                             <span>{copiedCmd === 'john' ? 'Copied John' : 'Copy John'}</span>
                           </button>
                         )}

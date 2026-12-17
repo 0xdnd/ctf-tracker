@@ -1,5 +1,7 @@
 import React from 'react';
+import { m } from 'framer-motion';
 import { Crosshair, Database } from 'lucide-react';
+import { TACTICAL_SPRING } from '../../utils/motionTokens';
 import { AnalyticsMonitorIcon } from '../common/icons/AnalyticsMonitorIcon';
 import { CyberButton } from '../common/CyberButton';
 
@@ -10,10 +12,13 @@ interface AnalyticsEmptyStateProps {
 }
 
 export const AnalyticsEmptyState: React.FC<AnalyticsEmptyStateProps> = ({ onOpenTracker, onLoadDemo }) => (
-  <section
+  <m.section
     aria-labelledby="analytics-empty-title"
     data-tour="analytics-empty"
-    className="relative overflow-hidden rounded-2xl border border-subtle bg-surface-card machined-edge dashboard-float px-4 py-10 sm:px-8 sm:py-14"
+    initial={{ opacity: 0, y: 8 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={TACTICAL_SPRING}
+    className="relative overflow-hidden rounded-2xl border border-subtle bg-surface-card dashboard-float px-4 py-10 sm:px-8 sm:py-14"
   >
     {/* Subtle ghost dashboard wireframe silhouette behind the CTA card */}
     <div
@@ -51,7 +56,7 @@ export const AnalyticsEmptyState: React.FC<AnalyticsEmptyStateProps> = ({ onOpen
     </div>
 
     {/* Centered floating frosted CTA card */}
-    <div className="relative z-10 mx-auto max-w-md flex flex-col items-center text-center gap-4 rounded-2xl border border-subtle bg-surface-card/92 backdrop-blur-md px-6 py-8 shadow-xl machined-edge">
+    <div className="relative z-10 mx-auto max-w-md flex flex-col items-center text-center gap-4 rounded-2xl border border-subtle bg-surface-elevated/95 surface-elevated-depth backdrop-blur-md px-6 py-8 shadow-xl">
       <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-accent/15 border border-accent/30 text-accent">
         <AnalyticsMonitorIcon className="w-6 h-6" aria-hidden="true" />
       </div>
@@ -72,5 +77,5 @@ export const AnalyticsEmptyState: React.FC<AnalyticsEmptyStateProps> = ({ onOpen
         )}
       </div>
     </div>
-  </section>
+  </m.section>
 );

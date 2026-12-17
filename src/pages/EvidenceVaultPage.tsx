@@ -1,4 +1,6 @@
 import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react';
+import { AnimatePresence, m } from 'framer-motion';
+import { EASE_OUT } from '../utils/motion';
 import { useSearchParams } from 'react-router-dom';
 import { Database, Download, FileText, Flag, Hash, KeyRound, Lock, Plus, Radar, Terminal, Unlock } from 'lucide-react';
 import { useShallow } from 'zustand/react/shallow';
@@ -294,7 +296,7 @@ export const EvidenceVaultPage: React.FC = () => {
     { label: 'Passwords', value: metrics.passwords, category: 'password', icon: KeyRound, tone: 'bg-callout-warn-bg border-callout-warn-border text-callout-warn-fg', barClass: 'bg-callout-warn-fg' },
     { label: 'Hashes', value: metrics.hashes, category: 'hash', icon: Hash, tone: 'bg-callout-tip-bg border-callout-tip-border text-callout-tip-fg', barClass: 'bg-callout-tip-fg' },
     { label: 'SSH keys', value: metrics.keys, category: 'ssh_key', icon: Terminal, tone: 'bg-accent/15 border-accent/30 text-accent', barClass: 'bg-accent' },
-    { label: 'Recon services', value: metrics.services, category: 'service', icon: Radar, tone: 'bg-surface-sunken border-subtle text-secondary', barClass: 'bg-secondary' },
+    { label: 'Recon services', value: metrics.services, category: 'service', icon: Radar, tone: 'bg-surface-sunken border-subtle text-secondary', barClass: 'bg-cat-2-fg' },
   ];
   const categoryBreakdown = statTiles.filter((t) => t.category !== 'all' && t.value > 0);
   const breakdownTotal = categoryBreakdown.reduce((sum, t) => sum + t.value, 0);
@@ -414,7 +416,7 @@ export const EvidenceVaultPage: React.FC = () => {
                       setSelectedCategory(tile.category);
                       if (soundEnabled) playCyberSound('click');
                     }}
-                    className={`px-2.5 py-2 sm:px-3 sm:py-2.5 rounded-xl border text-left interactive-surface active:scale-[0.97] cursor-pointer machined-edge dashboard-float dashboard-float-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base ${
+                    className={`px-2.5 py-2 sm:px-3 sm:py-2.5 rounded-xl border text-left interactive-surface active:scale-[0.97] cursor-pointer dashboard-float dashboard-float-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base ${
                       isFilteredSelection
                         ? 'border-accent bg-accent-muted shadow-xs'
                         : isEmptyTile
@@ -480,6 +482,14 @@ export const EvidenceVaultPage: React.FC = () => {
             soundEnabled={soundEnabled}
           />
 
+          <AnimatePresence mode="wait" initial={false}>
+            <m.div
+              key={viewMode}
+              initial={{ opacity: 0, y: 3 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.12, ease: EASE_OUT }}
+            >
           {viewMode === 'timeline' ? (
             <LootTimeline
               items={filteredItems}
@@ -509,6 +519,8 @@ export const EvidenceVaultPage: React.FC = () => {
               soundEnabled={soundEnabled}
             />
           )}
+            </m.div>
+          </AnimatePresence>
         </>
       )}
 

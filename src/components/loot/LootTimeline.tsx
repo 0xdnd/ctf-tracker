@@ -1,5 +1,8 @@
 import React, { useState, useMemo, useId } from 'react';
+import { AnimatePresence, m } from 'framer-motion';
+import { ScrollFade } from '../common/ScrollFade';
 import { EmptyState } from '../common/EmptyState';
+import { EASE_OUT } from '../../utils/motion';
 import { Key, Server, Terminal, Eye, EyeOff, Copy, Check, Trash2, ShieldCheck, Layers, Clock } from 'lucide-react';
 import { 
   VaultEvidenceItem, 
@@ -168,17 +171,19 @@ export const LootTimeline: React.FC<LootTimelineProps> = ({
     <div className="space-y-5" data-testid="loot-timeline-view">
       {/* Control Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <SegmentedControl
-          ariaLabel="Timeline grouping"
-          mode="group"
-          size="md"
-          value={groupingMode}
-          onChange={handleGroupingToggle}
-          options={[
-            { value: 'phase', label: 'Kill-chain phases', icon: <Layers className="w-3.5 h-3.5" /> },
-            { value: 'chronological', label: 'Chronological stream', icon: <Clock className="w-3.5 h-3.5" /> },
-          ]}
-        />
+        <ScrollFade fadeSize="2.5rem" className="min-w-0 max-w-full">
+          <SegmentedControl
+            ariaLabel="Timeline grouping"
+            mode="group"
+            size="md"
+            value={groupingMode}
+            onChange={handleGroupingToggle}
+            options={[
+              { value: 'phase', label: 'Kill-chain phases', icon: <Layers className="w-3.5 h-3.5" /> },
+              { value: 'chronological', label: 'Chronological stream', icon: <Clock className="w-3.5 h-3.5" /> },
+            ]}
+          />
+        </ScrollFade>
 
         <div className="flex items-center gap-2">
           <label htmlFor={`${uid}-195`} className="text-xs font-medium text-muted">
@@ -207,7 +212,16 @@ export const LootTimeline: React.FC<LootTimelineProps> = ({
           action={filterTarget !== 'all' ? { label: 'Show all targets', onClick: () => setFilterTarget('all') } : undefined}
           className="rounded-2xl border border-dashed border-subtle"
         />
-      ) : groupingMode === 'phase' ? (
+      ) : (
+        <AnimatePresence mode="wait" initial={false}>
+          <m.div
+            key={groupingMode}
+            initial={{ opacity: 0, y: 3 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.12, ease: EASE_OUT }}
+          >
+      {groupingMode === 'phase' ? (
         /* ================= Phase View ================= */
         <div className="space-y-6">
           {PHASES.map((phase) => {
@@ -217,7 +231,7 @@ export const LootTimeline: React.FC<LootTimelineProps> = ({
             return (
               <div 
                 key={phase.id} 
-                className="space-y-3.5 sm:p-5 sm:rounded-2xl sm:border sm:border-subtle sm:bg-surface-card/60"
+                className="space-y-3.5 sm:p-5 sm:rounded-2xl sm:border sm:border-subtle sm:bg-surface-sunken/75"
               >
                 {/* Phase Header */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-subtle">
@@ -299,6 +313,9 @@ export const LootTimeline: React.FC<LootTimelineProps> = ({
           })}
         </div>
       )}
+          </m.div>
+        </AnimatePresence>
+      )}
     </div>
   );
 };
@@ -330,7 +347,7 @@ const TimelineCard: React.FC<TimelineCardProps> = React.memo(({
     item.category === 'flag' ? 'success' : item.category === 'password' ? 'warning' : item.category === 'ssh_key' || item.category === 'token' ? 'info' : 'neutral';
 
   return (
-    <div className="group p-3.5 sm:p-4 rounded-2xl bg-surface-card border border-subtle hover:border-strong transition-colors machined-edge space-y-2.5">
+    <div className="group p-3.5 sm:p-4 rounded-2xl bg-surface-card border border-subtle hover:border-strong transition-colors surface-card-depth space-y-2.5">
       {/* Header: Target Name, IP, Type, and Tag */}
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">

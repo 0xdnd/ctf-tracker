@@ -1,12 +1,14 @@
 import React, { useMemo } from 'react';
+import { m } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { Target } from 'lucide-react';
 import { useCtfStore } from '../../store/useCtfStore';
 import { computeReadiness } from '../../utils/readiness';
 import { playCyberSound } from '../../utils/helpers';
+import { TACTICAL_SPRING } from '../../utils/motionTokens';
 import { CyberButton } from '../common/CyberButton';
 
-const CARD = 'p-5 rounded-2xl border border-subtle bg-surface-card machined-edge dashboard-float';
+const CARD = 'p-5 rounded-2xl border border-subtle bg-surface-card dashboard-float';
 const GAUGE_R = 20;
 const GAUGE_CIRC = 2 * Math.PI * GAUGE_R;
 
@@ -35,7 +37,14 @@ export const ReadinessSection: React.FC = () => {
   const dashOffset = GAUGE_CIRC * (1 - clampedScore / 100);
 
   return (
-    <section aria-labelledby="readiness-heading" className={`${CARD} space-y-3 h-full flex flex-col justify-between`}>
+    <m.section
+      aria-labelledby="readiness-heading"
+      initial={{ opacity: 0, y: 8 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={TACTICAL_SPRING}
+      className={`${CARD} space-y-3 h-full flex flex-col justify-between`}
+    >
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-subtle pb-3">
           <div className="flex items-center gap-2.5">
@@ -111,7 +120,7 @@ export const ReadinessSection: React.FC = () => {
                     key={m.id}
                     type="button"
                     onClick={() => setSelectedMachineId(m.id)}
-                    className="inline-flex items-center px-2 py-0.5 rounded-md border border-accent/30 bg-accent/10 text-accent hover:bg-accent/20 text-[11px] font-medium transition-colors cursor-pointer max-md:min-h-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="tap-target-sm inline-flex items-center px-2 py-0.5 rounded-md border border-accent/30 bg-accent/10 text-accent hover:bg-accent/20 text-[11px] font-medium transition-colors cursor-pointer max-md:min-h-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     {m.name}
                   </button>
@@ -141,6 +150,6 @@ export const ReadinessSection: React.FC = () => {
         )}
       </div>
       )}
-    </section>
+    </m.section>
   );
 };

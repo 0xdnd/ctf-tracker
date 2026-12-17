@@ -45,7 +45,7 @@ export const NextUpCard: React.FC<NextUpCardProps> = ({
   }
 
   return (
-    <div data-testid="next-up-card" className="p-3.5 rounded-2xl border border-subtle bg-surface-card machined-edge space-y-2.5">
+    <div data-testid="next-up-card" className="p-3.5 rounded-2xl border border-subtle bg-surface-card surface-card-depth space-y-2.5">
       <div className="flex items-center gap-2 text-[11px] font-semibold text-muted">
         <Compass className="w-4 h-4 text-muted" aria-hidden="true" />
         <span>Next up</span>
@@ -66,12 +66,12 @@ export const NextUpCard: React.FC<NextUpCardProps> = ({
         const isCopied = copiedKey === copyKey;
         const text = interpolatedCommands?.[index] ?? snippet;
         return (
-        <div key={copyKey} className="flex items-center justify-between gap-2 p-2 rounded-lg bg-surface-card border border-subtle text-[11px] font-mono">
-          <span className={`text-primary select-text ${text.includes('\n') ? 'whitespace-pre-wrap break-all' : 'truncate'}`}>{text}</span>
+        <div key={copyKey} className="flex items-center justify-between gap-2 p-2 rounded-lg bg-surface-inverse border border-subtle text-[11px] font-mono">
+          <span className={`text-inverse select-text ${text.includes('\n') ? 'whitespace-pre-wrap break-all' : 'truncate'}`}>{text}</span>
           <button
             type="button"
             onClick={() => onCopy(snippet, copyKey)}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-card hover:bg-surface-elevated border border-subtle text-muted hover:text-primary flex-shrink-0 transition-[transform,box-shadow,background-color,border-color,color] active:scale-[0.98]"
+            className={`tap-target-sm flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-card hover:bg-surface-elevated border border-subtle text-muted hover:text-primary flex-shrink-0 transition-[transform,box-shadow,background-color,border-color,color] active:scale-[0.98] ${isCopied ? 'copy-pop !border-callout-success-border !bg-callout-success-bg' : ''}`}
             title="Copy interpolated command"
           >
             {isCopied ? (

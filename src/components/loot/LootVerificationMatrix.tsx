@@ -8,9 +8,12 @@ import {
   XCircle, 
   UserCheck, 
   Crown,
-  Key
+  Key,
+  Eye,
+  EyeOff
 } from 'lucide-react';
 import { useCtfStore } from '../../store/useCtfStore';
+import { useMediaQuery, PHONE_QUERY } from '../../hooks/useMediaQuery';
 import { Credential, Machine, LootVerificationStatus } from '../../types';
 import { buildBatchLootVerificationCommand } from '../../utils/lootBatchUtils';
 import { identifyHash } from '../../utils/hashIdentifier';
@@ -67,8 +70,10 @@ export const LootVerificationMatrix: React.FC<LootVerificationMatrixProps> = ({
   const setLootVerification = useCtfStore((s) => s.setLootVerification);
   const setGlobalVars = useCtfStore((s) => s.setGlobalVars);
   const soundEnabled = useCtfStore((s) => s.soundEnabled);
+  const isPhone = useMediaQuery(PHONE_QUERY);
 
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [revealedCreds, setRevealedCreds] = useState<Record<string, boolean>>({});
 
   // Targets to display as columns (prefer active and in-progress/non-backlog labs, or at least machines with valid IPs)
   const targetLabs = React.useMemo(() => {
@@ -141,12 +146,102 @@ export const LootVerificationMatrix: React.FC<LootVerificationMatrixProps> = ({
         </div>
       </div>
 
-      <div className="rounded-xl border border-subtle bg-surface-card overflow-hidden">
+      {isPhone ? (
+        <div className="space-y-3">
+          {credentials.map((cred) => {
+            const hashCandidates = identifyHash(cred.secret);
+            const topHash = hashCandidates[0];
+            const isCopiedBatch = copiedKey === `batch-${cred.id}`;
+            const isRevealed = Boolean(revealedCreds[cred.id]);
+            return (
+              <div key={cred.id} className="rounded-xl border border-subtle bg-surface-card surface-card-depth p-3.5 space-y-3 text-xs">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="font-semibold text-primary flex items-center gap-1.5 flex-wrap">
+                      <span className="break-all">{cred.domain ? `${cred.domain}\\${cred.username}` : cred.username}</span>
+                      {cred.type === 'hash' && (
+                        <span className="px-1.5 py-0.2 rounded bg-surface-sunken border border-subtle text-[11px] font-mono text-accent">
+                          HASH
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-1.5 mt-1">
+                      <span className="font-mono text-[11px] text-muted truncate max-w-[180px]" title={isRevealed ? cred.secret : undefined}>
+                        {isRevealed ? cred.secret : '••••••••'}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setRevealedCreds((prev) => ({ ...prev, [cred.id]: !prev[cred.id] }))}
+                        aria-label={isRevealed ? 'Hide secret' : 'Reveal secret'}
+                        className="tap-target-sm inline-flex h-7 w-7 items-center justify-center rounded border border-subtle bg-surface-sunken text-muted hover:text-primary cursor-pointer"
+                      >
+                        {isRevealed ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+                      </button>
+                    </div>
+                  </div>
+                  {topHash && (
+                    <span className="inline-flex shrink-0 items-center gap-1 px-1.5 py-0.5 rounded bg-surface-sunken border border-subtle text-[11px] font-mono text-secondary">
+                      <Sparkles className="w-3 h-3 text-callout-warn-fg" />
+                      <span>{topHash.name.split(' ')[0]}</span>
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleCopyBatchCommand(cred)}
+                    className="inline-flex min-h-11 items-center gap-1 px-2.5 py-1 rounded bg-surface-sunken hover:bg-surface-hover border border-subtle text-[11px] text-secondary hover:text-primary transition-colors cursor-pointer"
+                    title="Copy NetExec batch scan command across all target hosts"
+                  >
+                    {isCopiedBatch ? <Check className="w-3 h-3 text-callout-success-fg copy-pop" /> : <Terminal className="w-3 h-3" />}
+                    <span>{isCopiedBatch ? 'Copied' : 'Batch NXC'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleUseInCheatsheet(cred)}
+                    className="inline-flex min-h-11 items-center gap-1 px-2.5 py-1 rounded bg-surface-sunken hover:bg-surface-hover border border-subtle text-[11px] text-secondary hover:text-accent transition-colors cursor-pointer"
+                    title="Load credentials into active HUD variables (USER, CRED, DOMAIN)"
+                  >
+                    <Key className="w-3 h-3" />
+                    <span>Use in HUD</span>
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-subtle">
+                  {targetLabs.map((lab) => {
+                    const verification = cred.verifications?.[lab.id];
+                    const status = verification?.status || 'untested';
+                    const config = STATUS_CONFIG[status];
+                    const Icon = config.icon;
+                    return (
+                      <button
+                        key={lab.id}
+                        type="button"
+                        onClick={() => handleCycleStatus(cred.id, lab.id, status)}
+                        className={`min-h-11 px-2 py-1.5 rounded-lg border text-[11px] font-medium inline-flex items-center justify-between gap-1 cursor-pointer active:scale-[0.97] ${config.bg} ${config.text} ${config.border}`}
+                        title={`Click to cycle status for ${lab.name} (Current: ${config.label})`}
+                      >
+                        <span className="truncate font-semibold">{lab.name}</span>
+                        <span className="inline-flex items-center gap-1 shrink-0">
+                          <Icon className="w-3 h-3" />
+                          <span>{config.label}</span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+      <div className="rounded-xl border border-subtle bg-surface-card surface-card-depth overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead className="bg-surface-sunken/60 text-muted border-b border-subtle">
               <tr>
-                <th className="py-3 px-4 font-semibold w-64 min-w-[240px]">Principal / Secret</th>
+                <th className="sticky left-0 z-20 bg-surface-base py-3 px-4 font-semibold w-64 min-w-[240px] border-r border-subtle/60">Principal / Secret</th>
                 <th className="py-3 px-3 font-semibold w-36">Format &amp; Actions</th>
                 {targetLabs.map((lab) => (
                   <th key={lab.id} className="py-3 px-3 font-semibold text-center min-w-[110px]">
@@ -161,11 +256,12 @@ export const LootVerificationMatrix: React.FC<LootVerificationMatrixProps> = ({
                 const hashCandidates = identifyHash(cred.secret);
                 const topHash = hashCandidates[0];
                 const isCopiedBatch = copiedKey === `batch-${cred.id}`;
+                const isRevealed = Boolean(revealedCreds[cred.id]);
 
                 return (
-                  <tr key={cred.id} className="hover:bg-surface-sunken/30 transition-colors">
+                  <tr key={cred.id} className="group hover:bg-surface-sunken/30 transition-colors">
                     {/* Principal / Secret */}
-                    <td className="py-3 px-4">
+                    <td className="sticky left-0 z-[1] bg-surface-card group-hover:bg-surface-sunken border-r border-subtle/60 py-3 px-4">
                       <div className="font-semibold text-primary flex items-center gap-1.5 flex-wrap">
                         <span>{cred.domain ? `${cred.domain}\\${cred.username}` : cred.username}</span>
                         {cred.type === 'hash' && (
@@ -174,8 +270,18 @@ export const LootVerificationMatrix: React.FC<LootVerificationMatrixProps> = ({
                           </span>
                         )}
                       </div>
-                      <div className="font-mono text-[11px] text-muted truncate max-w-[220px] mt-0.5" title={cred.secret}>
-                        {cred.secret}
+                      <div className="flex items-center gap-1.5 mt-0.5">
+                        <div className="font-mono text-[11px] text-muted truncate max-w-[185px]" title={isRevealed ? cred.secret : undefined}>
+                          {isRevealed ? cred.secret : '••••••••'}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setRevealedCreds((prev) => ({ ...prev, [cred.id]: !prev[cred.id] }))}
+                          aria-label={isRevealed ? 'Hide secret' : 'Reveal secret'}
+                          className="tap-target-sm inline-flex h-5 w-5 items-center justify-center rounded border border-subtle bg-surface-sunken text-muted hover:text-primary cursor-pointer"
+                        >
+                          {isRevealed ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+                        </button>
                       </div>
                     </td>
 
@@ -196,17 +302,17 @@ export const LootVerificationMatrix: React.FC<LootVerificationMatrixProps> = ({
                           <button
                             type="button"
                             onClick={() => handleCopyBatchCommand(cred)}
-                            className="inline-flex min-h-6 items-center gap-1 px-2 py-0.5 rounded bg-surface-sunken hover:bg-surface-hover border border-subtle text-[11px] text-secondary hover:text-primary transition-colors cursor-pointer"
+                            className="inline-flex min-h-6 items-center gap-1 px-2 py-0.5 rounded bg-surface-sunken hover:bg-surface-hover border border-subtle text-[11px] text-secondary hover:text-primary transition-colors cursor-pointer [@media(pointer:coarse)]:min-h-11"
                             title="Copy NetExec batch scan command across all target hosts"
                           >
-                            {isCopiedBatch ? <Check className="w-3 h-3 text-callout-success-fg" /> : <Terminal className="w-3 h-3" />}
+                            {isCopiedBatch ? <Check className="w-3 h-3 text-callout-success-fg copy-pop" /> : <Terminal className="w-3 h-3" />}
                             <span>{isCopiedBatch ? 'Copied' : 'Batch NXC'}</span>
                           </button>
 
                           <button
                             type="button"
                             onClick={() => handleUseInCheatsheet(cred)}
-                            className="inline-flex min-h-6 items-center gap-1 px-2 py-0.5 rounded bg-surface-sunken hover:bg-surface-hover border border-subtle text-[11px] text-secondary hover:text-accent transition-colors cursor-pointer"
+                            className="inline-flex min-h-6 items-center gap-1 px-2 py-0.5 rounded bg-surface-sunken hover:bg-surface-hover border border-subtle text-[11px] text-secondary hover:text-accent transition-colors cursor-pointer [@media(pointer:coarse)]:min-h-11"
                             title="Load credentials into active HUD variables (USER, CRED, DOMAIN)"
                           >
                             <Key className="w-3 h-3" />
@@ -244,6 +350,7 @@ export const LootVerificationMatrix: React.FC<LootVerificationMatrixProps> = ({
           </table>
         </div>
       </div>
+      )}
     </div>
   );
 };

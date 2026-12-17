@@ -363,7 +363,7 @@ export const TargetHintSection: React.FC<{
         role="presentation"
         onClick={() => setShowHint((v) => !v)}
         title="Click to toggle hint spoiler"
-        className={`rounded-lg border px-3 py-2 cursor-pointer transition-colors ${isDrawer ? 'text-xs' : 'text-sm'} ${
+        className={`rounded-lg border px-3 py-2 cursor-pointer transition-[background-color,border-color,color,filter] duration-200 motion-reduce:transition-none ${isDrawer ? 'text-xs' : 'text-sm'} ${
           showHint
             ? 'border-callout-warn-border bg-callout-warn-bg text-primary'
             : 'select-none border-subtle bg-surface-hover/50 text-transparent blur-[4px] filter'

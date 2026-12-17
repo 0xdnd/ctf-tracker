@@ -76,7 +76,8 @@ export const PhaseNav: React.FC<PhaseNavProps> = ({
     }
     onSelectPhase(entry.phaseNumber);
     onExpandPhase?.(entry.id);
-    document.getElementById(getSectionId(entry.id))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById(getSectionId(entry.id))?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   };
 
   const isEntryActive = useMemo(
