@@ -12,6 +12,14 @@ import { CHECKBOX_BOX, CHECKBOX_CLASS, CHECK_CELL, STATUS_DOT, type SortField } 
 /** Rows mounted at first, and the size of each "show more" step. */
 const PAGE = 40;
 
+const DIFF_CSS_VAR: Record<string, string> = {
+  'Very Easy': 'rgb(var(--diff-very-easy))',
+  Easy: 'rgb(var(--diff-easy))',
+  Medium: 'rgb(var(--diff-medium))',
+  Hard: 'rgb(var(--diff-hard))',
+  Insane: 'rgb(var(--diff-insane))',
+};
+
 export interface PhoneTargetTableProps {
   machines: Machine[];
   activeTargetId: string | null;
@@ -108,8 +116,18 @@ const PhoneRow = React.memo<RowProps>(({
         >
           {m.name}
         </button>
-        <div role="presentation" onClick={(e) => e.stopPropagation()} className="leading-4">
-          <CompactIp machine={m} soundEnabled={soundEnabled} onSetAssignIp={onSetAssignIp} onNote={onAnnounce} className="tap-target [@media(pointer:coarse)]:min-h-11" />
+        <div role="presentation" onClick={(e) => e.stopPropagation()} className="flex items-center gap-1.5 min-w-0 leading-4">
+          <CompactIp machine={m} soundEnabled={soundEnabled} onSetAssignIp={onSetAssignIp} onNote={onAnnounce} className="tap-target shrink-0 [@media(pointer:coarse)]:min-h-11" />
+          {!m.isActive && (
+            <span className="inline-flex min-w-0 items-center gap-1 truncate text-[11px] font-sans text-muted">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 shrink-0 rounded-full"
+                style={{ backgroundColor: DIFF_CSS_VAR[m.difficulty] ?? 'rgb(var(--border-strong))' }}
+              />
+              <span className="truncate">{m.os}</span>
+            </span>
+          )}
         </div>
       </td>
       <td className="whitespace-nowrap px-1 py-1.5 font-sans text-xs text-secondary">

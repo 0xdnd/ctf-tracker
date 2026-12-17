@@ -337,7 +337,7 @@ describe('Wave 2 lane B - tracker redesign', () => {
       expect(revealWrap.className).toContain('group-hover:opacity-100');
       expect(revealWrap.className).toContain('group-focus-within:opacity-100');
       expect(revealWrap.className).not.toMatch(/\bhidden\b|invisible|pointer-events-none/);
-      expect(screen.getByLabelText(/User flag pending for Lame/i)).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Toggle user flag for Lame \(currently pending\)/i })).toBeInTheDocument();
     });
 
     it('caps inline badges at three and groups the rest behind a +N pill', () => {

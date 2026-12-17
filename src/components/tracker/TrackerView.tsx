@@ -40,6 +40,8 @@ import { CanvasSkeleton, ViewSkeleton } from '../common/Skeleton';
 import { EmptyState } from '../common/EmptyState';
 import { PRACTICE_TRACKS, TRACK_BY_ID } from '../../data/tracksData';
 import { getCategoryDef } from '../../utils/categoryUtils';
+import { AnimatePresence, m } from 'framer-motion';
+import { EASE_OUT } from '../../utils/motion';
 import { TrackerToolbar } from './TrackerToolbar';
 
 // Rough height of the import card per breakpoint (measured), used only while it is not on screen yet.
@@ -588,27 +590,40 @@ export const TrackerView: React.FC = () => {
           className="rounded-2xl border border-dashed border-strong"
         />
       ) : (
-        <div data-tour="tracker-board">
-          {viewMode === 'kanban' && (
-            <React.Suspense fallback={<ViewSkeleton />}>
-              <KanbanBoard filteredMachines={filteredMachines} />
-            </React.Suspense>
-          )}
-          {viewMode === 'table' && (
-            <React.Suspense fallback={<ViewSkeleton />}>
-              <TableView filteredMachines={filteredMachines} />
-            </React.Suspense>
-          )}
-          {viewMode === 'grid' && (
-            <React.Suspense fallback={<ViewSkeleton />}>
-              <GridView filteredMachines={filteredMachines} />
-            </React.Suspense>
-          )}
-          {viewMode === 'graph' && (
-            <React.Suspense fallback={<CanvasSkeleton label="Loading attack graph…" />}>
-              <GraphView filteredMachines={filteredMachines} />
-            </React.Suspense>
-          )}
+        <div
+          data-tour="tracker-board"
+          className={`transition-opacity duration-150 ${deferredFilters !== filters ? 'opacity-75' : 'opacity-100'}`}
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            <m.div
+              key={viewMode}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.12, ease: EASE_OUT }}
+            >
+              {viewMode === 'kanban' && (
+                <React.Suspense fallback={<ViewSkeleton />}>
+                  <KanbanBoard filteredMachines={filteredMachines} />
+                </React.Suspense>
+              )}
+              {viewMode === 'table' && (
+                <React.Suspense fallback={<ViewSkeleton />}>
+                  <TableView filteredMachines={filteredMachines} />
+                </React.Suspense>
+              )}
+              {viewMode === 'grid' && (
+                <React.Suspense fallback={<ViewSkeleton />}>
+                  <GridView filteredMachines={filteredMachines} />
+                </React.Suspense>
+              )}
+              {viewMode === 'graph' && (
+                <React.Suspense fallback={<CanvasSkeleton label="Loading attack graph…" />}>
+                  <GraphView filteredMachines={filteredMachines} />
+                </React.Suspense>
+              )}
+            </m.div>
+          </AnimatePresence>
         </div>
       )}
     </div>

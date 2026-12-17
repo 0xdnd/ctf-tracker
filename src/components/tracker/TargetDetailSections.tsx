@@ -168,12 +168,17 @@ export const TargetFlagsVault: React.FC<{
         ...(!keepTimestamp ? { userPwnedAt: undefined } : {}),
       });
     } else {
+      const wasRootDone = isRootPwned;
       const keepTimestamp = trimmed || machine.status === 'root' || machine.status === 'completed';
       updateMachine(machine.id, {
         rootFlag: val,
         ...(trimmed && !machine.rootPwnedAt ? { rootPwnedAt: new Date().toISOString() } : {}),
         ...(!keepTimestamp ? { rootPwnedAt: undefined } : {}),
       });
+      if (trimmed && !wasRootDone) {
+        triggerRootCelebration();
+        if (soundEnabled) playCyberSound('root');
+      }
     }
   };
 
@@ -187,7 +192,7 @@ export const TargetFlagsVault: React.FC<{
   return (
     <section
       aria-labelledby={isDrawer ? undefined : 'target-flags-heading'}
-      className={isDrawer ? 'rounded-lg p-4 bg-surface-card border border-subtle surface-card-depth machined-edge space-y-3' : undefined}
+      className={isDrawer ? 'rounded-lg p-4 bg-surface-card border border-subtle surface-card-depth space-y-3' : undefined}
     >
       {isDrawer ? (
         <div className="text-xs font-sans font-semibold text-secondary flex items-center gap-1.5">
@@ -206,14 +211,14 @@ export const TargetFlagsVault: React.FC<{
           return (
             <div
               key={type}
-              className={isDrawer ? 'p-3 rounded-md border border-subtle bg-surface-sunken/50 space-y-2 machined-edge' : 'space-y-1.5'}
+              className={isDrawer ? 'p-3 rounded-md border border-subtle bg-surface-sunken/60 space-y-2' : 'space-y-1.5'}
             >
               <div className="flex items-center justify-between text-xs">
                 <span className={isDrawer ? `${tone} font-semibold flex items-center gap-1 font-sans` : 'font-medium text-secondary'}>
                   {isDrawer && <Flag className="w-3 h-3" />} {label}
                 </span>
                 {isDone && (
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-callout-success-fg">
+                  <span className="flag-capture-pop inline-flex items-center gap-1 text-xs font-semibold text-callout-success-fg">
                     <Check className="h-3 w-3" aria-hidden="true" /> {doneLabel}
                   </span>
                 )}
@@ -247,7 +252,7 @@ export const TargetFlagsVault: React.FC<{
                   aria-label={isCopied ? `Copied ${type} flag` : `Copy ${type} flag`}
                   className={
                     isCopied
-                      ? '!border-callout-success-border !bg-callout-success-bg !text-callout-success-fg'
+                      ? 'copy-pop !border-callout-success-border !bg-callout-success-bg !text-callout-success-fg'
                       : ''
                   }
                 >
@@ -275,7 +280,7 @@ export const TargetFieldNotesSection: React.FC<{
   return (
     <section
       aria-labelledby={isDrawer ? undefined : 'target-notes-heading'}
-      className={isDrawer ? 'rounded-lg p-4 bg-surface-card border border-subtle surface-card-depth machined-edge space-y-3' : 'space-y-2'}
+      className={isDrawer ? 'rounded-lg p-4 bg-surface-card border border-subtle surface-card-depth space-y-3' : 'space-y-2'}
     >
       {isDrawer ? (
         <div className="flex items-center justify-between text-xs font-sans font-semibold text-secondary">

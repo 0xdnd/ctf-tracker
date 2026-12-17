@@ -126,6 +126,15 @@ const GridCard = React.memo<GridCardProps>(({
       ? 'bg-accent'
       : 'bg-surface-hover border border-strong';
 
+  const statusAccentStrip =
+    m.status === 'root' || m.status === 'completed'
+      ? 'bg-callout-success-fg'
+      : m.status === 'foothold'
+      ? 'bg-callout-warn-fg'
+      : m.status === 'recon'
+      ? 'bg-accent'
+      : 'bg-border-strong';
+
   const statusLabel = m.status === 'root' ? 'Root pwned' : m.status.charAt(0).toUpperCase() + m.status.slice(1);
 
   const flagBtn = (captured: boolean, tone: 'warn' | 'success') =>
@@ -164,12 +173,13 @@ const GridCard = React.memo<GridCardProps>(({
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`group cyber-card-contain relative flex cursor-pointer flex-col h-full justify-between overflow-hidden rounded-2xl border bg-surface-card px-3.5 py-3 transition-interactive duration-150 dashboard-float dashboard-float-hover machined-edge hover:bg-surface-hover ${
+      className={`group cyber-card-contain relative flex cursor-pointer flex-col h-full justify-between overflow-hidden rounded-2xl border bg-surface-card px-3.5 py-3 transition-interactive duration-150 dashboard-float dashboard-float-hover hover:bg-surface-hover ${
         isActiveTarget
-          ? 'border-accent ring-1 ring-accent/40'
+          ? 'border-accent bg-accent-muted ring-1 ring-accent/40'
           : 'border-subtle hover:border-strong'
       }`}
     >
+      <span aria-hidden="true" className={`pointer-events-none absolute inset-y-3 left-0 w-[3px] rounded-r-full ${statusAccentStrip}`} />
       {/* Drag-over overlay */}
       {isDragOver && (
         <div className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-accent bg-surface-base/95 p-4 text-center">
@@ -204,7 +214,11 @@ const GridCard = React.memo<GridCardProps>(({
         {/* Name + status dot */}
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2 font-sans text-base font-semibold leading-5 text-primary">
-            <span aria-hidden="true" title={statusLabel} className={`h-2 w-2 shrink-0 rounded-full ${statusDot}`} />
+            <span
+              aria-hidden="true"
+              title={statusLabel}
+              className={`h-2 w-2 shrink-0 rounded-full ${statusDot} ${isActiveTarget ? 'live-pulse-dot ring-2 ring-accent/35' : ''}`}
+            />
             <span className="sr-only">{statusLabel}:</span>
             <button
               type="button"
@@ -247,7 +261,11 @@ const GridCard = React.memo<GridCardProps>(({
             <div className="mt-0.5 flex flex-wrap items-center justify-between gap-x-2">
               <CardIpBadge machineId={m.id} initialIp={m.ip} size="xs" backlog={m.status === 'backlog'} className="font-mono !text-[13px] tabular-nums" />
               <div className="flex items-center gap-1.5 text-[13px] tabular-nums text-muted">
-                {m.status !== 'backlog' && <span className="font-sans">{statusLabel}</span>}
+                {m.status !== 'backlog' && (
+                  <span className="inline-flex items-center rounded border border-subtle bg-surface-sunken px-1.5 py-0.5 font-sans text-[11px] font-medium text-secondary">
+                    {statusLabel}
+                  </span>
+                )}
                 {m.timeSpentSeconds > 0 && (
                   <>
                     <Clock className="h-3 w-3 shrink-0" />
@@ -424,10 +442,14 @@ export const GridView: React.FC<GridViewProps> = ({ filteredMachines, onStatusCh
     setListLength(filteredMachines.length);
   }
 
+  const hasMountedRef = React.useRef(false);
   const mountedCount = Math.min(visibleCount, revealed, filteredMachines.length);
   const settled = mountedCount >= Math.min(visibleCount, filteredMachines.length);
   React.useEffect(() => {
-    if (settled) return;
+    if (settled) {
+      hasMountedRef.current = true;
+      return;
+    }
     const t = setTimeout(() => setRevealed((r) => r + REVEAL_STEP), 0);
     return () => clearTimeout(t);
   }, [settled, revealed]);
@@ -444,8 +466,11 @@ export const GridView: React.FC<GridViewProps> = ({ filteredMachines, onStatusCh
 
   const handleToggleRootFlag = useCallback((id: string, hasRoot: boolean) => {
     toggleRootFlag(id);
-    if (!hasRoot) triggerRootCelebration();
-  }, [toggleRootFlag]);
+    if (!hasRoot) {
+      triggerRootCelebration();
+      if (soundEnabled) playCyberSound('root');
+    }
+  }, [toggleRootFlag, soundEnabled]);
 
   const handleStatusChange = useCallback((id: string, status: PipelineStatus) => {
     if (onStatusChange) {
@@ -486,7 +511,7 @@ export const GridView: React.FC<GridViewProps> = ({ filteredMachines, onStatusCh
           <div
             key={m.id}
             className="card-enter h-full"
-            style={{ animationDelay: `${Math.min(idx * 20, 300)}ms` }}
+            style={hasMountedRef.current ? undefined : { animationDelay: `${Math.min(idx * 20, 300)}ms` }}
           >
             <Card
               machine={m}

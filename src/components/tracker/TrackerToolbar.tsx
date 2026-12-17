@@ -233,8 +233,13 @@ export const TrackerToolbar: React.FC<TrackerToolbarProps> = ({
   };
 
   const countLabel = (
-    <span className="font-mono tabular-nums text-xs text-muted whitespace-nowrap px-1" aria-live="polite">
-      {hiddenByFilters ? `${filteredCount} of ${totalCount}` : ''}
+    <span
+      className={`items-center rounded-md border border-subtle bg-surface-sunken px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-muted whitespace-nowrap ${
+        hiddenByFilters ? 'inline-flex' : 'hidden xl:inline-flex'
+      }`}
+      aria-live="polite"
+    >
+      {hiddenByFilters ? `${filteredCount} of ${totalCount}` : totalCount}
     </span>
   );
 
@@ -358,7 +363,7 @@ export const TrackerToolbar: React.FC<TrackerToolbarProps> = ({
 
       {/* DESKTOP (>= md) */}
       <div className="hidden md:flex flex-wrap items-center gap-1.5">
-        <div className="relative h-8 w-36 2xl:w-64 flex-shrink-0 group">
+        <div className="relative h-8 w-36 xl:w-40 2xl:w-64 flex-shrink-0 group">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-tertiary group-focus-within:text-accent transition-colors pointer-events-none" />
           <input
             type="text"
@@ -451,7 +456,7 @@ export const TrackerToolbar: React.FC<TrackerToolbarProps> = ({
             />
           </div>
 
-          {hiddenByFilters && countLabel}
+          {countLabel}
 
           <OverflowMenu
             label="Import"

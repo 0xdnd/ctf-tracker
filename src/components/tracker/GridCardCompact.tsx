@@ -87,14 +87,24 @@ export const GridCardCompact = React.memo<GridCardCompactProps>(({
     order: ['platform', 'os', 'difficulty'],
   });
 
+  const statusAccentStrip =
+    m.status === 'root' || m.status === 'completed'
+      ? 'bg-callout-success-fg'
+      : m.status === 'foothold'
+      ? 'bg-callout-warn-fg'
+      : m.status === 'recon'
+      ? 'bg-accent'
+      : 'bg-border-strong';
+
   return (
     <div
       role="presentation"
       onClick={() => onSelectMachine(m.id)}
-      className={`cyber-card-contain ![contain-intrinsic-size:1px_64px] relative flex h-full cursor-pointer flex-col gap-0.5 overflow-hidden rounded-xl border bg-surface-card px-3 py-1 transition-interactive duration-150 ${
-        isActiveTarget ? 'border-accent ring-1 ring-accent/40' : 'border-subtle'
+      className={`cyber-card-contain ![contain-intrinsic-size:1px_64px] relative flex h-full cursor-pointer flex-col gap-0.5 overflow-hidden rounded-xl border bg-surface-card surface-card-depth px-3 py-1 transition-interactive duration-150 ${
+        isActiveTarget ? 'border-accent bg-accent-muted ring-1 ring-accent/40' : 'border-subtle'
       }`}
     >
+      <span aria-hidden="true" className={`pointer-events-none absolute inset-y-2 left-0 w-[2px] rounded-r-full ${statusAccentStrip}`} />
       {/* Row 1: status dot, name, time, User / Root pill, overflow menu */}
       <div className="flex items-center gap-2">
         <span aria-hidden="true" title={statusLabel} className={`h-2 w-2 shrink-0 rounded-full ${statusDot}`} />

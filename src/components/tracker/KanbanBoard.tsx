@@ -2,7 +2,6 @@ import React from 'react';
 import { useEngageTarget } from '../../hooks/useEngageTarget';
 import { 
   Crosshair, 
-  Flag, 
   Clock, 
   ChevronRight, 
   ChevronLeft, 
@@ -30,6 +29,7 @@ import { CyberButton } from '../common/CyberButton';
 import { CompactIconButton } from '../common/CompactIconButton';
 import { useMediaQuery, matchesQuery, LG_QUERY, PHONE_QUERY } from '../../hooks/useMediaQuery';
 import { GridView } from './GridView';
+import { FlagPill } from './FlagPill';
 import { machineChips } from './machineChips';
 import { ScrollFade } from '../common/ScrollFade';
 
@@ -115,6 +115,14 @@ const LANE_PAGE_SIZE = 24;
 
 const LANE_DOT_BY_STATUS: Record<string, string> = Object.fromEntries(LANES.map((l) => [l.id, l.dotClass]));
 
+const LANE_STRIP_BY_STATUS: Record<string, string> = {
+  backlog: 'bg-border-strong',
+  recon: 'bg-accent',
+  foothold: 'bg-callout-warn-fg',
+  root: 'bg-callout-success-fg',
+  completed: 'bg-callout-tip-fg',
+};
+
 /** Hover/focus reveal for secondary actions; always visible on touch. Opacity only, so keyboard focus still works. */
 const REVEAL =
   'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100 transition-opacity duration-150';
@@ -125,11 +133,14 @@ const SHARE_ICON_BTN =
 interface KanbanCardProps {
   machine: Machine;
   isActiveTarget: boolean;
+  justDropped?: boolean;
   onSelect: (id: string) => void;
   onSetTarget: (e: React.MouseEvent, id: string) => void;
   onAdvance: (e: React.MouseEvent, m: Machine, nextStatus: PipelineStatus) => void;
   onRetreat: (e: React.MouseEvent, m: Machine, prevStatus: PipelineStatus) => void;
   onOpenReport: (id: string) => void;
+  onToggleUserFlag: (id: string) => void;
+  onToggleRootFlag: (id: string, hasRoot: boolean) => void;
   prevLane?: PipelineStatus;
   nextLane?: PipelineStatus;
 }
@@ -137,17 +148,17 @@ interface KanbanCardProps {
 const KanbanCard = React.memo<KanbanCardProps>(({
   machine: m,
   isActiveTarget,
+  justDropped = false,
   onSelect,
   onSetTarget,
   onAdvance,
   onRetreat,
   onOpenReport,
+  onToggleUserFlag,
+  onToggleRootFlag,
   prevLane,
   nextLane,
 }) => {
-  const hasUser = Boolean(m.userPwnedAt || m.userFlag);
-  const hasRoot = Boolean(m.rootPwnedAt || m.rootFlag);
-
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, isDragging } = useDraggable({
     id: m.id,
     data: { machine: m },
@@ -169,19 +180,12 @@ const KanbanCard = React.memo<KanbanCardProps>(({
     listeners?.onKeyDown?.(e);
   };
 
-  const flagChip = (captured: boolean, tone: 'warn' | 'success') =>
-    `inline-flex h-5 items-center gap-1 rounded px-1.5 font-mono text-xs font-medium tabular-nums transition-colors ${
-      captured
-        ? tone === 'warn'
-          ? 'bg-callout-warn-bg text-callout-warn-fg'
-          : 'bg-callout-success-bg text-callout-success-fg'
-        : 'bg-surface-sunken text-muted'
-    }`;
-
   const { badges: metaBadges, labels: chipLabels } = machineChips(m, {
     order: ['platform', 'os', 'difficulty'],
     extras: m.certifications || [],
   });
+
+  const isRootStage = m.status === 'root' || m.status === 'completed';
 
   return (
     <div
@@ -190,14 +194,18 @@ const KanbanCard = React.memo<KanbanCardProps>(({
       data-testid="kanban-card"
       role="presentation"
       onClick={() => onSelect(m.id)}
-      className={`group cyber-kanban-contain relative cursor-pointer active:cursor-grabbing rounded-lg border p-3 transition-interactive duration-150 surface-card-depth machined-edge ${
+      className={`group cyber-kanban-contain relative cursor-pointer active:cursor-grabbing overflow-hidden rounded-lg border p-3 transition-interactive duration-150 surface-card-depth ${
         isDragging
           ? 'opacity-40 border-dashed border-accent/60 bg-surface-sunken'
           : isActiveTarget
           ? 'border-accent bg-accent-muted ring-1 ring-accent/40'
           : 'border-subtle bg-surface-card hover:border-strong hover:bg-surface-hover hover:-translate-y-0.5 hover:shadow-md motion-reduce:hover:transform-none'
-      }`}
+      } ${justDropped && isRootStage ? 'root-shimmer' : ''}`}
     >
+      <span
+        aria-hidden="true"
+        className={`absolute inset-y-2 left-0 w-[3px] rounded-r-full ${LANE_STRIP_BY_STATUS[m.status] ?? LANE_STRIP_BY_STATUS.backlog}`}
+      />
       {/* Row 1: drag handle, status dot, name, stage and engage controls */}
       <div className="flex items-center gap-1.5">
         <button
@@ -215,7 +223,7 @@ const KanbanCard = React.memo<KanbanCardProps>(({
         </button>
         <span
           aria-hidden="true"
-          className={`h-2 w-2 shrink-0 rounded-full ${LANE_DOT_BY_STATUS[m.status] ?? LANE_DOT_BY_STATUS.backlog}`}
+          className={`h-2 w-2 shrink-0 rounded-full ${LANE_DOT_BY_STATUS[m.status] ?? LANE_DOT_BY_STATUS.backlog} ${isActiveTarget ? 'live-pulse-dot ring-2 ring-accent/35' : ''}`}
         />
         {/* Primary keyboard activator: kept separate from dnd-kit drag listeners so Enter/Space reliably opens details. */}
         <button
@@ -224,7 +232,7 @@ const KanbanCard = React.memo<KanbanCardProps>(({
             e.stopPropagation();
             onSelect(m.id);
           }}
-          className={`line-clamp-2 min-h-6 min-w-0 flex-1 cursor-pointer break-words rounded-xs ${isActiveTarget ? 'xl:pr-6' : ''} border-0 bg-transparent p-0 text-left font-sans text-sm font-semibold leading-snug text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent`}
+          className={`line-clamp-2 min-h-6 min-w-0 flex-1 cursor-pointer break-words rounded-xs xl:group-hover:pr-16 xl:group-focus-within:pr-16 ${isActiveTarget ? 'xl:pr-6' : ''} border-0 bg-transparent p-0 text-left font-sans text-sm font-semibold leading-snug text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent`}
         >
           {m.name}
         </button>
@@ -289,7 +297,7 @@ const KanbanCard = React.memo<KanbanCardProps>(({
             </div>
           </div>
 
-          {/* Row 3: platform/OS/difficulty badges (+N) (+N), flags and utility actions on hover */}
+          {/* Row 3: platform/OS/difficulty badges (+N), interactive flags and utility actions */}
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2 pl-4">
             <BadgeOverflow
               badges={metaBadges}
@@ -297,39 +305,28 @@ const KanbanCard = React.memo<KanbanCardProps>(({
               max={3}
               className="flex-wrap"
             />
-            <div role="presentation" onClick={(e) => e.stopPropagation()} className={`flex shrink-0 items-center gap-1 ${REVEAL}`}>
-              <span
-                className={flagChip(hasUser, 'warn')}
-                title={hasUser ? 'User flag captured (initial foothold)' : 'User flag pending (foothold required)'}
-                aria-label={hasUser ? `User flag captured for ${m.name}` : `User flag pending for ${m.name}`}
-              >
-                <Flag className="h-2.5 w-2.5" /> U
-              </span>
-              <span
-                className={flagChip(hasRoot, 'success')}
-                title={hasRoot ? 'Root flag captured (privesc complete)' : 'Root flag pending (privilege escalation required)'}
-                aria-label={hasRoot ? `Root flag captured for ${m.name}` : `Root flag pending for ${m.name}`}
-              >
-                <Flag className="h-2.5 w-2.5" /> R
-              </span>
-              <ShareLinkButton
-                path={`/target/${m.id}`}
-                title={m.name}
-                iconOnly
-                className={SHARE_ICON_BTN}
-              />
-              <CompactIconButton
-                tone="muted"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onOpenReport(m.id);
-                }}
-                className="hover:text-accent"
-                title="Open pentest pre-report"
-                aria-label={`Open pentest pre-report for ${m.name}`}
-              >
-                <FileText className="h-3 w-3" />
-              </CompactIconButton>
+            <div role="presentation" onClick={(e) => e.stopPropagation()} className="flex shrink-0 items-center gap-1">
+              <div className={`flex items-center gap-0.5 ${REVEAL}`}>
+                <ShareLinkButton
+                  path={`/target/${m.id}`}
+                  title={m.name}
+                  iconOnly
+                  className={SHARE_ICON_BTN}
+                />
+                <CompactIconButton
+                  tone="muted"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOpenReport(m.id);
+                  }}
+                  className="hover:text-accent"
+                  title="Open pentest pre-report"
+                  aria-label={`Open pentest pre-report for ${m.name}`}
+                >
+                  <FileText className="h-3 w-3" />
+                </CompactIconButton>
+              </div>
+              <FlagPill machine={m} onToggleUserFlag={onToggleUserFlag} onToggleRootFlag={onToggleRootFlag} />
             </div>
           </div>
         </>
@@ -340,6 +337,7 @@ const KanbanCard = React.memo<KanbanCardProps>(({
   return (
     prev.machine === next.machine &&
     prev.isActiveTarget === next.isActiveTarget &&
+    prev.justDropped === next.justDropped &&
     prev.prevLane === next.prevLane &&
     prev.nextLane === next.nextLane
   );
@@ -353,6 +351,7 @@ interface KanbanLaneProps {
   isDesktop: boolean;
   isMobileActive: boolean;
   isDraggingAny: boolean;
+  justDroppedId: string | null;
   laneMachines: Machine[];
   limit: number;
   setLaneLimits: React.Dispatch<React.SetStateAction<Record<string, number>>>;
@@ -364,11 +363,13 @@ interface KanbanLaneProps {
   handleSetTarget: (e: React.MouseEvent, id: string) => void;
   handleAdvance: (e: React.MouseEvent, m: Machine, nextStatus: PipelineStatus) => void;
   handleRetreat: (e: React.MouseEvent, m: Machine, prevStatus: PipelineStatus) => void;
+  onToggleUserFlag: (id: string) => void;
+  onToggleRootFlag: (id: string, hasRoot: boolean) => void;
   setReportMachineId: (id: string) => void;
 }
 
 const KanbanLane = React.memo<KanbanLaneProps>(({
-  lane, isPhone, isDesktop, isMobileActive, isDraggingAny, laneMachines, limit, setLaneLimits, displayedMachines, activeTargetId, prevLane, nextLane, setSelectedMachineId, handleSetTarget, handleAdvance, handleRetreat, setReportMachineId
+  lane, isPhone, isDesktop, isMobileActive, isDraggingAny, justDroppedId, laneMachines, limit, setLaneLimits, displayedMachines, activeTargetId, prevLane, nextLane, setSelectedMachineId, handleSetTarget, handleAdvance, handleRetreat, onToggleUserFlag, onToggleRootFlag, setReportMachineId
 }) => {
   const { setNodeRef, isOver } = useDroppable({
     id: lane.id,
@@ -392,10 +393,12 @@ const KanbanLane = React.memo<KanbanLaneProps>(({
     <div
       ref={setNodeRef}
       data-lane-id={lane.id}
-      className={`rounded-xl border transition-colors duration-150 machined-edge overflow-hidden surface-card-depth ${
+      className={`rounded-xl border transition-all duration-150 overflow-hidden surface-card-depth ${
         isOver 
           ? 'border-accent bg-accent/[0.10] ring-2 ring-accent/50' 
-          : 'border-subtle bg-surface-card/60'
+          : isDraggingAny
+          ? 'border-subtle bg-surface-sunken/80 opacity-85'
+          : 'border-subtle bg-surface-sunken/80'
       } backdrop-blur-sm ${
         isMobileActive ? 'flex flex-col' : 'hidden lg:flex lg:flex-col'
       } lg:h-[var(--kanban-h,calc(100vh-270px))] lg:min-h-[480px] lg:snap-start ${
@@ -436,6 +439,12 @@ const KanbanLane = React.memo<KanbanLaneProps>(({
         onScroll={handleLaneScroll}
         className={`flex-1 p-2 space-y-2 md:overflow-y-auto ${isDraggingAny ? '' : 'scroll-smooth'}`}
       >
+        {isDraggingAny && isOver && laneMachines.length > 0 && !isPhone && (
+          <div
+            aria-hidden="true"
+            className="h-10 rounded-lg border-2 border-dashed border-accent/60 bg-accent/10 transition-opacity duration-150"
+          />
+        )}
         {isPhone ? (
           // Phones: the same compact row the Cards layout uses (6+ targets per screen); stage moves go through the flags.
           // Only the open lane is mounted; the others are display:none on a phone, so their cards would be dead DOM.
@@ -444,11 +453,12 @@ const KanbanLane = React.memo<KanbanLaneProps>(({
           displayedMachines.map((m) => (
             <div
               key={m.id}
-              className="card-enter"
+              className={m.id === justDroppedId ? '' : 'card-enter'}
             >
               <KanbanCard
                 machine={m}
                 isActiveTarget={activeTargetId === m.id}
+                justDropped={m.id === justDroppedId}
                 prevLane={prevLane}
                 nextLane={nextLane}
                 onSelect={setSelectedMachineId}
@@ -456,13 +466,15 @@ const KanbanLane = React.memo<KanbanLaneProps>(({
                 onAdvance={handleAdvance}
                 onRetreat={handleRetreat}
                 onOpenReport={setReportMachineId}
+                onToggleUserFlag={onToggleUserFlag}
+                onToggleRootFlag={onToggleRootFlag}
               />
             </div>
           ))
         )}
 
         {laneMachines.length > displayedMachines.length && (
-          <div className="pt-2 pb-1 px-2 flex flex-col items-center gap-2 border-t border-subtle bg-surface-sunken/60 rounded-lg machined-edge">
+          <div className="pt-2 pb-1 px-2 flex flex-col items-center gap-2 border-t border-subtle bg-surface-sunken/60 rounded-lg">
             <div className="text-xs text-muted font-sans">
               Showing <span className="font-mono text-primary font-medium tabular-nums">{displayedMachines.length}</span> of <span className="font-mono text-primary font-medium tabular-nums">{laneMachines.length}</span> targets
             </div>
@@ -584,6 +596,8 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({ filteredMachines }) =>
   const {
     setSelectedMachineId,
     updateMachineStatus,
+    toggleUserFlag,
+    toggleRootFlag,
     activeTargetId,
     soundEnabled,
     setReportMachineId,
@@ -592,6 +606,8 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({ filteredMachines }) =>
     useShallow((s) => ({
       setSelectedMachineId: s.setSelectedMachineId,
       updateMachineStatus: s.updateMachineStatus,
+      toggleUserFlag: s.toggleUserFlag,
+      toggleRootFlag: s.toggleRootFlag,
       activeTargetId: s.activeTargetId,
       soundEnabled: s.soundEnabled,
       setReportMachineId: s.setReportMachineId,
@@ -604,7 +620,15 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({ filteredMachines }) =>
   const [laneLimits, setLaneLimits] = React.useState<Record<string, number>>({});
   const [mobileActiveLane, setMobileActiveLane] = React.useState<PipelineStatus>('backlog');
   const [activeDragMachine, setActiveDragMachine] = React.useState<Machine | null>(null);
+  const [justDroppedId, setJustDroppedId] = React.useState<string | null>(null);
+  const dropClearTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const isDraggingAny = activeDragMachine !== null;
+
+  React.useEffect(() => {
+    return () => {
+      if (dropClearTimerRef.current) clearTimeout(dropClearTimerRef.current);
+    };
+  }, []);
 
   // Fill the main scroll area: lane height = visible main height - board offset - 20px gap.
   // The wrapper's lg:-mb-7 cancels most of main's 48px bottom padding so no page-level scrollbar appears.
@@ -657,6 +681,14 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({ filteredMachines }) =>
     updateMachineStatus(m.id, prevStatus);
     if (useCtfStore.getState().soundEnabled) playCyberSound('toggle');
   }, [updateMachineStatus]);
+
+  const handleToggleRootFlag = React.useCallback((id: string, hasRoot: boolean) => {
+    toggleRootFlag(id);
+    if (!hasRoot) {
+      triggerRootCelebration();
+      if (useCtfStore.getState().soundEnabled) playCyberSound('root');
+    }
+  }, [toggleRootFlag]);
 
   const engage = useEngageTarget();
   const handleSetTarget = React.useCallback((e: React.MouseEvent, machineId: string) => {
@@ -732,6 +764,11 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({ filteredMachines }) =>
 
     if (machine && newStatus && machine.status !== newStatus) {
       if (soundEnabled) playCyberSound('flag');
+      if (dropClearTimerRef.current) clearTimeout(dropClearTimerRef.current);
+      setJustDroppedId(machine.id);
+      dropClearTimerRef.current = setTimeout(() => {
+        setJustDroppedId((curr) => (curr === machine.id ? null : curr));
+      }, 350);
       updateMachineStatus(machine.id, newStatus);
       if (entersRootStage(machine.status, newStatus)) {
         triggerRootCelebration();
@@ -796,6 +833,7 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({ filteredMachines }) =>
               isDesktop={isDesktop}
               isMobileActive={isMobileActive}
               isDraggingAny={isDraggingAny}
+              justDroppedId={justDroppedId}
               laneMachines={laneMachines}
               limit={limit}
               setLaneLimits={setLaneLimits}
@@ -807,6 +845,8 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({ filteredMachines }) =>
               handleSetTarget={handleSetTarget}
               handleAdvance={handleAdvance}
               handleRetreat={handleRetreat}
+              onToggleUserFlag={toggleUserFlag}
+              onToggleRootFlag={handleToggleRootFlag}
               setReportMachineId={setReportMachineId}
             />
           );
@@ -828,6 +868,8 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({ filteredMachines }) =>
               onAdvance={() => {}}
               onRetreat={() => {}}
               onOpenReport={() => {}}
+              onToggleUserFlag={() => {}}
+              onToggleRootFlag={() => {}}
             />
           </div>
         ) : null}

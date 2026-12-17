@@ -27,6 +27,7 @@ import {
 import { useCtfStore } from '../../store/useCtfStore';
 import { useShallow } from 'zustand/react/shallow';
 import { PipelineStatus, Machine } from '../../types';
+import { EASE_OUT } from '../../utils/motion';
 import { playCyberSound, sanitizeExternalUrl } from '../../utils/helpers';
 import { STARTING_POINT_HUB_LABEL, isStartingPointHubUrl } from '../../utils/roomLink';
 import { ChecklistWorkspace } from '../checklist/ChecklistWorkspace';
@@ -326,7 +327,7 @@ export const MachineDetailModal: React.FC = () => {
         role="dialog"
         aria-modal="true"
         aria-label={`Machine details for ${machine.name}`}
-        className="focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent fixed inset-y-0 right-0 w-full sm:max-w-3xl md:max-w-4xl h-full flex flex-col sm:rounded-l-2xl border-l border-subtle shadow-2xl bg-surface-base surface-elevated-depth machined-edge overflow-hidden"
+        className="focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent fixed inset-y-0 right-0 w-full sm:max-w-3xl md:max-w-4xl h-full flex flex-col sm:rounded-l-2xl border-l border-subtle shadow-2xl bg-surface-elevated surface-elevated-depth machined-edge overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header (Pinned at Top) */}
@@ -553,6 +554,14 @@ export const MachineDetailModal: React.FC = () => {
           />
         ) : (
           <div className="flex-1 overflow-y-auto p-4 sm:p-5 text-xs scrollbar-thin">
+          <AnimatePresence mode="wait" initial={false}>
+            <m.div
+              key={activeModalTab}
+              initial={{ opacity: 0, y: 3 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.11, ease: EASE_OUT }}
+            >
           {activeModalTab === 'commands' ? (
             <QuickCommandsTab machine={machine} />
           ) : activeModalTab === 'checklist' ? (
@@ -666,7 +675,7 @@ export const MachineDetailModal: React.FC = () => {
           />
 
           {machine.officialSynopsis && (
-            <div className="p-3.5 rounded-lg border border-callout-success-border bg-callout-success-bg space-y-2 machined-edge">
+            <div className="p-3.5 rounded-lg border border-callout-success-border bg-callout-success-bg space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs text-callout-success-fg font-semibold flex items-center gap-1.5">
                   <BookOpen className="w-3.5 h-3.5 text-callout-success-fg" /> Official HTB synopsis &amp; intel
@@ -718,6 +727,8 @@ export const MachineDetailModal: React.FC = () => {
           />
         </div>
       )}
+            </m.div>
+          </AnimatePresence>
     </div>
   )}
 

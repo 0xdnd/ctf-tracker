@@ -404,7 +404,7 @@ ${findingsBlock}
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-surface-sunken border border-subtle machined-edge">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-surface-card border border-subtle surface-card-depth">
         <div>
           <div className="text-xs text-callout-tip-fg font-semibold mb-1 flex items-center gap-1.5">
             <FileText className="w-3.5 h-3.5" /> Executive security assessment pre-report
@@ -441,7 +441,7 @@ ${findingsBlock}
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="p-3.5 rounded-xl bg-surface-sunken border border-subtle machined-edge">
+        <div className="p-3.5 rounded-xl bg-surface-sunken border border-subtle">
           <div className="text-xs text-tertiary font-semibold mb-1">Compromise status</div>
           <div className="text-sm font-semibold flex items-center gap-2">
             {machine.status === 'completed' || machine.status === 'root' ? (
@@ -459,7 +459,7 @@ ${findingsBlock}
             )}
           </div>
         </div>
-        <div className="p-3.5 rounded-xl bg-surface-sunken border border-subtle machined-edge">
+        <div className="p-3.5 rounded-xl bg-surface-sunken border border-subtle">
           <div className="text-xs text-tertiary font-semibold mb-1">Risk severity</div>
           {topFindingSummary ? (
             <div className="text-sm font-semibold text-callout-danger-fg flex items-center gap-1.5">
@@ -473,7 +473,7 @@ ${findingsBlock}
             </div>
           )}
         </div>
-        <div className="p-3.5 rounded-xl bg-surface-sunken border border-subtle machined-edge">
+        <div className="p-3.5 rounded-xl bg-surface-sunken border border-subtle">
           <div className="text-xs text-tertiary font-semibold mb-1">Total time logged</div>
           <div className="text-sm font-semibold text-callout-info-fg flex items-center gap-1.5 font-mono tabular-nums">
             <Clock className="w-4 h-4" />
@@ -482,7 +482,7 @@ ${findingsBlock}
         </div>
       </div>
 
-      <div className="p-4 rounded-2xl bg-surface-sunken/80 border border-subtle space-y-2 machined-edge">
+      <div className="p-4 rounded-2xl bg-surface-sunken/80 border border-subtle space-y-2">
         <div className="text-xs font-semibold text-callout-info-fg">1. Executive summary</div>
         <p className="text-muted leading-relaxed">
           During security validation on target host <strong className="text-primary">{machine.name}</strong> (
@@ -490,10 +490,10 @@ ${findingsBlock}
         </p>
       </div>
 
-      <div className="p-4 rounded-2xl bg-surface-sunken/80 border border-subtle space-y-3 machined-edge">
+      <div className="p-4 rounded-2xl bg-surface-sunken/80 border border-subtle space-y-3">
         <div className="text-xs font-semibold text-callout-success-fg">2. Attack chain &amp; proof of compromise</div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div className="p-3 rounded-lg bg-surface-card border border-subtle machined-edge">
+          <div className="p-3 rounded-lg bg-surface-card border border-subtle">
             <div className="text-xs text-callout-info-fg font-semibold mb-1 flex items-center justify-between">
               <span>User access flag</span>
               <span>{machine.userPwnedAt ? 'Pwned' : 'Pending'}</span>
@@ -502,7 +502,7 @@ ${findingsBlock}
               {machine.userFlag || (machine.userPwnedAt ? 'HTB{user_flag_verified}' : 'Not Captured')}
             </div>
           </div>
-          <div className="p-3 rounded-lg bg-surface-card border border-subtle machined-edge">
+          <div className="p-3 rounded-lg bg-surface-card border border-subtle">
             <div className="text-xs text-callout-success-fg font-semibold mb-1 flex items-center justify-between">
               <span>Root / system flag</span>
               <span>{machine.rootPwnedAt ? 'Rooted' : 'Pending'}</span>
@@ -513,7 +513,7 @@ ${findingsBlock}
           </div>
         </div>
         {machine.quickNotes && (
-          <div className="p-3 rounded-lg bg-surface-card border border-subtle space-y-1 machined-edge">
+          <div className="p-3 rounded-lg bg-surface-card border border-subtle space-y-1">
             <div className="text-xs text-tertiary font-semibold">Assessor Field Notes:</div>
             <div className="text-secondary">
               <ObsidianMarkdownBody

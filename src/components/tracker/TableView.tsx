@@ -75,6 +75,10 @@ interface TableRowProps {
   machine: Machine;
   isActiveTarget: boolean;
   soundEnabled: boolean;
+  rowIndex: number;
+  isKeyboardFocused?: boolean;
+  isScrolledX?: boolean;
+  canScrollRight?: boolean;
   /** Bulk-selection state; only the desktop table renders the checkbox. */
   isChecked?: boolean;
   onToggleCheck?: (id: string, shift: boolean) => void;
@@ -208,6 +212,10 @@ const TableRow = React.memo<TableRowProps>(({
   machine: m,
   isActiveTarget,
   soundEnabled,
+  rowIndex,
+  isKeyboardFocused = false,
+  isScrolledX = false,
+  canScrollRight = false,
   isChecked = false,
   onToggleCheck,
   onSelect,
@@ -219,17 +227,27 @@ const TableRow = React.memo<TableRowProps>(({
   onOpenReport,
   onOpenWriteup,
 }) => {
+  const isOdd = rowIndex % 2 === 1;
   const stickyCellBg = isActiveTarget
     ? 'bg-[color-mix(in_srgb,rgb(var(--border-accent))_15%,rgb(var(--surface-card)))] group-hover:bg-surface-hover'
     : isChecked
       ? 'bg-surface-sunken group-hover:bg-surface-hover'
-      : 'bg-surface-card group-hover:bg-surface-hover';
+      : isOdd
+        ? 'bg-[color-mix(in_srgb,rgb(var(--surface-sunken))_35%,rgb(var(--surface-card)))] group-hover:bg-surface-hover'
+        : 'bg-surface-card group-hover:bg-surface-hover';
 
   return (
     <tr
+      data-kb-focused={isKeyboardFocused ? 'true' : undefined}
       className={`interactive-surface hover:bg-surface-hover transition-colors group cursor-pointer border-b border-subtle ${
-        isActiveTarget ? 'bg-accent-muted shadow-[inset_0_0_0_1px_rgb(var(--border-accent)/0.35)]' : isChecked ? 'bg-surface-sunken' : 'bg-surface-card'
-      }`}
+        isActiveTarget
+          ? 'bg-accent-muted shadow-[inset_0_0_0_1px_rgb(var(--border-accent)/0.35)]'
+          : isChecked
+            ? 'bg-surface-sunken'
+            : isOdd
+              ? 'bg-surface-sunken/35'
+              : 'bg-surface-card'
+      } ${isKeyboardFocused ? 'shadow-[inset_3px_0_0_0_rgb(var(--accent))] bg-surface-hover/80' : ''}`}
       onClick={() => onSelect(m.id)}
     >
       {/* Bulk select */}
@@ -248,7 +266,7 @@ const TableRow = React.memo<TableRowProps>(({
       </td>
 
       {/* Target name & IP */}
-      <td className={`sticky left-10 z-[1] ${stickyCellBg} border-r border-subtle/60 py-2.5 px-3`}>
+      <td className={`sticky left-10 z-[1] ${stickyCellBg} border-r border-subtle/60 py-2.5 px-3 transition-shadow ${isScrolledX ? 'shadow-[4px_0_8px_-4px_rgb(0_0_0/0.28)]' : ''}`}>
         <div className="flex items-center gap-2.5">
           <PlatformIcon platform={m.platform} className="w-4 h-4 flex-shrink-0" />
           <div>
@@ -280,7 +298,7 @@ const TableRow = React.memo<TableRowProps>(({
       </td>
 
       {/* Platform */}
-      <td className="py-2.5 px-2 max-[1535px]:hidden">
+      <td className="py-2.5 px-2 max-[1023px]:hidden">
         <PlatformBadge platform={m.platform} size="sm" />
       </td>
 
@@ -352,7 +370,7 @@ const TableRow = React.memo<TableRowProps>(({
       </td>
 
       {/* Actions */}
-      <td className={`sticky right-0 z-[1] ${stickyCellBg} border-l border-subtle/60 py-2.5 px-4 text-right pr-4 whitespace-nowrap min-w-[136px]`} onClick={(e) => e.stopPropagation()}>
+      <td className={`sticky right-0 z-[1] ${stickyCellBg} border-l border-subtle/60 py-2.5 px-4 text-right pr-4 whitespace-nowrap min-w-[136px] transition-shadow ${canScrollRight ? 'shadow-[-4px_0_8px_-4px_rgb(0_0_0/0.28)]' : ''}`} onClick={(e) => e.stopPropagation()}>
         <RowActions
           machine={m}
           isActiveTarget={isActiveTarget}
@@ -369,7 +387,7 @@ const TableRow = React.memo<TableRowProps>(({
 
 const HEADERS: { label: string; field?: SortField; className: string }[] = [
   { label: 'Target', field: 'name', className: 'sticky left-10 z-20 bg-surface-base py-3 px-3' },
-  { label: 'Platform', field: 'platform', className: 'py-3 px-2 min-w-[96px] whitespace-nowrap max-[1535px]:hidden' },
+  { label: 'Platform', field: 'platform', className: 'py-3 px-2 min-w-[96px] whitespace-nowrap max-[1023px]:hidden' },
   { label: 'OS', field: 'os', className: 'py-3 px-2 min-w-[110px] whitespace-nowrap' },
   { label: 'Difficulty', field: 'difficulty', className: 'py-3 px-2 min-w-[112px] whitespace-nowrap' },
   { label: 'Status', field: 'status', className: 'py-3 px-2 min-w-[112px] whitespace-nowrap' },
@@ -554,6 +572,8 @@ export const TableView: React.FC<TableViewProps> = ({ filteredMachines }) => {
   }, [selectedIds, deleteMachine, clearSelection]);
 
   const parentRef = useRef<HTMLDivElement>(null);
+  const [focusedIndex, setFocusedIndex] = useState(-1);
+  const [scrollShadows, setScrollShadows] = useState({ left: false, right: false });
 
   const rowVirtualizer = useVirtualizer({
     count: sortedMachines.length,
@@ -561,6 +581,70 @@ export const TableView: React.FC<TableViewProps> = ({ filteredMachines }) => {
     estimateSize: () => 52,
     overscan: 12,
   });
+
+  useEffect(() => {
+    setFocusedIndex((prev) => (prev >= sortedMachines.length ? sortedMachines.length - 1 : prev));
+  }, [sortedMachines.length]);
+
+  useEffect(() => {
+    const el = parentRef.current;
+    if (!el || isBelowSm) return;
+    const syncShadows = () => {
+      const left = el.scrollLeft > 4;
+      const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 4;
+      setScrollShadows((prev) => (prev.left === left && prev.right === right ? prev : { left, right }));
+    };
+    syncShadows();
+    el.addEventListener('scroll', syncShadows, { passive: true });
+    window.addEventListener('resize', syncShadows);
+    return () => {
+      el.removeEventListener('scroll', syncShadows);
+      window.removeEventListener('resize', syncShadows);
+    };
+  }, [isBelowSm, sortedMachines.length]);
+
+  useEffect(() => {
+    if (isBelowSm || sortedMachines.length === 0) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target instanceof Element ? e.target : null;
+      const activeEl = document.activeElement instanceof Element ? document.activeElement : null;
+      if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
+      if (activeEl?.closest('input, textarea, select, [contenteditable="true"]')) return;
+      if (document.querySelector('[role="dialog"], [role="alertdialog"]')) return;
+
+      if (e.key === 'j' || e.key === 'J') {
+        e.preventDefault();
+        setFocusedIndex((prev) => {
+          const next = prev < 0 ? 0 : Math.min(sortedMachines.length - 1, prev + 1);
+          rowVirtualizer.scrollToIndex(next, { align: 'auto' });
+          return next;
+        });
+      } else if (e.key === 'k' || e.key === 'K') {
+        e.preventDefault();
+        setFocusedIndex((prev) => {
+          const next = prev <= 0 ? 0 : Math.max(0, prev - 1);
+          rowVirtualizer.scrollToIndex(next, { align: 'auto' });
+          return next;
+        });
+      } else if (e.key === ' ') {
+        const interactiveTarget = target ?? activeEl;
+        if (
+          interactiveTarget &&
+          interactiveTarget !== parentRef.current &&
+          interactiveTarget.closest('button, a, label, [role="button"], [role="menuitem"], [role="option"], [role="checkbox"]')
+        ) {
+          return;
+        }
+        if (focusedIndex >= 0 && sortedMachines[focusedIndex]) {
+          e.preventDefault();
+          setSelectedMachineId(sortedMachines[focusedIndex].id);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isBelowSm, sortedMachines, focusedIndex, rowVirtualizer, setSelectedMachineId]);
 
   const virtualRows = rowVirtualizer.getVirtualItems();
   const totalSize = rowVirtualizer.getTotalSize();
@@ -578,8 +662,11 @@ export const TableView: React.FC<TableViewProps> = ({ filteredMachines }) => {
 
   const handleToggleRootFlag = useCallback((id: string, hasRoot: boolean) => {
     toggleRootFlag(id);
-    if (!hasRoot) triggerRootCelebration();
-  }, [toggleRootFlag]);
+    if (!hasRoot) {
+      triggerRootCelebration();
+      if (soundEnabled) playCyberSound('root');
+    }
+  }, [toggleRootFlag, soundEnabled]);
 
   const engage = useEngageTarget();
   const handleEngageTarget = useCallback((id: string) => engage(id), [engage]);
@@ -598,10 +685,14 @@ export const TableView: React.FC<TableViewProps> = ({ filteredMachines }) => {
     navigate(`/writeup/${id}`);
   }, [setWriteupMachineId, setActiveTab, navigate]);
 
-  const rowProps = (m: Machine): TableRowProps => ({
+  const rowProps = (m: Machine, rowIndex: number): TableRowProps => ({
     machine: m,
     isActiveTarget: activeTargetId === m.id,
     soundEnabled,
+    rowIndex,
+    isKeyboardFocused: rowIndex === focusedIndex,
+    isScrolledX: scrollShadows.left,
+    canScrollRight: scrollShadows.right,
     isChecked: selectedIds.has(m.id),
     onToggleCheck: handleToggleCheck,
     onSelect: setSelectedMachineId,
@@ -744,7 +835,7 @@ export const TableView: React.FC<TableViewProps> = ({ filteredMachines }) => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={TACTICAL_SPRING}
-      className="rounded-2xl border border-subtle bg-surface-card overflow-hidden text-xs pb-4 mb-20 surface-card-depth machined-edge"
+      className="rounded-2xl border border-subtle bg-surface-card overflow-hidden text-xs pb-4 mb-20 surface-card-depth"
     >
       <div
         ref={parentRef}
@@ -755,7 +846,7 @@ export const TableView: React.FC<TableViewProps> = ({ filteredMachines }) => {
         className="overflow-x-auto max-h-[calc(100vh-230px)] overflow-y-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
       >
         <table className="w-full min-w-[900px] min-[1536px]:min-w-[1120px] text-left border-collapse">
-          <thead className="sticky top-0 z-10 bg-surface-base/95 backdrop-blur-sm border-b border-subtle text-xs text-muted font-sans font-semibold machined-edge">
+          <thead className="sticky top-0 z-10 bg-surface-base/95 backdrop-blur-sm border-b border-subtle text-xs text-muted font-sans font-semibold">
             <tr>
               <th className="sticky left-0 z-20 bg-surface-base py-3 pl-4 pr-0 w-10">
                 <label className={CHECK_CELL}>
@@ -810,7 +901,7 @@ export const TableView: React.FC<TableViewProps> = ({ filteredMachines }) => {
             {virtualRows.map((virtualRow) => {
               const m = sortedMachines[virtualRow.index];
               if (!m) return null;
-              return <TableRow key={m.id} {...rowProps(m)} />;
+              return <TableRow key={m.id} {...rowProps(m, virtualRow.index)} />;
             })}
             {paddingBottom > 0 && (
               <tr>
