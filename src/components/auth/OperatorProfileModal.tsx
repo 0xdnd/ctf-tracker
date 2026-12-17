@@ -237,7 +237,7 @@ export const OperatorProfileModal: React.FC = () => {
                         <Edit3 className="w-3 h-3" />
                       </CompactIconButton>
                       <span
-                        className={`px-1.5 py-0.5 rounded text-[11px] font-semibold ${gamification.currentRank.badgeColor} bg-surface-inverse border border-current`}
+                        className={`px-1.5 py-0.5 rounded text-[11px] font-semibold ${gamification.currentRank.inverseBadgeColor} bg-surface-inverse border border-current`}
                       >
                         {gamification.currentRank.tier} {gamification.currentRank.title}
                       </span>

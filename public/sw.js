@@ -38,6 +38,11 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  // Only cache GET requests (leave POST/PUT/DELETE/HEAD untouched)
+  if (event.request.method !== 'GET') {
+    return;
+  }
+
   const url = new URL(event.request.url);
 
   // Strict Zero-Egress Air-Gap invariant: Never intercept or proxy cross-origin requests
@@ -53,9 +58,9 @@ self.addEventListener('fetch', (event) => {
           if (response.ok) {
             // Clone synchronously, before the body is handed to the page
             const pageCopy = response.clone();
-            caches.open(CACHE_VERSION).then((cache) => {
-              cache.put(event.request, pageCopy);
-            });
+            event.waitUntil(
+              caches.open(CACHE_VERSION).then((cache) => cache.put(event.request, pageCopy))
+            );
           }
           return response;
         })
@@ -74,23 +79,26 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Same-origin asset caching:
-  // Hashed build assets in /assets/ are immutable -> Cache-First
+  // Hashed build assets in /assets/ are immutable -> strict Cache-First (no redundant fetch on hit)
   // Other resources -> Stale-While-Revalidate
   event.respondWith(
     caches.match(event.request).then((hit) => {
+      if (url.pathname.includes('/assets/') && hit) {
+        return hit;
+      }
+
       const fetchPromise = fetch(event.request)
         .then((response) => {
-          if (response.ok && event.request.method === 'GET') {
+          if (response.ok) {
             const clone = response.clone();
-            caches.open(CACHE_VERSION).then((cache) => cache.put(event.request, clone));
+            event.waitUntil(
+              caches.open(CACHE_VERSION).then((cache) => cache.put(event.request, clone))
+            );
           }
           return response;
         })
         .catch(() => hit || Response.error());
 
-      if (url.pathname.includes('/assets/')) {
-        return hit || fetchPromise;
-      }
       if (hit) {
         event.waitUntil(fetchPromise);
         return hit;

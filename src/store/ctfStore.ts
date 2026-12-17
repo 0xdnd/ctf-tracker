@@ -37,7 +37,7 @@ import {
   handleRestoreLockStorageEvent,
   handleRestoreBroadcast,
   onRestoreLockReleased,
-} from './preMigrationBackup';
+} from './preMigrationGate';
 import { syncChannel } from '../utils/crossTabChannel';
 import { refreshBuiltInCheatsheets } from '../utils/cheatsheetRefresh';
 import { useToastStore } from './useToastStore';

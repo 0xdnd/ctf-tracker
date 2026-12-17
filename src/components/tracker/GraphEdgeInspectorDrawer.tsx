@@ -233,6 +233,7 @@ export const GraphEdgeInspectorDrawer: React.FC<GraphEdgeInspectorDrawerProps> =
             exit="exit"
             className="fixed inset-y-0 right-0 z-10 w-full max-w-md bg-surface-elevated border-l border-subtle shadow-2xl flex flex-col font-sans machined-edge pointer-events-auto"
             role="dialog"
+            aria-modal="true"
             aria-label="Attack Vector Inspector"
           >
       {/* Header */}

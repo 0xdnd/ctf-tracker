@@ -6,6 +6,7 @@ import { Modal } from '../common/Modal';
 import { CyberButton } from '../common/CyberButton';
 import { IconButton } from '../common/IconButton';
 import { SegmentedControl } from '../common/SegmentedControl';
+import { ScrollFade } from '../common/ScrollFade';
 import { confirmAction } from '../../store/useConfirmStore';
 import PreUpdateSnapshots from './PreUpdateSnapshots';
 import { playCyberSound, triggerRootCelebration } from '../../utils/helpers';
@@ -167,30 +168,32 @@ export const BackupModal: React.FC = () => {
         {/* Tab Navigation */}
         <div
           data-tour="backup-tabs"
-          className="border-b border-subtle bg-surface-sunken px-4 py-2 flex-shrink-0"
+          className="border-b border-subtle bg-surface-sunken px-4 py-2 flex-shrink-0 min-w-0"
         >
-          <SegmentedControl<'backup' | 'bulk_pwn'>
-            ariaLabel="Backup sections"
-            mode="group"
-            size="md"
-            value={activeTab}
-            onChange={(tab) => {
-              setActiveTab(tab);
-              if (soundEnabled) playCyberSound('click');
-            }}
-            options={[
-              {
-                value: 'backup',
-                label: 'Backup',
-                icon: <Package className="w-3.5 h-3.5" />,
-              },
-              {
-                value: 'bulk_pwn',
-                label: 'Bulk import (HTB / THM / PG / VulnHub)',
-                icon: <Zap className="w-3.5 h-3.5" />,
-              },
-            ]}
-          />
+          <ScrollFade fadeSize="2rem" className="max-w-full">
+            <SegmentedControl<'backup' | 'bulk_pwn'>
+              ariaLabel="Backup sections"
+              mode="group"
+              size="md"
+              value={activeTab}
+              onChange={(tab) => {
+                setActiveTab(tab);
+                if (soundEnabled) playCyberSound('click');
+              }}
+              options={[
+                {
+                  value: 'backup',
+                  label: 'Backup',
+                  icon: <Package className="w-3.5 h-3.5" />,
+                },
+                {
+                  value: 'bulk_pwn',
+                  label: 'Bulk import (HTB / THM / PG / VulnHub)',
+                  icon: <Zap className="w-3.5 h-3.5" />,
+                },
+              ]}
+            />
+          </ScrollFade>
         </div>
 
         {/* Content */}

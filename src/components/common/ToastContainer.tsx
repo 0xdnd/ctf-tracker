@@ -11,7 +11,7 @@ export const ToastContainer: React.FC = () => {
     <div
       role="region"
       aria-label="Notifications"
-      className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] md:bottom-5 right-3 md:right-5 z-[9999] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-1 md:px-0"
+      className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] md:bottom-16 inset-x-3 md:inset-x-auto md:right-5 z-[9999] flex flex-col gap-2 pointer-events-none max-w-[calc(100vw-1.5rem)] sm:max-w-sm md:w-full"
     >
       <AnimatePresence mode="popLayout">
         {toasts.map((t) => {

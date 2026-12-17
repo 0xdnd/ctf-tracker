@@ -147,8 +147,17 @@ export const OnboardingLayer: React.FC = () => {
   }, [modalOpen]);
   const examLive = examStatus === 'running' || examStatus === 'paused';
   const routeGuideId = guideIdForPath(pathname, examLive);
-  // Subscribed so the route's tip appears or goes away on its own, for example when the catalog finishes loading.
-  const routeTipOk = useCtfStore(() => (routeGuideId ? guideTipAvailability(routeGuideId, pathname).available : false));
+  const needsMachineCatalog = routeGuideId === 'machine' || routeGuideId === 'focus';
+  const isCatalogLoaded = useCtfStore((st) => st.isCatalogLoaded);
+  const routeMachines = useCtfStore((st) => (needsMachineCatalog ? st.machines : null));
+  const routeActiveTargetId = useCtfStore((st) => (needsMachineCatalog ? st.activeTargetId : null));
+  // Subscribed only to availability-relevant slices so 1Hz timer ticks do not re-evaluate tip availability.
+  const routeTipOk = React.useMemo(
+    () => (routeGuideId ? guideTipAvailability(routeGuideId, pathname).available : false),
+    // routeMachines / routeActiveTargetId / isCatalogLoaded / examStatus trigger re-check when availability inputs change
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [routeGuideId, pathname, examStatus, isCatalogLoaded, routeMachines, routeActiveTargetId],
+  );
 
   // launchGuide lives in the store, which has no router of its own.
   const routerRef = useRef({ navigate, pathname });

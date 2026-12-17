@@ -1,5 +1,6 @@
 import React from 'react';
 import { X } from 'lucide-react';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
 import {
   NmapPopoverPanel,
   SnippetsPopoverPanel,
@@ -44,6 +45,26 @@ const AI_BRIEF_MODES: readonly { mode: AiBriefMode; label: string; hint: string 
   { mode: 'findings', label: 'Extract findings table', hint: 'Build Severity / CWE / Remediation matrix' },
 ];
 
+interface TrappedPopoverShellProps {
+  ariaLabel: string;
+  className: string;
+  onClose: () => void;
+  children: React.ReactNode;
+}
+
+const TrappedPopoverShell: React.FC<TrappedPopoverShellProps> = ({ ariaLabel, className, onClose, children }) => {
+  const trapRef = useFocusTrap<HTMLDivElement>({
+    isActive: true,
+    onClose,
+    autoFocusFirst: true,
+  });
+  return (
+    <div ref={trapRef} role="dialog" aria-modal="true" aria-label={ariaLabel} className={className}>
+      {children}
+    </div>
+  );
+};
+
 interface WriteupToolbarPopoverLayerProps {
   activePopover: ActiveToolbarPopover;
   selectedMachine: Machine | undefined;
@@ -83,10 +104,11 @@ export const WriteupToolbarPopoverLayer: React.FC<WriteupToolbarPopoverLayerProp
 
   if (activePopover === 'code-lang') {
     return (
-      <div
-        role="dialog"
-        aria-label="Choose code block language"
-        className="absolute left-2 top-full mt-1 z-50 w-56 rounded-xl border border-strong bg-surface-elevated p-2 shadow-2xl space-y-1.5"
+      <TrappedPopoverShell
+        key="code-lang"
+        ariaLabel="Choose code block language"
+        onClose={onClose}
+        className="popover-enter absolute left-2 top-full mt-1 z-50 w-56 max-w-[calc(100vw-1rem)] rounded-xl border border-strong bg-surface-elevated p-2 shadow-2xl space-y-1.5"
       >
         <div className="text-[11px] font-semibold text-muted px-1">Insert code block</div>
         <div className="flex flex-wrap gap-1">
@@ -104,16 +126,17 @@ export const WriteupToolbarPopoverLayer: React.FC<WriteupToolbarPopoverLayerProp
             </button>
           ))}
         </div>
-      </div>
+      </TrappedPopoverShell>
     );
   }
 
   if (activePopover === 'callout') {
     return (
-      <div
-        role="dialog"
-        aria-label="Choose callout style"
-        className="absolute left-2 top-full mt-1 z-50 w-60 rounded-xl border border-strong bg-surface-elevated p-1.5 shadow-2xl space-y-0.5"
+      <TrappedPopoverShell
+        key="callout"
+        ariaLabel="Choose callout style"
+        onClose={onClose}
+        className="popover-enter absolute left-2 top-full mt-1 z-50 w-60 max-w-[calc(100vw-1rem)] rounded-xl border border-strong bg-surface-elevated p-1.5 shadow-2xl space-y-0.5"
       >
         {CALLOUT_TYPES.map((item) => (
           <button
@@ -129,7 +152,7 @@ export const WriteupToolbarPopoverLayer: React.FC<WriteupToolbarPopoverLayerProp
             <span className="text-[11px] text-muted truncate">{item.hint}</span>
           </button>
         ))}
-      </div>
+      </TrappedPopoverShell>
     );
   }
 
@@ -197,10 +220,11 @@ export const WriteupToolbarPopoverLayer: React.FC<WriteupToolbarPopoverLayerProp
 
   if (activePopover === 'templates') {
     return (
-      <div
-        role="dialog"
-        aria-label="Report templates"
-        className="absolute right-2 top-full mt-1 z-50 w-72 rounded-xl border border-strong bg-surface-elevated p-2 shadow-2xl whitespace-normal"
+      <TrappedPopoverShell
+        key="templates"
+        ariaLabel="Report templates"
+        onClose={onClose}
+        className="popover-enter absolute right-2 top-full mt-1 z-50 w-72 max-w-[calc(100vw-1rem)] rounded-xl border border-strong bg-surface-elevated p-2 shadow-2xl whitespace-normal"
       >
         <div className="px-2 py-1 text-[11px] font-semibold text-muted">Choose report structure</div>
         <div className="space-y-1">
@@ -219,15 +243,16 @@ export const WriteupToolbarPopoverLayer: React.FC<WriteupToolbarPopoverLayerProp
             </button>
           ))}
         </div>
-      </div>
+      </TrappedPopoverShell>
     );
   }
 
   return (
-    <div
-      role="dialog"
-      aria-label="Copy AI Report Brief"
-      className="absolute right-2 top-full mt-1 z-50 w-72 rounded-xl border border-strong bg-surface-elevated p-2.5 shadow-2xl whitespace-normal space-y-2"
+    <TrappedPopoverShell
+      key="ai-brief"
+      ariaLabel="Copy AI Report Brief"
+      onClose={onClose}
+      className="popover-enter absolute right-2 top-full mt-1 z-50 w-72 max-w-[calc(100vw-1rem)] rounded-xl border border-strong bg-surface-elevated p-2.5 shadow-2xl whitespace-normal space-y-2"
     >
       <div>
         <div className="text-xs font-semibold text-primary">Offline AI Report Brief</div>
@@ -261,7 +286,7 @@ export const WriteupToolbarPopoverLayer: React.FC<WriteupToolbarPopoverLayerProp
         />
         <span>Include flags &amp; vault secrets (redacted by default)</span>
       </label>
-    </div>
+    </TrappedPopoverShell>
   );
 };
 

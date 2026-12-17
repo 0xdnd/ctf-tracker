@@ -4,11 +4,14 @@ import { encodeUtf16LeBase64 } from '../../utils/shellEncoders';
 import { safeCopyToClipboard, playCyberSound } from '../../utils/helpers';
 import { toast } from '../../store/useToastStore';
 import { useCtfStore } from '../../store/useCtfStore';
+import { useShallow } from 'zustand/react/shallow';
 import { CyberButton } from '../common/CyberButton';
 
 export const PowerShellEncoderTool: React.FC = () => {
   const uid = useId();
-  const { globalVars, soundEnabled } = useCtfStore();
+  const { globalVars, soundEnabled } = useCtfStore(
+    useShallow((s) => ({ globalVars: s.globalVars, soundEnabled: s.soundEnabled }))
+  );
   const lhost = globalVars.lhost || '10.10.14.X';
   const lport = globalVars.lport || '4444';
 

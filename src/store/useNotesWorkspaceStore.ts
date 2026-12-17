@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { CptsNoteEntry, getAllCptsNotes } from '../utils/obsidianManualUtils';
+import type { CptsNoteEntry } from '../utils/obsidianManualUtils';
+import { getAllCptsNotes } from '../utils/userNotePool';
 import { useCtfStore } from './useCtfStore';
 import { INITIAL_CHEATSHEET } from '../data/cheatsheetsData';
 import type { CheatsheetCommand } from '../types';

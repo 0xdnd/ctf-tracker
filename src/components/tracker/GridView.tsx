@@ -94,6 +94,8 @@ const GridCard = React.memo<GridCardProps>(({
     if (!files || files.length === 0) return;
 
     const file = files[0];
+    const MAX_CARD_DROP_BYTES = 3 * 1024 * 1024;
+    const slice = file.size > MAX_CARD_DROP_BYTES ? file.slice(0, MAX_CARD_DROP_BYTES) : file;
     const reader = new FileReader();
     reader.onload = (event) => {
       const content = event.target?.result as string;
@@ -112,7 +114,7 @@ const GridCard = React.memo<GridCardProps>(({
       }
       setTimeout(() => setScanToast(null), 3000);
     };
-    reader.readAsText(file);
+    reader.readAsText(slice);
   };
 
   const statusDot =

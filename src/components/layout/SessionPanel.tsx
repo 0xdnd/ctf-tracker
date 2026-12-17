@@ -263,6 +263,20 @@ const SessionPanel: React.FC<SessionPanelProps> = ({ position, panelRef, initial
           e.preventDefault();
           e.stopPropagation();
           onClose(true);
+          return;
+        }
+        // Shift+Tab from the first control returns focus directly to the Session trigger button;
+        // forward Tab past the last control lets native focus move on and SessionDropdown's focusin listener closes the panel.
+        if (e.key === 'Tab' && e.shiftKey && panelRef.current) {
+          const focusables = Array.from(
+            panelRef.current.querySelectorAll<HTMLElement>(
+              'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+            )
+          ).filter((el) => el.offsetParent !== null);
+          if (focusables.length === 0 || document.activeElement === focusables[0] || document.activeElement === panelRef.current) {
+            e.preventDefault();
+            onClose(true);
+          }
         }
       }}
       style={{

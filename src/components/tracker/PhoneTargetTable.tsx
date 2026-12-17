@@ -98,7 +98,16 @@ const PhoneRow = React.memo<RowProps>(({
         </label>
       </td>
       <td className="min-w-0 py-1.5 pl-1 pr-2">
-        <div className="truncate font-sans text-sm font-semibold leading-5 text-primary">{m.name}</div>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onSelect(m.id);
+          }}
+          className="ui-focus-tight block max-w-full truncate rounded text-left font-sans text-sm font-semibold leading-5 text-primary hover:text-accent cursor-pointer"
+        >
+          {m.name}
+        </button>
         <div role="presentation" onClick={(e) => e.stopPropagation()} className="leading-4">
           <CompactIp machine={m} soundEnabled={soundEnabled} onSetAssignIp={onSetAssignIp} onNote={onAnnounce} className="tap-target [@media(pointer:coarse)]:min-h-11" />
         </div>

@@ -142,7 +142,7 @@ export const UnifiedHeader: React.FC = () => {
     </>
   );
   const brand = (
-      <div className="flex items-center flex-shrink-0">
+      <div className="flex items-center flex-shrink-0" data-tauri-drag-region="false">
         {isTauriTarget() ? (
           <Link to="/tracker" className={brandCls} title="ZeroBox">
             {brandInner}

@@ -400,7 +400,7 @@ const CheatsheetViewContent: React.FC<CheatsheetViewProps> = ({ defaultMode }) =
     return (
       <div
         data-testid="standalone-popout-window"
-        className="fixed inset-0 w-full h-full min-h-screen bg-surface-sunken z-[99999] overflow-hidden flex flex-col"
+        className="fixed inset-0 w-full h-full min-h-screen bg-surface-sunken z-50 overflow-hidden flex flex-col"
       >
         {renderWorkspacePanes('popout')}
       </div>

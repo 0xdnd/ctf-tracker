@@ -28,7 +28,7 @@ export const OperatorTrophiesTab: React.FC<{ gamification: GamificationReport }>
               <div className="flex items-center gap-2">
                 <span className="text-xs text-on-inverse-muted font-medium">Operator status</span>
                 <span
-                  className={`px-2 py-0.5 rounded text-[11px] font-semibold ${gamification.currentRank.badgeColor} bg-surface-inverse border border-current`}
+                  className={`px-2 py-0.5 rounded text-[11px] font-semibold ${gamification.currentRank.inverseBadgeColor} bg-surface-inverse border border-current`}
                 >
                   {gamification.currentRank.tier}
                 </span>

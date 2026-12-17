@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Copy, Check, Terminal, Server, Laptop, Wrench } from 'lucide-react';
 import { useCtfStore } from '../../store/useCtfStore';
+import { useShallow } from 'zustand/react/shallow';
 import { useEffectiveGlobalVars } from '../../hooks/useActiveTargetIp';
 import { safeCopyToClipboard, playCyberSound } from '../../utils/helpers';
 import { toast } from '../../store/useToastStore';
@@ -12,7 +13,9 @@ import {
 } from '../../utils/offensiveTransferUtils';
 
 export const FileTransferCheatsheet: React.FC = () => {
-  const { globalVars, soundEnabled } = useCtfStore();
+  const { globalVars, soundEnabled } = useCtfStore(
+    useShallow((s) => ({ globalVars: s.globalVars, soundEnabled: s.soundEnabled }))
+  );
   const effectiveVars = useEffectiveGlobalVars(globalVars);
   const [filterOs, setFilterOs] = useState<'all' | 'windows' | 'linux' | 'server'>('all');
   const [selectedTool, setSelectedTool] = useState<string>('linpeas.sh');

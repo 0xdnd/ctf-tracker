@@ -60,4 +60,7 @@ export { BRAND_THEMES, ZEROBOX_BRAND, applyThemePreset, normalizeThemePreset } f
 export type { BrandTheme, CoreThemePreset, LegacyThemePreset, ThemePreset, UiScale } from './ctfTheme';
 export { adoptStoredVaultNotes, broadcastCrossTabMessage, broadcastVaultNotesUpdated } from './ctfVaultNotes';
 export { normalizeMachineSlug } from './machineNormalization';
-export { listPreMigrationBackups, restorePreMigrationBackup } from './preMigrationBackup';
+export const listPreMigrationBackups = () => import('./preMigrationBackup').then((m) => m.listPreMigrationBackups());
+export const restorePreMigrationBackup = (key: string, options?: { reload?: () => void; settleMs?: number }) =>
+  import('./preMigrationBackup').then((m) => m.restorePreMigrationBackup(key, options));
+

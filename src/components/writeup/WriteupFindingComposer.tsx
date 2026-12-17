@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { ShieldAlert, X } from 'lucide-react';
 import type { FindingSeverityOption, StructuredFindingInput } from '../../utils/writeupTemplates';
 import { CyberButton } from '../common/CyberButton';
@@ -51,12 +52,21 @@ export const WriteupFindingComposer: React.FC<WriteupFindingComposerProps> = ({
     });
   };
 
+  const trapRef = useFocusTrap<HTMLFormElement>({
+    isActive: true,
+    onClose: onCancel,
+    autoFocusFirst: false,
+  });
+
   return (
     <form
+      ref={trapRef}
+      role="dialog"
+      aria-modal="true"
       onSubmit={handleSubmit}
       data-testid="finding-composer-form"
       aria-label="Add structured finding"
-      className="rounded-xl border border-strong bg-surface-elevated p-3 shadow-xl space-y-2.5 text-xs"
+      className="popover-enter rounded-xl border border-strong bg-surface-elevated p-3 shadow-xl space-y-2.5 text-xs"
     >
       <div className="flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 font-semibold text-primary">

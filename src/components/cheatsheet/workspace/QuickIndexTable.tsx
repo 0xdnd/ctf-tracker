@@ -56,7 +56,18 @@ export const QuickIndexTable: React.FC<QuickIndexTableProps> = ({
                     {note.subCategory || note.category}
                   </td>
                   <td className="py-2 px-3 font-medium text-primary group-hover:text-accent">
-                    {note.titleEn || note.title}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openFromResults(note);
+                        setObsidianNavView('files');
+                        if (isNarrow) closeDrawers();
+                      }}
+                      className="ui-focus-tight rounded text-left hover:text-accent cursor-pointer"
+                    >
+                      {note.titleEn || note.title}
+                    </button>
                     <NoteMatchSnippets markdown={note.rawMarkdown} query={deferredSearchQuery} />
                   </td>
                   <td className="py-2 px-3 text-center">
@@ -78,7 +89,7 @@ export const QuickIndexTable: React.FC<QuickIndexTableProps> = ({
                         setObsidianNavView('files');
                         if (isNarrow) closeDrawers();
                       }}
-                      className="px-2.5 py-1 rounded bg-accent text-on-accent text-[11px] font-semibold hover:bg-accent-hover transition-colors"
+                      className="ui-focus-tight px-2.5 py-1 rounded bg-accent text-on-accent text-[11px] font-semibold hover:bg-accent-hover transition-colors cursor-pointer [@media(pointer:coarse)]:min-h-11"
                     >
                       Open
                     </button>

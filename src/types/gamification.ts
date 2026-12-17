@@ -6,6 +6,8 @@ export interface OperatorRank {
   minXp: number;
   maxXp: number | null;
   badgeColor: string;
+  /** High-contrast foreground token for permanently dark `--surface-inverse` pills in both Light and Dark themes. */
+  inverseBadgeColor: string;
   accentBorder: string;
   accentBg: string;
   iconName: string;

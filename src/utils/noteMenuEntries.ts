@@ -4,7 +4,7 @@ import type { SplitOrientation } from '../types/workspace';
 import { copyNoteMarkdown, downloadNoteMarkdown, sendNoteToReport } from './noteActions';
 import { copyShareLink } from './shareLink';
 import { playCyberSound } from './helpers';
-import { isTauriTarget } from './runtimeTarget';
+import { openPopoutWindow } from './openInNewTab';
 import { useToastStore } from '../store/useToastStore';
 import { confirmAction } from '../store/useConfirmStore';
 
@@ -115,10 +115,11 @@ export function buildNoteMenuEntries(ctx: NoteMenuContext): NoteMoreMenuEntry[] 
           onOpen();
           return;
         }
-        const popoutUrl = isTauriTarget()
-          ? `${window.location.origin}${window.location.pathname}#/field-manual?note=${note.id}&popout=true`
-          : `${window.location.origin}/field-manual?note=${note.id}&popout=true`;
-        window.open(popoutUrl, `ZeroBoxFieldManual_${note.id}`, 'width=1100,height=850,menubar=no,status=no,toolbar=no');
+        openPopoutWindow(`/field-manual?note=${encodeURIComponent(note.id)}&popout=true`, {
+          windowName: `ZeroBoxFieldManual_${note.id}`,
+          title: `${note.title || 'Field Manual'} — ZeroBox`,
+          features: 'width=1100,height=850,menubar=no,status=no,toolbar=no',
+        });
       }),
     );
   }

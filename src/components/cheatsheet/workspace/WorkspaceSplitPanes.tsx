@@ -1,5 +1,5 @@
 import React from 'react';
-import { isTauriTarget } from '../../../utils/runtimeTarget';
+import { openPopoutWindow } from '../../../utils/openInNewTab';
 import { getNoteById, type CptsNoteEntry } from '../../../utils/obsidianManualUtils';
 import { playCyberSound } from '../../../utils/helpers';
 import type { GlobalVariables } from '../../../types';
@@ -128,14 +128,11 @@ export const WorkspaceSplitPanes: React.FC<WorkspaceSplitPanesProps> = ({
           onClosePrimaryTab(noteId);
         }}
         onPopoutWindow={() => {
-          const popoutUrl = isTauriTarget()
-            ? `${window.location.origin}${window.location.pathname}#/field-manual?note=${activeObsidianNote.id}&popout=true`
-            : `${window.location.origin}/field-manual?note=${activeObsidianNote.id}&popout=true`;
-          window.open(
-            popoutUrl,
-            `ZeroBoxFieldManual_${activeObsidianNote.id}`,
-            'width=1100,height=850,menubar=no,status=no,toolbar=no',
-          );
+          openPopoutWindow(`/field-manual?note=${encodeURIComponent(activeObsidianNote.id)}&popout=true`, {
+            windowName: `ZeroBoxFieldManual_${activeObsidianNote.id}`,
+            title: `${activeObsidianNote.title || 'Field Manual'} — ZeroBox`,
+            features: 'width=1100,height=850,menubar=no,status=no,toolbar=no',
+          });
         }}
       />
     );

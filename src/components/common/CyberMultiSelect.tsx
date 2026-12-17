@@ -235,7 +235,7 @@ export function CyberMultiSelect<T extends string = string>({
             role="listbox"
             id={`${id}-listbox`}
             aria-label={ariaLabel || label || placeholder}
-            className={`absolute z-[100] ${openUpward ? 'bottom-full mb-1' : 'top-full mt-1'} min-w-[200px] w-max max-w-xs ${
+            className={`absolute z-[100] ${openUpward ? 'bottom-full mb-1' : 'top-full mt-1'} min-w-[200px] w-max max-w-[min(20rem,calc(100vw-1.5rem))] ${
               variant === 'hardware'
                 ? 'rounded-lg border border-subtle bg-surface-elevated text-primary shadow-lg machined-edge'
                 : 'rounded-xl border border-subtle bg-surface-elevated shadow-lg machined-edge text-primary'

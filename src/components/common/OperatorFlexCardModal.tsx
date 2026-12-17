@@ -55,7 +55,7 @@ export const OperatorFlexCardModal: React.FC = () => {
     }))
   );
 
-  const { user } = useAuthStore();
+  const user = useAuthStore((s) => s.user);
 
   const [mode, setMode] = useState<FlexCardMode>(flexCardMode);
   useEffect(() => setMode(flexCardMode), [flexCardMode]);

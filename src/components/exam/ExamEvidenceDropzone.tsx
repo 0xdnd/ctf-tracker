@@ -16,6 +16,8 @@ import {
   Edit2
 } from 'lucide-react';
 import { useExamStore } from '../../store/examStore';
+import { MAX_PASTE_BYTES } from '../../utils/imageStore';
+import { formatMb } from '../../utils/importLimits';
 import { confirmAction } from '../../store/useConfirmStore';
 import { useProofImage } from '../../hooks/useProofImage';
 import {
@@ -50,6 +52,10 @@ export async function downscaleImageFile(
   return new Promise((resolve, reject) => {
     if (!file.type.startsWith('image/')) {
       reject(new Error('Selected file is not an image'));
+      return;
+    }
+    if (file.size > MAX_PASTE_BYTES) {
+      reject(new Error(`Image exceeds ${formatMb(MAX_PASTE_BYTES)} limit (${formatMb(file.size)})`));
       return;
     }
 

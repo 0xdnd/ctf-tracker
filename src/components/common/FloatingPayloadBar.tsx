@@ -106,16 +106,32 @@ export const FloatingPayloadBar: React.FC = () => {
 
   const [showCopyMenu, setShowCopyMenu] = useState(false);
   const copyMenuRef = React.useRef<HTMLDivElement>(null);
+  const copyMenuTriggerRef = React.useRef<HTMLButtonElement>(null);
 
   React.useEffect(() => {
     if (!showCopyMenu) return;
     const handleClickOutside = (e: MouseEvent) => {
-      if (copyMenuRef.current && !copyMenuRef.current.contains(e.target as Node)) {
+      if (
+        copyMenuRef.current &&
+        !copyMenuRef.current.contains(e.target as Node) &&
+        !copyMenuTriggerRef.current?.contains(e.target as Node)
+      ) {
         setShowCopyMenu(false);
       }
     };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        setShowCopyMenu(false);
+        copyMenuTriggerRef.current?.focus();
+      }
+    };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, [showCopyMenu]);
 
   const lhost = globalVars.lhost || '10.10.14.X';
@@ -174,7 +190,14 @@ export const FloatingPayloadBar: React.FC = () => {
       aria-label="Tactical Payload Bar"
       className={`hidden md:block ${tacticalUnset ? 'lg:hidden' : ''} fixed bottom-3 right-3 z-40 font-sans select-none`}
       onKeyDown={(e) => {
-        if (e.key === 'Escape' && isExpanded) setIsExpanded(false);
+        if (e.key === 'Escape') {
+          if (showCopyMenu) {
+            setShowCopyMenu(false);
+            copyMenuTriggerRef.current?.focus();
+          } else if (isExpanded) {
+            setIsExpanded(false);
+          }
+        }
       }}
     >
       <AnimatePresence initial={false}>
@@ -186,20 +209,20 @@ export const FloatingPayloadBar: React.FC = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 4, transition: { duration: 0.12 } }}
             transition={{ duration: 0.18 }}
-            className="relative flex items-center gap-1.5 h-8 pl-3 pr-1.5 rounded-full bg-surface-card border border-subtle shadow-md text-primary hover:border-strong transition-colors cursor-pointer group machined-edge"
-            onClick={() => setIsExpanded(true)}
+            className="relative flex items-center gap-1.5 h-8 pl-3 pr-1.5 rounded-full bg-surface-card border border-subtle shadow-md text-primary hover:border-strong transition-colors group machined-edge"
           >
             {/* Quick copy menu popover */}
             <AnimatePresence>
               {showCopyMenu && (
                 <m.div
                   ref={copyMenuRef}
+                  role="dialog"
+                  aria-label="Quick copy tactical values"
                   initial={{ opacity: 0, y: 8, scale: 0.97 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 4, scale: 0.98 }}
                   transition={{ duration: 0.14 }}
-                  className="absolute bottom-full mb-2 right-0 w-80 rounded-xl bg-surface-elevated border border-subtle shadow-xl p-2 z-50 space-y-0.5 text-xs cursor-default"
-                  onClick={(e) => e.stopPropagation()}
+                  className="absolute bottom-full mb-2 right-0 w-80 max-w-[calc(100vw-1.5rem)] rounded-xl bg-surface-elevated border border-subtle shadow-xl p-2 z-50 space-y-0.5 text-xs cursor-default"
                 >
                   <div className="flex items-center justify-between px-2 py-1 text-[11px] font-medium text-muted border-b border-subtle">
                     <span className="flex items-center gap-1.5">
@@ -326,7 +349,15 @@ export const FloatingPayloadBar: React.FC = () => {
             </AnimatePresence>
 
             <div className="flex items-center gap-1 text-xs font-medium text-primary">
-              <span className="font-mono tabular-nums">{lhost}:{lport}</span>
+              <button
+                type="button"
+                aria-expanded={false}
+                aria-label={`Expand tactical payload bar (${lhost}:${lport})`}
+                onClick={() => setIsExpanded(true)}
+                className="ui-focus-tight font-mono tabular-nums rounded px-0.5 hover:text-accent cursor-pointer"
+              >
+                {lhost}:{lport}
+              </button>
               <button
                 type="button"
                 onClick={(e) => {
@@ -376,7 +407,9 @@ export const FloatingPayloadBar: React.FC = () => {
             )}
 
             <button
+              ref={copyMenuTriggerRef}
               type="button"
+              aria-expanded={showCopyMenu}
               onClick={(e) => {
                 e.stopPropagation();
                 // Copy target IP immediately on click for instant clipboard utility
@@ -548,6 +581,7 @@ export const FloatingPayloadBar: React.FC = () => {
               <div>
                 <button
                   type="button"
+                  aria-expanded={showShellDrawer}
                   onClick={() => setShowShellDrawer(!showShellDrawer)}
                   className="interactive-surface w-full flex items-center justify-between px-3 py-1.5 rounded-lg bg-surface-sunken border border-subtle hover:border-strong text-[11px] text-secondary hover:text-primary font-medium transition-[transform,background-color,border-color,color] active:scale-[0.98] cursor-pointer"
                 >

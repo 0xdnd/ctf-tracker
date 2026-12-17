@@ -13,7 +13,6 @@ import { clearUndoBatchesForProfile } from '../utils/undoBatchDb';
 import { isSchemaWriteGated } from '../utils/schemaWriteGate';
 import { toast } from './useToastStore';
 import { BACKUP_GATED_MESSAGE } from './backupFile';
-import { takePreSyncSnapshot } from './preMigrationBackup';
 
 const AUTH_STORAGE_KEY = 'rootvector_auth_session';
 const LEGACY_CLIENT_ID_STORAGE_KEY = 'rootvector_google_client_id';
@@ -306,6 +305,7 @@ export const useAuthStore = create<AuthState>()(
 
           // 0. The first run overwrites whatever the destination already holds: snapshot it first, and change
           // nothing if the snapshot could not be written.
+          const { takePreSyncSnapshot } = await import('./preMigrationBackup');
           if ((await takePreSyncSnapshot(destId)) === 'failed') return { success: false, count: 0 };
 
           // 1. Copy.

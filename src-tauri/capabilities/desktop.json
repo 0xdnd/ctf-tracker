@@ -1,5 +1,7 @@
 {
+  "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "desktop-capability",
+  "description": "main-window-only updater and process restart permissions",
   "platforms": [
     "macOS",
     "windows",
@@ -10,10 +12,6 @@
   ],
   "permissions": [
     "updater:default",
-    "process:allow-restart",
-    {
-      "identifier": "opener:allow-open-url",
-      "allow": [{ "url": "https://*" }]
-    }
+    "process:allow-restart"
   ]
 }

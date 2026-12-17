@@ -1,6 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
-import { CyberSelect, CyberMultiSelect } from '../../components/common/CyberSelect';
+import { CyberSelect } from '../../components/common/CyberSelect';
+import { CyberMultiSelect } from '../../components/common/CyberMultiSelect';
 
 describe('CyberSelect and CyberMultiSelect state contracts', () => {
   const options = [

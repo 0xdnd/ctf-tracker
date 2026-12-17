@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
 import {
   SidebarResizeHandle,
   clampSidebarWidth,
@@ -58,6 +59,10 @@ export const FieldManualShell: React.FC<FieldManualShellProps> = ({
   );
   const [dragging, setDragging] = useState(false);
   const canResize = !!resizeStorageKey && isLeftOpen && !narrowLeft;
+  const leftModalOpen = narrowLeft && isLeftOpen;
+  const rightModalOpen = narrowRight && isRightOpen;
+  const leftTrapRef = useFocusTrap<HTMLElement>({ isActive: leftModalOpen });
+  const rightTrapRef = useFocusTrap<HTMLElement>({ isActive: rightModalOpen });
   const shellWidth = () => shellRef.current?.getBoundingClientRect().width ?? 0;
   const leftWidth =
     !narrowLeft && resizeStorageKey && leftCustom !== null ? clampSidebarWidth(leftCustom, shellWidth()) : sidebarWidth;
@@ -119,6 +124,9 @@ export const FieldManualShell: React.FC<FieldManualShellProps> = ({
         />
       )}
       <aside
+        ref={leftTrapRef}
+        role={leftModalOpen ? 'dialog' : undefined}
+        aria-modal={leftModalOpen ? true : undefined}
         aria-label="Sidebar"
         data-testid="notes-left-panel"
         data-state={isLeftOpen ? 'open' : 'closed'}
@@ -145,6 +153,9 @@ export const FieldManualShell: React.FC<FieldManualShellProps> = ({
         {statusBar}
       </div>
       <aside
+        ref={rightTrapRef}
+        role={rightModalOpen ? 'dialog' : undefined}
+        aria-modal={rightModalOpen ? true : undefined}
         aria-label="Details"
         data-testid="notes-right-sidebar"
         data-state={isRightOpen ? 'open' : 'closed'}

@@ -1,7 +1,9 @@
 import React, { useId } from 'react';
+import { createPortal } from 'react-dom';
 import { m, AnimatePresence } from 'framer-motion';
 import { useConfirmStore } from '../../store/useConfirmStore';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
+import { lockBodyScroll, unlockBodyScroll } from './Modal';
 import { CyberButton } from './CyberButton';
 import { TACTICAL_SPRING } from '../../utils/motionTokens';
 
@@ -30,6 +32,12 @@ const ConfirmCard: React.FC = () => {
     (danger ? cancelRef.current : confirmRef.current)?.focus();
   }, [id, danger]);
 
+  React.useEffect(() => {
+    if (!pending) return;
+    lockBodyScroll();
+    return () => unlockBodyScroll();
+  }, [pending]);
+
   if (!shown) return null;
   const { title, body, confirmLabel = 'Confirm', cancelLabel = 'Cancel' } = shown.options;
 
@@ -46,7 +54,7 @@ const ConfirmCard: React.FC = () => {
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={body ? bodyId : undefined}
-        className="w-full max-w-md rounded-2xl border border-subtle bg-surface-elevated p-5 surface-elevated-depth"
+        className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl border border-subtle bg-surface-elevated p-5 surface-elevated-depth"
         initial={{ opacity: 0, scale: 0.96, y: 8 }}
         animate={{ opacity: 1, scale: 1, y: 0, transition: TACTICAL_SPRING }}
         exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.12 } }}
@@ -74,5 +82,7 @@ const ConfirmCard: React.FC = () => {
 
 export const ConfirmDialog: React.FC = () => {
   const open = useConfirmStore((s) => !!s.pending);
-  return <AnimatePresence>{open && <ConfirmCard key="confirm" />}</AnimatePresence>;
+  const content = <AnimatePresence>{open && <ConfirmCard key="confirm" />}</AnimatePresence>;
+  if (typeof document === 'undefined') return content;
+  return createPortal(content, document.body);
 };

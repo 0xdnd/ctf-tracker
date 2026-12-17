@@ -186,9 +186,29 @@ export const ObsidianTabStrip: React.FC<ObsidianTabStripProps> = ({
                   aria-selected={isActive}
                   tabIndex={isActive ? 0 : -1}
                   onKeyDown={(e) => {
-                    if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                    if (e.target !== e.currentTarget) return;
+                    if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
                       if (!isActive) onSelectNote?.(tab.id);
+                      return;
+                    }
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
+                      e.preventDefault();
+                      const count = orderedTabs.length;
+                      if (count < 2) return;
+                      const nextIdx =
+                        e.key === 'Home'
+                          ? 0
+                          : e.key === 'End'
+                          ? count - 1
+                          : (i + (e.key === 'ArrowRight' ? 1 : -1) + count) % count;
+                      const nextTab = orderedTabs[nextIdx];
+                      if (nextTab) {
+                        onSelectNote?.(nextTab.id);
+                        const tablist = e.currentTarget.closest('[role="tablist"]');
+                        const nextEl = tablist?.querySelector<HTMLElement>(`[data-testid="note-tab-${CSS.escape(nextTab.id)}"]`);
+                        nextEl?.focus();
+                      }
                     }
                   }}
                   data-testid={`note-tab-${tab.id}`}
@@ -304,7 +324,7 @@ export const ObsidianTabStrip: React.FC<ObsidianTabStripProps> = ({
           <div
             ref={pickerRef}
             data-testid="quick-note-picker"
-            className="absolute right-0 sm:left-0 top-full mt-1.5 w-72 sm:w-96 max-h-80 bg-surface-elevated border border-strong rounded-md shadow-xl z-[100] overflow-hidden flex flex-col p-2 space-y-2 animate-fadeIn motion-reduce:animate-none"
+            className="popover-enter absolute right-0 sm:left-0 top-full mt-1.5 w-72 sm:w-96 max-w-[calc(100vw-1rem)] max-h-80 bg-surface-elevated border border-strong rounded-md shadow-xl z-[100] overflow-hidden flex flex-col p-2 space-y-2"
           >
             <div className="flex items-center justify-between px-2 pt-1 border-b border-subtle pb-1.5">
               <span className="text-[11px] font-semibold text-secondary flex items-center gap-1.5">
@@ -405,7 +425,7 @@ export const ObsidianTabStrip: React.FC<ObsidianTabStripProps> = ({
           {isTabsDrawerOpen && (
             <div
               data-testid="tabs-drawer-popover"
-              className="absolute right-0 top-full mt-1.5 w-72 sm:w-80 max-h-80 bg-surface-elevated border border-strong rounded-md shadow-xl z-[110] overflow-hidden flex flex-col p-2 space-y-2 animate-fadeIn motion-reduce:animate-none"
+              className="popover-enter absolute right-0 top-full mt-1.5 w-72 sm:w-80 max-w-[calc(100vw-1rem)] max-h-80 bg-surface-elevated border border-strong rounded-md shadow-xl z-[110] overflow-hidden flex flex-col p-2 space-y-2"
             >
               <div className="flex items-center justify-between px-2 pt-1 border-b border-subtle pb-1.5">
                 <span className="text-[11px] font-semibold text-secondary flex items-center gap-1.5">

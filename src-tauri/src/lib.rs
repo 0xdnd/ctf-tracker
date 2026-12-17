@@ -3,16 +3,86 @@ use std::sync::{
     Arc,
 };
 use std::time::Duration;
-use tauri::{Emitter, Listener, Manager, WindowEvent};
+use tauri::{Emitter, Listener, Manager, WebviewUrl, WebviewWindowBuilder, WindowEvent};
 
 static IS_CLOSING: AtomicBool = AtomicBool::new(false);
+
+fn fnv1a_64(bytes: &[u8]) -> u64 {
+    let mut hash: u64 = 0xcbf29ce484222325;
+    for &b in bytes {
+        hash ^= u64::from(b);
+        hash = hash.wrapping_mul(0x100000001b3);
+    }
+    hash
+}
+
+fn sanitize_popout_label(raw: &str) -> String {
+    let mut prefix = String::new();
+    for ch in raw.chars() {
+        if ch.is_ascii_alphanumeric() || ch == '-' || ch == '_' {
+            prefix.push(ch);
+        } else {
+            prefix.push('-');
+        }
+        if prefix.len() >= 24 {
+            break;
+        }
+    }
+    let trimmed_prefix = prefix.trim_matches('-');
+    let safe_prefix = if trimmed_prefix.is_empty() {
+        "note"
+    } else {
+        trimmed_prefix
+    };
+    let hash = fnv1a_64(raw.as_bytes());
+    format!("popout-{safe_prefix}-{hash:016x}")
+}
+
+#[tauri::command]
+fn open_popout_window(
+    app: tauri::AppHandle,
+    path: String,
+    label_hint: Option<String>,
+    title: Option<String>,
+) -> Result<(), String> {
+    // Strictly allow only in-app routes starting with '/' (reject protocol-relative or external URLs).
+    let trimmed = path.trim();
+    if !trimmed.starts_with('/') || trimmed.starts_with("//") {
+        return Err("Invalid in-app popout path".into());
+    }
+
+    let label = sanitize_popout_label(label_hint.as_deref().unwrap_or(trimmed));
+    if let Some(existing) = app.get_webview_window(&label) {
+        let _ = existing.unminimize();
+        let _ = existing.show();
+        let _ = existing.set_focus();
+        return Ok(());
+    }
+
+    let app_url = format!("index.html#{trimmed}");
+    let win_title = title
+        .map(|t| t.trim().to_string())
+        .filter(|t| !t.is_empty())
+        .unwrap_or_else(|| "ZeroBox — Field Manual".to_string());
+
+    WebviewWindowBuilder::new(&app, label, WebviewUrl::App(app_url.into()))
+        .title(win_title)
+        .inner_size(1100.0, 850.0)
+        .min_inner_size(768.0, 600.0)
+        .resizable(true)
+        .build()
+        .map_err(|e| e.to_string())?;
+
+    Ok(())
+}
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let mut builder = tauri::Builder::default()
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_process::init())
-        .plugin(tauri_plugin_opener::init());
+        .plugin(tauri_plugin_opener::init())
+        .invoke_handler(tauri::generate_handler![open_popout_window]);
 
     #[cfg(not(any(target_os = "android", target_os = "ios")))]
     {

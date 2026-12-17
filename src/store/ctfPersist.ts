@@ -2,7 +2,7 @@ import type { StorageValue, PersistOptions } from 'zustand/middleware';
 import { Machine } from '../types';
 import { normalizeMachineTombstones } from '../utils/machineTombstones';
 import { SCHEMA_VERSION, isSchemaWriteGated, engageSchemaWriteGate } from '../utils/schemaWriteGate';
-import { takePreMigrationBackup } from './preMigrationBackup';
+import { takePreMigrationBackup } from './preMigrationGate';
 import { toLeanMachines, mergeMachinesWithCatalog } from './ctfCatalog';
 import { safeLocalStorage, loadCustomMachinesFromStorage } from './ctfStorage';
 import { CtfStoreState } from './ctfStoreTypes';

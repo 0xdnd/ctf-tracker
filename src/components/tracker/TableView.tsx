@@ -254,7 +254,16 @@ const TableRow = React.memo<TableRowProps>(({
           <div>
             <div className="font-semibold text-primary flex items-center gap-1.5 font-sans text-sm">
               <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${STATUS_DOT[m.status] ?? STATUS_DOT.backlog}`} />
-              <span>{m.name}</span>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSelect(m.id);
+                }}
+                className="ui-focus-tight rounded text-left hover:text-accent cursor-pointer"
+              >
+                {m.name}
+              </button>
               {m.isActive && (
                 <span className="inline-flex h-5 items-center rounded border border-callout-warn-border bg-callout-warn-bg px-1.5 text-xs font-medium text-callout-warn-fg">
                   Active

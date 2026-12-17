@@ -126,7 +126,7 @@ export const FieldManualHeader: React.FC<FieldManualHeaderProps> = ({
                   className="fixed inset-0 z-40"
                   onClick={() => setJumpDropdownOpen(false)}
                 />
-                <div className="absolute right-0 top-full mt-1.5 w-80 max-h-96 rounded-xl border border-accent/50 bg-surface-card/95 backdrop-blur-md shadow-2xl p-2 z-50 space-y-2 animate-fade-in">
+                <div className="popover-enter absolute right-0 top-full mt-1.5 w-80 max-w-[calc(100vw-1rem)] max-h-96 rounded-xl border border-accent/50 bg-surface-card/95 backdrop-blur-md shadow-2xl p-2 z-50 space-y-2">
                   <input
                     id="cpts-jump-search-input"
                     name="cpts-jump-search"

@@ -23,7 +23,7 @@ import { STARTER_MACHINES } from '../../data/starterMachines';
 import { loadMachinesCatalog } from '../../data/loadMachinesCatalog';
 import { deleteMachineDeepData } from '../../utils/indexedDbDeepStorage';
 import { isSchemaWriteGated } from '../../utils/schemaWriteGate';
-import { whenPreMigrationBackupSettled } from '../preMigrationBackup';
+import { whenPreMigrationBackupSettled } from '../preMigrationGate';
 import { toLocalDateKey } from '../../utils/analyticsHeatmap';
 import { DEMO_SOLVED_ROSTER } from '../../data/demoSolvedRoster';
 import { isKnownActiveByName, mergeMachinesWithCatalog } from '../ctfCatalog';

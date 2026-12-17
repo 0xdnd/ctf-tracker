@@ -123,7 +123,17 @@ try {
   heroShots = [];
 }
 const heroAssets = heroShots.flatMap((x) => (x.srcset || []).map((v) => v.src));
-const staticShellAssets = [CSS_HREF, '/app-theme-init.js', '/fonts/inter-latin-var.woff2', '/fonts/jetbrains-mono-latin-var.woff2', ...heroAssets];
+const optionalShellIcons = ['/logo-zerobox-64.webp', '/logo-zerobox-128.webp', '/favicon.svg', '/icon-192.png'].filter((p) =>
+  fs.existsSync(path.join(distDir, p.replace(/^\//, '')))
+);
+const staticShellAssets = [
+  CSS_HREF,
+  '/app-theme-init.js',
+  '/fonts/inter-latin-var.woff2',
+  '/fonts/jetbrains-mono-latin-var.woff2',
+  ...optionalShellIcons,
+  ...heroAssets,
+];
 const shellAssets = [...new Set([...[...shell.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map((m) => m[1]), ...staticShellAssets])];
 const swPath = path.join(distDir, 'sw.js');
 if (fs.existsSync(swPath)) {

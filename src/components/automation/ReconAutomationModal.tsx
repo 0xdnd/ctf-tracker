@@ -27,6 +27,7 @@ import { OsBadge } from '../common/OsBadge';
 import { CyberSelect } from '../common/CyberSelect';
 import { CyberButton } from '../common/CyberButton';
 import { IconButton } from '../common/IconButton';
+import { ScrollFade } from '../common/ScrollFade';
 import { 
   detectAndParseScan, 
   ScanImportResult} from '../../utils/scanParserUtils';
@@ -160,32 +161,31 @@ export const ReconAutomationModal: React.FC = () => {
     return detected && saved && detected !== saved;
   }, [parsedResults?.detectedOs, targetMachine?.os]);
 
+  const readBoundedScanFile = (file: File) => {
+    const MAX_SCAN_FILE_BYTES = 3 * 1024 * 1024;
+    const slice = file.size > MAX_SCAN_FILE_BYTES ? file.slice(0, MAX_SCAN_FILE_BYTES) : file;
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const content = event.target?.result as string;
+      if (content) setScanText(content);
+    };
+    reader.readAsText(slice);
+  };
+
   // File Drop Handler
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
     setIsDragging(false);
     const files = e.dataTransfer.files;
     if (files && files.length > 0) {
-      const file = files[0];
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        const content = event.target?.result as string;
-        if (content) setScanText(content);
-      };
-      reader.readAsText(file);
+      readBoundedScanFile(files[0]);
     }
   };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (files && files.length > 0) {
-      const file = files[0];
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        const content = event.target?.result as string;
-        if (content) setScanText(content);
-      };
-      reader.readAsText(file);
+      readBoundedScanFile(files[0]);
     }
   };
 
@@ -371,62 +371,114 @@ export const ReconAutomationModal: React.FC = () => {
         )}
 
         {/* Navigation Tabs */}
-        <div className="flex-shrink-0 flex items-center border-b border-subtle bg-surface-card px-4 pt-2 gap-2 text-xs">
-          <button
-            onClick={() => setActiveTab('parser')}
-            className={`px-3 py-2 border-b-2 font-semibold transition-colors flex items-center gap-2 ${
-              activeTab === 'parser'
-                ? 'border-subtle text-secondary bg-accent-muted'
-                : 'border-transparent text-muted hover:text-primary'
-            }`}
-          >
-            <Terminal className="w-3.5 h-3.5" />
-            <span>Nmap importer</span>
-            {parsedResults && parsedResults.ports.length > 0 && (
-              <span className="text-[11px] px-1.5 py-0.2 rounded-full bg-surface-sunken text-secondary font-semibold">
-                {parsedResults.ports.length} ports
-              </span>
-            )}
-          </button>
+        <div className="flex-shrink-0 border-b border-subtle bg-surface-card px-4 pt-2 min-w-0">
+          <ScrollFade fadeSize="2rem" className="max-w-full">
+            <div
+              role="tablist"
+              aria-label="Recon automation sections"
+              className="flex items-center gap-2 text-xs w-max"
+            >
+              {(() => {
+                const order = ['parser', 'privesc', 'payloads', 'rules'] as const;
+                const onTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+                  const idx = order.indexOf(activeTab);
+                  if (idx === -1) return;
+                  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
+                    e.preventDefault();
+                    const next =
+                      e.key === 'Home'
+                        ? 0
+                        : e.key === 'End'
+                        ? order.length - 1
+                        : (idx + (e.key === 'ArrowRight' ? 1 : -1) + order.length) % order.length;
+                    setActiveTab(order[next]);
+                    const tablist = e.currentTarget.closest('[role="tablist"]');
+                    const btns = tablist?.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+                    btns?.[next]?.focus();
+                  }
+                };
+                return (
+                  <>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={activeTab === 'parser'}
+                      tabIndex={activeTab === 'parser' ? 0 : -1}
+                      onKeyDown={onTabKeyDown}
+                      onClick={() => setActiveTab('parser')}
+                      className={`ui-focus-tight whitespace-nowrap px-3 py-2 border-b-2 font-semibold transition-colors flex items-center gap-2 [@media(pointer:coarse)]:min-h-11 ${
+                        activeTab === 'parser'
+                          ? 'border-accent text-primary bg-accent-muted'
+                          : 'border-transparent text-muted hover:text-primary'
+                      }`}
+                    >
+                      <Terminal className="w-3.5 h-3.5" />
+                      <span>Nmap importer</span>
+                      {parsedResults && parsedResults.ports.length > 0 && (
+                        <span className="text-[11px] px-1.5 py-0.2 rounded-full bg-surface-sunken text-secondary font-semibold">
+                          {parsedResults.ports.length} ports
+                        </span>
+                      )}
+                    </button>
 
-          <button
-            onClick={() => setActiveTab('privesc')}
-            className={`px-3 py-2 border-b-2 font-semibold transition-colors flex items-center gap-2 ${
-              activeTab === 'privesc'
-                ? 'border-callout-warn-border text-callout-warn-fg bg-callout-warn-bg'
-                : 'border-transparent text-muted hover:text-primary'
-            }`}
-          >
-            <ShieldAlert className="w-3.5 h-3.5" />
-            <span>PrivEsc &amp; PEAS</span>
-          </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={activeTab === 'privesc'}
+                      tabIndex={activeTab === 'privesc' ? 0 : -1}
+                      onKeyDown={onTabKeyDown}
+                      onClick={() => setActiveTab('privesc')}
+                      className={`ui-focus-tight whitespace-nowrap px-3 py-2 border-b-2 font-semibold transition-colors flex items-center gap-2 [@media(pointer:coarse)]:min-h-11 ${
+                        activeTab === 'privesc'
+                          ? 'border-callout-warn-border text-callout-warn-fg bg-callout-warn-bg'
+                          : 'border-transparent text-muted hover:text-primary'
+                      }`}
+                    >
+                      <ShieldAlert className="w-3.5 h-3.5" />
+                      <span>PrivEsc &amp; PEAS</span>
+                    </button>
 
-          <button
-            onClick={() => setActiveTab('payloads')}
-            className={`px-3 py-2 border-b-2 font-semibold transition-colors flex items-center gap-2 ${
-              activeTab === 'payloads'
-                ? 'border-callout-success-border text-callout-success-fg bg-callout-success-bg'
-                : 'border-transparent text-muted hover:text-primary'
-            }`}
-          >
-            <Flame className="w-3.5 h-3.5" />
-            <span>Payload crafter</span>
-            <span className="text-[11px] px-1.5 py-0.2 rounded-full bg-callout-success-bg text-callout-success-fg font-semibold">
-              {tacticalPayloads.length}
-            </span>
-          </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={activeTab === 'payloads'}
+                      tabIndex={activeTab === 'payloads' ? 0 : -1}
+                      onKeyDown={onTabKeyDown}
+                      onClick={() => setActiveTab('payloads')}
+                      className={`ui-focus-tight whitespace-nowrap px-3 py-2 border-b-2 font-semibold transition-colors flex items-center gap-2 [@media(pointer:coarse)]:min-h-11 ${
+                        activeTab === 'payloads'
+                          ? 'border-callout-success-border text-callout-success-fg bg-callout-success-bg'
+                          : 'border-transparent text-muted hover:text-primary'
+                      }`}
+                    >
+                      <Flame className="w-3.5 h-3.5" />
+                      <span>Payload crafter</span>
+                      <span className="text-[11px] px-1.5 py-0.2 rounded-full bg-callout-success-bg text-callout-success-fg font-semibold">
+                        {tacticalPayloads.length}
+                      </span>
+                    </button>
 
-          <button
-            onClick={() => setActiveTab('rules')}
-            className={`px-3 py-2 border-b-2 font-semibold transition-colors flex items-center gap-2 ${
-              activeTab === 'rules'
-                ? 'border-subtle text-secondary bg-surface-sunken'
-                : 'border-transparent text-muted hover:text-primary'
-            }`}
-          >
-            <Cpu className="w-3.5 h-3.5" />
-            <span>Exploit advisor</span>
-          </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={activeTab === 'rules'}
+                      tabIndex={activeTab === 'rules' ? 0 : -1}
+                      onKeyDown={onTabKeyDown}
+                      onClick={() => setActiveTab('rules')}
+                      className={`ui-focus-tight whitespace-nowrap px-3 py-2 border-b-2 font-semibold transition-colors flex items-center gap-2 [@media(pointer:coarse)]:min-h-11 ${
+                        activeTab === 'rules'
+                          ? 'border-accent text-primary bg-surface-sunken'
+                          : 'border-transparent text-muted hover:text-primary'
+                      }`}
+                    >
+                      <Cpu className="w-3.5 h-3.5" />
+                      <span>Exploit advisor</span>
+                    </button>
+                  </>
+                );
+              })()}
+            </div>
+          </ScrollFade>
         </div>
 
         {/* Modal Body */}

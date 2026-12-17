@@ -110,12 +110,7 @@ const TimerController: React.FC = () => {
   return null;
 };
 
-const MainAppContent: React.FC = () => {
-  const { setScrollElement } = useScrollActions();
-  const location = useLocation();
-  useRouteMeta();
-  const isPopout = useMemo(() => new URLSearchParams(location.search).get('popout') === 'true', [location.search]);
-  const setActiveTab = useCtfStore((s) => s.setActiveTab);
+const GlobalModals: React.FC = () => {
   const selectedMachineId = useCtfStore((s) => s.selectedMachineId);
   const backupModalOpen = useCtfStore((s) => s.backupModalOpen);
   const reconAutomationModalOpen = useCtfStore((s) => s.reconAutomationModalOpen);
@@ -133,24 +128,128 @@ const MainAppContent: React.FC = () => {
   const snippetsDrawerOpen = useCtfStore((s) => s.snippetsDrawerOpen);
   const revShellModalOpen = useCtfStore((s) => s.revShellModalOpen);
   const examDrawerOpen = useExamStore((s) => s.isQuickDrawerOpen);
-  const notesWorkspaceOpen = useNotesWorkspaceStore((s) => s.isOpen);
+  const noteSwitcherOpen = useNotesWorkspaceStore((s) => s.isNoteSwitcherOpen);
+  const operatorProfileModalOpen = useAuthStore((s) => s.operatorProfileModalOpen);
+  const updateAvailableOpen = useUpdateUiStore((s) => s.updateAvailableOpen);
+  const whatsNewOpen = useUpdateUiStore((s) => s.whatsNewOpen);
+
   const mountCommandPalette = useEverTrue(commandPaletteOpen);
   const mountSnippetsDrawer = useEverTrue(snippetsDrawerOpen);
   const mountRevShell = useEverTrue(revShellModalOpen);
   const mountExamDrawer = useEverTrue(examDrawerOpen);
-  const mountNotesWorkspace = useEverTrue(notesWorkspaceOpen);
-  const noteSwitcherOpen = useNotesWorkspaceStore((s) => s.isNoteSwitcherOpen);
   const mountNoteSwitcher = useEverTrue(noteSwitcherOpen);
-  const operatorProfileModalOpen = useAuthStore((s) => s.operatorProfileModalOpen);
-  const filterDrawerOpen = useCtfStore((s) => s.filterDrawerOpen);
   const mountOperatorProfile = useEverTrue(operatorProfileModalOpen);
   const mountNotesImport = useEverTrue(notesImportModalOpen);
   const mountSettings = useEverTrue(settingsModalOpen);
   const mountMachineDetail = useEverTrue(Boolean(selectedMachineId));
-  const updateAvailableOpen = useUpdateUiStore((s) => s.updateAvailableOpen);
-  const whatsNewOpen = useUpdateUiStore((s) => s.whatsNewOpen);
   const mountUpdateAvailable = useEverTrue(updateAvailableOpen);
   const mountWhatsNew = useEverTrue(whatsNewOpen);
+
+  return (
+    <>
+      {/* Global Quick Command Palette (Ctrl+K) */}
+      {mountCommandPalette && <Suspense fallback={null}><CommandPalette /></Suspense>}
+      {mountNoteSwitcher && <Suspense fallback={null}><NoteSwitcherModal /></Suspense>}
+
+      {/* Heavy Tactical Modals (Deferred Lazy Loading - Isolated Suspense boundaries prevent one lazy modal from suspending sibling AnimatePresence exits) */}
+      <RouteErrorBoundary>
+        <Suspense fallback={null}>
+          <AnimatePresence>
+            {backupModalOpen && <BackupModal key="backup-modal" />}
+          </AnimatePresence>
+        </Suspense>
+        <Suspense fallback={null}>
+          <AnimatePresence>
+            {reconAutomationModalOpen && <ReconAutomationModal key="recon-automation-modal" />}
+          </AnimatePresence>
+        </Suspense>
+        <Suspense fallback={null}>
+          {mountMachineDetail && <MachineDetailModal />}
+        </Suspense>
+        <Suspense fallback={null}>
+          <AnimatePresence>
+            {assignIpMachineId && <QuickAssignIpModal key="quick-assign-ip-modal" />}
+          </AnimatePresence>
+        </Suspense>
+        <Suspense fallback={null}>
+          <AnimatePresence>
+            {newMachineModalOpen && <NewMachineModal key="new-machine-modal" />}
+          </AnimatePresence>
+        </Suspense>
+        <Suspense fallback={null}>
+          <AnimatePresence>
+            {reportMachineId && (
+              <PentestReportModal
+                key="pentest-report-modal"
+                machineId={reportMachineId}
+                isOpen={Boolean(reportMachineId)}
+                onClose={() => setReportMachineId(null)}
+              />
+            )}
+          </AnimatePresence>
+        </Suspense>
+        <Suspense fallback={null}>
+          <AnimatePresence>
+            {operatorModalOpen && <OperatorDossierModal key="operator-dossier-modal" />}
+          </AnimatePresence>
+        </Suspense>
+        <Suspense fallback={null}>
+          {mountOperatorProfile && <OperatorProfileModal />}
+        </Suspense>
+        <Suspense fallback={null}>
+          <AnimatePresence>
+            {licenseModalOpen && <LicenseModal key="license-modal" />}
+          </AnimatePresence>
+        </Suspense>
+        <Suspense fallback={null}>
+          {mountNotesImport && <NotesImportModal />}
+        </Suspense>
+        <Suspense fallback={null}>
+          <AnimatePresence>
+            {flexCardModalOpen && <OperatorFlexCardModal key="flex-card-modal" />}
+          </AnimatePresence>
+        </Suspense>
+        <Suspense fallback={null}>
+          <AnimatePresence>
+            {shortcutsModalOpen && <KeyboardShortcutsModal key="shortcuts-modal" />}
+          </AnimatePresence>
+        </Suspense>
+        <Suspense fallback={null}>
+          {mountSettings && <SettingsModal />}
+        </Suspense>
+        <Suspense fallback={null}>
+          {mountUpdateAvailable && <UpdateAvailableModal />}
+        </Suspense>
+        <Suspense fallback={null}>
+          {mountWhatsNew && <WhatsNewModal />}
+        </Suspense>
+      </RouteErrorBoundary>
+
+      {/* Slide-over Cheatsheet & Snippets Drawer (Alt+S) */}
+      {mountSnippetsDrawer && <Suspense fallback={null}><SnippetsDrawer /></Suspense>}
+
+      {/* Slide-over Exam Mission Quick Action Drawer (Alt+E) */}
+      {mountExamDrawer && <Suspense fallback={null}><ExamQuickActionDrawer /></Suspense>}
+
+      {/* Rapid Reverse Shell Crafter Modal */}
+      {mountRevShell && <Suspense fallback={null}><RevShellModal /></Suspense>}
+    </>
+  );
+};
+
+const NotesDockHost: React.FC = () => {
+  const notesWorkspaceOpen = useNotesWorkspaceStore((s) => s.isOpen);
+  const mountNotesWorkspace = useEverTrue(notesWorkspaceOpen);
+  if (!mountNotesWorkspace) return null;
+  return <Suspense fallback={null}><PersistentNotesWorkspace /></Suspense>;
+};
+
+const MainAppContent: React.FC = () => {
+  const { setScrollElement } = useScrollActions();
+  const location = useLocation();
+  useRouteMeta();
+  const isPopout = useMemo(() => new URLSearchParams(location.search).get('popout') === 'true', [location.search]);
+  const setActiveTab = useCtfStore((s) => s.setActiveTab);
   const focusMode = useCtfStore((s) => s.focusMode);
   const setFocusMode = useCtfStore((s) => s.setFocusMode);
   const uiScale = useCtfStore((s) => s.uiScale || 'normal');
@@ -196,30 +295,32 @@ const MainAppContent: React.FC = () => {
 
   // Escape key handler to easily exit Zen Focus Mode
   useEffect(() => {
-    if (!chrome.zenEscape) return;
+    if (!chrome.zenEscape || !focusMode) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && focusMode) {
+      if (e.key === 'Escape') {
+        const ctf = useCtfStore.getState();
+        const updateUi = useUpdateUiStore.getState();
         const isAnyModalOpen = Boolean(
-          selectedMachineId ||
-          commandPaletteOpen ||
-          newMachineModalOpen ||
-          backupModalOpen ||
-          reconAutomationModalOpen ||
-          reportMachineId ||
-          operatorModalOpen ||
-          operatorProfileModalOpen ||
-          licenseModalOpen ||
-          notesImportModalOpen ||
-          flexCardModalOpen ||
-          shortcutsModalOpen ||
-          settingsModalOpen ||
-          snippetsDrawerOpen ||
-          revShellModalOpen ||
-          filterDrawerOpen ||
-          examDrawerOpen ||
-          noteSwitcherOpen ||
-          updateAvailableOpen ||
-          whatsNewOpen
+          ctf.selectedMachineId ||
+          ctf.commandPaletteOpen ||
+          ctf.newMachineModalOpen ||
+          ctf.backupModalOpen ||
+          ctf.reconAutomationModalOpen ||
+          ctf.reportMachineId ||
+          ctf.operatorModalOpen ||
+          useAuthStore.getState().operatorProfileModalOpen ||
+          ctf.licenseModalOpen ||
+          ctf.notesImportModalOpen ||
+          ctf.flexCardModalOpen ||
+          ctf.shortcutsModalOpen ||
+          ctf.settingsModalOpen ||
+          ctf.snippetsDrawerOpen ||
+          ctf.revShellModalOpen ||
+          ctf.filterDrawerOpen ||
+          useExamStore.getState().isQuickDrawerOpen ||
+          useNotesWorkspaceStore.getState().isNoteSwitcherOpen ||
+          updateUi.updateAvailableOpen ||
+          updateUi.whatsNewOpen
         );
         if (!isAnyModalOpen) {
           setFocusMode(false);
@@ -228,31 +329,7 @@ const MainAppContent: React.FC = () => {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [
-    chrome.zenEscape,
-    focusMode,
-    setFocusMode,
-    selectedMachineId,
-    commandPaletteOpen,
-    newMachineModalOpen,
-    backupModalOpen,
-    reconAutomationModalOpen,
-    reportMachineId,
-    operatorModalOpen,
-    operatorProfileModalOpen,
-    licenseModalOpen,
-    notesImportModalOpen,
-    flexCardModalOpen,
-    shortcutsModalOpen,
-    settingsModalOpen,
-    snippetsDrawerOpen,
-    revShellModalOpen,
-    filterDrawerOpen,
-    examDrawerOpen,
-    noteSwitcherOpen,
-    updateAvailableOpen,
-    whatsNewOpen,
-  ]);
+  }, [chrome.zenEscape, focusMode, setFocusMode]);
 
   // Handle opt-in UI scale via root rem font-size (avoids CSS zoom getBoundingClientRect coordinate drift)
   useEffect(() => {
@@ -394,95 +471,11 @@ const MainAppContent: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* Global Quick Command Palette (Ctrl+K) */}
-      {mountCommandPalette && <Suspense fallback={null}><CommandPalette /></Suspense>}
-      {mountNoteSwitcher && <Suspense fallback={null}><NoteSwitcherModal /></Suspense>}
-
-      {/* Heavy Tactical Modals (Deferred Lazy Loading - Isolated Suspense boundaries prevent one lazy modal from suspending sibling AnimatePresence exits) */}
-      <RouteErrorBoundary>
-        <Suspense fallback={null}>
-          <AnimatePresence>
-            {backupModalOpen && <BackupModal key="backup-modal" />}
-          </AnimatePresence>
-        </Suspense>
-        <Suspense fallback={null}>
-          <AnimatePresence>
-            {reconAutomationModalOpen && <ReconAutomationModal key="recon-automation-modal" />}
-          </AnimatePresence>
-        </Suspense>
-        <Suspense fallback={null}>
-          {mountMachineDetail && <MachineDetailModal />}
-        </Suspense>
-        <Suspense fallback={null}>
-          <AnimatePresence>
-            {assignIpMachineId && <QuickAssignIpModal key="quick-assign-ip-modal" />}
-          </AnimatePresence>
-        </Suspense>
-        <Suspense fallback={null}>
-          <AnimatePresence>
-            {newMachineModalOpen && <NewMachineModal key="new-machine-modal" />}
-          </AnimatePresence>
-        </Suspense>
-        <Suspense fallback={null}>
-          <AnimatePresence>
-            {reportMachineId && (
-              <PentestReportModal
-                key="pentest-report-modal"
-                machineId={reportMachineId}
-                isOpen={Boolean(reportMachineId)}
-                onClose={() => setReportMachineId(null)}
-              />
-            )}
-          </AnimatePresence>
-        </Suspense>
-        <Suspense fallback={null}>
-          <AnimatePresence>
-            {operatorModalOpen && <OperatorDossierModal key="operator-dossier-modal" />}
-          </AnimatePresence>
-        </Suspense>
-        <Suspense fallback={null}>
-          {mountOperatorProfile && <OperatorProfileModal />}
-        </Suspense>
-        <Suspense fallback={null}>
-          <AnimatePresence>
-            {licenseModalOpen && <LicenseModal key="license-modal" />}
-          </AnimatePresence>
-        </Suspense>
-        <Suspense fallback={null}>
-          {mountNotesImport && <NotesImportModal />}
-        </Suspense>
-        <Suspense fallback={null}>
-          <AnimatePresence>
-            {flexCardModalOpen && <OperatorFlexCardModal key="flex-card-modal" />}
-          </AnimatePresence>
-        </Suspense>
-        <Suspense fallback={null}>
-          <AnimatePresence>
-            {shortcutsModalOpen && <KeyboardShortcutsModal key="shortcuts-modal" />}
-          </AnimatePresence>
-        </Suspense>
-        <Suspense fallback={null}>
-          {mountSettings && <SettingsModal />}
-        </Suspense>
-        <Suspense fallback={null}>
-          {mountUpdateAvailable && <UpdateAvailableModal />}
-        </Suspense>
-        <Suspense fallback={null}>
-          {mountWhatsNew && <WhatsNewModal />}
-        </Suspense>
-      </RouteErrorBoundary>
+      {/* Global Lazy Modals, Palette & Drawers (Isolated from MainAppContent route tree re-renders) */}
+      <GlobalModals />
 
       {/* Background Timer Controller (Zero-Lag 1Hz Clock Isolation) */}
       <TimerController />
-
-      {/* Slide-over Cheatsheet & Snippets Drawer (Alt+S) */}
-      {mountSnippetsDrawer && <Suspense fallback={null}><SnippetsDrawer /></Suspense>}
-
-      {/* Slide-over Exam Mission Quick Action Drawer (Alt+E) */}
-      {mountExamDrawer && <Suspense fallback={null}><ExamQuickActionDrawer /></Suspense>}
-
-      {/* Rapid Reverse Shell Crafter Modal */}
-      {mountRevShell && <Suspense fallback={null}><RevShellModal /></Suspense>}
 
       {/* Ephemeral Memory Fallback Storage Alert Banner */}
       <EphemeralStorageBanner />
@@ -600,7 +593,7 @@ const MainAppContent: React.FC = () => {
           </AnimatePresence>
         </main>
         {/* Global Persistent Multi-Tab Notes Workspace Sidecar (Non-blocking) */}
-        {chrome.notesDock && mountNotesWorkspace && <Suspense fallback={null}><PersistentNotesWorkspace /></Suspense>}
+        {chrome.notesDock && <NotesDockHost />}
       </div>
 
       {/* Global Floating LHOST/LPORT Payload Bar - Hidden in Popout Mode */}

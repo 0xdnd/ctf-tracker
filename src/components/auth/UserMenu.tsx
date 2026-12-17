@@ -28,11 +28,13 @@ import { ImportLimitError, assertJsonFileWithinLimit } from '../../utils/importL
 import { CyberButton } from '../common/CyberButton';
 
 export const UserMenu: React.FC = () => {
-  const { 
-    user, 
-    isAuthenticated,
-    logout 
-  } = useAuthStore();
+  const { user, isAuthenticated, logout } = useAuthStore(
+    useShallow((s) => ({
+      user: s.user,
+      isAuthenticated: s.isAuthenticated,
+      logout: s.logout,
+    }))
+  );
 
   const { 
     machines, 
@@ -57,6 +59,7 @@ export const UserMenu: React.FC = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [justSaved, setJustSaved] = useState(false);
   const menuRef = React.useRef<HTMLDivElement>(null);
+  const triggerRef = React.useRef<HTMLButtonElement>(null);
 
   React.useEffect(() => {
     if (!dropdownOpen) return;
@@ -66,7 +69,11 @@ export const UserMenu: React.FC = () => {
       }
     };
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setDropdownOpen(false);
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        setDropdownOpen(false);
+        triggerRef.current?.focus();
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('keydown', handleKeyDown);
@@ -191,8 +198,9 @@ export const UserMenu: React.FC = () => {
       <div className="flex items-center gap-1.5 bg-surface-card border border-subtle rounded-xl p-1 flex-shrink-0">
         {/* Instant 1-Click Quick Save Button */}
         <button
+          type="button"
           onClick={handleQuickSave}
-          className={`flex items-center gap-1.5 px-2.5 py-1 max-sm:py-2.5 rounded-lg font-medium transition-[background-color,border-color,color] active:scale-[0.97] ${
+          className={`ui-focus-tight flex items-center gap-1.5 px-2.5 py-1 max-sm:py-2.5 rounded-lg font-medium transition-[background-color,border-color,color] active:scale-[0.97] ${
  justSaved
  ? 'bg-accent text-on-accent'
  : 'bg-surface-card border border-subtle text-secondary hover:border-strong hover:bg-surface-hover'
@@ -214,7 +222,10 @@ export const UserMenu: React.FC = () => {
 
         {/* Profile / Local Operator Dropdown Trigger */}
         <button
+          ref={triggerRef}
           type="button"
+          aria-haspopup="true"
+          aria-expanded={dropdownOpen}
           onClick={() => setDropdownOpen(!dropdownOpen)}
           className="flex items-center gap-1.5 px-2 py-0.5 [@media(pointer:coarse)]:min-h-11 rounded-lg hover:bg-surface-hover transition-colors group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           title={isAuthenticated && user ? `Operator: ${activeName} (${user.role || 'Tactical Operator'})` : 'Local Mode: Offline & Zero Cloud Egress'}
@@ -245,7 +256,7 @@ export const UserMenu: React.FC = () => {
             {activeName}
           </span>
 
-          <span className={`px-1 py-0.5 rounded text-[11px] font-semibold font-mono ${gamification.currentRank.badgeColor} bg-surface-inverse border border-current`}>
+          <span className={`px-1 py-0.5 rounded text-[11px] font-semibold font-mono ${gamification.currentRank.inverseBadgeColor} bg-surface-inverse border border-current`}>
             {gamification.currentRank.tier}
           </span>
 
@@ -256,8 +267,7 @@ export const UserMenu: React.FC = () => {
       {/* Control Station Dropdown */}
       {dropdownOpen && (
         <div
-          className="absolute right-0 top-full mt-2 w-80 max-w-[calc(100vw-2rem)] p-3.5 rounded-2xl bg-surface-elevated border border-subtle shadow-2xl z-50 space-y-3"
-          onMouseLeave={() => setDropdownOpen(false)}
+          className="popover-enter absolute right-0 top-full mt-2 w-80 max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain p-3.5 rounded-2xl bg-surface-elevated border border-subtle shadow-2xl z-50 space-y-3"
         >
           {/* User Status Header */}
           <div className="flex items-center justify-between pb-2.5 border-b border-subtle">

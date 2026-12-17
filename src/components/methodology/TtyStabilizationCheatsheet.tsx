@@ -9,7 +9,7 @@ import { CyberButton } from '../common/CyberButton';
 import { IconButton } from '../common/IconButton';
 
 export const TtyStabilizationCheatsheet: React.FC = () => {
-  const { soundEnabled } = useCtfStore();
+  const soundEnabled = useCtfStore((s) => s.soundEnabled);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   // Compute recommended terminal size estimate

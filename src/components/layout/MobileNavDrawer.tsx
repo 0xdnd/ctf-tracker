@@ -6,6 +6,7 @@ import { m, AnimatePresence } from 'framer-motion';
 import { useShallow } from 'zustand/react/shallow';
 import { X, Volume2, VolumeX, Database, Plus, Search, Server, Copy, Check, ChevronRight, ChevronDown, Save, Coffee, Scale, Settings, User, KeyRound, SquareTerminal, NotebookPen, Timer, Compass, ShieldAlert } from 'lucide-react';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
+import { lockBodyScroll, unlockBodyScroll } from '../common/Modal';
 import { stripTrailingSlash } from '../../utils/pathUtils';
 import { useCtfStore, type ActiveTab } from '../../store/useCtfStore';
 import { useOnboardingStore } from '../../onboarding/useOnboardingStore';
@@ -81,14 +82,11 @@ const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ onNavigate }) => {
     onClose: () => setMobileMenuOpen(false),
   });
 
-  // Lock page scroll while the drawer is open.
+  // Lock page scroll while the drawer is open using ref-counted modal lock.
   React.useLayoutEffect(() => {
     if (!mobileMenuOpen) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = previous;
-    };
+    lockBodyScroll();
+    return () => unlockBodyScroll();
   }, [mobileMenuOpen]);
 
   const { totalMachines, rootedMachines } = React.useMemo(() => {
