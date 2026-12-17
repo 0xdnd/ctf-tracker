@@ -1,7 +1,7 @@
 {
   "version": "2.8.2",
   "releasedAt": "2026-12-04",
-  "catalogAsOf": "2026-11-30",
+  "catalogAsOf": "2026-12-15",
   "activePoolCount": 20,
   "highlights": [
     "PrivEsc triage now tells you how to escalate. Each finding used to show only check and cleanup commands, so a sudo -l rule for vim gave no way forward. Every finding now starts with a \"Next step (lab)\" command you can copy, built from the exact path and sudo rule: fixed arguments open the allowed file and escape to a shell inside it, a wildcard (*) gets a variant with the escape flags slipped in, and run-as users, SUID binaries, capabilities, docker/lxd/disk groups, writable passwd/shadow/sudoers/cron files, LD_PRELOAD, NFS no_root_squash and sudo ALL are covered. Check and cleanup commands moved under a closed \"Verify & fix\" section.",
@@ -13,6 +13,38 @@
   ],
   "machines": {
     "added": [
+      {
+        "name": "Darkness",
+        "platform": "HTB",
+        "os": "Windows",
+        "difficulty": "Easy",
+        "releasedAt": "2026-12-12"
+      },
+      {
+        "name": "Spindle",
+        "platform": "HTB",
+        "os": "Linux",
+        "difficulty": "Easy",
+        "releasedAt": "2026-12-05"
+      },
+      {
+        "name": "CVE-2024-24565",
+        "platform": "PG",
+        "os": "Linux",
+        "difficulty": "Medium"
+      },
+      {
+        "name": "CVE-2024-40641",
+        "platform": "PG",
+        "os": "Linux",
+        "difficulty": "Medium"
+      },
+      {
+        "name": "CVE-2025-29891",
+        "platform": "PG",
+        "os": "Linux",
+        "difficulty": "Medium"
+      },
       {
         "name": "Handler",
         "platform": "HTB",
@@ -28,6 +60,20 @@
       }
     ],
     "active": [
+      {
+        "name": "Darkness",
+        "platform": "HTB",
+        "os": "Windows",
+        "difficulty": "Easy",
+        "releasedAt": "2026-12-12"
+      },
+      {
+        "name": "Spindle",
+        "platform": "HTB",
+        "os": "Linux",
+        "difficulty": "Easy",
+        "releasedAt": "2026-12-05"
+      },
       {
         "name": "Handler",
         "platform": "HTB",
@@ -62,16 +108,21 @@
         "os": "Linux",
         "difficulty": "Medium",
         "releasedAt": "2026-10-24"
-      },
-      {
-        "name": "Autopilot",
-        "platform": "HTB",
-        "os": "Windows",
-        "difficulty": "Insane",
-        "releasedAt": "2026-10-17"
       }
     ],
     "retired": [
+      {
+        "name": "Connected",
+        "platform": "HTB",
+        "os": "Linux",
+        "difficulty": "Easy"
+      },
+      {
+        "name": "Bedside",
+        "platform": "HTB",
+        "os": "Linux",
+        "difficulty": "Medium"
+      },
       {
         "name": "PingPong",
         "platform": "HTB",

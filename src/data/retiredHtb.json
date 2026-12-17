@@ -1,7 +1,21 @@
 {
-  "asOf": "2026-11-30",
+  "asOf": "2026-12-15",
   "source": "labs.hackthebox.com API, auto-archived on retirement",
   "machines": [
+    {
+      "name": "Connected",
+      "os": "Linux",
+      "difficulty": "Easy",
+      "releasedAt": "2026-06-06",
+      "retiredAt": "2026-12-15"
+    },
+    {
+      "name": "Bedside",
+      "os": "Linux",
+      "difficulty": "Medium",
+      "releasedAt": "2026-07-18",
+      "retiredAt": "2026-12-07"
+    },
     {
       "name": "PingPong",
       "os": "Windows",

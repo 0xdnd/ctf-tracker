@@ -15,7 +15,7 @@
 [![Launch ZeroBox](https://img.shields.io/badge/%E2%96%B6%20%20LAUNCH%20ZEROBOX%20%E2%80%94%20FREE%20IN%20YOUR%20BROWSER-10B981?style=for-the-badge&labelColor=0B0F19)](https://ctftracker.com/)
 
 [![GitHub Stars](https://img.shields.io/github/stars/0xdnd/ctf-tracker?style=for-the-badge&logo=github&color=F59E0B&labelColor=0B0F19)](https://github.com/0xdnd/ctf-tracker/stargazers)
-[![Machines](https://img.shields.io/badge/Machines-2188-10B981?style=for-the-badge)](https://ctftracker.com/machines/)
+[![Machines](https://img.shields.io/badge/Machines-2193-10B981?style=for-the-badge)](https://ctftracker.com/machines/)
 [![Reverse Shells](https://img.shields.io/badge/Reverse_Shells-131-EF4444?style=for-the-badge)](https://ctftracker.com/revshells/)
 [![Tests](https://img.shields.io/github/actions/workflow/status/0xdnd/ctf-tracker/ci.yml?branch=main&label=CI&style=for-the-badge&logo=vitest&logoColor=white)](https://github.com/0xdnd/ctf-tracker/actions)
 [![License](https://img.shields.io/badge/License-Non--Commercial%20(ZNSL--1.0)-F59E0B?style=flat-square&logo=shield)](LICENSE)
@@ -55,7 +55,7 @@ Grinding for **OSCP, CPTS, CRTO, OSEP, CRTP, PNPT or OSWE**? Your progress is pr
 
 | Instead of... | ZeroBox gives you... |
 |:---|:---|
-| A messy spreadsheet of boxes | **2188 HTB, THM, PG & VulnHub machines** pre-loaded, on a Kanban board from *Backlog* to *Pwned* |
+| A messy spreadsheet of boxes | **2193 HTB, THM, PG & VulnHub machines** pre-loaded, on a Kanban board from *Backlog* to *Pwned* |
 | Editing `10.10.x.x` in every command | A **dynamic cheatsheet**: set `LHOST`/`LPORT`/`TARGET_IP` once and every command updates |
 | Googling "python reverse shell" again | **131 reverse shells** with matching listeners, one click to copy |
 | Creds lost in random notes | A **loot vault** for every hash, key, flag and password you find |
@@ -69,7 +69,7 @@ Grinding for **OSCP, CPTS, CRTO, OSEP, CRTP, PNPT or OSWE**? Your progress is pr
 ## Features: CTF Tracker, OSCP Exam Simulator & Pentest Toolkit
 
 ### 1. HTB, TryHackMe, PG & VulnHub Machine Tracker
-- **2188-machine catalog:** Active & retired HTB machines and Starting Point labs, THM CTF rooms, OffSec Proving Grounds and VulnHub boxes, plus custom targets, Pro Labs and exams.
+- **2193-machine catalog:** Active & retired HTB machines and Starting Point labs, THM CTF rooms, OffSec Proving Grounds and VulnHub boxes, plus custom targets, Pro Labs and exams.
 - **Five stages per target:** Backlog, Active Recon, Foothold, Pwned, Completed.
 - **Four views:** Kanban board, sortable table, card grid and an attack graph. Practice tracks show your progress and a next-machine shortcut for structured cert journeys (OSCP, CPTS, CRTO, OSEP, CRTP, PNPT, OSWE).
 - **Target page:** per-machine notes, a methodology checklist, flags, user and root timers, and multi-host Nmap scan import.
@@ -198,7 +198,7 @@ Yes. It's free for personal and educational use, needs no account, and has no pa
 Everything is stored locally in your browser (LocalStorage + IndexedDB). There is no backend and nothing is uploaded. You can export a JSON backup at any time.
 
 ### Which platforms does it cover?
-561 retired Hack The Box machines, 20 active Hack The Box machines (name, OS, difficulty and link only), 559 TryHackMe CTF rooms, 340 OffSec Proving Grounds boxes and 708 VulnHub boxes. You can also add custom targets from any other platform or your own lab, and track your own exams as personal targets.
+563 retired Hack The Box machines, 20 active Hack The Box machines (name, OS, difficulty and link only), 559 TryHackMe CTF rooms, 343 OffSec Proving Grounds boxes and 708 VulnHub boxes. You can also add custom targets from any other platform or your own lab, and track your own exams as personal targets.
 
 ### Can I use it to prepare for OSCP or CPTS?
 Yes. It includes a 24-hour exam simulator across 7 exam tracks (OSCP, CPTS, CRTO, OSEP, CRTP, PNPT and OSWE), a methodology checklist, and a cheatsheet that fills in your IPs and ports for you.
@@ -228,7 +228,7 @@ ZeroBox is built to respect the Terms of Service, Acceptable Use Policies and Co
 
 **Hack The Box (AUP §8.2 and §8.3)**
 - **Active machines are metadata only.** HTB AUP §8.2 prohibits sharing solutions, write-ups, flags or hints for active content. Active machines appear only as name, OS, difficulty, release date (recorded in `src/data/activeMachines.json`) and a link to the official machine page. Every hint, solution, flag, tag and note is stripped from them, including anything typed in by the user. The active list is maintained by hand and may lag behind Hack The Box.
-- **Retired machines stay in the catalog.** The 561 retired HTB machines are included; 142 of them (mostly retired since 2024) are listed by name, OS, difficulty and link only. HTB AUP §8.3 permits community walkthroughs, educational write-ups and streaming for retired content.
+- **Retired machines stay in the catalog.** The 563 retired HTB machines are included; 144 of them (mostly retired since 2024) are listed by name, OS, difficulty and link only. HTB AUP §8.3 permits community walkthroughs, educational write-ups and streaming for retired content.
 - **Pro Labs are metadata only.** Pro Lab presets hold only public metadata: lab name, host and flag counts, difficulty and the official link. No walkthroughs, flags or host details ship. Fortress and certification exam content is not bundled. Users add exams as personal targets that they name and fill in themselves.
 - **No scrapers.** ZeroBox contains no scrapers, bots or crawlers aimed at HTB servers (HTB UA §6.1).
 
