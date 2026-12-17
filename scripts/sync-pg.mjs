@@ -200,6 +200,9 @@ export function pickSearchKey(data) {
 
 /** Pure: one search document -> 0..2 raw records (one per tier the lab belongs to), in the pg-raw.json shape. */
 export function normalizeDoc(doc) {
+  // Only include bootable host VMs; skip downloadable forensic packs (e.g. Grimoires `labType: 'download'`)
+  // and course modules that lack a target OS or host difficulty rating.
+  if (doc.labType && doc.labType !== 'host') return [];
   const groups = [];
   for (const g of doc.labGroups || []) if (g && typeof g === 'object' && g.name) groups.push(g.name);
   const tiers = ['Play', 'Practice'].filter((t) => groups.includes(t));

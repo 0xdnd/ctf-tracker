@@ -46,6 +46,21 @@ describe('sync-pg: live fetch helpers (no network)', () => {
     expect(normalizeDoc(doc('Other', ['Offensive Cyber Range']))).toEqual([]);
   });
 
+  it('skips non-host lab types such as Grimoires download packs and modules', () => {
+    expect(
+      normalizeDoc(
+        doc('Sealed Bid', ['Grimoires', 'Practice'], {
+          difficulty: 0,
+          primaryOsName: '',
+          primaryOsFamily: '',
+          labType: 'download',
+        }),
+      ),
+    ).toEqual([]);
+    expect(normalizeDoc(doc('Mod1', ['Practice'], { labType: 'module' }))).toEqual([]);
+    expect(normalizeDoc(doc('Host1', ['Practice'], { labType: 'host' }))).toHaveLength(1);
+  });
+
   it('dedupes by content id and tier and sorts by tier then name', () => {
     const out = collectLabs([doc('b', ['Practice'], { contentId: 2 }), doc('a', ['Play'], { contentId: 1 }), doc('a', ['Play'], { contentId: 1 })]);
     expect(out.map((r: { name: string; tier: string }) => r.tier + ':' + r.name)).toEqual(['Play:a', 'Practice:b']);
