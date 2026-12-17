@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.9.0] - 2026-12-17
+
+### Added
+- **Multi-tool recon intake parsers:** Automatic detection and import for `ffuf` JSON, `Feroxbuster` JSON-lines (`--json`) and CLI output, and `BloodHound` (`computers.json` / `domains.json`) with AD delegation/LAPS flags, prototype-pollution guards, and strict input bounds.
+- **4-phase UI, Mobile & Motion Elevation:** 4-layer surface luminance hierarchy (`sunken < base < card < elevated`) across Obsidian, HTB, and OffSec themes in Dark and Light mode, gliding navigation rail indicators (`Sidebar` & mobile bottom nav), tap-to-inspect heatmap readout, masked credential toggles in Evidence Vault, and responsive phone cards.
+
+### Changed
+- **Performance & entry bundle optimization:** Deferred backup image storage (`imageBackupProvider`) out of the initial entry bundle into a lazy import and memoized machine search/filter haystacks with `WeakMap`.
+- **Synced 2,194-machine catalog:** Integrated December HTB active/retired updates, Proving Grounds additions (`DotBank`), and dual-tier `PG-Play` transitions.
+
+### Fixed
+- **Security, downloads & desktop (Tauri v2) reliability:** Patched `dompurify`, unified exports onto deferred blob URL cleanup (`downloadBlob`), implemented per-window close-flush tracking across `main` and popout windows before Tauri exit, added silent clipboard fallback when external links fail to open, passed `Ctrl+P` through to native print when a report dialog is active, reset route scroll positions, and stripped the web manifest link from desktop builds.
+- **IndexedDB & OffSec sync stability:** Closed leaked IndexedDB connections across error/abort/versionchange paths, isolated rolling snapshots per profile with full cleanup on deletion, guarded `IDBKeyRange`, skipped non-host OffSec `Grimoires` download packs, and deduplicated dual-tier OffSec `content_id` entries in `sync-pg`.
+
 ## [2.8.2] - 2026-12-04
 
 ### Fixed

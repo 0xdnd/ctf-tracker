@@ -1,15 +1,15 @@
 {
-  "version": "2.8.2",
-  "releasedAt": "2026-12-04",
+  "version": "2.9.0",
+  "releasedAt": "2026-12-17",
   "catalogAsOf": "2026-12-17",
   "activePoolCount": 20,
   "highlights": [
-    "PrivEsc triage now tells you how to escalate. Each finding used to show only check and cleanup commands, so a sudo -l rule for vim gave no way forward. Every finding now starts with a \"Next step (lab)\" command you can copy, built from the exact path and sudo rule: fixed arguments open the allowed file and escape to a shell inside it, a wildcard (*) gets a variant with the escape flags slipped in, and run-as users, SUID binaries, capabilities, docker/lxd/disk groups, writable passwd/shadow/sudoers/cron files, LD_PRELOAD, NFS no_root_squash and sudo ALL are covered. Check and cleanup commands moved under a closed \"Verify & fix\" section.",
-    "Searching the binary reference for \"vim\" now selects vim instead of nvim: exact names and paths such as /usr/bin/vim.basic rank first.",
-    "Cheatsheet commands corrected, and each says where to run it. The SYN scan is a real SYN scan, ligolo-ng uses the v0.6 console steps, Chisel moved to port 8001 so it never collides with a web server on 8000, the NFS no_root_squash, ssh -R, tar wildcard and TTY steps name the machine each line runs on, and SMB transfers use a username because Windows refuses guest shares. Every snippet shows \"Run on your machine\" or \"Run on target\", and snippets saved in your profile now update to the corrected versions (stars are kept).",
-    "Pivoting commands on the attack graph work as copied. SOCKS always uses 1080 instead of your listener port, ligolo-ng gets the full route setup plus a listener for catching shells from deeper hosts, Windows pivots get chisel.exe/agent.exe, proxychains tells you to replace Kali's default Tor line, parent-child trusts use impacket-raiseChild instead of placeholder SIDs, and NT hashes work for nxc, evil-winrm, secretsdump and BloodHound.",
-    "Methodology checklist: one copyable command per line. Seventeen steps used to join two commands with \"or\" and several left {PORT}-style placeholders unfilled; every step now lists separate commands with their own Copy button and only placeholders the app fills in. New steps cover pivoting (ligolo-ng, Chisel, catching shells), Active Directory from Kali (user enumeration, password spraying, enumeration with one account), lateral movement and web checks. Machines you already finished stay at 100%.",
-    "File transfers use their own web server port instead of your reverse-shell LPORT, the bash /dev/tcp download no longer saves HTTP headers into the file, and the ASPX payload is now a shell a plain nc listener can catch."
+    "Multi-tool recon intake parsers: Automatic detection and import for ffuf JSON, Feroxbuster JSON-lines (--json) and CLI output, and BloodHound (computers.json / domains.json) with AD delegation/LAPS flags, prototype-pollution guards, and strict input bounds.",
+    "4-phase UI, Mobile & Motion Elevation: 4-layer surface luminance hierarchy (sunken < base < card < elevated) across Obsidian, HTB, and OffSec themes in Dark and Light mode, gliding navigation rail indicators (Sidebar & mobile bottom nav), tap-to-inspect heatmap readout, masked credential toggles in Evidence Vault, and responsive phone cards.",
+    "Performance & entry bundle optimization: Deferred backup image storage (imageBackupProvider) out of the initial entry bundle into a lazy import and memoized machine search/filter haystacks with WeakMap.",
+    "Synced 2,194-machine catalog: Integrated December HTB active/retired updates, Proving Grounds additions (DotBank), and dual-tier PG-Play transitions.",
+    "Security, downloads & desktop (Tauri v2) reliability: Patched dompurify, unified exports onto deferred blob URL cleanup (downloadBlob), implemented per-window close-flush tracking across main and popout windows before Tauri exit, added silent clipboard fallback when external links fail to open, passed Ctrl+P through to native print when a report dialog is active, reset route scroll positions, and stripped the web manifest link from desktop builds.",
+    "IndexedDB & OffSec sync stability: Closed leaked IndexedDB connections across error/abort/versionchange paths, isolated rolling snapshots per profile with full cleanup on deletion, guarded IDBKeyRange, skipped non-host OffSec Grimoires download packs, and deduplicated dual-tier OffSec content_id entries in sync-pg."
   ],
   "machines": {
     "added": [
