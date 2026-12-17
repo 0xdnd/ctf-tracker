@@ -80,13 +80,20 @@ const profileRange = (profileId: string) => IDBKeyRange.bound(`${profileId}/`, `
 
 /** Image ids stored for one profile. */
 export async function listImages(profileId: string): Promise<string[]> {
-  const keys = await withStore<IDBValidKey[]>('readonly', (s) => s.getAllKeys(profileRange(profileId)));
-  return keys.map((k) => String(k).slice(profileId.length + 1));
+  const prefix = `${profileId}/`;
+  const range = typeof IDBKeyRange !== 'undefined' ? profileRange(profileId) : undefined;
+  const keys = await withStore<IDBValidKey[]>('readonly', (s) =>
+    range ? s.getAllKeys(range) : s.getAllKeys(),
+  );
+  return keys
+    .map((k) => String(k))
+    .filter((k) => k.startsWith(prefix))
+    .map((k) => k.slice(prefix.length));
 }
 
 /** Removes every image stored for one profile (profile deletion). */
 export async function deleteProfileImages(profileId: string): Promise<void> {
-  if (isSchemaWriteGated()) return;
+  if (isSchemaWriteGated() || typeof IDBKeyRange === 'undefined') return;
   await withStore('readwrite', (s) => s.delete(profileRange(profileId)));
 }
 
