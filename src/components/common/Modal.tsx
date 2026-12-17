@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { AnimatePresence, m, useIsPresent } from 'framer-motion';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { DURATION, EASE_OUT } from '../../utils/motion';
+import { MODAL_ASYMMETRIC_TRANSITION } from '../../utils/motionTokens';
 
 type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
 type ModalZIndex = 'modal' | 'modalNested' | 'critical';
@@ -113,7 +114,7 @@ const ModalSurface: React.FC<SurfaceProps> = ({
   ].join(' ');
 
   const panelClass = [
-    'relative w-full mx-3 bg-surface-card border border-subtle rounded-2xl surface-elevated-depth',
+    'relative w-full mx-3 bg-surface-elevated border border-subtle rounded-2xl surface-elevated-depth',
     'overflow-hidden flex flex-col max-h-[90dvh]',
     SIZE_CLASS[size],
     panelClassName,
@@ -156,16 +157,18 @@ const ModalSurface: React.FC<SurfaceProps> = ({
     >
       <m.div
         {...panelProps}
-        initial={{ opacity: 0, transform: 'translateY(8px) scale(0.96)' }}
+        initial={{ opacity: 0, scale: 0.96, y: 8 }}
         animate={{
           opacity: 1,
-          transform: 'translateY(0px) scale(1)',
-          transition: { duration: DURATION.slow, ease: EASE_OUT },
+          scale: 1,
+          y: 0,
+          transition: MODAL_ASYMMETRIC_TRANSITION.enter,
         }}
         exit={{
           opacity: 0,
-          transform: 'translateY(8px) scale(0.96)',
-          transition: { duration: DURATION.normal, ease: EASE_OUT },
+          scale: 0.96,
+          y: 8,
+          transition: MODAL_ASYMMETRIC_TRANSITION.exit,
         }}
       >
         {body}

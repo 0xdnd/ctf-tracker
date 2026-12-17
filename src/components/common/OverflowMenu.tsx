@@ -239,7 +239,7 @@ export const OverflowMenu: React.FC<OverflowMenuProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, transition: { duration: skipMotion ? 0 : 0.12, ease: 'easeOut' } }}
             transition={skipMotion ? { duration: 0 } : TACTICAL_SPRING}
-            className={`${portal ? 'fixed z-popover max-h-[min(60vh,calc(100vh-5.5rem))] overflow-y-auto overscroll-contain' : `absolute top-full mt-1 z-[100] ${originClass}`} min-w-[180px] max-w-[260px] rounded-xl border border-subtle bg-surface-elevated p-1 shadow-lg machined-edge`}
+            className={`${portal ? 'fixed z-popover max-h-[min(60vh,calc(100vh-5.5rem))] overflow-y-auto overscroll-contain' : `absolute top-full mt-1 z-[100] ${originClass}`} min-w-[180px] max-w-[260px] rounded-xl border border-subtle bg-surface-elevated p-1 shadow-lg surface-elevated-depth`}
           >
             {items.map((item) => (
               <button

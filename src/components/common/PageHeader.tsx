@@ -65,10 +65,10 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
             {hasOverflow &&
               (overflowAnchor ? (
                 <span className="inline-flex" data-tour={overflowAnchor}>
-                  <OverflowMenu items={overflow!} />
+                  <OverflowMenu items={overflow!} portal align="right" />
                 </span>
               ) : (
-                <OverflowMenu items={overflow!} />
+                <OverflowMenu items={overflow!} portal align="right" />
               ))}
           </div>
         )}

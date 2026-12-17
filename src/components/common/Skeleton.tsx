@@ -90,8 +90,8 @@ export const ViewSkeleton: React.FC<ViewSkeletonProps> = ({
           </div>
           <SkeletonText lines={3} />
           <div className="flex gap-2">
-            <Skeleton height={20} width={56} rounded="rounded" className="bg-surface-hover" />
-            <Skeleton height={20} width={40} rounded="rounded" className="bg-surface-hover" />
+            <Skeleton height={20} width={56} rounded="rounded" className="border border-subtle bg-surface-hover" />
+            <Skeleton height={20} width={40} rounded="rounded" className="border border-subtle bg-surface-hover" />
           </div>
         </div>
       ))}

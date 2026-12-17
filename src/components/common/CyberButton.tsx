@@ -54,7 +54,7 @@ export const CyberButton = React.forwardRef<HTMLButtonElement, CyberButtonProps>
   // md: 32px height, 8px radius (rounded-md)
   // lg: 40px height, 10px radius (rounded-lg)
   const sizeClasses: Record<CyberButtonSize, string> = {
-    xs: 'h-6 px-2 text-xs gap-1 rounded-sm',
+    xs: 'tap-target-sm h-6 px-2 text-xs gap-1 rounded-sm',
     sm: 'h-7 px-2.5 text-xs gap-1.5 rounded-md [@media(pointer:coarse)]:min-h-11',
     md: 'h-8 px-3 text-[13px] gap-1.5 rounded-md [@media(pointer:coarse)]:min-h-11',
     lg: 'h-10 px-4 text-sm gap-2 rounded-lg [@media(pointer:coarse)]:min-h-11',
@@ -105,7 +105,7 @@ export const CyberButton = React.forwardRef<HTMLButtonElement, CyberButtonProps>
       'bg-surface-sunken hover:bg-surface-hover active:bg-surface-active ' +
       'border border-subtle hover:border-strong ' +
       'text-secondary hover:text-primary ' +
-      'btn-secondary-surface machined-edge',
+      'btn-secondary-surface',
   };
 
   return (

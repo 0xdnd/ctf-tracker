@@ -33,7 +33,7 @@ export const ToastContainer: React.FC = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.97, transition: { duration: 0.12, ease: EASE_OUT } }}
               transition={{ duration: 0.18, ease: EASE_OUT }}
-              className={`toast-card relative overflow-hidden pointer-events-auto flex items-start gap-2.5 p-3 rounded-xl border shadow-lg font-sans text-xs bg-surface-card surface-elevated-depth ${
+              className={`toast-card relative overflow-hidden pointer-events-auto flex items-start gap-2.5 p-3 rounded-xl border shadow-lg font-sans text-xs bg-surface-elevated surface-elevated-depth ${
                 t.type === 'success'
                   ? 'border-callout-success-border/40 text-primary'
                   : t.type === 'error'
@@ -60,7 +60,7 @@ export const ToastContainer: React.FC = () => {
                       t.action!.onClick();
                       removeToast(t.id);
                     }}
-                    className="ui-control-states mt-2 px-2.5 py-1 rounded-md bg-accent hover:bg-accent-hover active:bg-accent-active text-on-accent text-[11px] font-semibold focus-visible:ring-offset-surface-card"
+                    className="ui-control-states tap-target-sm mt-2 px-2.5 py-1 rounded-md bg-accent hover:bg-accent-hover active:bg-accent-active text-on-accent text-[11px] font-semibold focus-visible:ring-offset-surface-elevated"
                   >
                     {t.action.label}
                   </button>

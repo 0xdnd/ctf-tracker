@@ -72,13 +72,18 @@ export const AccordionSection: React.FC<{
       </div>
     </button>
     <div
-      className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${
-        isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+      className={`grid transition-[grid-template-rows,opacity,visibility] duration-200 ease-out motion-reduce:transition-none ${
+        isOpen ? 'grid-rows-[1fr] opacity-100 visible' : 'grid-rows-[0fr] opacity-0 invisible'
       }`}
       aria-hidden={!isOpen}
     >
-      <div className="overflow-hidden min-h-0">
-        {isOpen && <div className="pt-3 pb-1 space-y-3.5 font-sans text-xs">{children}</div>}
+      <div
+        ref={(el) => {
+          if (el) el.inert = !isOpen;
+        }}
+        className="overflow-hidden min-h-0"
+      >
+        <div className="pt-3 pb-1 space-y-3.5 font-sans text-xs">{children}</div>
       </div>
     </div>
   </div>
@@ -487,7 +492,7 @@ export const FilterTagsSection: React.FC<FilterTagsSectionProps> = ({
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => onToggleTag(t)}
-                className={`interactive-surface px-2 py-1 rounded-md text-xs border flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-[0.97] ${
+                className={`interactive-surface px-2 py-1 [@media(pointer:coarse)]:min-h-11 rounded-md text-xs border flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-[0.97] ${
                   isSelected
                     ? 'bg-accent-muted border-accent/60 text-accent font-semibold shadow-sm'
                     : 'bg-surface-sunken border-subtle text-muted hover:border-strong hover:text-primary'

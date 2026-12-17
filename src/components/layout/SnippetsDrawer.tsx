@@ -313,7 +313,7 @@ export const SnippetsDrawer: React.FC = () => {
                 setSnippetsDrawerOpen(false);
                 navigate('/cheatsheets');
               }}
-              className="flex items-center gap-1 rounded px-1.5 py-0.5 text-syntax-flag hover:underline text-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-syntax-flag"
+              className="tap-target-sm flex items-center gap-1 rounded px-1.5 py-0.5 text-syntax-flag hover:underline text-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-syntax-flag [@media(pointer:coarse)]:min-h-11"
             >
               <span>Full cheatsheet matrix</span>
               <ExternalLink className="w-3 h-3" />

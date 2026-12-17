@@ -5,7 +5,8 @@ import { useConfirmStore } from '../../store/useConfirmStore';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { lockBodyScroll, unlockBodyScroll } from './Modal';
 import { CyberButton } from './CyberButton';
-import { TACTICAL_SPRING } from '../../utils/motionTokens';
+import { MODAL_ASYMMETRIC_TRANSITION } from '../../utils/motionTokens';
+import { EASE_OUT } from '../../utils/motion';
 
 const ConfirmCard: React.FC = () => {
   const pending = useConfirmStore((s) => s.pending);
@@ -43,10 +44,10 @@ const ConfirmCard: React.FC = () => {
 
   return (
     <m.div
-      className="fixed inset-0 z-[300] flex items-center justify-center p-4 bg-surface-inverse/65 backdrop-blur-[2px]"
+      className="fixed inset-0 z-critical flex items-center justify-center p-4 bg-surface-inverse/65 backdrop-blur-[2px]"
       initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 0.12 } }}
+      animate={{ opacity: 1, transition: { duration: 0.14, ease: EASE_OUT } }}
+      exit={{ opacity: 0, transition: { duration: 0.12, ease: EASE_OUT } }}
     >
       <m.div
         ref={trapRef}
@@ -56,8 +57,8 @@ const ConfirmCard: React.FC = () => {
         aria-describedby={body ? bodyId : undefined}
         className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl border border-subtle bg-surface-elevated p-5 surface-elevated-depth"
         initial={{ opacity: 0, scale: 0.96, y: 8 }}
-        animate={{ opacity: 1, scale: 1, y: 0, transition: TACTICAL_SPRING }}
-        exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.12 } }}
+        animate={{ opacity: 1, scale: 1, y: 0, transition: MODAL_ASYMMETRIC_TRANSITION.enter }}
+        exit={{ opacity: 0, scale: 0.96, y: 8, transition: MODAL_ASYMMETRIC_TRANSITION.exit }}
       >
         <h2 id={titleId} className="text-base font-semibold text-primary">{title}</h2>
         {body && <p id={bodyId} className="mt-2 text-sm text-secondary leading-relaxed">{body}</p>}

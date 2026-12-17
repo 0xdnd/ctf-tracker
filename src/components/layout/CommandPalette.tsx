@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, m } from 'framer-motion';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { EASE_OUT } from '../../utils/motion';
+import { MODAL_ASYMMETRIC_TRANSITION } from '../../utils/motionTokens';
 import { ChevronRight, Search, ShieldAlert, Sliders, Terminal, X } from 'lucide-react';
 import { useCtfStore } from '../../store/useCtfStore';
 import { useNotesWorkspaceStore } from '../../store/useNotesWorkspaceStore';
@@ -89,7 +90,10 @@ export const CommandPalette: React.FC = () => {
   const effectiveVars = useEffectiveGlobalVars(globalVars);
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const closePalette = useCallback(() => setCommandPaletteOpen(false), [setCommandPaletteOpen]);
+  const closePalette = useCallback(() => {
+    setQuery('');
+    setCommandPaletteOpen(false);
+  }, [setCommandPaletteOpen]);
   const trapRef = useFocusTrap<HTMLDivElement>({
     isActive: commandPaletteOpen,
     onClose: closePalette,
@@ -283,7 +287,7 @@ export const CommandPalette: React.FC = () => {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.12, ease: EASE_OUT }}
-          className="fixed inset-0 z-popover flex items-start justify-center pt-20 p-4 bg-surface-inverse/70 backdrop-blur-[2px] font-sans"
+          className="fixed inset-0 z-popover flex items-start justify-center pt-4 sm:pt-20 p-4 bg-surface-inverse/70 backdrop-blur-[2px] font-sans"
           onClick={(e) => {
             if (e.target === e.currentTarget) closePalette();
           }}
@@ -293,12 +297,12 @@ export const CommandPalette: React.FC = () => {
             role="dialog"
             aria-modal="true"
             aria-label="Command palette"
-            initial={{ opacity: 0, scale: 0.98, y: -6 }}
-            animate={{ opacity: 1, scale: 1, y: 0, transition: { duration: 0.12, ease: EASE_OUT } }}
-            exit={{ opacity: 0, scale: 0.98, y: -4, transition: { duration: 0.09, ease: EASE_OUT } }}
-            className="w-full max-w-2xl rounded-xl border border-subtle bg-surface-elevated shadow-xl overflow-hidden machined-edge will-change-transform"
+            initial={{ opacity: 0, scale: 0.96, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0, transition: MODAL_ASYMMETRIC_TRANSITION.enter }}
+            exit={{ opacity: 0, scale: 0.96, y: 8, transition: MODAL_ASYMMETRIC_TRANSITION.exit }}
+            className="w-full max-w-2xl rounded-xl border border-subtle bg-surface-elevated shadow-xl overflow-hidden surface-elevated-depth will-change-transform"
           >
-        <div className="flex items-center gap-3 border-b border-subtle px-4 py-3 bg-surface-card focus-within:ring-2 focus-within:ring-inset focus-within:ring-accent/60">
+        <div className="flex items-center gap-3 border-b border-subtle px-4 py-3 bg-surface-sunken/60 focus-within:ring-2 focus-within:ring-inset focus-within:ring-accent/60">
           <Search className="w-5 h-5 text-muted flex-shrink-0" />
           <input
             id="command-palette-search-input"
@@ -314,7 +318,7 @@ export const CommandPalette: React.FC = () => {
             <button
               type="button"
               onClick={() => setQuery('')}
-              className="inline-flex h-6 w-6 items-center justify-center rounded text-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+              className="tap-target-sm inline-flex h-6 w-6 items-center justify-center rounded text-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
               title="Clear search"
               aria-label="Clear search"
             >
@@ -346,9 +350,9 @@ export const CommandPalette: React.FC = () => {
                         type="button"
                         data-palette-index={itemIndex}
                         onClick={() => action.execute()}
-                        className={`interactive-surface flex items-center gap-2 p-2 rounded-lg text-left transition-[transform,background-color,border-color,color] active:scale-[0.97] group cursor-pointer ${
+                        className={`interactive-surface relative flex items-center gap-2 p-2 [@media(pointer:coarse)]:min-h-11 rounded-lg text-left transition-[transform,background-color,border-color,color] duration-100 active:scale-[0.97] group cursor-pointer ${
                           isSelected
-                            ? 'bg-surface-hover ring-1 ring-accent border-transparent'
+                            ? 'bg-surface-hover ring-1 ring-accent border-transparent before:absolute before:left-0 before:inset-y-1.5 before:w-0.5 before:rounded-full before:bg-accent'
                             : 'bg-transparent border border-transparent'
                         }`}
                       >
@@ -388,9 +392,9 @@ export const CommandPalette: React.FC = () => {
                         setActiveTab('tracker');
                         navigate('/tracker');
                       }}
-                      className={`interactive-surface w-full flex items-center justify-between p-2 rounded-lg border transition-[transform,background-color,border-color,color] active:scale-[0.97] text-left group cursor-pointer ${
+                      className={`interactive-surface relative w-full flex items-center justify-between p-2 [@media(pointer:coarse)]:min-h-11 rounded-lg border transition-[transform,background-color,border-color,color] duration-100 active:scale-[0.97] text-left group cursor-pointer ${
                         isSelected
-                          ? 'bg-surface-hover ring-1 ring-accent border-transparent'
+                          ? 'bg-surface-hover ring-1 ring-accent border-transparent before:absolute before:left-0 before:inset-y-1.5 before:w-0.5 before:rounded-full before:bg-accent'
                           : 'border-transparent'
                       }`}
                     >
@@ -433,9 +437,9 @@ export const CommandPalette: React.FC = () => {
                         type="button"
                         data-palette-index={itemIndex}
                         onClick={() => executeHit(h)}
-                        className={`interactive-surface w-full p-2 rounded-lg border transition-[transform,background-color,border-color,color] active:scale-[0.97] text-left cursor-pointer ${
+                        className={`interactive-surface relative w-full p-2 [@media(pointer:coarse)]:min-h-11 rounded-lg border transition-[transform,background-color,border-color,color] duration-100 active:scale-[0.97] text-left cursor-pointer ${
                           isSelected
-                            ? 'bg-surface-hover ring-1 ring-accent border-transparent'
+                            ? 'bg-surface-hover ring-1 ring-accent border-transparent before:absolute before:left-0 before:inset-y-1.5 before:w-0.5 before:rounded-full before:bg-accent'
                             : 'border-transparent'
                         }`}
                       >
@@ -471,9 +475,9 @@ export const CommandPalette: React.FC = () => {
                       type="button"
                       data-palette-index={itemIndex}
                       onClick={() => openCheatInDock(c.id)}
-                      className={`interactive-surface w-full p-2 rounded-lg border transition-[transform,background-color,border-color,color] active:scale-[0.97] text-left group cursor-pointer ${
+                      className={`interactive-surface relative w-full p-2 [@media(pointer:coarse)]:min-h-11 rounded-lg border transition-[transform,background-color,border-color,color] duration-100 active:scale-[0.97] text-left group cursor-pointer ${
                         isSelected
-                          ? 'bg-surface-hover ring-1 ring-accent border-transparent'
+                          ? 'bg-surface-hover ring-1 ring-accent border-transparent before:absolute before:left-0 before:inset-y-1.5 before:w-0.5 before:rounded-full before:bg-accent'
                           : 'border-transparent'
                       }`}
                     >
@@ -492,7 +496,7 @@ export const CommandPalette: React.FC = () => {
           )}
         </div>
 
-        <div className="border-t border-subtle bg-surface-card px-4 py-2 flex items-center justify-between text-[11px] text-muted">
+        <div className="border-t border-subtle bg-surface-sunken/60 px-4 py-2 flex items-center justify-between text-[11px] text-muted">
           <div className="flex items-center gap-3">
             <span>
               Navigate <kbd className="bg-surface-sunken px-1 py-0.5 rounded font-mono">↑</kbd>{' '}

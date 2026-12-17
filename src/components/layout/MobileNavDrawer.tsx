@@ -149,10 +149,10 @@ const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ onNavigate }) => {
               animate={{ x: 0 }}
               exit={{ x: '100%', transition: { duration: 0.15, ease: [0.23, 1, 0.32, 1] } }}
               transition={{ type: 'spring', duration: 0.28, bounce: 0 }}
-              className="relative ml-auto w-[85%] max-w-sm h-full max-h-[100dvh] bg-surface-card border-l border-subtle shadow-xl flex flex-col z-10 overflow-hidden"
+              className="relative ml-auto w-[85%] max-w-sm h-full max-h-[100dvh] bg-surface-elevated border-l border-subtle surface-elevated-depth flex flex-col z-10 overflow-hidden"
             >
               {/* Drawer header */}
-              <div className="p-4 border-b border-subtle flex items-center justify-between bg-surface-card">
+              <div className="p-4 border-b border-subtle flex items-center justify-between bg-surface-elevated">
                 <div className="flex items-center gap-2.5">
                   <CyberLogo size="md" />
                   <div>
@@ -403,7 +403,7 @@ const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ onNavigate }) => {
                 {/* Environment and theme */}
                 <div className="space-y-1">
                   <div className={sectionLabel}>Environment and theme</div>
-                  <div className="px-3 min-h-[56px] rounded-lg bg-surface-base border border-subtle flex items-center justify-between">
+                  <div className="px-3 min-h-[56px] rounded-lg bg-surface-card border border-subtle flex items-center justify-between">
                     <div>
                       <div className="text-sm font-medium text-primary">Appearance</div>
                       <div className="text-[11px] text-muted">Light or dark</div>
@@ -411,7 +411,7 @@ const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ onNavigate }) => {
                     <ThemeToggle size="sm" showLabel />
                   </div>
 
-                  <div className="px-3 min-h-[56px] rounded-lg bg-surface-base border border-subtle flex items-center justify-between">
+                  <div className="px-3 min-h-[56px] rounded-lg bg-surface-card border border-subtle flex items-center justify-between">
                     <div>
                       <div className="text-sm font-medium text-primary">Theme Preset</div>
                       <div className="text-[11px] text-muted">Obsidian, Red Team / OffSec, Hack The Box</div>
@@ -494,7 +494,7 @@ const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ onNavigate }) => {
                       href={CREATOR_PROFILE_LINKS.coffee}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="min-h-[44px] rounded-lg bg-surface-base hover:bg-surface-hover active:bg-surface-active border border-subtle text-secondary hover:text-primary flex items-center justify-center gap-1.5 font-medium text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      className="min-h-[44px] rounded-lg bg-surface-card hover:bg-surface-hover active:bg-surface-active border border-subtle text-secondary hover:text-primary flex items-center justify-center gap-1.5 font-medium text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       <Coffee className="w-3.5 h-3.5" />
                       <span>Buy a Coffee</span>
@@ -505,7 +505,7 @@ const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ onNavigate }) => {
                         setMobileMenuOpen(false);
                         setLicenseModalOpen(true);
                       }}
-                      className="min-h-[44px] rounded-lg bg-surface-base hover:bg-surface-hover active:bg-surface-active border border-subtle text-secondary hover:text-primary flex items-center justify-center gap-1.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      className="min-h-[44px] rounded-lg bg-surface-card hover:bg-surface-hover active:bg-surface-active border border-subtle text-secondary hover:text-primary flex items-center justify-center gap-1.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       <Scale className="w-3.5 h-3.5" />
                       <span>License</span>
@@ -526,7 +526,7 @@ const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ onNavigate }) => {
               )}
 
               {/* Drawer footer */}
-              <div className="p-3 border-t border-subtle bg-surface-card text-center text-[11px] text-muted">
+              <div className="p-3 border-t border-subtle bg-surface-elevated text-center text-[11px] text-muted">
                 ZeroBox mobile
               </div>
             </m.div>

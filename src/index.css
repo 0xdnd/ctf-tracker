@@ -654,6 +654,14 @@
 }
 
 @layer components {
+  .machined-edge {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 0 0 1px rgba(255,255,255,0.03);
+}
+
+  .machined-edge-subtle {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 0 0 1px rgba(255,255,255,0.02);
+}
+
   .ui-control-states {
     @apply select-none cursor-pointer transition-[background-color,border-color,color,opacity,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base active:scale-[0.97] disabled:opacity-45 disabled:pointer-events-none disabled:cursor-not-allowed disabled:shadow-none;
   }
@@ -744,15 +752,6 @@
 
   .modal-footer-bar {
     @apply px-5 py-3.5 border-t border-subtle bg-surface-card flex flex-wrap items-center justify-end gap-2 shrink-0;
-  }
-
-  /* Layered inside @layer components so utility classes (shadow-xl, surface-elevated-depth, dashboard-float) compose cleanly */
-  .machined-edge {
-    box-shadow: inset 0 1px 0 var(--rim-sheen), 0 0 0 1px var(--rim-ring);
-  }
-
-  .machined-edge-subtle {
-    box-shadow: inset 0 1px 0 var(--rim-sheen), 0 0 0 1px var(--rim-ring);
   }
 }
 
