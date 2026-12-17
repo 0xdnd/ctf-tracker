@@ -69,7 +69,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
         aria-label={label}
         title={label}
         onClick={handleToggle}
-        className="ui-control-states tap-target bg-surface-card border border-subtle hover:bg-surface-hover hover:border-strong active:bg-surface-active text-secondary hover:text-primary inline-flex items-center justify-center relative rounded-lg"
+        className="ui-control-states [@media(pointer:coarse)]:!w-11 [@media(pointer:coarse)]:!h-11 bg-surface-card border border-subtle hover:bg-surface-hover hover:border-strong active:bg-surface-active text-secondary hover:text-primary inline-flex items-center justify-center relative rounded-lg"
         style={{ width: dimensions.box, height: dimensions.box }}
         whileTap={prefersReducedMotion ? {} : { scale: 0.95 }}
       >
