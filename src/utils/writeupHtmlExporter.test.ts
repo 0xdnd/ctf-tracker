@@ -159,6 +159,7 @@ Target Devel was compromised via Anonymous FTP write permissions leading to IIS 
 
   describe('downloadWriteupHtml', () => {
     it('creates a download blob and triggers click', () => {
+      vi.useFakeTimers();
       const createObjectURLMock = vi.fn().mockReturnValue('blob:mock-url');
       const revokeObjectURLMock = vi.fn();
       globalThis.URL.createObjectURL = createObjectURLMock;
@@ -166,13 +167,17 @@ Target Devel was compromised via Anonymous FTP write permissions leading to IIS 
 
       const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
 
-      downloadWriteupHtml(mockMachine, '# Writeup Content');
+      try {
+        downloadWriteupHtml(mockMachine, '# Writeup Content');
 
-      expect(createObjectURLMock).toHaveBeenCalled();
-      expect(clickSpy).toHaveBeenCalled();
-      expect(revokeObjectURLMock).toHaveBeenCalledWith('blob:mock-url');
-
-      clickSpy.mockRestore();
+        expect(createObjectURLMock).toHaveBeenCalled();
+        expect(clickSpy).toHaveBeenCalled();
+        vi.advanceTimersByTime(1000);
+        expect(revokeObjectURLMock).toHaveBeenCalledWith('blob:mock-url');
+      } finally {
+        vi.useRealTimers();
+        clickSpy.mockRestore();
+      }
     });
   });
 

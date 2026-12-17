@@ -521,29 +521,34 @@ print(base64.b64encode(pickle.dumps(Exploit())))
       };
 
       // Mock URL object methods and anchor click in jsdom
+      vi.useFakeTimers();
       const originalCreateObjectURL = window.URL.createObjectURL;
       const originalRevokeObjectURL = window.URL.revokeObjectURL;
       window.URL.createObjectURL = vi.fn().mockReturnValue('blob:http://localhost/mock-blob-uuid');
       window.URL.revokeObjectURL = vi.fn();
       const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
 
-      // Test writeup HTML download trigger
-      expect(() => downloadWriteupHtml(mockMachine, '# Report')).not.toThrow();
-      expect(window.URL.createObjectURL).toHaveBeenCalled();
-      expect(clickSpy).toHaveBeenCalled();
-      expect(window.URL.revokeObjectURL).toHaveBeenCalledWith('blob:http://localhost/mock-blob-uuid');
+      try {
+        // Test writeup HTML download trigger
+        expect(() => downloadWriteupHtml(mockMachine, '# Report')).not.toThrow();
+        expect(window.URL.createObjectURL).toHaveBeenCalled();
+        expect(clickSpy).toHaveBeenCalled();
+        vi.advanceTimersByTime(1000);
+        expect(window.URL.revokeObjectURL).toHaveBeenCalledWith('blob:http://localhost/mock-blob-uuid');
 
-      // Test workspace JSON download trigger
-      expect(() => triggerWorkspaceDownload('{"version":"2.0.0"}', 'test-export')).not.toThrow();
+        // Test workspace JSON download trigger
+        expect(() => triggerWorkspaceDownload('{"version":"2.0.0"}', 'test-export')).not.toThrow();
+        vi.advanceTimersByTime(1000);
 
-      // Test sanitizeFilename
-      expect(sanitizeFilename('path/to/../../bad:file?.json')).toBe('badfile.json');
-      expect(sanitizeFilename('CON.txt')).toBe('safe-CON.txt');
-
-      // Cleanup mocks
-      clickSpy.mockRestore();
-      window.URL.createObjectURL = originalCreateObjectURL;
-      window.URL.revokeObjectURL = originalRevokeObjectURL;
+        // Test sanitizeFilename
+        expect(sanitizeFilename('path/to/../../bad:file?.json')).toBe('badfile.json');
+        expect(sanitizeFilename('CON.txt')).toBe('safe-CON.txt');
+      } finally {
+        vi.useRealTimers();
+        clickSpy.mockRestore();
+        window.URL.createObjectURL = originalCreateObjectURL;
+        window.URL.revokeObjectURL = originalRevokeObjectURL;
+      }
 
       expect(interceptedNetworkCalls.length).toBe(0);
     });

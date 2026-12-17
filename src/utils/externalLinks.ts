@@ -1,3 +1,4 @@
+import { safeCopyToClipboard } from './helpers';
 import { isTauriTarget } from './runtimeTarget';
 
 let installed = false;
@@ -17,7 +18,10 @@ const toExternalUrl = (raw: string | URL | undefined | null): string | null => {
 const openExternal = (href: string): void => {
   import('@tauri-apps/plugin-opener')
     .then((m) => m.openUrl(href))
-    .catch((err) => console.warn('[ZeroBox] Could not open external link:', err));
+    .catch((err) => {
+      console.warn('[ZeroBox] Could not open external link:', err);
+      safeCopyToClipboard(href);
+    });
 };
 
 /**

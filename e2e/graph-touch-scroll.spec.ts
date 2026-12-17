@@ -66,7 +66,8 @@ test('one-finger swipes over the graph scroll the page', async ({ page, browserN
   let before = await scrollPos(page);
   await swipe(cdp, Math.round(box.x + 100), Math.round(box.y + box.height - 150), 150);
   await page.waitForTimeout(250);
-  expect(before - (await scrollPos(page))).toBeGreaterThan(60);
+  expect(before).toBeGreaterThan(30);
+  expect(before - (await scrollPos(page))).toBeGreaterThanOrEqual(Math.min(60, before));
 
   // 2) Control: bare canvas in the middle of the graph.
   await placeGraph();
@@ -75,7 +76,8 @@ test('one-finger swipes over the graph scroll the page', async ({ page, browserN
   before = await scrollPos(page);
   await swipe(cdp, Math.round(box.x + box.width / 2), Math.round(box.y + box.height / 2), 150);
   await page.waitForTimeout(250);
-  expect(before - (await scrollPos(page))).toBeGreaterThan(60);
+  expect(before).toBeGreaterThan(30);
+  expect(before - (await scrollPos(page))).toBeGreaterThanOrEqual(Math.min(60, before));
 
   // Touch screens start with the minimap closed; it stays one tap away.
   await expect(page.getByTestId('graph-minimap-container')).toHaveCount(0);

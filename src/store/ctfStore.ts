@@ -683,12 +683,16 @@ if (typeof window !== 'undefined') {
   // Tauri v2 native close listener: await localStorage + IndexedDB flush before signaling Rust to exit
   const isTauri = Boolean((window as unknown as Record<string, unknown>).__TAURI_INTERNALS__ || (window as unknown as Record<string, unknown>).__TAURI__);
   if (isTauri) {
-    import('@tauri-apps/api/event').then(({ listen, emit }) => {
+    Promise.all([
+      import('@tauri-apps/api/event'),
+      import('@tauri-apps/api/window').catch(() => null),
+    ]).then(([{ listen, emit }, winApi]) => {
+      const label = winApi?.getCurrentWindow().label ?? 'main';
       void listen('tauri-app-close-requested', async () => {
         try {
           await checkpointTimerAndFlush();
         } finally {
-          await emit('tauri-app-flush-complete').catch(() => {});
+          await emit('tauri-app-flush-complete', label).catch(() => {});
         }
       });
     }).catch(() => {});

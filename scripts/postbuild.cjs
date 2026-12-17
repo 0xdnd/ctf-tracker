@@ -130,6 +130,14 @@ if (isTauriDist) {
   if (fs.existsSync(imagesDir) && fs.readdirSync(imagesDir).length === 0) {
     fs.rmdirSync(imagesDir);
   }
+  const tauriIndexHtml = path.join(distDir, 'index.html');
+  if (fs.existsSync(tauriIndexHtml)) {
+    const html = fs.readFileSync(tauriIndexHtml, 'utf8');
+    const stripped = html.replace(/<link\b[^>]*\brel=(["'])manifest\1[^>]*>\s*/gi, '');
+    if (stripped !== html) {
+      fs.writeFileSync(tauriIndexHtml, stripped, 'utf8');
+    }
+  }
   console.log(`✓ Pruned ${prunedCount} web-only/video entries from ${targetArg} (preserving assets/ and fonts/)`);
 }
 

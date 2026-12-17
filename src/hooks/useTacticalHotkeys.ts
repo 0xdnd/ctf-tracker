@@ -251,6 +251,12 @@ export function useTacticalHotkeys() {
 
       // Executive Pre-Report Generator / Print Preview (Ctrl+P / Cmd+P)
       if ((e.ctrlKey || e.metaKey) && (e.key === 'p' || e.key === 'P')) {
+        if (
+          useCtfStore.getState().reportMachineId !== null ||
+          Boolean(document.querySelector('[data-report-modal="true"], [role="dialog"][aria-label*="Report" i]'))
+        ) {
+          return;
+        }
         e.preventDefault();
         e.stopPropagation();
         const storeMachines = useCtfStore.getState().machines;

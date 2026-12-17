@@ -29,8 +29,8 @@ import { detectPrivEscHint, quotePosixPath, stripAnsiQuick } from './privescDete
 import type { FindingSeverity } from '../types/findings';
 
 export const MAX_PRIVESC_INPUT_BYTES = 3 * 1024 * 1024;
-export const MAX_PRIVESC_LINE_LENGTH = 2048;
-export const MAX_FINDINGS_OUTPUT = 120;
+const MAX_PRIVESC_LINE_LENGTH = 2048;
+const MAX_FINDINGS_OUTPUT = 120;
 
 export type PrivEscFormat =
   | 'linpeas'

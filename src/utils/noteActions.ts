@@ -1,5 +1,6 @@
 import { useCtfStore } from '../store/useCtfStore';
 import { useToastStore } from '../store/useToastStore';
+import { downloadBlob } from './downloadBlob';
 import { playCyberSound, safeCopyToClipboard } from './helpers';
 import type { CptsNoteEntry } from './obsidianManualUtils';
 
@@ -13,15 +14,8 @@ export function copyNoteMarkdown(markdown: string, soundEnabled: boolean): void 
 
 export function downloadNoteMarkdown(n: NoteNames, markdown: string, soundEnabled: boolean): void {
   const blob = new Blob([markdown], { type: 'text/markdown;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
   const safeTitle = (n.titleEn || n.title || 'note').replace(/[^a-zA-Z0-9_-]/g, '_');
-  a.download = `${safeTitle}.md`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  downloadBlob(blob, `${safeTitle}.md`);
   if (soundEnabled) playCyberSound('root');
   useToastStore.getState().addToast({ type: 'success', message: 'Downloaded note as .md file' });
 }

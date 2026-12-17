@@ -1,5 +1,6 @@
 import { AttackGraphEdge, ATTACK_EDGE_META } from '../types/graph';
 import { Machine } from '../types';
+import { downloadBlob } from './downloadBlob';
 
 export interface ExportGraphNode {
   id: string;
@@ -133,14 +134,7 @@ export function exportToObsidianCanvas(
     try {
       const jsonStr = JSON.stringify(canvasData, null, 2);
       const blob = new Blob([jsonStr], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      downloadBlob(blob, filename);
     } catch (err) {
       console.error('[ZeroBox] Failed to trigger Obsidian Canvas download:', err);
     }
@@ -183,14 +177,7 @@ export function exportToSvg(
     }
 
     const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    downloadBlob(blob, filename);
 
     return { success: true, filename };
   } catch (err) {

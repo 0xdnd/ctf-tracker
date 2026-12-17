@@ -99,8 +99,6 @@ if (typeof window !== 'undefined' && 'storage' in navigator) {
   }
 }
 
-(window as unknown as Record<string, unknown>).__SPECTER_LOADED__ = true;
-
 // The first render runs as a transition: React then slices the render work into short tasks instead of building the
 // whole app shell in one long one. The prerendered page stays visible until the commit.
 const root = ReactDOM.createRoot(document.getElementById('root')!);

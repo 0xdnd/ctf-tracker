@@ -143,9 +143,6 @@ jobs:
       - name: Run Automated Test Suite
         run: npm run test
 
-      - name: Build Web Application
-        run: npm run build
-
       - name: Build & Upload Tauri Release Artifacts (draft release)
         uses: tauri-apps/tauri-action@v0
         env:

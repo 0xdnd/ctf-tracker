@@ -1,4 +1,5 @@
 import type { Machine } from '../types';
+import { downloadBlob } from './downloadBlob';
 import { isPlaceholderIp } from './ipInput';
 import { toCsv } from './csv';
 
@@ -49,13 +50,6 @@ export function exportMachinesToCsv(
 export function downloadMachinesCsv(machines: readonly Machine[], filename?: string): void {
   const csv = exportMachinesToCsv(machines, { bom: true });
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
   const today = new Date().toISOString().slice(0, 10);
-  link.href = url;
-  link.download = filename || `zerobox_machines_${today}.csv`;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+  downloadBlob(blob, filename || `zerobox_machines_${today}.csv`);
 }

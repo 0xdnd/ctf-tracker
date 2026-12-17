@@ -1,11 +1,17 @@
+use std::collections::HashSet;
 use std::sync::{
     atomic::{AtomicBool, Ordering},
-    Arc,
+    Arc, Mutex, OnceLock,
 };
 use std::time::Duration;
 use tauri::{Emitter, Listener, Manager, WebviewUrl, WebviewWindowBuilder, WindowEvent};
 
 static IS_CLOSING: AtomicBool = AtomicBool::new(false);
+static CLOSING_WINDOWS: OnceLock<Mutex<HashSet<String>>> = OnceLock::new();
+
+fn closing_windows() -> &'static Mutex<HashSet<String>> {
+    CLOSING_WINDOWS.get_or_init(|| Mutex::new(HashSet::new()))
+}
 
 fn fnv1a_64(bytes: &[u8]) -> u64 {
     let mut hash: u64 = 0xcbf29ce484222325;
@@ -97,33 +103,87 @@ pub fn run() {
     builder
         .on_window_event(|window, event| {
             if let WindowEvent::CloseRequested { api, .. } = event {
-                // Only the main window runs the flush-then-exit path; any other window closes normally
-                if window.label() != "main" {
+                let label = window.label().to_string();
+
+                if label == "main" {
+                    // Prevent multiple competing tasks if user spams Alt+F4 or window close button
+                    if IS_CLOSING.swap(true, Ordering::SeqCst) {
+                        api.prevent_close();
+                        return;
+                    }
+
+                    // Prevent immediate OS termination to allow all open windows to flush
+                    api.prevent_close();
+                    let app_handle = window.app_handle().clone();
+                    let windows: Vec<_> = app_handle.webview_windows().into_values().collect();
+                    let pending = Arc::new(Mutex::new(
+                        windows.iter().map(|w| w.label().to_string()).collect::<HashSet<_>>(),
+                    ));
+                    let all_flushed = Arc::new(AtomicBool::new(windows.is_empty()));
+
+                    // Register flush-complete ack listener BEFORE emitting close requests to avoid races
+                    let pending_listener = Arc::clone(&pending);
+                    let all_flushed_listener = Arc::clone(&all_flushed);
+                    let listener_id = app_handle.listen("tauri-app-flush-complete", move |event| {
+                        let ack = event.payload().trim().trim_matches('"');
+                        let mut guard = pending_listener.lock().unwrap_or_else(|e| e.into_inner());
+                        if guard.remove(ack) && guard.is_empty() {
+                            all_flushed_listener.store(true, Ordering::SeqCst);
+                        }
+                    });
+
+                    for win in &windows {
+                        let _ = win.emit("tauri-app-close-requested", ());
+                    }
+
+                    // Wait for all windows' flush acks, capped at 600ms so hangs never block exit
+                    tauri::async_runtime::spawn(async move {
+                        let deadline = tokio::time::Instant::now() + Duration::from_millis(600);
+                        while !all_flushed.load(Ordering::SeqCst)
+                            && tokio::time::Instant::now() < deadline
+                        {
+                            tokio::time::sleep(Duration::from_millis(15)).await;
+                        }
+                        app_handle.unlisten(listener_id);
+                        for win in windows {
+                            let _ = win.destroy();
+                        }
+
+                        // Hard timeout fail-safe: force exit after 250ms extra grace period
+                        tokio::time::sleep(Duration::from_millis(250)).await;
+                        app_handle.exit(0);
+                    });
                     return;
                 }
 
-                // Prevent multiple competing tasks if user spams Alt+F4 or window close button
-                if IS_CLOSING.swap(true, Ordering::SeqCst) {
+                // Standalone popout window close: flush this window's state without exiting the app
+                if IS_CLOSING.load(Ordering::SeqCst) {
                     api.prevent_close();
                     return;
                 }
+                {
+                    let mut guard = closing_windows().lock().unwrap_or_else(|e| e.into_inner());
+                    if !guard.insert(label.clone()) {
+                        api.prevent_close();
+                        return;
+                    }
+                }
 
-                // Prevent immediate OS termination to allow webview flush
                 api.prevent_close();
                 let window_clone = window.clone();
                 let app_handle = window.app_handle().clone();
-
-                // Register flush-complete ack listener BEFORE emitting close request to avoid races
+                let expected_label = label.clone();
                 let flush_done = Arc::new(AtomicBool::new(false));
                 let flush_done_listener = Arc::clone(&flush_done);
-                let _ = app_handle.once("tauri-app-flush-complete", move |_event| {
-                    flush_done_listener.store(true, Ordering::SeqCst);
+                let listener_id = app_handle.listen("tauri-app-flush-complete", move |event| {
+                    let ack = event.payload().trim().trim_matches('"');
+                    if ack == expected_label {
+                        flush_done_listener.store(true, Ordering::SeqCst);
+                    }
                 });
 
-                // Emit event to notify webview to flush pending states and IndexedDB writes
                 let _ = window.emit("tauri-app-close-requested", ());
 
-                // Wait for webview flush ack, capped by a 600ms safety timeout so hangs never block exit
                 tauri::async_runtime::spawn(async move {
                     let deadline = tokio::time::Instant::now() + Duration::from_millis(600);
                     while !flush_done.load(Ordering::SeqCst)
@@ -131,12 +191,12 @@ pub fn run() {
                     {
                         tokio::time::sleep(Duration::from_millis(15)).await;
                     }
+                    app_handle.unlisten(listener_id);
+                    {
+                        let mut guard = closing_windows().lock().unwrap_or_else(|e| e.into_inner());
+                        guard.remove(&label);
+                    }
                     let _ = window_clone.destroy();
-
-                    // Hard timeout fail-safe: Forcefully terminate process after 250ms extra grace period
-                    // to prevent unkillable zombie processes if webview hangs
-                    tokio::time::sleep(Duration::from_millis(250)).await;
-                    app_handle.exit(0);
                 });
             }
         })

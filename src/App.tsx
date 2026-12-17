@@ -1,5 +1,5 @@
 import { useDesktopNotifications } from './hooks/useDesktopNotifications';
-import React, { useRef, useEffect, useState, Suspense, lazy, useMemo } from 'react';
+import React, { useRef, useEffect, useState, Suspense, lazy, useMemo, useCallback } from 'react';
 import { HashRouter, BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { m, AnimatePresence, MotionConfig, LazyMotion, domAnimation } from 'framer-motion';
 import { UnifiedHeader } from './components/layout/UnifiedHeader';
@@ -246,6 +246,11 @@ const NotesDockHost: React.FC = () => {
 
 const MainAppContent: React.FC = () => {
   const { setScrollElement } = useScrollActions();
+  const mainRef = useRef<HTMLElement | null>(null);
+  const attachMainRef = useCallback((el: HTMLElement | null) => {
+    mainRef.current = el;
+    setScrollElement(el);
+  }, [setScrollElement]);
   const location = useLocation();
   useRouteMeta();
   const isPopout = useMemo(() => new URLSearchParams(location.search).get('popout') === 'true', [location.search]);
@@ -411,6 +416,9 @@ const MainAppContent: React.FC = () => {
       prevPathRef.current = location.pathname;
       useCtfStore.getState().setSnippetsDrawerOpen(false);
       useExamStore.getState().setQuickDrawerOpen(false);
+      if (mainRef.current) {
+        mainRef.current.scrollTop = 0;
+      }
     }
   }, [location.pathname]);
 
@@ -538,7 +546,7 @@ const MainAppContent: React.FC = () => {
         <main
           id="main"
           tabIndex={-1}
-          ref={setScrollElement}
+          ref={attachMainRef}
           className={`outline-none flex-1 min-h-0 relative transition-colors ${
             chrome.mainLayout === 'default' ? 'workspace-canvas' : 'bg-surface-base'
           } ${

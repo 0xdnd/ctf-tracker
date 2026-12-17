@@ -79,7 +79,7 @@ export function forEachNonFencedLine(text: string, visit: (line: string) => bool
 }
 
 /** Reads active section/subsection numbers before the cursor, ignoring fenced code blocks. */
-export function getSectionCounters(beforeCursor: string): { section: number; subsection: number } {
+function getSectionCounters(beforeCursor: string): { section: number; subsection: number } {
   let section = 0;
   let subsection = 0;
   forEachNonFencedLine(beforeCursor, (raw) => {

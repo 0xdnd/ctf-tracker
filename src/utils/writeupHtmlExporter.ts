@@ -1,5 +1,6 @@
 import type { GlobalVariables, Machine } from '../types';
 import { normalizeThemePreset, type ThemePreset } from '../store/ctfTheme';
+import { downloadBlob } from './downloadBlob';
 import { sanitizeHtml } from './securityUtils';
 import { sanitizeFilename } from './workspaceStorage';
 import { escapeHtml, parseInlineMarkdown, parseMarkdownToHtml } from './writeupMarkdownParser';
@@ -137,12 +138,6 @@ export function downloadWriteupHtml(
   options: WriteupExportOptions = {},
 ): void {
   const blob = new Blob([exportWriteupToHtml(machine, markdownContent, options)], { type: 'text/html;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = `${sanitizeFilename((machine.name || 'target').toLowerCase().replace(/[^a-z0-9]/g, '-'), 'target')}-writeup.html`;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+  const filename = `${sanitizeFilename((machine.name || 'target').toLowerCase().replace(/[^a-z0-9]/g, '-'), 'target')}-writeup.html`;
+  downloadBlob(blob, filename);
 }

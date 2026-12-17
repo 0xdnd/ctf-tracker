@@ -3,6 +3,7 @@ import type { AttackGraphEdge } from '../types/graph';
 import type { Credential, CredAttempt, LootItem } from '../types/loot';
 import { CptsNoteEntry } from './obsidianManualUtils';
 import { MAX_WEEKLY_ROOT_TARGET } from '../store/useGoalsStore';
+import { downloadBlob } from './downloadBlob';
 import { sanitizeLabStudyFields } from './labStudyValidation';
 
 interface WorkspaceExportPayload {
@@ -262,13 +263,6 @@ export function triggerWorkspaceDownload(jsonString: string, filenamePrefix = 'z
   if (typeof window === 'undefined') return;
   const safePrefix = sanitizeFilename(filenamePrefix, 'zerobox-workspace');
   const blob = new Blob([jsonString], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
   const dateStr = new Date().toISOString().slice(0, 10);
-  a.href = url;
-  a.download = `${safePrefix}-${dateStr}.json`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  downloadBlob(blob, `${safePrefix}-${dateStr}.json`);
 }
