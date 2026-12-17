@@ -44,7 +44,7 @@ const ConfirmCard: React.FC = () => {
 
   return (
     <m.div
-      className="fixed inset-0 z-critical flex items-center justify-center p-4 bg-surface-inverse/65 backdrop-blur-[2px]"
+      className="fixed inset-0 z-[150] flex items-center justify-center p-4 bg-surface-inverse/65 backdrop-blur-[2px]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1, transition: { duration: 0.14, ease: EASE_OUT } }}
       exit={{ opacity: 0, transition: { duration: 0.12, ease: EASE_OUT } }}

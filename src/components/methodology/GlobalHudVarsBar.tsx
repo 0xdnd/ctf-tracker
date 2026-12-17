@@ -1,5 +1,7 @@
 import React, { useState, useId } from 'react';
+import { AnimatePresence, m } from 'framer-motion';
 import { Terminal, Key, ChevronDown, RotateCcw, ShieldAlert, Sparkles } from 'lucide-react';
+import { EASE_OUT } from '../../utils/motion';
 import { useCtfStore } from '../../store/useCtfStore';
 import { useShallow } from 'zustand/react/shallow';
 import { isNtHash } from '../../utils/shellEncoders';
@@ -111,15 +113,16 @@ export const GlobalHudVarsBar: React.FC<GlobalHudVarsBarProps> = ({ className = 
       </div>
 
       {/* Core variables quick-pills (collapsed by default; toggled via "Edit variables") */}
-      <div
-        ref={(el) => {
-          if (el) el.inert = !expanded;
-        }}
-        className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${
-          expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 invisible pointer-events-none'
-        }`}
+      <AnimatePresence initial={false}>
+      {expanded && (
+      <m.div
+        initial={{ opacity: 0, height: 0 }}
+        animate={{ opacity: 1, height: 'auto' }}
+        exit={{ opacity: 0, height: 0 }}
+        transition={{ duration: 0.16, ease: EASE_OUT }}
+        className="overflow-hidden"
       >
-        <div className="overflow-hidden space-y-3">
+        <div className="space-y-3 pt-1">
       <p className="text-xs text-secondary">Fill these once and every command below uses them.</p>
       <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2 text-xs">
         <div className="space-y-1">
@@ -235,7 +238,9 @@ export const GlobalHudVarsBar: React.FC<GlobalHudVarsBarProps> = ({ className = 
           </CyberButton>
         </div>
         </div>
-      </div>
+      </m.div>
+      )}
+      </AnimatePresence>
     </div>
   );
 };
