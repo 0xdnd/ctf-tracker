@@ -5,6 +5,8 @@
  * Completely browser-native (zero Node fs dependencies).
  */
 
+import { parseFfufJson, parseFeroxbusterOutput, parseBloodHoundJson } from './scanParserMultiTool';
+
 export interface ParsedPort {
   port: number;
   protocol: string;
@@ -24,7 +26,7 @@ export interface ParsedHost {
 }
 
 export interface ScanImportResult {
-  format: 'nmap-xml' | 'nmap-text' | 'gnmap' | 'rustscan' | 'raw-ports';
+  format: 'nmap-xml' | 'nmap-text' | 'gnmap' | 'rustscan' | 'ffuf' | 'feroxbuster' | 'bloodhound' | 'raw-ports';
   detectedIp?: string;
   detectedHost?: string;
   detectedOs?: string;
@@ -489,6 +491,19 @@ export function detectAndParseScan(rawInput: string): ScanImportResult | null {
   if (trimmed.toLowerCase().includes('rustscan') || (trimmed.includes('Open ') && trimmed.includes(':'))) {
     const rustscanResult = parseRustscan(trimmed);
     if (rustscanResult) return rustscanResult;
+  }
+
+  // 3b. JSON & CLI multi-tool recon intake (ffuf JSON, BloodHound JSON, Feroxbuster JSONL/CLI)
+  if (trimmed.startsWith('{')) {
+    const ffufResult = parseFfufJson(trimmed, getServiceIntelligence);
+    if (ffufResult) return ffufResult;
+    const bhResult = parseBloodHoundJson(trimmed, getServiceIntelligence);
+    if (bhResult) return bhResult;
+    const feroxJsonResult = parseFeroxbusterOutput(trimmed, getServiceIntelligence);
+    if (feroxJsonResult) return feroxJsonResult;
+  } else if (/^\s*[1-5]\d{2}\s+(?:GET|POST|PUT|DELETE|HEAD|OPTIONS|PATCH)\s+\d+l\s+\d+w\s+\d+c\s+https?:\/\//im.test(trimmed)) {
+    const feroxTextResult = parseFeroxbusterOutput(trimmed, getServiceIntelligence);
+    if (feroxTextResult) return feroxTextResult;
   }
 
   // 4. Standard Nmap Text Output
