@@ -1,7 +1,7 @@
 {
   "version": "2.9.0",
   "releasedAt": "2026-12-17",
-  "catalogAsOf": "2026-12-17",
+  "catalogAsOf": "2026-12-21",
   "activePoolCount": 20,
   "highlights": [
     "Multi-tool recon intake parsers: Automatic detection and import for ffuf JSON, Feroxbuster JSON-lines (--json) and CLI output, and BloodHound (computers.json / domains.json) with AD delegation/LAPS flags, prototype-pollution guards, and strict input bounds.",
@@ -13,6 +13,13 @@
   ],
   "machines": {
     "added": [
+      {
+        "name": "FailStation",
+        "platform": "HTB",
+        "os": "Linux",
+        "difficulty": "Medium",
+        "releasedAt": "2026-12-19"
+      },
       {
         "name": "DotBank",
         "platform": "PG",
@@ -67,6 +74,13 @@
     ],
     "active": [
       {
+        "name": "FailStation",
+        "platform": "HTB",
+        "os": "Linux",
+        "difficulty": "Medium",
+        "releasedAt": "2026-12-19"
+      },
+      {
         "name": "Darkness",
         "platform": "HTB",
         "os": "Windows",
@@ -100,23 +114,15 @@
         "os": "Windows",
         "difficulty": "Medium",
         "releasedAt": "2026-11-07"
-      },
-      {
-        "name": "Takeoff",
-        "platform": "HTB",
-        "os": "Linux",
-        "difficulty": "Hard",
-        "releasedAt": "2026-10-31"
-      },
-      {
-        "name": "DutyBound",
-        "platform": "HTB",
-        "os": "Linux",
-        "difficulty": "Medium",
-        "releasedAt": "2026-10-24"
       }
     ],
     "retired": [
+      {
+        "name": "Enigma",
+        "platform": "HTB",
+        "os": "Linux",
+        "difficulty": "Easy"
+      },
       {
         "name": "Connected",
         "platform": "HTB",

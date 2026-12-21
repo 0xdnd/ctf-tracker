@@ -1,8 +1,14 @@
 {
-  "asOf": "2026-12-15",
+  "asOf": "2026-12-21",
   "source": "labs.hackthebox.com API, automated sync",
   "note": "Hack The Box active seasonal pool (20 active machines). Maintained in strict name-only compliance with HTB AUP §8.2 (zero spoilers, zero flags, zero walkthroughs).",
   "machines": [
+    {
+      "name": "FailStation",
+      "os": "Linux",
+      "difficulty": "Medium",
+      "releasedAt": "2026-12-19"
+    },
     {
       "name": "Darkness",
       "os": "Windows",
@@ -116,12 +122,6 @@
       "os": "Linux",
       "difficulty": "Easy",
       "releasedAt": "2026-07-11"
-    },
-    {
-      "name": "Enigma",
-      "os": "Linux",
-      "difficulty": "Easy",
-      "releasedAt": "2026-06-27"
     }
   ]
 }

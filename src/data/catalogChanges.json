@@ -1,6 +1,35 @@
 {
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-21",
   "entries": [
+    {
+      "date": "2026-12-21",
+      "added": [
+        {
+          "name": "FailStation",
+          "platform": "HTB",
+          "os": "Linux",
+          "difficulty": "Medium",
+          "releasedAt": "2026-12-19"
+        }
+      ],
+      "active": [
+        {
+          "name": "FailStation",
+          "platform": "HTB",
+          "os": "Linux",
+          "difficulty": "Medium",
+          "releasedAt": "2026-12-19"
+        }
+      ],
+      "retired": [
+        {
+          "name": "Enigma",
+          "platform": "HTB",
+          "os": "Linux",
+          "difficulty": "Easy"
+        }
+      ]
+    },
     {
       "date": "2026-12-17",
       "added": [
@@ -124,41 +153,6 @@
           "difficulty": "Insane"
         }
       ]
-    },
-    {
-      "date": "2026-11-17",
-      "added": [],
-      "active": [
-        {
-          "name": "RedEye",
-          "platform": "HTB",
-          "os": "Windows",
-          "difficulty": "Hard",
-          "releasedAt": "2026-11-14"
-        },
-        {
-          "name": "Unclaimed",
-          "platform": "HTB",
-          "os": "Windows",
-          "difficulty": "Medium",
-          "releasedAt": "2026-11-07"
-        },
-        {
-          "name": "Takeoff",
-          "platform": "HTB",
-          "os": "Linux",
-          "difficulty": "Hard",
-          "releasedAt": "2026-10-31"
-        },
-        {
-          "name": "DutyBound",
-          "platform": "HTB",
-          "os": "Linux",
-          "difficulty": "Medium",
-          "releasedAt": "2026-10-24"
-        }
-      ],
-      "retired": []
     }
   ]
 }

@@ -1,7 +1,14 @@
 {
-  "asOf": "2026-12-15",
+  "asOf": "2026-12-21",
   "source": "labs.hackthebox.com API, auto-archived on retirement",
   "machines": [
+    {
+      "name": "Enigma",
+      "os": "Linux",
+      "difficulty": "Easy",
+      "releasedAt": "2026-06-27",
+      "retiredAt": "2026-12-21"
+    },
     {
       "name": "Connected",
       "os": "Linux",
