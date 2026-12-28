@@ -1,6 +1,6 @@
 # סטטיסטיקות קטלוג המכונות של ZeroBox
 
-> נכון לתאריך **2026-12-21**. הקובץ נוצר אוטומטית על ידי `npm run stats:catalog` (scripts/catalog-stats.mjs) מתוך הנתונים שב-`src/data`; אין לערוך אותו ידנית.
+> נכון לתאריך **2026-12-28**. הקובץ נוצר אוטומטית על ידי `npm run stats:catalog` (scripts/catalog-stats.mjs) מתוך הנתונים שב-`src/data`; אין לערוך אותו ידנית.
 
 ## תקציר
 
@@ -136,7 +136,7 @@
 - **IppSec** (https://github.com/IppSec/ippsec.github.io, הקובץ dataset.json): המכונות שיש להן סרטון הדרכה.
 - **seriotonctf/HackTheBox-AD-Machines** (https://github.com/seriotonctf/HackTheBox-AD-Machines): מכונות Active Directory.
 - **מפת האתר של TryHackMe** (https://tryhackme.com/sitemaps/rooms.xml): חדרי THM.
-- **צילומי מסך של לשונית Active ב-HTB** שסיפק המשתמש (2026-12-21): רשימת המכונות הפעילות.
+- **צילומי מסך של לשונית Active ב-HTB** שסיפק המשתמש (2026-12-28): רשימת המכונות הפעילות.
 - **Hack The Box Pro Labs Directory** (https://app.hackthebox.com/pro-labs): שמות מעבדות, מספר שרתים, דגלים וקישורים רשמיים.
 
 ## הערת תנאי שימוש
